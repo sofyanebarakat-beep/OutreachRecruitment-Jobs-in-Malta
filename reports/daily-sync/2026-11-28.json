@@ -38,7 +38,7 @@
     "Website shows 126 open jobs vs 127 on the careers page — see 'Needs your attention'."
   ],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 127,
   "site_open_before": 127,
@@ -72,5 +72,23 @@
   "salary_coverage": {
     "open": 126,
     "with_salary": 35
+  },
+  "google": {
+    "sent": 1,
+    "ok": 1,
+    "error": "",
+    "sitemap": "submitted"
+  },
+  "live": {
+    "count": 126,
+    "expected": 126,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 0,
+    "ok": [],
+    "flagged": [],
+    "error": ""
   }
 }
