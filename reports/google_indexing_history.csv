@@ -6126,3 +6126,27 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-11-27T11:20:22,Business Development Manager HoReCa,business-development-manager-horeca,https://outreachrecruitment.net/jobs/business-development-manager-horeca/,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/business-development-manager-horeca/""
+  }
+}
+"
+2026-11-27T11:30:45,Accountant,accountant,https://outreachrecruitment.net/jobs/accountant/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/accountant/""
+  }
+}
+"
+2026-11-27T11:30:45,Billing Administrator,billing-administrator,https://outreachrecruitment.net/jobs/billing-administrator/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/billing-administrator/""
+  }
+}
+"
+2026-11-27T11:30:45,Architect / Draughtsperson,architect-draughtsperson,https://outreachrecruitment.net/jobs/architect-draughtsperson/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/architect-draughtsperson/""
+  }
+}
+"
