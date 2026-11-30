@@ -1,0 +1,22 @@
+I built the Installation Technician job page and added it to the registry. `tools/verify_job_page.py` passes on both page files (static checks and headless render). Nothing was committed or pushed.
+
+- **Page:** written to `jobs/installation-technician-glass-aluminium-and-architectural-products/index.html` and `jobs/installation-technician-glass-aluminium-and-architectural-products.html`, which are identical. I used the repo's `tools/build_job_page.py`, which clones `jobs/hotel-general-manager/index.html`, so the page has the shared inline application panel. Its spec is saved as `tools/job_specs/installation-technician-glass-aluminium-and-architectural-products.json`.
+- **Facts on the page:**
+  - Location: Luqa, on-site.
+  - Category: Construction (header chip, sidebar, schema and registry).
+  - Salary: €30,000 per year in the chip, sidebar, offer list, FAQ, meta description and the schema's `baseSalary`.
+  - Apply link: the fact sheet's apply URL, the only careers-page job link on the page.
+  - Private data: the reference `OR-ITGA-2026-001` is only in an HTML comment. The 2029-12-30 deadline is only in the schema and registry.
+  - FAQ: 5 questions, closed by default, and the FAQ schema matches them.
+- **Registry:** a new entry at the top of `tools/jobs_registry.json`, with no `status` key. The file's diff also shows another job marked `closed`; that change was already there before this run, and I didn't touch it.
+- **Report:** the 12-section package is in `reports/job-seo-installation-technician-glass-aluminium-and-architectural-products-2026-11-30.md`.
+
+Choices worth checking:
+- **"Gross":** the source says "Gross annual salary of up to €30,000, depending on experience". So "gross" and "up to" appear in the offer list (the FAQ also says "up to"). Everywhere else the page uses the plain figure, €30,000 per year.
+- **Who can apply:** the source welcomes international applicants willing to relocate and favours EU passports. The page says "International Applicants Welcome" but doesn't promise relocation help or visa support. I left `applicantLocationRequirements` out of the schema because the job is on-site.
+- **Cache-busting version:** the shared application files use `?v=20261107`, not the `?v=20261106` in your brief. 20261107 is what the template page uses now.
+- **Languages:** the source names none, so the page has no Languages section.
+
+CREATED 0b1eea2d-e3f4-460b-8abb-b7d467fe0576 installation-technician-glass-aluminium-and-architectural-products
+
+--- stderr ---

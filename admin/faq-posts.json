@@ -46,7 +46,7 @@
    "q": "How do I apply?",
    "a": "Open the job you are interested in, read the full description and use the apply button on the job page. You can also browse all 131+ open positions on our jobs page.",
    "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 62
+   "pages": 64
   },
   {
    "q": "Is a salary stated for this role?",
@@ -91,14 +91,14 @@
    "pages": 16
   },
   {
-   "q": "Do I need to be living in Malta to apply?",
-   "a": "Yes. This role is open to candidates already residing in Malta.",
-   "url": "/jobs",
-   "pages": 11
-  },
-  {
    "q": "What experience do I need?",
    "a": "Previous experience in billing, invoicing, accounts administration or a similar administrative role, good numerical skills and good knowledge of Microsoft Office, particularly Excel.",
+   "url": "/jobs",
+   "pages": 13
+  },
+  {
+   "q": "Do I need to be living in Malta to apply?",
+   "a": "Yes. This role is open to candidates already residing in Malta.",
    "url": "/jobs",
    "pages": 11
   },
@@ -2263,6 +2263,24 @@
    "pages": 2
   },
   {
+   "q": "What does an Installation Technician for glass and aluminium products do?",
+   "a": "You install glass balcony railings and balustrades, aluminium pergolas (including motorised systems), glass and aluminium partitions and enclosures, internal and hotel doors, shower cubicles and other made-to-measure products across residential, commercial and hospitality projects.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "What is the salary for this Installation Technician job in Luqa?",
+   "a": "The role pays up to €30,000 per year, depending on experience and technical capabilities, for a full-time, on-site position based in Luqa, Malta.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "Can international candidates apply?",
+   "a": "Yes. The client will consider suitable candidates already based in Malta as well as experienced international applicants who are willing to relocate to Malta. Candidates holding an EU passport will be particularly advantageous.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
    "q": "Is the Learning & Development Executive role hybrid or fully remote?",
    "a": "This is a hybrid role based in Ta' Xbiex, combining office days with remote flexibility.",
    "url": "/jobs",
@@ -2438,7 +2456,7 @@
   },
   {
    "q": "What is the salary for the Sales Consultant job in Marsa?",
-   "a": "The role offers a competitive base salary plus commission. No fixed salary figure has been published for this vacancy.",
+   "a": "The role offers a base salary of €23,000–€30,000 per year plus commission.",
    "url": "/jobs",
    "pages": 2
   },
@@ -3447,6 +3465,30 @@
    "title": "Hotel General Manager"
   },
   {
+   "q": "What does an Installation Technician for glass and aluminium products do?",
+   "a": "You install glass balcony railings and balustrades, aluminium pergolas (including motorised systems), glass and aluminium partitions and enclosures, internal and hotel doors, shower cubicles and other made-to-measure products across residential, commercial and hospitality projects.",
+   "slug": "installation-technician-glass-aluminium-and-architectural-products",
+   "title": "Installation Technician - Glass, Aluminium & Architectural Products"
+  },
+  {
+   "q": "What is the salary for this Installation Technician job in Luqa?",
+   "a": "The role pays up to €30,000 per year, depending on experience and technical capabilities, for a full-time, on-site position based in Luqa, Malta.",
+   "slug": "installation-technician-glass-aluminium-and-architectural-products",
+   "title": "Installation Technician - Glass, Aluminium & Architectural Products"
+  },
+  {
+   "q": "What experience do I need?",
+   "a": "You need proven practical experience installing glass, aluminium, doors, pergolas, railings or similar architectural products, and you must be able to read technical drawings and take accurate site measurements. Trainees or candidates with only general labouring experience will not be considered.",
+   "slug": "installation-technician-glass-aluminium-and-architectural-products",
+   "title": "Installation Technician - Glass, Aluminium & Architectural Products"
+  },
+  {
+   "q": "Can international candidates apply?",
+   "a": "Yes. The client will consider suitable candidates already based in Malta as well as experienced international applicants who are willing to relocate to Malta. Candidates holding an EU passport will be particularly advantageous.",
+   "slug": "installation-technician-glass-aluminium-and-architectural-products",
+   "title": "Installation Technician - Glass, Aluminium & Architectural Products"
+  },
+  {
    "q": "Is the Learning & Development Executive role hybrid or fully remote?",
    "a": "This is a hybrid role based in Ta' Xbiex, combining office days with remote flexibility.",
    "slug": "learning-development-executive-hybrid",
@@ -3717,36 +3759,6 @@
    "title": "Proposal Engineer – Energy Solutions"
   },
   {
-   "q": "What does a Residential Finishing Projects Manager do?",
-   "a": "You oversee the finishing stages of multiple residential developments: supervising trades and subcontractors, inspecting workmanship, preparing BOQs and programmes of works, certifying completed works and managing snagging and handover with clients.",
-   "slug": "residential-finishing-projects-manager",
-   "title": "Residential Finishing Projects Manager"
-  },
-  {
-   "q": "What is the salary for this role?",
-   "a": "The salary is €50,000–€60,000 per year for this full-time role based in Kirkop, Malta.",
-   "slug": "residential-finishing-projects-manager",
-   "title": "Residential Finishing Projects Manager"
-  },
-  {
-   "q": "What experience is required?",
-   "a": "Proven experience managing residential construction projects, especially finishing works and turnkey developments, as a Finishing Manager, Site Manager, Construction Projects Manager or similar.",
-   "slug": "residential-finishing-projects-manager",
-   "title": "Residential Finishing Projects Manager"
-  },
-  {
-   "q": "Is this an office-based or site-based job?",
-   "a": "It is a hands-on, on-site role. The employer is looking for someone willing to spend most of the working time on site.",
-   "slug": "residential-finishing-projects-manager",
-   "title": "Residential Finishing Projects Manager"
-  },
-  {
-   "q": "Do I need knowledge of the Maltese construction industry?",
-   "a": "Yes. Strong knowledge of the Maltese construction industry and local building practices is required.",
-   "slug": "residential-finishing-projects-manager",
-   "title": "Residential Finishing Projects Manager"
-  },
-  {
    "q": "What does the Restaurant Manager role pay?",
    "a": "The salary for this role starts from €2,500–€2,800 per month.",
    "slug": "restaurant-manager-italian-speaking",
@@ -3808,7 +3820,7 @@
   },
   {
    "q": "What is the salary for the Sales Consultant job in Marsa?",
-   "a": "The role offers a competitive base salary plus commission. No fixed salary figure has been published for this vacancy.",
+   "a": "The role offers a base salary of €23,000–€30,000 per year plus commission.",
    "slug": "sales-consultant",
    "title": "Sales Consultant"
   },

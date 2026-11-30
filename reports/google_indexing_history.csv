@@ -6150,3 +6150,9 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-11-28T17:16:59,Bottling Operator,bottling-operator,https://outreachrecruitment.net/jobs/bottling-operator/,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/bottling-operator/""
+  }
+}
+"

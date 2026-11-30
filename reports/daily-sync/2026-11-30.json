@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-30",
+  "created": [
+    {
+      "uuid": "0b1eea2d-e3f4-460b-8abb-b7d467fe0576",
+      "title": "Installation Technician - Glass, Aluminium & Architectural Products",
+      "city": "Luqa",
+      "slug": "installation-technician-glass-aluminium-and-architectural-products",
+      "salary_label": "€30,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/0b1eea2d-e3f4-460b-8abb-b7d467fe0576",
+      "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products/"
+    }
+  ],
+  "reopened": [],
+  "closed": [
+    {
+      "title": "Residential Finishing Projects Manager",
+      "slug": "residential-finishing-projects-manager",
+      "url": "https://outreachrecruitment.net/jobs/residential-finishing-projects-manager/",
+      "city": "Kirkop, Malta"
+    }
+  ],
+  "updated": [
+    {
+      "uuid": "e8ac9c55-4226-414a-9a57-ec214f1d3948",
+      "title": "Sales Consultant",
+      "slug": "sales-consultant",
+      "city": "Marsa",
+      "changes": [
+        "salary: Competitive salary → €23,000–€30,000 per year"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/sales-consultant/"
+    }
+  ],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 126,
+  "site_open_before": 126,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 124,
+    "ok": 121,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 2,
+    "itemlist_items": 126,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 1,
+    "pages_reopened": 0
+  },
+  "site_open_after": 126,
+  "salary_coverage": {
+    "open": 126,
+    "with_salary": 35
+  }
+}

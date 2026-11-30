@@ -1,0 +1,19 @@
+I updated the Sales Consultant page so it shows the salary **€23,000–€30,000 per year** in place of "Competitive salary". `tools/verify_job_page.py sales-consultant` passes. Nothing was committed or pushed.
+
+**The fact sheet on disk is out of date.** `tools/ats_snapshots/e8ac9c55-….json` was fetched on 2026-11-19 and still says there is no salary. The sync script only saves a new fact sheet after an update succeeds, and every attempt since Nov 27 failed the salary check, so the file never got refreshed. The salary itself comes from the careers page: the Nov 27 sync copied it into the registry, and today's check compares against it. Because of that I used the registry salary, not the old file.
+
+What changed, in both `jobs/sales-consultant/index.html` and `jobs/sales-consultant.html` (still identical):
+- **Header chip and sidebar:** now show €23,000–€30,000 per year.
+- **Meta, og and twitter descriptions:** now say "€23,000–€30,000 per year plus commission."
+- **Body intro and schema description:** "a base salary of €23,000–€30,000 per year plus commission". I kept "plus commission" because only the salary changed on the careers page, not the description.
+- **What's on Offer list and schema jobBenefits:** "Base salary of €23,000–€30,000 per year plus commission".
+- **Salary FAQ answer:** the visible answer and the FAQPage schema now give the same figure, and I removed the line saying no salary figure had been published.
+- **JobPosting schema:** added `baseSalary` (EUR, 23000–30000, YEAR). The word "gross" doesn't appear anywhere.
+
+In `tools/jobs_registry.json` the salary entry was already correct, so I only changed `lastmod` to 2026-11-30.
+
+I left the rest of the page alone, including the shared job-alert files, which still use the same `?v=20261107b/c` version as `jobs/hotel-general-manager/index.html`.
+
+UPDATED e8ac9c55-4226-414a-9a57-ec214f1d3948 sales-consultant
+
+--- stderr ---
