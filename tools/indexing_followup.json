@@ -406,5 +406,13 @@
     "job_posting": true,
     "coverage": "Submitted and indexed",
     "status": "ok"
+  },
+  "installation-technician-glass-aluminium-and-architectural-products": {
+    "checked": "2026-11-30",
+    "published": "2026-11-26",
+    "indexed": false,
+    "job_posting": false,
+    "coverage": "URL is unknown to Google",
+    "status": "pending"
   }
 }
