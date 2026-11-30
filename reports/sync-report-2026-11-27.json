@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-27T09:58:44",
+  "generated_at": "2026-11-27T11:34:24",
   "careers_count_advertised": 128,
   "careers_count_scraped": 128,
-  "website_count": 128,
-  "sync_score": 94.3,
+  "website_count": 127,
+  "sync_score": 94.5,
   "missing_jobs": [
     "Installation Technician - Glass, Aluminium & Architectural Products",
     "Mini Bus Drivers License D",
@@ -13,7 +13,6 @@
     "Heavy equipment mech"
   ],
   "extra_jobs": [
-    "Business Development Manager HoReCa",
     "Mini Bus Driver – Licence D",
     "Deli Counter Assistant / Salumeria Specialist",
     "Application Developer (Drupal)"
@@ -643,7 +642,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Sales Manager jobs in Malta",
-      "word_count": 5395,
+      "word_count": 5394,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -758,7 +757,7 @@
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-11-26T09:46:11",
+      "last_indexing_date": "2026-11-27T11:30:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Accountant jobs in Malta",
@@ -795,7 +794,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Showroom Sales & Administration Assistant jobs in Malta",
-      "word_count": 5572,
+      "word_count": 5571,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1075,7 +1074,7 @@
       "category_sources": "construction-jobs-in-malta.html",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-11-26T09:46:11",
+      "last_indexing_date": "2026-11-27T11:30:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Architect / Draughtsperson jobs in Malta",
@@ -1154,7 +1153,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Sales Consultant jobs in Malta",
-      "word_count": 5290,
+      "word_count": 5289,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1252,26 +1251,6 @@
       ]
     },
     {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "category": "Sales",
-      "score": 81,
-      "priority": "Medium",
-      "target_keyword": "External Sales Executive jobs in Malta",
-      "word_count": 5675,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-11-25T11:23:57",
-      "issues": [
-        "Target phrase missing: External Sales Executive jobs in Malta",
-        "Not linked from a category jobs page",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
       "title": "Sales Director",
       "slug": "sales-director",
       "url": "https://outreachrecruitment.net/jobs/sales-director",
@@ -1279,7 +1258,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sales Director jobs in Malta",
-      "word_count": 5794,
+      "word_count": 5793,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -2352,28 +2331,9 @@
       "category_sources": "customer-service-jobs-in-malta.html, insurance-jobs-in-malta.html",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-11-26T09:46:11",
+      "last_indexing_date": "2026-11-27T11:30:45",
       "issues": [
         "Target phrase missing: Billing Administrator jobs in Malta",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Business Development Manager HoReCa",
-      "slug": "business-development-manager-horeca",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "category": "Sales",
-      "score": 91,
-      "priority": "Low",
-      "target_keyword": "Business Development Manager HoReCa jobs in Malta",
-      "word_count": 5454,
-      "category_links": 1,
-      "category_sources": "sales-jobs-in-malta.html",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-11-09T10:26:14",
-      "issues": [
-        "Target phrase missing: Business Development Manager HoReCa jobs in Malta",
         "Missing offer/benefits section"
       ]
     },
@@ -2412,6 +2372,25 @@
       "last_indexing_date": "2026-11-06T10:32:46",
       "issues": [
         "Target phrase missing: Customer Experience Assistant jobs in Malta",
+        "Missing offer/benefits section"
+      ]
+    },
+    {
+      "title": "External Sales Executive",
+      "slug": "external-sales-executive",
+      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
+      "category": "Sales",
+      "score": 91,
+      "priority": "Low",
+      "target_keyword": "External Sales Executive jobs in Malta",
+      "word_count": 5675,
+      "category_links": 1,
+      "category_sources": "sales-jobs-in-malta.html",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-11-25T11:23:57",
+      "issues": [
+        "Target phrase missing: External Sales Executive jobs in Malta",
         "Missing offer/benefits section"
       ]
     },
@@ -3196,7 +3175,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Sales Manager jobs in Malta",
-      "word_count": 5395,
+      "word_count": 5394,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3311,7 +3290,7 @@
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-11-26T09:46:11",
+      "last_indexing_date": "2026-11-27T11:30:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Accountant jobs in Malta",
@@ -3550,14 +3529,6 @@
       "target_keyword": "Senior Clerk jobs in Malta",
       "issues": [
         "Target phrase missing: Senior Clerk jobs in Malta"
-      ]
-    },
-    {
-      "title": "Business Development Manager HoReCa",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "target_keyword": "Business Development Manager HoReCa jobs in Malta",
-      "issues": [
-        "Target phrase missing: Business Development Manager HoReCa jobs in Malta"
       ]
     },
     {
@@ -4274,13 +4245,6 @@
       ]
     },
     {
-      "title": "External Sales Executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "issues": [
-        "Not linked from a category jobs page"
-      ]
-    },
-    {
       "title": "Showroom Sales & Administration Assistant",
       "url": "https://outreachrecruitment.net/jobs/showroom-sales-and-administration-assistant",
       "issues": [
@@ -4602,7 +4566,7 @@
     {
       "title": "Showroom Sales & Administration Assistant",
       "url": "https://outreachrecruitment.net/jobs/showroom-sales-and-administration-assistant",
-      "word_count": 5572,
+      "word_count": 5571,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4610,7 +4574,7 @@
     {
       "title": "Sales Consultant",
       "url": "https://outreachrecruitment.net/jobs/sales-consultant",
-      "word_count": 5290,
+      "word_count": 5289,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -4652,7 +4616,7 @@
     {
       "title": "Sales Director",
       "url": "https://outreachrecruitment.net/jobs/sales-director",
-      "word_count": 5794,
+      "word_count": 5793,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4713,7 +4677,7 @@
     {
       "title": "Sales Manager",
       "url": "https://outreachrecruitment.net/jobs/sales-manager-gzira",
-      "word_count": 5395,
+      "word_count": 5394,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -4792,14 +4756,6 @@
       "title": "Senior Clerk",
       "url": "https://outreachrecruitment.net/jobs/senior-clerk",
       "word_count": 5664,
-      "issues": [
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Business Development Manager HoReCa",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "word_count": 5454,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5531,9 +5487,9 @@
     },
     {
       "category": "Sales",
-      "jobs": 9,
+      "jobs": 8,
       "average_score": 81.6,
-      "weak_jobs": 5
+      "weak_jobs": 4
     },
     {
       "category": "Management",
@@ -5762,12 +5718,6 @@
     {
       "title": "Senior Clerk",
       "url": "https://outreachrecruitment.net/jobs/senior-clerk",
-      "eligible": true,
-      "issues": []
-    },
-    {
-      "title": "Business Development Manager HoReCa",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
       "eligible": true,
       "issues": []
     },
@@ -6380,9 +6330,9 @@
   ],
   "ranking_action_plan": [
     "Fix 13 high-priority job page(s) below 70/100",
-    "Fix 111 job page(s) with keyword targeting gaps",
-    "Fix 45 job page(s) missing category-page internal links",
-    "Fix 112 job page(s) needing deeper content",
+    "Fix 110 job page(s) with keyword targeting gaps",
+    "Fix 44 job page(s) missing category-page internal links",
+    "Fix 111 job page(s) needing deeper content",
     "Fix 25 possible duplicate/cannibalization pair(s) to review"
   ],
   "gsc_url_inspection": [
@@ -6927,27 +6877,6 @@
       "user_canonical": "",
       "google_canonical": "",
       "canonical_match": false,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "Business Development Manager HoReCa",
-      "slug": "business-development-manager-horeca",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Alternate page with proper canonical tag",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-24T03:12:45Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "google_canonical": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "",
       "rich_result_types": "",
@@ -9493,22 +9422,6 @@
       "error": ""
     },
     {
-      "title": "Business Development Manager HoReCa",
-      "slug": "business-development-manager-horeca",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 0,
-      "ctr": 0,
-      "position": 0,
-      "top_query": "",
-      "target_keyword": "Business Development Manager HoReCa jobs in Malta",
-      "target_query_visible": false,
-      "queries": "",
-      "error": ""
-    },
-    {
       "title": "Customer Experience Assistant",
       "slug": "customer-experience-assistant",
       "url": "https://outreachrecruitment.net/jobs/customer-experience-assistant",
@@ -11310,13 +11223,6 @@
       ]
     },
     {
-      "title": "Business Development Manager HoReCa",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "problems": [
-        "Alternate page with proper canonical tag"
-      ]
-    },
-    {
       "title": "Customer Experience Assistant",
       "url": "https://outreachrecruitment.net/jobs/customer-experience-assistant",
       "problems": [
@@ -12358,27 +12264,6 @@
       "user_canonical": "",
       "google_canonical": "",
       "canonical_match": false,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "Business Development Manager HoReCa",
-      "slug": "business-development-manager-horeca",
-      "url": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Alternate page with proper canonical tag",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-24T03:12:45Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "google_canonical": "https://outreachrecruitment.net/jobs/business-development-manager-horeca",
-      "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "",
       "rich_result_types": "",
@@ -14260,7 +14145,7 @@
   ],
   "gsc_rich_result_issues": [],
   "gsc_action_plan": [
-    "Fix 51 job URL(s) not indexed or not passing URL Inspection",
+    "Fix 50 job URL(s) not indexed or not passing URL Inspection",
     "Fix 37 job URL(s) with zero Search Console impressions",
     "Fix 4 job URL(s) ranking worse than average position 20",
     "Fix 35 job URL(s) missing target keyword visibility in top queries"
