@@ -76,6 +76,49 @@ def log(status: str, message: str, article_id=None):
         print(f"warning: could not write log: {exc}", file=sys.stderr)
 
 
+PROMPT = """Create an accurate, original English article of approximately {words} words for Outreach Recruitment.
+
+Title idea: {title}
+Focus keyword: {keyword}
+{brief}
+
+Return one valid JSON object with: title, slug, excerpt, seo_title, meta_description, body (Markdown), faqs (array of {{question, answer}}), internal_links, external_sources, entities, suggested_image_prompt, and social_posts containing linkedin, facebook, instagram, x and newsletter.
+
+SEO and AI-search/GEO requirements:
+- Start body with a 40-60 word Markdown blockquote beginning with ">" that directly answers the main query.
+- Use one article title only; body headings must start at ## and use logical ##/### hierarchy.
+- Use the focus keyword naturally in the title, SEO title, meta description, opening answer, one heading and conclusion. Never keyword-stuff.
+- Include at least three contextual internal Markdown links. Use only: https://outreachrecruitment.net/study-in-malta.html, https://outreachrecruitment.net/study-in-malta-complete-guide, https://outreachrecruitment.net/news-updates?category=study-in-malta, https://outreachrecruitment.net/jobs/ and https://outreachrecruitment.net/contact-us.
+- Include a ## Sources and further reading section with 2-4 authoritative external Markdown links (official Malta or EU sources). Do not fabricate URLs.
+- Include exactly one ## FAQs section with at least three ### questions and direct answers.
+- Include a ## Conclusion with the call to action.
+- suggested_image_prompt: a professional 1200x630 editorial photo with no embedded text.
+Do not use filler, fake quotations, unsupported superlatives, or promises of employment, visas, admission or rankings."""
+
+
+def github_models(title: str, keyword: str, brief: str, words: int):
+    """Write the article with GitHub Models (free in Actions via GITHUB_TOKEN)."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        return None
+    req = Request("https://models.github.ai/inference/chat/completions", method="POST",
+                  data=json.dumps({"model": os.environ.get("AI_MODEL", "openai/gpt-4.1-mini"), "temperature": 0.5,
+                                   "response_format": {"type": "json_object"},
+                                   "messages": [{"role": "user", "content": PROMPT.format(
+                                       words=words, title=title, keyword=keyword, brief=brief)}]}).encode(),
+                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    try:
+        with urlopen(req, timeout=180) as r:
+            raw = json.loads(r.read())
+        content = json.loads(raw["choices"][0]["message"]["content"])
+        if all(content.get(k) for k in ("title", "slug", "seo_title", "meta_description", "body")):
+            return content
+        print("GitHub Models response missing fields", file=sys.stderr)
+    except Exception as exc:
+        print(f"GitHub Models failed: {exc}", file=sys.stderr)
+    return None
+
+
 def unique_slug(slug: str) -> str:
     slug = re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-")[:90] or "study-in-malta"
     base, n = slug, 2
@@ -119,9 +162,11 @@ def main() -> int:
     t = topics[0]
     notes = t.get("notes") or ""
     audience = (re.search(r"Audience:\s*(.+)", notes) or [None, "international students considering Malta"])[1].strip()
-    brief = (f"{t['suggested_title']}\n\nTarget market: {t.get('target_location')}\nCampaign objective: "
-             f"{camp.get('objective') or ''}\nMarket brief: {notes}\n\n{RULES}")
-    content = call("POST", f"{URL}/functions/v1/generate-seo-content", {
+    market_brief = (f"Target market: {t.get('target_location')}\nCampaign objective: "
+                    f"{camp.get('objective') or ''}\nMarket brief: {notes}\n\n{RULES}")
+    brief = f"{t['suggested_title']}\n\n{market_brief}"
+    words = int(camp.get("target_words") or 1200)
+    content = github_models(t["suggested_title"], t["keyword"], market_brief, words) or call("POST", f"{URL}/functions/v1/generate-seo-content", {
         "action": "article", "title": brief, "keyword": t["keyword"], "tone": "professional",
         "language": camp.get("language") or "English", "target_words": camp.get("target_words") or 1200}, timeout=180)
     if not content or content.get("error"):

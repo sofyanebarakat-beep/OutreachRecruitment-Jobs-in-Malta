@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  models: read
 concurrency:
   group: study-in-malta-daily
   cancel-in-progress: false
@@ -17,4 +18,6 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          AI_MODEL: openai/gpt-4.1-mini
         run: python3 tools/study_daily_draft.py
