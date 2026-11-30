@@ -36,6 +36,9 @@ RULES = """Study in Malta content rules (follow strictly):
 - Directly after the opening blockquote add one line: **Who this is for:** followed by the audience from the brief.
 - Internal links: also use https://outreachrecruitment.net/study-in-malta-complete-guide and https://outreachrecruitment.net/news-updates?category=study-in-malta where relevant.
 - The ## Conclusion must invite readers to apply for free guidance at https://consultation.outreachstudy.eu/#apply (anchor text such as "apply for free study guidance").
+- Do not put specific institutions' course names, durations, start dates or prices in tables or lists unless they are well established; prefer describing course types and telling readers to check with the school.
+- Do not state work rights for students unless you say they depend on the visa type and programme length and must be checked with Identità; short English-course visas generally do not allow work.
+- Label every source with the real organisation name: mfhea.mt = Malta Further and Higher Education Authority (MFHEA); identita.gov.mt = Identità; um.edu.mt = University of Malta. Jobsplus (not ETC) is Malta's employment agency.
 - Official sources to prefer: https://mfhea.mt/, https://www.um.edu.mt/, https://identita.gov.mt/, https://www.studyinmalta.com/ only if relevant."""
 
 
@@ -74,49 +77,6 @@ def log(status: str, message: str, article_id=None):
              "ended_at": datetime.now(timezone.utc).isoformat()})
     except Exception as exc:  # logging must never break the run
         print(f"warning: could not write log: {exc}", file=sys.stderr)
-
-
-PROMPT = """Create an accurate, original English article of approximately {words} words for Outreach Recruitment.
-
-Title idea: {title}
-Focus keyword: {keyword}
-{brief}
-
-Return one valid JSON object with: title, slug, excerpt, seo_title, meta_description, body (Markdown), faqs (array of {{question, answer}}), internal_links, external_sources, entities, suggested_image_prompt, and social_posts containing linkedin, facebook, instagram, x and newsletter.
-
-SEO and AI-search/GEO requirements:
-- Start body with a 40-60 word Markdown blockquote beginning with ">" that directly answers the main query.
-- Use one article title only; body headings must start at ## and use logical ##/### hierarchy.
-- Use the focus keyword naturally in the title, SEO title, meta description, opening answer, one heading and conclusion. Never keyword-stuff.
-- Include at least three contextual internal Markdown links. Use only: https://outreachrecruitment.net/study-in-malta.html, https://outreachrecruitment.net/study-in-malta-complete-guide, https://outreachrecruitment.net/news-updates?category=study-in-malta, https://outreachrecruitment.net/jobs/ and https://outreachrecruitment.net/contact-us.
-- Include a ## Sources and further reading section with 2-4 authoritative external Markdown links (official Malta or EU sources). Do not fabricate URLs.
-- Include exactly one ## FAQs section with at least three ### questions and direct answers.
-- Include a ## Conclusion with the call to action.
-- suggested_image_prompt: a professional 1200x630 editorial photo with no embedded text.
-Do not use filler, fake quotations, unsupported superlatives, or promises of employment, visas, admission or rankings."""
-
-
-def github_models(title: str, keyword: str, brief: str, words: int):
-    """Write the article with GitHub Models (free in Actions via GITHUB_TOKEN)."""
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if not token:
-        return None
-    req = Request("https://models.github.ai/inference/chat/completions", method="POST",
-                  data=json.dumps({"model": os.environ.get("AI_MODEL", "openai/gpt-4.1-mini"), "temperature": 0.5,
-                                   "response_format": {"type": "json_object"},
-                                   "messages": [{"role": "user", "content": PROMPT.format(
-                                       words=words, title=title, keyword=keyword, brief=brief)}]}).encode(),
-                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
-    try:
-        with urlopen(req, timeout=180) as r:
-            raw = json.loads(r.read())
-        content = json.loads(raw["choices"][0]["message"]["content"])
-        if all(content.get(k) for k in ("title", "slug", "seo_title", "meta_description", "body")):
-            return content
-        print("GitHub Models response missing fields", file=sys.stderr)
-    except Exception as exc:
-        print(f"GitHub Models failed: {exc}", file=sys.stderr)
-    return None
 
 
 def unique_slug(slug: str) -> str:
@@ -166,7 +126,7 @@ def main() -> int:
                     f"{camp.get('objective') or ''}\nMarket brief: {notes}\n\n{RULES}")
     brief = f"{t['suggested_title']}\n\n{market_brief}"
     words = int(camp.get("target_words") or 1200)
-    content = github_models(t["suggested_title"], t["keyword"], market_brief, words) or call("POST", f"{URL}/functions/v1/generate-seo-content", {
+    content = call("POST", f"{URL}/functions/v1/generate-seo-content", {
         "action": "article", "title": brief, "keyword": t["keyword"], "tone": "professional",
         "language": camp.get("language") or "English", "target_words": camp.get("target_words") or 1200}, timeout=180)
     if not content or content.get("error"):
