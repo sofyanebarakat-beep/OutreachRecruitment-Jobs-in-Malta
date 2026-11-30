@@ -1,0 +1,20 @@
+name: Study in Malta daily draft
+on:
+  schedule:
+    - cron: "15 5 * * *" # 06:15 Malta (winter) - draft ready to review before 09:00
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: study-in-malta-daily
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create today's Study in Malta draft
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 tools/study_daily_draft.py

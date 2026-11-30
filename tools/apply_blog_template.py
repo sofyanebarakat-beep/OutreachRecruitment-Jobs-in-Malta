@@ -255,8 +255,14 @@ def related_hidden(m):
     return False
 
 
+def is_study(m):
+    return kind(m.get("tag", "") + " " + m["slug"].replace("-", " ")) == "stu"
+
+
 def pick_related(meta, all_meta):
     all_meta = [m for m in all_meta if not related_hidden(m)]
+    if is_study(meta):  # Study in Malta articles only recommend other Study in Malta articles
+        all_meta = [m for m in all_meta if is_study(m)]
     known = {m["slug"] for m in all_meta}
     out = []
     for h in meta["related"]:
@@ -284,7 +290,7 @@ def render(meta, all_meta, lang):
         f'<span>{by_slug[s]["mins"]} {L["min"]}</span></div><h3>{esc(by_slug[s]["title"])}</h3></a>'
         for s in pick_related(meta, all_meta)
     )
-    cta_href = {"emp": "/contact-us.html", "job": "/jobs/", "stu": "/study-in-malta.html"}[k]
+    cta_href = {"emp": "/contact-us.html", "job": "/jobs/", "stu": STUDY_URL}[k]
     share_text = esc(meta["title"] + " " + url)
     share = (
         f'<div class="od-share"><span>{L["share"]}</span>'
@@ -338,10 +344,10 @@ def render(meta, all_meta, lang):
       </div>
     </section>
     <section class="od-more"><div class="od-container">
-      <div class="od-more-head"><h2>{L["more"]}</h2><a class="od-btn" href="/blog/">{L["all"]} &rsaquo;</a></div>
+      <div class="od-more-head"><h2>{L["more"]}</h2><a class="od-btn" href="{'/news-updates?category=study-in-malta' if k == 'stu' else '/blog/'}">{L["all"]} &rsaquo;</a></div>
       <div class="od-cards">{cards}</div>
     </div></section>
-    <div class="od-cta-bar" id="odCtaBar"><span>{L[k + "_bar"]}</span><a href="{cta_href}">{L[k + "_bar_b"]}</a></div>
+    <div class="od-cta-bar" id="odCtaBar"><span>{L[k + "_bar"]}</span><a href="{cta_href}"{' target="_blank" rel="noopener"' if cta_href.startswith("http") else ""}>{L[k + "_bar_b"]}</a></div>
   </main>'''
 
 

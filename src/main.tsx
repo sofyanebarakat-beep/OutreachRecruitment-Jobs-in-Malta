@@ -96,6 +96,13 @@ const sections: Section[] = [
     description: "Create, review, schedule and publish content",
   },
   {
+    id: "study",
+    label: "Study in Malta",
+    icon: BookOpen,
+    table: "seo_articles",
+    description: "Daily Study in Malta articles by target market: review, publish and track",
+  },
+  {
     id: "published",
     label: "Published",
     icon: Globe2,
@@ -513,6 +520,7 @@ function Route({ section }: { section: Section }) {
   if (section.id === "review") return <Articles review />;
   if (section.id === "articles") return <Articles />;
   if (section.id === "published") return <Articles live />;
+  if (section.id === "study") return <Articles study />;
   if (section.id === "services") return <Services />;
   if (section.id === "campaigns") return <Campaigns />;
   if (section.id === "keywords") return <Topics />;
@@ -1649,7 +1657,7 @@ function OfflineDialog({ article, others, close, done }: { article: Row; others:
   );
 }
 
-function Articles({ review = false, live = false }: { review?: boolean; live?: boolean }) {
+function Articles({ review = false, live = false, study = false }: { review?: boolean; live?: boolean; study?: boolean }) {
   const state = useRows("seo_articles"),
     [edit, setEdit] = useState<Row | null>(null),
     [offline, setOffline] = useState<Row | null>(null),
@@ -1663,7 +1671,9 @@ function Articles({ review = false, live = false }: { review?: boolean; live?: b
       ? state.rows.filter((r) => r.status === "review")
       : live
         ? state.rows.filter((r) => r.status === "published")
-        : state.rows.filter((r) => r.status !== "published")
+        : study
+          ? state.rows.filter((r) => r.category === "Study in Malta")
+          : state.rows.filter((r) => r.status !== "published" && r.category !== "Study in Malta")
   ).filter((r) => filter === "All categories" || r.category === filter);
   const chosen = rows.filter((r) => selected.has(r.id));
   const toggle = (id: string) =>
@@ -1759,27 +1769,29 @@ function Articles({ review = false, live = false }: { review?: boolean; live?: b
   return (
     <>
       <ListHeader
-        title={review ? "Articles awaiting review" : live ? `Published articles (${rows.length})` : "Article library"}
+        title={review ? "Articles awaiting review" : live ? `Published articles (${rows.length})` : study ? `Study in Malta articles (${rows.length})` : "Article library"}
         action={review || live ? undefined : "Create article"}
         onAction={() =>
           setEdit({
-            category: filter === "All categories" ? undefined : filter,
+            category: study ? "Study in Malta" : filter === "All categories" ? undefined : filter,
             status: "draft",
             language: "English",
             indexable: true,
-            author_name: "Outreach Recruitment",
+            author_name: study ? "Jeraldin Daniela Bohorquez" : "Outreach Recruitment",
             template_style: "editorial",
           })
         }
       >
-        <label className="inline-filter">
-          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-            {["All categories", ...CATEGORIES].map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        {!live && (
+        {!study && (
+          <label className="inline-filter">
+            <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+              {["All categories", ...CATEGORIES].map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {!live && !study && (
           <button className="ai" onClick={weeklyArticle} disabled={weekly}>
             {weekly ? <Loader2 className="spin" /> : <BriefcaseBusiness />} This
             week's Jobs in Malta article
