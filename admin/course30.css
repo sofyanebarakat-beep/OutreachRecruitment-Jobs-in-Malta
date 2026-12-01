@@ -422,3 +422,13 @@ label.btn { font-weight: 600; }
 .et-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 6px; }
 .et-frame { display:block; width:100%; max-width:600px; height:1100px; margin:10px auto 0; border:1px solid var(--border); border-radius:12px; background:#f4f3ee; transition:max-width .2s; }
 @media (max-width: 1100px) { .et-layout { grid-template-columns:1fr; } .et-preview { position:static; } }
+.et-send { display:grid; gap:8px; margin:12px 0; padding:14px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+.et-send p { margin:2px 0 0; }
+.trk-bar { height:8px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin:4px 0; }
+.trk-bar span { display:block; height:100%; background:var(--brand); }
+.trk-status { display:inline-flex; padding:3px 8px; border-radius:999px; font-size:.72rem; font-weight:800; background:var(--surface-2); color:var(--muted); text-transform:capitalize; }
+.trk-status.sending, .trk-status.queued, .trk-status.pending { background:var(--brand-soft); color:var(--brand); }
+.trk-status.sent { background:var(--good-bg); color:var(--good); }
+.trk-status.paused, .trk-status.skipped { background:var(--warn-bg); color:var(--warn); }
+.trk-status.cancelled, .trk-status.failed { background:var(--bad-bg); color:var(--bad); }
+.trk-actions { white-space:nowrap; }

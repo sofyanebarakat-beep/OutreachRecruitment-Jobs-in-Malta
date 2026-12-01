@@ -797,6 +797,7 @@
     else if (r === "subscribers") window.renderSubscribers($("#view"));
     else if (r === "marketing") window.renderMarketing($("#view"));
     else if (r === "email-templates") window.renderEmailTemplates($("#view"));
+    else if (r === "email-tracking") window.renderEmailTracking($("#view"), param);
     else if (r === "social") window.renderSocial($("#view"));
     else if (r === "helpdesk") window.renderHelpdesk($("#view"), param === "hire" ? "Hire" : "");
     else if (r === "kpi") renderKPI();

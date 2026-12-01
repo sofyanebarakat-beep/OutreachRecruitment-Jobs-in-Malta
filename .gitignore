@@ -27,3 +27,4 @@ tools/.help_request_alerts.lock
 # React/Vite admin build tooling
 node_modules/
 *.tsbuildinfo
+reports/logs/.email-sender.lock

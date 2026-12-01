@@ -61,7 +61,15 @@ Private admin at `/admin/` (noindex, not linked from the site). Sidebar sections
   "Open to" target location read from the job page), an "apply if you have experience" message and the
   "we only process applications through the Apply link" notice. Audience = active subscribers split into
   ✓ Eligible / ! Not eligible for EU-only vacancies (same rule as Subscribers); it warns when a chosen job
-  is not open to the selected audience. It does not send: Copy email / Download HTML + Copy recipients (BCC) / CSV.
+  is not open to the selected audience. **Start sending** queues the campaign (`email_campaigns`);
+  `tools/email_campaign_sender.py` (launch agent `net.outreachrecruitment.email-sender`, every minute, plist in
+  `tools/launchd/`) sends it from Google Workspace as noreply@ one email per person, with a pause between emails
+  (20 s–2 min, ±20 % jitter, max 300 per 24 h), personal greeting, plain-text part, unsubscribe link and
+  List-Unsubscribe header. Every link goes through `/email/click/` (records the click); `/email/unsubscribe/`
+  sets the subscriber to unsubscribed. Setup: run `supabase/migrations/20261201120000_email_campaigns.sql` once.
+- **Marketing › Email Tracking** (`#/email-tracking`, `emailtracking.js`) — per campaign: sent/total, waiting,
+  clicked (who, how often, last click), most-clicked links, unsubscribed, failed; pause / resume / cancel; CSV.
+  Opens are not tracked (no tracking server with Google Workspace; Apple Mail pre-opens emails anyway).
 - **Marketing › Email Marketing** — ready-to-paste job posts built from the careers-page description
   (fact sheet `tools/ats_snapshots/<uuid>.json`). Default job post = a short introduction only: title,
   city · type · salary, "Outreach Recruitment is recruiting on behalf of our client, …" (client and

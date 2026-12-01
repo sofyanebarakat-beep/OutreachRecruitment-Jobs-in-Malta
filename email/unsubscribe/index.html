@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unsubscribe from job alerts · Outreach Recruitment</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f3ee;font-family:Arial,sans-serif;color:#1c2623;padding:24px;box-sizing:border-box}
+.card{max-width:460px;width:100%;background:#fff;border:1px solid #e5e3dc;border-radius:18px;overflow:hidden}
+.head{padding:22px 28px;border-bottom:1px solid #eceae4}.body{padding:28px}
+h1{margin:0 0 12px;font-size:22px}p{margin:0 0 18px;line-height:1.6;color:#3d4643}
+button{font:inherit;font-weight:bold;background:#442DFA;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}a{color:#442DFA}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head"><a href="/"><img src="/assets/email/outreach-logo.png" width="150" alt="Outreach Recruitment" style="display:block;height:auto"></a></div>
+  <div class="body" id="box">
+    <h1>Unsubscribe from job alerts?</h1>
+    <p>You will no longer receive job-opening emails from Outreach Recruitment. You can subscribe again at any time from our website.</p>
+    <button id="btn" type="button">Unsubscribe</button>
+  </div>
+</div>
+<script>
+(function () {
+  var API = "https://atcitaqyraeqngcsaeun.supabase.co", KEY = "sb_publishable_cpLonCcSvdifHfBvdtlDWQ_cblbcgKY";
+  var t = new URLSearchParams(location.search).get("t") || "", box = document.getElementById("box"), btn = document.getElementById("btn");
+  function show(title, text) { box.innerHTML = "<h1>" + title + "</h1><p>" + text + "</p><p><a href=\"/jobs/\">Browse current jobs</a></p>"; }
+  if (!/^[0-9a-f-]{36}$/i.test(t)) { show("Link not complete", "Please use the unsubscribe link at the bottom of our email, or email <a href=\"mailto:hr@outreachrecruitment.net?subject=Unsubscribe\">hr@outreachrecruitment.net</a> with the subject “Unsubscribe”."); return; }
+  btn.addEventListener("click", function () {
+    btn.disabled = true; btn.textContent = "Unsubscribing…";
+    fetch(API + "/rest/v1/rpc/email_unsubscribe", { method: "POST",
+      headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+      body: JSON.stringify({ p_token: t }) })
+      .then(function (r) { return r.ok ? r.json() : false; })
+      .then(function (ok) { ok ? show("You are unsubscribed", "You will not receive any more job alert emails from us.") : show("Link expired", "We could not find this subscription. Email <a href=\"mailto:hr@outreachrecruitment.net?subject=Unsubscribe\">hr@outreachrecruitment.net</a> with the subject “Unsubscribe” and we will remove you."); })
+      .catch(function () { btn.disabled = false; btn.textContent = "Try again"; });
+  });
+})();
+</script>
+</body>
+</html>

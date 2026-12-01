@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opening… · Outreach Recruitment</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Arial,sans-serif;color:#1c2623;background:#f4f3ee}a{color:#442DFA}</style>
+</head>
+<body>
+<p>Opening the page… <a id="go" href="https://outreachrecruitment.net/jobs/">Continue</a></p>
+<script>
+/* Email click tracking: records the click for this recipient, then forwards to the real page.
+   Only our own sites and social profiles are allowed as destinations (no open redirect). */
+(function () {
+  var API = "https://atcitaqyraeqngcsaeun.supabase.co", KEY = "sb_publishable_cpLonCcSvdifHfBvdtlDWQ_cblbcgKY";
+  var q = new URLSearchParams(location.search), t = q.get("t") || "", u = q.get("u") || "";
+  var ok = /^https:\/\/([a-z0-9-]+\.)*(outreachrecruitment\.net|outreachstudy\.eu|careers-page\.com|linkedin\.com|facebook\.com|instagram\.com|tiktok\.com|x\.com|youtube\.com)(\/|$)/i;
+  var dest = ok.test(u) ? u : "https://outreachrecruitment.net/jobs/";
+  document.getElementById("go").href = dest;
+  var done = false, go = function () { if (!done) { done = true; location.replace(dest); } };
+  if (/^[0-9a-f-]{36}$/i.test(t)) {
+    try {
+      fetch(API + "/rest/v1/rpc/email_track_click", { method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+        body: JSON.stringify({ p_token: t, p_url: dest }) }).then(go, go);
+    } catch (e) { go(); }
+    setTimeout(go, 900);
+  } else go();
+})();
+</script>
+</body>
+</html>
