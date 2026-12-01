@@ -4,7 +4,7 @@
    "q": "Can I work while studying in Malta?",
    "a": "Students can work up to 20 hours a week after obtaining a part-time licence from Jobsplus, once they have their residence card.",
    "url": "/study-in-malta-complete-guide",
-   "pages": 315
+   "pages": 316
   },
   {
    "q": "Looking for a job in Malta or Europe?",
@@ -46,7 +46,7 @@
    "q": "How do I apply?",
    "a": "Open the job you are interested in, read the full description and use the apply button on the job page. You can also browse all 131+ open positions on our jobs page.",
    "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 64
+   "pages": 72
   },
   {
    "q": "Is a salary stated for this role?",
@@ -56,21 +56,21 @@
   },
   {
    "q": "Where is the job based?",
-   "a": "On-site in Floriana, Malta, just outside Valletta's city walls and well connected by bus routes into the capital.",
+   "a": "The role is full-time and on-site at a beauty and skin clinic in Victoria, Gozo.",
    "url": "/jobs",
-   "pages": 22
+   "pages": 24
   },
   {
    "q": "What are the working hours?",
    "a": "Drivers work early morning, late evening and weekend shifts on a roster. The roster is published four weeks in advance, so you can plan ahead.",
    "url": "/blog/bus-driver-jobs-in-malta",
-   "pages": 21
+   "pages": 23
   },
   {
    "q": "How much experience do I need?",
    "a": "A minimum of 2–3 years of experience in accounting or a similar role, with a solid understanding of accounting principles and tax regulations.",
    "url": "/jobs",
-   "pages": 21
+   "pages": 23
   },
   {
    "q": "Is this role remote or on-site?",
@@ -97,6 +97,18 @@
    "pages": 13
   },
   {
+   "q": "Do I need a driving licence?",
+   "a": "Yes. A valid Category B driving licence is required.",
+   "url": "/jobs",
+   "pages": 11
+  },
+  {
+   "q": "Is training provided?",
+   "a": "Yes. Professional training and development opportunities are part of the offer.",
+   "url": "/jobs",
+   "pages": 11
+  },
+  {
    "q": "Do I need to be living in Malta to apply?",
    "a": "Yes. This role is open to candidates already residing in Malta.",
    "url": "/jobs",
@@ -117,18 +129,6 @@
   {
    "q": "What qualifications do I need?",
    "a": "A minimum A-Level qualification in Accounts is required, along with strong attention to detail and Excel proficiency.",
-   "url": "/jobs",
-   "pages": 9
-  },
-  {
-   "q": "Is training provided?",
-   "a": "Yes. Professional training and development opportunities are part of the offer.",
-   "url": "/jobs",
-   "pages": 9
-  },
-  {
-   "q": "Do I need a driving licence?",
-   "a": "Yes. A valid and clean driving licence is required, as the role involves regular client visits. A company car and fuel allowance are provided.",
    "url": "/jobs",
    "pages": 9
   },
@@ -157,8 +157,20 @@
    "pages": 6
   },
   {
+   "q": "Are degrees from Malta recognised internationally?",
+   "a": "Yes. Degrees from MFHEA-accredited Maltese institutions are fully recognised within the European Qualifications Framework and accepted across all 27 EU member states for employment, professional licensing, and further study.",
+   "url": "/blog/why-malta-is-becoming-europes-top-destination-for-international-students",
+   "pages": 6
+  },
+  {
    "q": "Is this role on-site?",
    "a": "Yes, this is a full-time, on-site Accounts Billing Officer position based in Mellieħa.",
+   "url": "/jobs",
+   "pages": 6
+  },
+  {
+   "q": "Which languages are required?",
+   "a": "Fluency in both Maltese and English, written and spoken, is required.",
    "url": "/jobs",
    "pages": 6
   },
@@ -191,12 +203,6 @@
    "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
    "url": "/jobs",
    "pages": 6
-  },
-  {
-   "q": "Are degrees from Malta recognised internationally?",
-   "a": "Yes. Degrees from MFHEA-accredited Maltese institutions are fully recognised within the European Qualifications Framework and accepted across all 27 EU member states for employment, professional licensing, and further study.",
-   "url": "/blog/why-malta-is-becoming-europes-top-destination-for-international-students",
-   "pages": 5
   },
   {
    "q": "Do I need a visa to study in Malta?",
@@ -253,9 +259,39 @@
    "pages": 4
   },
   {
+   "q": "How often are new jobs in Malta added?",
+   "a": "Our vacancies are updated every day, and every Monday we publish a round-up of the jobs in Malta that opened during the previous week.",
+   "url": "/blog/jobs-in-malta-this-week-16-november-2026",
+   "pages": 4
+  },
+  {
+   "q": "Who can apply for these jobs in Malta?",
+   "a": "Only candidates currently residing in Malta will be considered for these vacancies. Requirements for each role are listed on its job page.",
+   "url": "/blog/jobs-in-malta-this-week-16-november-2026",
+   "pages": 4
+  },
+  {
+   "q": "How much will I take home from a salary in Malta?",
+   "a": "Salaries on our job pages are gross. Enter the amount in our Malta salary calculator to estimate your net monthly pay after income tax and social security contributions.",
+   "url": "/blog/jobs-in-malta-this-week-16-november-2026",
+   "pages": 4
+  },
+  {
    "q": "What is candidate drop-off in recruitment?",
    "a": "Candidate drop-off refers to the phenomenon where applicants stop engaging or withdraw from the hiring process before completion, resulting in lost potential hires.",
    "url": "/blog/reduce-candidate-drop-off-during-recruitment",
+   "pages": 4
+  },
+  {
+   "q": "How much does it cost to study in Malta?",
+   "a": "Tuition fees in Malta range from €5,000 to €12,000 per academic year for a Bachelor’s degree, and €6,000 to €15,000 for a Master’s. Living costs average €600–€900 per month, covering accommodation, food, and transport.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 4
+  },
+  {
+   "q": "How long does it take to get a student visa for Malta?",
+   "a": "The student residence permit application takes approximately 4–6 weeks to process from submission to Identity Malta. Allow 8–12 weeks total from initial application to arrival in Malta.",
+   "url": "/study-in-malta-complete-guide",
    "pages": 4
   },
   {
@@ -319,12 +355,6 @@
    "pages": 4
   },
   {
-   "q": "Which languages are required?",
-   "a": "Fluency in both Maltese and English, written and spoken, is required.",
-   "url": "/jobs",
-   "pages": 4
-  },
-  {
    "q": "Do I need previous experience?",
    "a": "Previous experience in a similar administrative role is an asset but not essential. You need an O-Level standard of education and good Microsoft Office skills.",
    "url": "/jobs",
@@ -371,18 +401,6 @@
    "a": "Yes. Malta welcomes international students from EU and non-EU countries. Non-EU students need a Type D student visa and a residence permit from Identita. All accredited programmes are taught in English and degrees are recognised across all 27 EU member states.",
    "url": "/study-in-malta-complete-guide",
    "pages": 4
-  },
-  {
-   "q": "How much does it cost to study in Malta?",
-   "a": "Tuition fees in Malta range from €5,000 to €12,000 per academic year for a Bachelor’s degree, and €6,000 to €15,000 for a Master’s. Living costs average €600–€900 per month, covering accommodation, food, and transport.",
-   "url": "/study-in-malta-complete-guide",
-   "pages": 3
-  },
-  {
-   "q": "How long does it take to get a student visa for Malta?",
-   "a": "The student residence permit application takes approximately 4–6 weeks to process from submission to Identity Malta. Allow 8–12 weeks total from initial application to arrival in Malta.",
-   "url": "/study-in-malta-complete-guide",
-   "pages": 3
   },
   {
    "q": "Is Malta safe for international students?",
@@ -1171,24 +1189,6 @@
    "pages": 2
   },
   {
-   "q": "How often are new jobs in Malta added?",
-   "a": "Our vacancies are updated every day, and every Monday we publish a round-up of the jobs in Malta that opened during the previous week.",
-   "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 2
-  },
-  {
-   "q": "Who can apply for these jobs in Malta?",
-   "a": "Only candidates currently residing in Malta will be considered for these vacancies. Requirements for each role are listed on its job page.",
-   "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 2
-  },
-  {
-   "q": "How much will I take home from a salary in Malta?",
-   "a": "Salaries on our job pages are gross. Enter the amount in our Malta salary calculator to estimate your net monthly pay after income tax and social security contributions.",
-   "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 2
-  },
-  {
    "q": "What is the first step with jobs in Malta?",
    "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
    "url": "/blog/jobs-in-malta-this-week-23-november-2026",
@@ -1759,6 +1759,24 @@
    "pages": 2
   },
   {
+   "q": "Why is Malta a good country to study in?",
+   "a": "Malta offers EU-recognised English-taught degrees at lower costs than the UK, Ireland, or Netherlands. Students benefit from a safe Mediterranean lifestyle, the legal right to work 20 hours per week, and a straightforward student visa process. All degrees are valid across all 27 EU member states.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "Do I need a student visa to study in Malta?",
+   "a": "EU citizens do not need a student visa. Non-EU students must apply for a student residence permit from Identity Malta. Required documents include an acceptance letter, proof of funds, health insurance, and proof of accommodation.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "What language do they teach in at Maltese universities?",
+   "a": "All accredited universities and colleges in Malta teach in English. Malta is one of two EU member states — alongside Ireland — where English is an official language.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
    "q": "Why is Outreach Recruitment helping students?",
    "a": "We already connect talent with employers in Malta. Helping students find the right programme is a natural next step, and we can support them with part-time job searches during their studies too.",
    "url": "/study-in-malta-complete-guide",
@@ -1933,6 +1951,30 @@
    "pages": 2
   },
   {
+   "q": "What does the Accommodations Coordinator job in Luqa pay?",
+   "a": "The Accommodations Coordinator job pays €22,500 per year.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "What does an Accommodations Coordinator do day to day?",
+   "a": "Welcoming international employees on arrival, coordinating their accommodation, inspecting apartments and inventories, scheduling cleaning and maintenance with contractors, recording meter readings and keeping tenancy records up to date.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "What experience and education do I need?",
+   "a": "A minimum O-Level standard of education is required. Experience in real estate, property management, hotel reservations or a similar environment is an asset.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "Will I need to work outside office hours?",
+   "a": "Occasionally. The role includes assistance with emergencies outside normal working hours, including weekends, according to an on-call rota.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
    "q": "What does the Accountant in Gozo do?",
    "a": "You manage the accounting for a portfolio of corporate clients: overseeing bookkeeping, preparing and reviewing management accounts, annual financial statements and VAT and tax returns, and liaising with clients and external auditors.",
    "url": "/jobs",
@@ -2019,6 +2061,24 @@
   {
    "q": "Do I need previous receptionist experience?",
    "a": "It is not essential. Previous experience in a receptionist, customer service or similar role is considered an advantage, and a minimum O-Level standard of education is required.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "What does the All-Round Beauty Therapist job in Gozo pay?",
+   "a": "The All-Round Beauty Therapist job pays €1,200–€1,600 per month.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "Which treatments will I perform?",
+   "a": "Customised facials with extractions and facial massage, skin analysis, manicures and pedicures including gel polish, builder gel overlays and infills, and full-body relaxation and back, neck and shoulder massages.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "Which extra skills are an advantage?",
+   "a": "Experience with Dermalogica, superficial chemical peels, microdermabrasion, LED, laser hair removal, brow and lash treatments, nail extensions, deep-tissue or lymphatic drainage massage, or cupping therapy is an asset.",
    "url": "/jobs",
    "pages": 2
   },
@@ -2449,6 +2509,18 @@
    "pages": 2
   },
   {
+   "q": "What does the Sales Associate job in Valletta pay?",
+   "a": "The Sales Associate job pays €13,000–€14,000 per year, plus commission.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
+   "q": "Do I need previous retail experience?",
+   "a": "No. Previous retail or sales experience is considered an asset but is not essential. A genuine passion for fashion and customer service matters most.",
+   "url": "/jobs",
+   "pages": 2
+  },
+  {
    "q": "What does the Sales Consultant do in this role?",
    "a": "You welcome showroom customers, recommend and sell premium powersports products such as jet skis, electric surfboards and superyacht water toys, support product demonstrations, follow up enquiries and work towards individual sales targets.",
    "url": "/jobs",
@@ -2751,6 +2823,36 @@
  ],
  "jobs": [
   {
+   "q": "What does the Accommodations Coordinator job in Luqa pay?",
+   "a": "The Accommodations Coordinator job pays €22,500 per year.",
+   "slug": "accommodations-coordinator",
+   "title": "Accommodations Coordinator"
+  },
+  {
+   "q": "What does an Accommodations Coordinator do day to day?",
+   "a": "Welcoming international employees on arrival, coordinating their accommodation, inspecting apartments and inventories, scheduling cleaning and maintenance with contractors, recording meter readings and keeping tenancy records up to date.",
+   "slug": "accommodations-coordinator",
+   "title": "Accommodations Coordinator"
+  },
+  {
+   "q": "Do I need a driving licence?",
+   "a": "Yes. A valid Category B driving licence is required.",
+   "slug": "accommodations-coordinator",
+   "title": "Accommodations Coordinator"
+  },
+  {
+   "q": "What experience and education do I need?",
+   "a": "A minimum O-Level standard of education is required. Experience in real estate, property management, hotel reservations or a similar environment is an asset.",
+   "slug": "accommodations-coordinator",
+   "title": "Accommodations Coordinator"
+  },
+  {
+   "q": "Will I need to work outside office hours?",
+   "a": "Occasionally. The role includes assistance with emergencies outside normal working hours, including weekends, according to an on-call rota.",
+   "slug": "accommodations-coordinator",
+   "title": "Accommodations Coordinator"
+  },
+  {
    "q": "What does the Accountant in Gozo do?",
    "a": "You manage the accounting for a portfolio of corporate clients: overseeing bookkeeping, preparing and reviewing management accounts, annual financial statements and VAT and tax returns, and liaising with clients and external auditors.",
    "slug": "accountant",
@@ -2905,6 +3007,24 @@
    "a": "It is a full-time, on-site role at the showroom in Gżira, Malta.",
    "slug": "aftersales-receptionist",
    "title": "Aftersales Receptionist"
+  },
+  {
+   "q": "What does the All-Round Beauty Therapist job in Gozo pay?",
+   "a": "The All-Round Beauty Therapist job pays €1,200–€1,600 per month.",
+   "slug": "all-round-beauty-therapist",
+   "title": "All-Round Beauty Therapist"
+  },
+  {
+   "q": "Which treatments will I perform?",
+   "a": "Customised facials with extractions and facial massage, skin analysis, manicures and pedicures including gel polish, builder gel overlays and infills, and full-body relaxation and back, neck and shoulder massages.",
+   "slug": "all-round-beauty-therapist",
+   "title": "All-Round Beauty Therapist"
+  },
+  {
+   "q": "Which extra skills are an advantage?",
+   "a": "Experience with Dermalogica, superficial chemical peels, microdermabrasion, LED, laser hair removal, brow and lash treatments, nail extensions, deep-tissue or lymphatic drainage massage, or cupping therapy is an asset.",
+   "slug": "all-round-beauty-therapist",
+   "title": "All-Round Beauty Therapist"
   },
   {
    "q": "What does the Hotel General Manager job pay?",
@@ -3811,6 +3931,30 @@
    "a": "Masonry, plastering, rendering, bricklaying, and stonework are useful, depending on experience.",
    "slug": "restoration-worker",
    "title": "Restoration/Construction Worker"
+  },
+  {
+   "q": "What does the Sales Associate job in Valletta pay?",
+   "a": "The Sales Associate job pays €13,000–€14,000 per year, plus commission.",
+   "slug": "sales-associate",
+   "title": "Sales Associate"
+  },
+  {
+   "q": "Do I need previous retail experience?",
+   "a": "No. Previous retail or sales experience is considered an asset but is not essential. A genuine passion for fashion and customer service matters most.",
+   "slug": "sales-associate",
+   "title": "Sales Associate"
+  },
+  {
+   "q": "Which languages are required?",
+   "a": "You need to be fluent in both English and Maltese.",
+   "slug": "sales-associate",
+   "title": "Sales Associate"
+  },
+  {
+   "q": "Is training provided?",
+   "a": "Yes. Training in embroidery and personalisation techniques is provided.",
+   "slug": "sales-associate",
+   "title": "Sales Associate"
   },
   {
    "q": "What does the Sales Consultant do in this role?",

@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-01",
+  "created": [
+    {
+      "uuid": "6c003cf5-2f68-40f5-829b-85f9eafc48de",
+      "title": "Sales Associate",
+      "city": "Valletta",
+      "slug": "sales-associate",
+      "salary_label": "€13,000–€14,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/6c003cf5-2f68-40f5-829b-85f9eafc48de",
+      "url": "https://outreachrecruitment.net/jobs/sales-associate/"
+    },
+    {
+      "uuid": "9810acc8-587b-4f84-9677-bf2fc9d88730",
+      "title": "Accommodations Coordinator",
+      "city": "Luqa",
+      "slug": "accommodations-coordinator",
+      "salary_label": "€22,500 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/9810acc8-587b-4f84-9677-bf2fc9d88730",
+      "url": "https://outreachrecruitment.net/jobs/accommodations-coordinator/"
+    },
+    {
+      "uuid": "6055add7-13f6-4903-a974-99c47123d3ba",
+      "title": "All-Round Beauty Therapist",
+      "city": "Victoria",
+      "slug": "all-round-beauty-therapist",
+      "salary_label": "€1,200–€1,600 per month",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/6055add7-13f6-4903-a974-99c47123d3ba",
+      "url": "https://outreachrecruitment.net/jobs/all-round-beauty-therapist/"
+    }
+  ],
+  "reopened": [],
+  "closed": [],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 129,
+  "site_open_before": 126,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 126,
+    "ok": 123,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 129,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 129,
+  "salary_coverage": {
+    "open": 129,
+    "with_salary": 38
+  }
+}

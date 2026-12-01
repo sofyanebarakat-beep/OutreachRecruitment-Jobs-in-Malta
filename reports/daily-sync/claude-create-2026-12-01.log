@@ -1,0 +1,28 @@
+I built all three job pages, and `tools/verify_job_page.py` passes on each one, including the headless Chrome render. Nothing was committed or pushed.
+
+**What was done for each job**
+- **Page:** built with the repo's `tools/build_job_page.py`, which copies `jobs/hotel-general-manager/index.html` with its inline application panel. Each page is saved as `jobs/<slug>/index.html` and `jobs/<slug>.html`, and the two files are identical.
+- **Registry:** added to `tools/jobs_registry.json` with the slug as given, no status, `valid_through` 2029-12-30, the fact sheet's `apply_url` and the salary.
+- **Package:** the 12-section write-up is in `reports/job-seo-<slug>-2026-12-01.md`. The job spec is in `tools/job_specs/<slug>.json`.
+
+| Job | Category | Location | Salary shown |
+|---|---|---|---|
+| Sales Associate | Retail | Valletta | €13,000–€14,000 per year (+ commission) |
+| Accommodations Coordinator | Administration | Luqa | €22,500 per year |
+| All-Round Beauty Therapist | Wellness | Victoria, Gozo | €1,200–€1,600 per month |
+
+**Choices you may want to check**
+- **Asset version:** the pages use `?v=20261107`, not the `?v=20261106` in your brief. 20261107 is what the hotel-general-manager page and 337 other job pages use now.
+- **"Gross":** it only appears on the Sales Associate page, in the offer list and the schema's benefits field, because the source says "gross … plus commission". The other two sources don't use the word.
+- **Similar jobs, Sales Associate:** there are no open Retail jobs, so the four cards show open Sales jobs instead, under the heading "Similar Jobs in Retail & Sales".
+- **Similar jobs, Beauty Therapist:** only one other Wellness job is open, so the remaining three cards are open Hospitality jobs, under "Similar Jobs in Wellness & Hospitality".
+- **Beauty Therapist breadcrumb:** there is no Wellness hub page, so the breadcrumb goes through "All Jobs in Malta" (/jobs/).
+- **Accommodations Coordinator breadcrumb:** it goes through "Customer Service Jobs in Malta", which is what earlier Administration jobs used.
+- **Languages, Accommodations Coordinator:** the page lists Maltese only, because that is what the fact sheet's languages field says. The description itself doesn't mention a language.
+- **Languages, Beauty Therapist:** the fact sheet gives none, so the page has no languages section.
+
+CREATED 6c003cf5-2f68-40f5-829b-85f9eafc48de sales-associate
+CREATED 9810acc8-587b-4f84-9677-bf2fc9d88730 accommodations-coordinator
+CREATED 6055add7-13f6-4903-a974-99c47123d3ba all-round-beauty-therapist
+
+--- stderr ---
