@@ -96,13 +96,6 @@ const sections: Section[] = [
     description: "Create, review, schedule and publish content",
   },
   {
-    id: "study",
-    label: "Study in Malta",
-    icon: BookOpen,
-    table: "seo_articles",
-    description: "Daily Study in Malta articles by target market: review, publish and track",
-  },
-  {
     id: "published",
     label: "Published",
     icon: Globe2,
@@ -412,11 +405,21 @@ function Login() {
   );
 }
 
+const STUDY_CAMPAIGN_ID = "6b6c7011-9e7f-4159-b59d-713839afd87f";
+const STUDY_TAB_LABEL = "Study in Malta – Daily Market Guides";
+const isStudy = (r: Row) =>
+  r.category === "Study in Malta" || r.campaign_id === STUDY_CAMPAIGN_ID;
+
+// "#/articles/study" -> ["articles", "study"]; the old "#/study" page now lives
+// as a tab inside Articles.
+function parseHash(): [string, string] {
+  const [route = "", sub = ""] = location.hash.replace(/^#\/?/, "").split("/");
+  if (route === "study") return ["articles", "study"];
+  return [sections.some((s) => s.id === route) ? route : "dashboard", sub];
+}
+
 function Admin({ session }: { session: Session }) {
-  const initial = location.hash.replace("#/", "") || "dashboard";
-  const [route, setRoute] = useState(
-      sections.some((s) => s.id === initial) ? initial : "dashboard",
-    ),
+  const [[route, sub], setRoute] = useState(parseHash),
     [open, setOpen] = useState(false),
     [notice, setNotice] = useState("");
   useEffect(() => {
@@ -433,7 +436,7 @@ function Admin({ session }: { session: Session }) {
     });
   }, []);
   useEffect(() => {
-    const fn = () => setRoute(location.hash.replace("#/", "") || "dashboard");
+    const fn = () => setRoute(parseHash());
     addEventListener("hashchange", fn);
     return () => removeEventListener("hashchange", fn);
   }, []);
@@ -506,21 +509,21 @@ function Admin({ session }: { session: Session }) {
               </a>
             </p>
           )}
-          <Route section={current} />
+          <Route section={current} sub={sub} />
         </main>
       </div>
     </div>
   );
 }
 
-function Route({ section }: { section: Section }) {
+function Route({ section, sub }: { section: Section; sub: string }) {
   if (section.id === "dashboard") return <Dashboard />;
   if (section.id === "analytics") return <Analytics />;
   if (section.id === "calendar") return <Calendar />;
   if (section.id === "review") return <Articles review />;
-  if (section.id === "articles") return <Articles />;
+  if (section.id === "articles")
+    return <Articles key={sub} study={sub === "study"} tabs />;
   if (section.id === "published") return <Articles live />;
-  if (section.id === "study") return <Articles study />;
   if (section.id === "services") return <Services />;
   if (section.id === "campaigns") return <Campaigns />;
   if (section.id === "keywords") return <Topics />;
@@ -1657,7 +1660,7 @@ function OfflineDialog({ article, others, close, done }: { article: Row; others:
   );
 }
 
-function Articles({ review = false, live = false, study = false }: { review?: boolean; live?: boolean; study?: boolean }) {
+function Articles({ review = false, live = false, study = false, tabs = false }: { review?: boolean; live?: boolean; study?: boolean; tabs?: boolean }) {
   const state = useRows("seo_articles"),
     [edit, setEdit] = useState<Row | null>(null),
     [offline, setOffline] = useState<Row | null>(null),
@@ -1672,8 +1675,8 @@ function Articles({ review = false, live = false, study = false }: { review?: bo
       : live
         ? state.rows.filter((r) => r.status === "published")
         : study
-          ? state.rows.filter((r) => r.category === "Study in Malta")
-          : state.rows.filter((r) => r.status !== "published" && r.category !== "Study in Malta")
+          ? state.rows.filter(isStudy)
+          : state.rows.filter((r) => r.status !== "published" && !isStudy(r))
   ).filter((r) => filter === "All categories" || r.category === filter);
   const chosen = rows.filter((r) => selected.has(r.id));
   const toggle = (id: string) =>
@@ -1766,14 +1769,27 @@ function Articles({ review = false, live = false, study = false }: { review?: bo
     state.load();
   }
   const published = state.rows.filter((r) => r.status === "published" && r.published_url);
+  const libraryCount = state.rows.filter((r) => r.status !== "published" && !isStudy(r)).length,
+    studyCount = state.rows.filter(isStudy).length;
   return (
     <>
+      {tabs && (
+        <nav className="article-tabs" role="tablist">
+          <a href="#/articles" role="tab" aria-selected={!study} className={study ? "" : "active"}>
+            <FileText /> Article library <span>{libraryCount}</span>
+          </a>
+          <a href="#/articles/study" role="tab" aria-selected={study} className={study ? "active" : ""}>
+            <BookOpen /> {STUDY_TAB_LABEL} <span>{studyCount}</span>
+          </a>
+        </nav>
+      )}
       <ListHeader
-        title={review ? "Articles awaiting review" : live ? `Published articles (${rows.length})` : study ? `Study in Malta articles (${rows.length})` : "Article library"}
+        title={review ? "Articles awaiting review" : live ? `Published articles (${rows.length})` : study ? STUDY_TAB_LABEL : "Article library"}
         action={review || live ? undefined : "Create article"}
         onAction={() =>
           setEdit({
             category: study ? "Study in Malta" : filter === "All categories" ? undefined : filter,
+            ...(study ? { campaign_id: STUDY_CAMPAIGN_ID } : {}),
             status: "draft",
             language: "English",
             indexable: true,
