@@ -21,7 +21,7 @@
   const SITE = "https://outreachrecruitment.net";
   const CFG = window.ADMIN_CONFIG || {};
   const JOB_COUNT = 5;
-  const DAILY_CAP = 300; // Google Workspace allows ~2,000/day in total; stay well below it.
+  // Daily drip: the Mac sends at most N per day, at random times between 08:00 and 20:00 Malta time.
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const today = () => new Date().toISOString().slice(0, 10);
   const ls = { get: (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
@@ -37,7 +37,7 @@
   // ── Shared header + footer (same design as tools/help_request_alerts.py) ──
   // mode "send": placeholders filled per recipient by the sender; mode "copy": generic values.
   function shell(inner, preheader, mode) {
-    const unsub = mode === "send" ? "{{UNSUBSCRIBE_URL}}" : "mailto:hr@outreachrecruitment.net?subject=Unsubscribe";
+    const unsub = mode === "send" ? "{{UNSUBSCRIBE_URL}}" : "mailto:sbarakat@outreachrecruitment.net?subject=Unsubscribe";
     const icon = (href, name, file) => `<a href="${href}" style="display:inline-block;margin:0 5px"><img src="${SITE}/assets/email/icon-${file}.png" width="36" height="36" alt="${name}" style="display:block;border:0"></a>`;
     return `<div style="margin:0;background:#f4f3ee;padding:32px 16px;font-family:Arial,sans-serif;color:#1c2623">
   ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(preheader)}</div>` : ""}
@@ -176,7 +176,7 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
           </div>
           <div class="et-send">
             <div><strong>Send from Google Workspace</strong><p class="muted small">One email per person (no BCC), personal greeting and unsubscribe link, sent slowly by the Outreach Mac. Track results in <a href="#/email-tracking">Email Tracking</a>.</p></div>
-            <label>Pause between emails<select id="et-gap"><option value="20">20 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option></select></label>
+            <label>Emails per day<select id="et-cap"><option value="25">25 per day</option><option value="50" selected>50 per day</option><option value="100">100 per day</option></select></label>
             <p id="et-eta" class="muted small"></p>
             <div class="et-actions"><button type="button" class="btn" id="et-test">Send test to me</button><button type="button" class="btn primary" id="et-send">Start sending</button></div>
           </div>
@@ -206,15 +206,14 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
       html = tpl.build(state, chosen());
       frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">${html}</body></html>`;
       $("#et-copy-recipients").textContent = `Copy ${recipients().length} recipients`;
-      const n = recipients().length, gap = +$("#et-gap").value, perDay = Math.min(DAILY_CAP, Math.floor(86400 / gap));
-      const mins = Math.ceil((n * gap) / 60);
+      const n = recipients().length, perDay = +$("#et-cap").value, days = Math.ceil(n / perDay);
       $("#et-send").textContent = `Start sending to ${n}`;
-      $("#et-eta").textContent = n ? `About ${mins < 90 ? `${mins} min` : `${Math.round(mins / 6) / 10} hours`} at one email every ${gap} s${n > perDay ? ` — max ${perDay} per 24 h, so about ${Math.ceil(n / perDay)} days` : ""}. The Mac must be on and awake.` : "";
+      $("#et-eta").textContent = n ? `${perDay} emails per day at random times between 08:00 and 20:00 (Malta), so ${days === 1 ? "1 day" : `about ${days} days`} for ${n} people. Replies go to sbarakat@outreachrecruitment.net. The Mac must be on and awake.` : "";
     }
     async function queue(audience, testEmail) {
       if (!store?.sb || store.mode !== "supabase") return say("Sign in to the online database to send.", true);
       const row = { template: tpl.id, subject: state.subject, preheader: state.preheader, html: tpl.build(state, chosen(), "send"),
-        audience, test_email: testEmail || null, jobs: picks, gap_seconds: +$("#et-gap").value, daily_cap: DAILY_CAP, created_by: testEmail || (await store.sb.auth.getUser()).data.user?.email || null };
+        audience, test_email: testEmail || null, jobs: picks, gap_seconds: 600, daily_cap: +$("#et-cap").value, created_by: testEmail || (await store.sb.auth.getUser()).data.user?.email || null };
       const { error } = await store.sb.from("email_campaigns").insert(row);
       if (error) return say(/email_campaigns/.test(error.message) ? "Run supabase/migrations/20261201120000_email_campaigns.sql in Supabase → SQL Editor first." : error.message, true);
       return true;
@@ -263,7 +262,7 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
       a.download = `recipients-${state.audience}-${today()}.csv`; a.click(); URL.revokeObjectURL(a.href);
     });
 
-    $("#et-gap").addEventListener("change", draw);
+    $("#et-cap").addEventListener("change", draw);
     $("#et-test").addEventListener("click", async () => {
       const me = (await store?.sb?.auth.getUser())?.data?.user?.email;
       const to = prompt("Send a test email to:", me || "");
@@ -274,7 +273,7 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
       const n = recipients().length;
       if (!n) return say("No active subscribers in this group.", true);
       const blocked = !warning.hidden ? `\n\nWarning: some selected jobs are not open to this group.` : "";
-      if (!confirm(`Send “${state.subject}” to ${n} subscribers (${AUDIENCES[state.audience].label})?\n\nOne email every ${$("#et-gap").value} seconds, from noreply@outreachrecruitment.net.${blocked}`)) return;
+      if (!confirm(`Send “${state.subject}” to ${n} subscribers (${AUDIENCES[state.audience].label})?\n\n${$("#et-cap").value} emails per day at random times between 08:00 and 20:00 Malta time, from noreply@outreachrecruitment.net. Replies go to sbarakat@outreachrecruitment.net.${blocked}`)) return;
       if (await queue(state.audience)) { say(`Campaign queued for ${n} subscribers. Follow progress in Email Tracking.`); setTimeout(() => (location.hash = "#/email-tracking"), 1200); }
     });
 

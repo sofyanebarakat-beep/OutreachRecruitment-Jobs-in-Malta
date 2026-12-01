@@ -24,7 +24,7 @@
 
     async function load() {
       const [c, s] = await Promise.all([
-        store.sb.from("email_campaigns").select("id,template,subject,audience,test_email,status,gap_seconds,total,created_by,created_at,started_at,finished_at").order("created_at", { ascending: false }).limit(100),
+        store.sb.from("email_campaigns").select("id,template,subject,audience,test_email,status,gap_seconds,daily_cap,total,created_by,created_at,started_at,finished_at").order("created_at", { ascending: false }).limit(100),
         store.sb.from("email_sends").select("campaign_id,status,clicks,unsubscribed_at,sent_at").limit(50000),
       ]);
       if (c.error || s.error) throw new Error((c.error || s.error).message);
@@ -56,7 +56,7 @@
           <td><a href="#/email-tracking/${c.id}"><strong>${esc(c.subject)}</strong></a><br><span class="muted small">${when(c.created_at)} · ${esc(c.created_by || "")}</span></td>
           <td class="small">${esc(c.audience === "test" ? `Test → ${c.test_email}` : AUD[c.audience])}</td>
           <td><span class="trk-status ${c.status}">${STATUS[c.status]}</span></td>
-          <td style="min-width:140px">${bar(st)}<span class="small muted">${st.sent}/${st.total || c.total} sent${st.pending && c.status === "sending" ? ` · ~${Math.ceil((st.pending * c.gap_seconds) / 60)} min left` : ""}</span></td>
+          <td style="min-width:140px">${bar(st)}<span class="small muted">${st.sent}/${st.total || c.total} sent${st.pending && c.status === "sending" ? ` · ~${Math.ceil(st.pending / (c.daily_cap || 50))} day(s) left` : ""}</span></td>
           <td><strong>${st.clicked}</strong> <span class="muted small">${pct(st.clicked, st.sent)}</span></td>
           <td>${st.unsub}</td><td>${st.failed}</td>
           <td class="trk-actions">${actions(c)}</td></tr>`; }).join("")}</tbody></table></div>` : `<div class="empty">No campaigns yet. Create one in <a href="#/email-templates">Email Templates</a>.</div>`}
@@ -78,7 +78,7 @@
       host().outerHTML = `<section id="trk">
         <p><a href="#/email-tracking">← All campaigns</a></p>
         <section class="card"><div class="section-title"><h2 style="margin:0">${esc(camp.subject)}</h2><span><span class="trk-status ${camp.status}">${STATUS[camp.status]}</span> ${actions(camp)}</span></div>
-          <p class="muted small">${esc(camp.audience === "test" ? `Test → ${camp.test_email}` : AUD[camp.audience])} · created ${when(camp.created_at)} · started ${when(camp.started_at)} · finished ${when(camp.finished_at)} · one email every ${camp.gap_seconds} s</p>${bar(st)}</section>
+          <p class="muted small">${esc(camp.audience === "test" ? `Test → ${camp.test_email}` : AUD[camp.audience])} · created ${when(camp.created_at)} · started ${when(camp.started_at)} · finished ${when(camp.finished_at)} · ${camp.audience === "test" ? "sent right away" : `${camp.daily_cap} per day, random times 08:00–20:00 Malta`}</p>${bar(st)}</section>
         <section class="subscriber-stats" style="margin-top:12px"><div class="card"><span>Sent</span><strong>${st.sent}</strong><small class="muted">of ${st.total}</small></div><div class="card"><span>Waiting</span><strong>${st.pending}</strong></div><div class="card"><span>Clicked</span><strong>${st.clicked}</strong><small class="muted">${pct(st.clicked, st.sent)} · ${st.clicks} clicks</small></div><div class="card"><span>Unsubscribed</span><strong>${st.unsub}</strong></div><div class="card"><span>Failed / skipped</span><strong>${st.failed + st.skipped}</strong></div></section>
         <section class="card" style="margin-top:12px"><h3 style="margin-top:0">Most clicked links</h3>${links.length ? `<table><tbody>${links.map(([u, n]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(shortUrl(u))}</a></td><td style="text-align:right"><strong>${n}</strong></td></tr>`).join("")}</tbody></table>` : `<div class="empty">No clicks yet.</div>`}</section>
         <section class="card" style="margin-top:12px"><div class="subscriber-toolbar"><label>Search<input id="trk-q" type="search" placeholder="Name or email"></label><label>Show<select id="trk-f"><option value="all">Everyone</option><option value="clicked">Clicked</option><option value="not_clicked">Sent, not clicked</option><option value="unsub">Unsubscribed</option><option value="pending">Waiting</option><option value="failed">Failed / skipped</option></select></label><button class="btn" id="trk-csv" type="button">Export CSV</button></div><p id="trk-n" class="muted small"></p><div id="trk-t"></div></section></section>`;

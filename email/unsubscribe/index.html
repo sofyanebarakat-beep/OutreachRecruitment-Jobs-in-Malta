@@ -28,14 +28,14 @@ button[disabled]{opacity:.6;cursor:default}a{color:#442DFA}
   var API = "https://atcitaqyraeqngcsaeun.supabase.co", KEY = "sb_publishable_cpLonCcSvdifHfBvdtlDWQ_cblbcgKY";
   var t = new URLSearchParams(location.search).get("t") || "", box = document.getElementById("box"), btn = document.getElementById("btn");
   function show(title, text) { box.innerHTML = "<h1>" + title + "</h1><p>" + text + "</p><p><a href=\"/jobs/\">Browse current jobs</a></p>"; }
-  if (!/^[0-9a-f-]{36}$/i.test(t)) { show("Link not complete", "Please use the unsubscribe link at the bottom of our email, or email <a href=\"mailto:hr@outreachrecruitment.net?subject=Unsubscribe\">hr@outreachrecruitment.net</a> with the subject “Unsubscribe”."); return; }
+  if (!/^[0-9a-f-]{36}$/i.test(t)) { show("Link not complete", "Please use the unsubscribe link at the bottom of our email, or email <a href=\"mailto:sbarakat@outreachrecruitment.net?subject=Unsubscribe\">sbarakat@outreachrecruitment.net</a> with the subject “Unsubscribe”."); return; }
   btn.addEventListener("click", function () {
     btn.disabled = true; btn.textContent = "Unsubscribing…";
     fetch(API + "/rest/v1/rpc/email_unsubscribe", { method: "POST",
       headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
       body: JSON.stringify({ p_token: t }) })
       .then(function (r) { return r.ok ? r.json() : false; })
-      .then(function (ok) { ok ? show("You are unsubscribed", "You will not receive any more job alert emails from us.") : show("Link expired", "We could not find this subscription. Email <a href=\"mailto:hr@outreachrecruitment.net?subject=Unsubscribe\">hr@outreachrecruitment.net</a> with the subject “Unsubscribe” and we will remove you."); })
+      .then(function (ok) { ok ? show("You are unsubscribed", "You will not receive any more job alert emails from us.") : show("Link expired", "We could not find this subscription. Email <a href=\"mailto:sbarakat@outreachrecruitment.net?subject=Unsubscribe\">sbarakat@outreachrecruitment.net</a> with the subject “Unsubscribe” and we will remove you."); })
       .catch(function () { btn.disabled = false; btn.textContent = "Try again"; });
   });
 })();

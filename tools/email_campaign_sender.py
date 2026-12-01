@@ -5,8 +5,10 @@ Runs every minute from the launch agent net.outreachrecruitment.email-sender (wh
 
 * One email per recipient (never BCC), personalised greeting, plain-text part, unsubscribe link
   and List-Unsubscribe header: the things Gmail/Outlook look at before deciding "spam".
-* Spacing: at most one email every `gap_seconds` (campaign setting, default 30 s, ±20 % jitter)
-  across all campaigns, and at most `daily_cap` emails in any 24 hours.
+* Daily drip: at most `daily_cap` emails (default 50) per Malta calendar day across all campaigns,
+  sent only between 08:00 and 20:00 Malta time at irregular moments: each gap is the time left
+  in today's window divided by the emails left for today, times a random factor 0.3–1.7 (fixed
+  per email, so it doesn't change between runs). Test emails skip all of this.
 * Every link is wrapped in https://outreachrecruitment.net/email/click/?t=<token>&u=<url> so
   Admin › Email Tracking can show who clicked what. Opens are not tracked (needs a server).
 * Pause / cancel in Admin › Email Tracking takes effect before the next email.
@@ -17,6 +19,7 @@ the same files as tools/help_request_alerts.py. Exits quietly if the tables do n
 from __future__ import annotations
 
 import fcntl
+import hashlib
 import html as htmllib
 import json
 import random
@@ -31,11 +34,14 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://outreachrecruitment.net"
 FROM = "Outreach Recruitment <noreply@outreachrecruitment.net>"
-REPLY_TO = "hr@outreachrecruitment.net"
+REPLY_TO = "sbarakat@outreachrecruitment.net"
+MALTA = ZoneInfo("Europe/Malta")
+WINDOW = (8, 20)  # send only between 08:00 and 20:00 Malta time
 RUN_SECONDS = 55  # launchd starts us every 60 s
 EU = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB MC".split())
 
@@ -122,6 +128,26 @@ def materialise(camp: dict) -> None:
     print(f"email sender: campaign {camp['id']} started, {len(rows)} recipients")
 
 
+def due(camp: dict, send: dict) -> tuple[bool, str]:
+    """Is it time for this email under the daily drip (cap per Malta day, random times 08–20)?"""
+    local = datetime.now(MALTA)
+    start = local.replace(hour=WINDOW[0], minute=0, second=0, microsecond=0)
+    end = local.replace(hour=WINDOW[1], minute=0, second=0, microsecond=0)
+    if not start <= local < end:
+        return False, "outside 08:00–20:00 Malta"
+    cap = camp["daily_cap"]
+    today = api("GET", f"email_sends?select=sent_at&status=eq.sent&sent_at=gte.{iso(start.astimezone(timezone.utc))}&order=sent_at.desc&limit={cap}") or []
+    if len(today) >= cap:
+        return False, f"daily cap {cap} reached"
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+    base = (end - ref).total_seconds() / (cap - len(today))
+    if not today:
+        base = min(base, 3600)  # first email of the day: some time in the first ~1.5 h
+    factor = 0.3 + (int(hashlib.sha1(send["id"].encode()).hexdigest()[:8], 16) % 1000) / 1000 * 1.4
+    target = min(ref + timedelta(seconds=base * factor), end - timedelta(minutes=2))
+    return local >= target, f"next at {target:%H:%M}"
+
+
 def finish_if_done(camp: dict) -> bool:
     left = api("GET", f"email_sends?select=id&campaign_id=eq.{camp['id']}&status=eq.pending&limit=1")
     if not left:
@@ -169,21 +195,15 @@ def main() -> int:
             if not camp:
                 break
             is_test = camp["audience"] == "test"
-            if not is_test:
-                last = api("GET", "email_sends?select=sent_at&status=eq.sent&order=sent_at.desc&limit=1") or []
-                if last:
-                    wait = camp["gap_seconds"] - (now() - datetime.fromisoformat(last[0]["sent_at"].replace("Z", "+00:00"))).total_seconds()
-                    if wait > 0:
-                        if time.monotonic() - started + wait > RUN_SECONDS:
-                            break
-                        time.sleep(wait + random.uniform(0, camp["gap_seconds"] * 0.2))
-                day = api("GET", f"email_sends?select=id&status=eq.sent&sent_at=gte.{iso(now() - timedelta(hours=24))}&limit={camp['daily_cap']}") or []
-                if len(day) >= camp["daily_cap"]:
-                    print(f"email sender: daily cap {camp['daily_cap']} reached, continuing later")
-                    break
             send = (api("GET", f"email_sends?select=*&campaign_id=eq.{camp['id']}&status=eq.pending&order=created_at.asc&limit=1") or [None])[0]
             if not send:
                 continue
+            if not is_test:
+                ok, why = due(camp, send)
+                if not ok:
+                    if datetime.now().minute == 0:
+                        print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: waiting ({why})")
+                    break
             if send.get("subscriber_id"):
                 sub = (api("GET", f"job_alert_subscribers?select=status&id=eq.{send['subscriber_id']}") or [{}])[0]
                 if sub.get("status") != "active":
