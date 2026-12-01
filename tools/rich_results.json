@@ -1,19 +1,158 @@
 {
-  "last_run": "2026-11-01",
+  "last_run": "2026-12-01",
   "summary": {
-    "checked": 123,
-    "job_posting_ok": 91,
-    "warnings": 180,
-    "not_indexed": 32,
+    "checked": 129,
+    "job_posting_ok": 74,
+    "warnings": 148,
+    "not_indexed": 55,
     "error": "",
-    "reindex_requested": 32
+    "reindex_requested": 55
   },
   "pages": {
-    "workshop-assistant-manager": {
+    "sales-associate": {
       "indexed": false,
       "job_posting": false,
       "errors": [],
       "warnings": []
+    },
+    "accommodations-coordinator": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "all-round-beauty-therapist": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "installation-technician-glass-aluminium-and-architectural-products": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "accounts-clerk-luqa": {
+      "indexed": true,
+      "job_posting": true,
+      "errors": [],
+      "warnings": [
+        "Invalid enum value in field \"experienceRequirements\""
+      ]
+    },
+    "external-sales-executive": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "showroom-sales-and-administration-assistant": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "sales-consultant": {
+      "indexed": true,
+      "job_posting": true,
+      "errors": [],
+      "warnings": [
+        "Invalid enum value in field \"experienceRequirements\"",
+        "Missing field \"baseSalary\""
+      ]
+    },
+    "accountant": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "billing-administrator": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "architect-draughtsperson": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "sales-director": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "workshop-manager": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "chef-de-partie-breakfast": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "workshop-team-leader": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "aftersales-administrator": {
+      "indexed": true,
+      "job_posting": true,
+      "errors": [],
+      "warnings": [
+        "Invalid enum value in field \"educationRequirements\"",
+        "Invalid enum value in field \"experienceRequirements\"",
+        "Missing field \"baseSalary\""
+      ]
+    },
+    "senior-technician": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "accounts-clerk": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "sales-manager-gzira": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "senior-corporate-administrator": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "hotel-general-manager": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "workshop-assistant-manager": {
+      "indexed": true,
+      "job_posting": true,
+      "errors": [],
+      "warnings": [
+        "Invalid enum value in field \"educationRequirements\"",
+        "Invalid enum value in field \"experienceRequirements\"",
+        "Missing field \"baseSalary\""
+      ]
     },
     "aftersales-receptionist": {
       "indexed": false,
@@ -40,22 +179,12 @@
       "warnings": []
     },
     "sushi-chef": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
-    },
-    "senior-clerk": {
       "indexed": false,
       "job_posting": false,
       "errors": [],
       "warnings": []
     },
-    "business-development-manager-horeca": {
+    "senior-clerk": {
       "indexed": false,
       "job_posting": false,
       "errors": [],
@@ -85,63 +214,11 @@
       "errors": [],
       "warnings": []
     },
-    "retail-shop-supervisor": {
-      "indexed": false,
-      "job_posting": false,
-      "errors": [],
-      "warnings": []
-    },
     "accounting-officer": {
       "indexed": false,
       "job_posting": false,
       "errors": [],
       "warnings": []
-    },
-    "receptionist": {
-      "indexed": false,
-      "job_posting": false,
-      "errors": [],
-      "warnings": []
-    },
-    "host-receptionist": {
-      "indexed": false,
-      "job_posting": false,
-      "errors": [],
-      "warnings": []
-    },
-    "front-office-executive": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"experienceRequirements\""
-      ]
-    },
-    "italian-restaurant-hospitality-positions-dubai": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"postalCode\""
-      ]
-    },
-    "junior-administrative-executive": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"experienceRequirements\""
-      ]
-    },
-    "crane-installer": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
     },
     "beauty-specialist-nail-technician": {
       "indexed": true,
@@ -187,15 +264,6 @@
         "Invalid enum value in field \"experienceRequirements\""
       ]
     },
-    "night-cleaner": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
-    },
     "banqueting-fb-supervisor": {
       "indexed": true,
       "job_posting": true,
@@ -234,13 +302,10 @@
       ]
     },
     "sales-office-coordinator": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "customer-contact-agent": {
       "indexed": true,
@@ -297,12 +362,10 @@
       ]
     },
     "driver-runner-washer": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "supervisor": {
       "indexed": true,
@@ -314,14 +377,10 @@
       ]
     },
     "structural-engineer": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "senior-quantity-estimator-me": {
       "indexed": true,
@@ -349,12 +408,10 @@
       ]
     },
     "hvac-sales-representative": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "maintenance-technician-electrical-licence-a-or-b": {
       "indexed": true,
@@ -394,6 +451,12 @@
       ]
     },
     "heavy-machine-operator": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "client-accountant": {
       "indexed": true,
       "job_posting": true,
       "errors": [],
@@ -470,31 +533,12 @@
         "Missing field \"baseSalary\""
       ]
     },
-    "associate-tax-advisor": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\""
-      ]
-    },
     "sales-executive-luxury-retail": {
       "indexed": true,
       "job_posting": true,
       "errors": [],
       "warnings": [
         "Invalid enum value in field \"credentialCategory\"",
-        "Missing field \"baseSalary\""
-      ]
-    },
-    "bottling-operator": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\"",
         "Missing field \"baseSalary\""
       ]
     },
@@ -600,13 +644,10 @@
       ]
     },
     "delivery-person-with-driving-licence-c1": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "commercial-insurance-associate": {
       "indexed": true,
@@ -654,16 +695,6 @@
         "Missing field \"baseSalary\""
       ]
     },
-    "hotel-porter": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
-    },
     "boat-maintenance": {
       "indexed": true,
       "job_posting": true,
@@ -682,23 +713,11 @@
         "Missing field \"baseSalary\""
       ]
     },
-    "housekeeper-2": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
-    },
     "it-support-executive-2": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "accounts-senior-2": {
       "indexed": true,
@@ -710,12 +729,10 @@
       ]
     },
     "application-developer-drupal": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "driver-license-b": {
       "indexed": false,
@@ -759,19 +776,7 @@
       "errors": [],
       "warnings": []
     },
-    "trailer-drivers": {
-      "indexed": false,
-      "job_posting": false,
-      "errors": [],
-      "warnings": []
-    },
     "marine-mechanical-foreman": {
-      "indexed": false,
-      "job_posting": false,
-      "errors": [],
-      "warnings": []
-    },
-    "administration-specialist": {
       "indexed": false,
       "job_posting": false,
       "errors": [],
@@ -849,14 +854,10 @@
       ]
     },
     "plate-shop-foreman-malta": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "quality-engineer-marine-malta": {
       "indexed": true,
@@ -869,14 +870,10 @@
       ]
     },
     "chef-de-partie-4": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Invalid enum value in field \"experienceRequirements\"",
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "head-chef-steakhouse": {
       "indexed": true,
@@ -895,15 +892,6 @@
         "Invalid enum value in field \"credentialCategory\""
       ]
     },
-    "public-area-cleaner": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Missing field \"baseSalary\""
-      ]
-    },
     "auto-electrician-heavy-vehicles": {
       "indexed": true,
       "job_posting": true,
@@ -920,22 +908,11 @@
         "Missing field \"baseSalary\""
       ]
     },
-    "steel-shutter-installer": {
-      "indexed": true,
-      "job_posting": true,
-      "errors": [],
-      "warnings": [
-        "Missing field \"baseSalary\""
-      ]
-    },
     "learning-development-executive-hybrid": {
-      "indexed": true,
-      "job_posting": true,
+      "indexed": false,
+      "job_posting": false,
       "errors": [],
-      "warnings": [
-        "Invalid enum value in field \"credentialCategory\"",
-        "Missing field \"baseSalary\""
-      ]
+      "warnings": []
     },
     "heavy-equipment-mechanic-2": {
       "indexed": false,
@@ -1002,18 +979,28 @@
       "warnings": []
     },
     "cleaner-marsa": {
-      "indexed": false,
-      "job_posting": false,
-      "errors": [],
-      "warnings": []
-    },
-    "truck-trailer-driver": {
       "indexed": true,
       "job_posting": true,
       "errors": [],
       "warnings": [
         "Invalid enum value in field \"experienceRequirements\"",
         "Missing field \"baseSalary\""
+      ]
+    },
+    "truck-trailer-driver": {
+      "indexed": false,
+      "job_posting": false,
+      "errors": [],
+      "warnings": []
+    },
+    "restoration-worker": {
+      "indexed": true,
+      "job_posting": true,
+      "errors": [],
+      "warnings": [
+        "Invalid enum value in field \"experienceRequirements\"",
+        "Missing field \"postalCode\"",
+        "Missing field \"streetAddress\""
       ]
     }
   }
