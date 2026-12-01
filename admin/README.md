@@ -55,6 +55,13 @@ Private admin at `/admin/` (noindex, not linked from the site). Sidebar sections
   results grid. Save publishes the selection to Supabase; the public
   page reads it directly, so no listing rebuild or site deployment is needed. Apply the `jobs_featured`
   table/policies in `supabase/admin_schema.sql` before using this section. Browser-only mode cannot publish.
+- **Marketing › Email Templates** (`#/email-templates`, `emailtemplates.js`) — branded emails for job-alert
+  subscribers. Every template shares the header/footer of the automatic Help Center emails
+  (`assets/email/*`). Template 1 "New job openings": 5 open jobs (newest by default, each with its
+  "Open to" target location read from the job page), an "apply if you have experience" message and the
+  "we only process applications through the Apply link" notice. Audience = active subscribers split into
+  ✓ Eligible / ! Not eligible for EU-only vacancies (same rule as Subscribers); it warns when a chosen job
+  is not open to the selected audience. It does not send: Copy email / Download HTML + Copy recipients (BCC) / CSV.
 - **Marketing › Email Marketing** — ready-to-paste job posts built from the careers-page description
   (fact sheet `tools/ats_snapshots/<uuid>.json`). Default job post = a short introduction only: title,
   city · type · salary, "Outreach Recruitment is recruiting on behalf of our client, …" (client and

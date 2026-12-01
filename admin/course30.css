@@ -405,3 +405,20 @@ label.btn { font-weight: 600; }
 .hd-modal input, .hd-modal textarea, .hd-modal select { font:inherit; font-weight:400; padding:9px 11px; border:1px solid var(--line, #ddd); border-radius:10px; }
 @media(max-width:760px){ .hd-two { grid-template-columns:1fr; } .hd-tpl { grid-template-columns:1fr; } }
 .hd-topic.hd-fraud { background:#fef3f2; color:#b42318; }
+/* Email Templates */
+.et-templates { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.et-template { display:grid; gap:6px; text-align:left; font:inherit; color:var(--text); cursor:pointer; }
+.et-template small { color:var(--muted); }
+.et-template.active { border:2px solid var(--brand); background:var(--brand-soft); }
+.et-template.et-soon { cursor:default; opacity:.65; border-style:dashed; }
+.et-audience .card.active { border:2px solid var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
+.et-layout { display:grid; grid-template-columns:minmax(300px,420px) 1fr; gap:16px; align-items:start; }
+.et-form { display:grid; gap:12px; }
+.et-form textarea { resize:vertical; }
+.et-jobs { display:grid; gap:8px; }
+.et-job { display:grid; gap:2px; }
+.et-job select { width:100%; }
+.et-preview { position:sticky; top:12px; }
+.et-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 6px; }
+.et-frame { display:block; width:100%; max-width:600px; height:1100px; margin:10px auto 0; border:1px solid var(--border); border-radius:12px; background:#f4f3ee; transition:max-width .2s; }
+@media (max-width: 1100px) { .et-layout { grid-template-columns:1fr; } .et-preview { position:static; } }

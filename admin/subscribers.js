@@ -7,6 +7,8 @@
   // "eu_eligible" in sources = marked eligible by the team (e.g. imported lists), whatever the residence.
   const eligibility = (row) => ((row.sources || []).includes("eu_eligible") || euEligibleCountries.has(String(row.country_code || "").toUpperCase())) ? "eligible" : "not_eligible";
   const eligibilityLabel = (row) => eligibility(row) === "eligible" ? "Eligible for EU-only vacancies" : "Not eligible for EU-only vacancies";
+  // Shared with Email Templates so both sections split the audience the same way.
+  window.AdminEligibility = { eligibility, eligibilityLabel };
   let rows = [];
 
   function csvCell(value) { const s = String(value ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }

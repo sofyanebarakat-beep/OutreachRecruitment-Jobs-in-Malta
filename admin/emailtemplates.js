@@ -1,0 +1,246 @@
+/* Admin › Marketing › Email Templates — branded emails for job-alert subscribers.
+ *
+ * Every template shares the same header (logo) and footer (links, social icons,
+ * subscription note) as the automatic Help Center emails, so all emails look alike.
+ * Only the middle part changes per template.
+ *
+ * Template 1 — "New job openings": five open jobs from ../tools/jobs_registry.json,
+ * a short "if you have experience, apply" message and a notice that applications
+ * are only processed through the official Apply link.
+ *
+ * Audience = active job_alert_subscribers, split with the same rule as the
+ * Subscribers section (window.AdminEligibility):
+ *   ✓ Eligible for EU-only vacancies   /   ! Not eligible for EU-only vacancies
+ * The tool does not send email itself: copy the email into Gmail/Outlook (or
+ * download the HTML for an email tool) and copy the matching recipient list.
+ */
+(() => {
+  "use strict";
+  const SITE = "https://outreachrecruitment.net";
+  const CFG = window.ADMIN_CONFIG || {};
+  const JOB_COUNT = 5;
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const today = () => new Date().toISOString().slice(0, 10);
+  const ls = { get: (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
+               set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const isOpen = (job) => { const s = String(job.status || "active").toLowerCase(); return s !== "closed" && s !== "expired" && (job.valid_through || "9999-12-31") >= today(); };
+  const fallbackEligibility = (row) => ((row.sources || []).includes("eu_eligible") || "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB MC".split(" ").includes(String(row.country_code || "").toUpperCase())) ? "eligible" : "not_eligible";
+  const eligibilityOf = (row) => (window.AdminEligibility?.eligibility || fallbackEligibility)(row);
+  const AUDIENCES = {
+    eligible: { label: "✓ Eligible for EU-only vacancies", short: "Eligible" },
+    not_eligible: { label: "! Not eligible for EU-only vacancies", short: "Not eligible" },
+  };
+
+  // ── Shared header + footer (same design as tools/help_request_alerts.py) ──
+  function shell(inner, preheader) {
+    const icon = (href, name, file) => `<a href="${href}" style="display:inline-block;margin:0 5px"><img src="${SITE}/assets/email/icon-${file}.png" width="36" height="36" alt="${name}" style="display:block;border:0"></a>`;
+    return `<div style="margin:0;background:#f4f3ee;padding:32px 16px;font-family:Arial,sans-serif;color:#1c2623">
+  ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(preheader)}</div>` : ""}
+  <div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e5e3dc;border-radius:18px;overflow:hidden">
+    <div style="padding:22px 28px;border-bottom:1px solid #eceae4"><a href="${SITE}/"><img src="${SITE}/assets/email/outreach-logo.png" width="150" alt="Outreach Recruitment" style="display:block;width:150px;height:auto;border:0"></a></div>
+${inner}
+    <div style="background:#442DFA;color:#fff;padding:28px;text-align:center">
+      <p style="margin:0 0 4px;font-size:16px;font-weight:bold">Outreach Recruitment</p>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#e4e0ff">We support your career move.</p>
+      <div style="font-size:13px;margin-bottom:18px"><a href="${SITE}/" style="color:#fff;text-decoration:none;margin:0 8px">Website</a>&middot;<a href="${SITE}/jobs/" style="color:#fff;text-decoration:none;margin:0 8px">Jobs</a>&middot;<a href="${SITE}/news-updates" style="color:#fff;text-decoration:none;margin:0 8px">News &amp; Updates</a>&middot;<a href="${SITE}/help-center/" style="color:#fff;text-decoration:none;margin:0 8px">Help Center</a></div>
+      <div style="margin-bottom:18px">${icon("https://www.linkedin.com/company/outreach-recruitment-agency/", "LinkedIn", "linkedin")}${icon("https://www.facebook.com/outreachrecruit/", "Facebook", "facebook")}${icon("https://www.instagram.com/outreachrecruitment_agency", "Instagram", "instagram")}${icon("https://www.tiktok.com/@outreachrecruitment", "TikTok", "tiktok")}</div>
+      <div style="font-size:11px;line-height:1.5;color:#cfc9ff">Outreach Recruitment · 230, Seaspeed, Triq Ninu Cremona, Paola PLA 1576, Malta<br>You received this email because you subscribed to Outreach Recruitment job alerts.<br>To stop receiving job alerts, reply with &ldquo;Unsubscribe&rdquo;.</div>
+    </div>
+  </div>
+</div>`;
+  }
+
+  // Plain text with blank lines → paragraphs; single newlines → <br>.
+  const paragraphs = (text, style) => String(text || "").trim().split(/\n\s*\n/).filter(Boolean)
+    .map((p) => `<p style="${style}">${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("\n");
+
+  // ── Template 1: New job openings ──
+  const NEW_JOBS_DEFAULTS = {
+    subject: "New job openings in Malta – apply today",
+    preheader: "5 new roles with our clients in Malta. Apply through the official link.",
+    heading: "New job openings",
+    message: "Hello,\n\nOur clients in Malta are hiring. If you have experience in one of the roles below, apply today – it only takes a few minutes.",
+    notice: "We only process applications submitted through the official Apply link. CVs sent by email reply, WhatsApp or social media are not reviewed. Use the Apply now button under each job.",
+    button: "Apply now",
+  };
+  const jobLink = (job) => `${SITE}/jobs/${job.slug}/?utm_source=job-alert-email&utm_medium=email&utm_campaign=new-job-openings`;
+
+  function newJobsHtml(f, jobs) {
+    const p = "margin:0 0 14px;font-size:16px;line-height:1.6";
+    const cards = jobs.map((job) => {
+      const facts = [job.location, job.employment_type, job.salary].filter(Boolean).map(esc).join(" &middot; ");
+      const openTo = job.target_location ? `<br><span style="font-size:13px;color:#626762">Open to: ${esc(job.target_location)}</span>` : "";
+      return `      <div style="border:1px solid #e5e3dc;border-radius:14px;padding:16px 18px;margin:0 0 12px">
+        <p style="margin:0 0 4px;font-size:17px;font-weight:bold;line-height:1.35"><a href="${jobLink(job)}" style="color:#1c2623;text-decoration:none">${esc(job.title)}</a></p>
+        <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#626762">📍 ${facts}${openTo}</p>
+        <a href="${jobLink(job)}" style="display:inline-block;background:#442DFA;color:#fff;font-size:14px;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:999px">${esc(f.button || "Apply now")} &rarr;</a>
+      </div>`;
+    }).join("\n");
+    return shell(`    <div style="padding:28px 28px 8px">
+      <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25">${esc(f.heading)}</h1>
+${paragraphs(f.message, p)}
+    </div>
+    <div style="padding:0 28px 8px">
+${cards}
+    </div>
+    <div style="margin:8px 28px 24px;background:#fff4e0;border:1px solid #ffd99a;border-radius:12px;padding:14px 16px">
+      <p style="margin:0 0 6px;font-size:14px;font-weight:bold;color:#7a4a00">&#9888;&#65039; How we process applications</p>
+${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
+    </div>
+    <div style="padding:0 28px 28px;text-align:center">
+      <a href="${SITE}/jobs/?utm_source=job-alert-email&utm_medium=email&utm_campaign=new-job-openings" style="display:inline-block;color:#442DFA;font-size:15px;font-weight:bold;text-decoration:none;border:2px solid #442DFA;padding:10px 20px;border-radius:999px">See all open jobs &rarr;</a>
+      <p style="margin:18px 0 0;font-size:15px;line-height:1.6">Kind regards,<br><b>The Outreach Recruitment Team</b></p>
+    </div>`, f.preheader);
+  }
+
+  const TEMPLATES = [
+    { id: "new-jobs", name: "New job openings", blurb: "5 open jobs, an “apply if you have experience” message and the apply-through-the-link notice.", defaults: NEW_JOBS_DEFAULTS, build: newJobsHtml },
+  ];
+
+  // ── Data ──
+  const targetCache = new Map();
+  async function targetLocation(slug) {
+    if (targetCache.has(slug)) return targetCache.get(slug);
+    const p = fetch(`/jobs/${slug}/`, { cache: "no-cache" }).then((r) => r.ok ? r.text() : "").then((html) => {
+      const m = html.match(/Target Location<\/div>\s*<div[^>]*>([^<]*)</);
+      if (!m) return "";
+      const d = document.createElement("textarea"); d.innerHTML = m[1].trim(); return d.value;
+    }).catch(() => "");
+    targetCache.set(slug, p);
+    return p;
+  }
+  const worldwide = (t) => /worldwide|international applicants welcome/i.test(t || "");
+
+  window.renderEmailTemplates = async function (view) {
+    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email templates</h1><p>Branded emails for job-alert subscribers. The header and footer stay the same; pick a template, edit the text, choose who receives it, then copy the email and the recipient list.</p></section><section class="card"><p class="muted" role="status">Loading jobs and subscribers…</p></section>`;
+    const box = view.lastElementChild;
+    let jobs = [], subscribers = [], subError = "";
+    try {
+      const r = await fetch(CFG.JOBS_REGISTRY || "../tools/jobs_registry.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      jobs = (await r.json()).filter(isOpen).sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
+    } catch (e) { box.innerHTML = `<p class="msg error">Could not load the job list (${esc(e.message)}).</p>`; return; }
+    const store = window.AdminStore;
+    if (store?.mode === "supabase" && store.sb) {
+      const { data, error } = await store.sb.from("job_alert_subscribers").select("full_name,email,country_name,country_code,sources,status").eq("status", "active");
+      if (error) subError = error.message; else subscribers = data || [];
+    } else subError = "Sign in to the online database to load the recipient lists.";
+    const bySlug = new Map(jobs.map((j) => [j.slug, j]));
+
+    const tpl = TEMPLATES[0];
+    const KEY = `admin:email-template:${tpl.id}`;
+    const saved = ls.get(KEY) || {};
+    const state = { ...tpl.defaults, ...saved.fields, audience: saved.audience || "eligible" };
+    let picks = (saved.jobs || []).filter((s) => bySlug.has(s));
+    const newest = () => jobs.slice(0, JOB_COUNT).map((j) => j.slug);
+    if (picks.length !== JOB_COUNT) picks = [...picks, ...newest().filter((s) => !picks.includes(s))].slice(0, JOB_COUNT);
+    const persist = () => ls.set(KEY, { fields: Object.fromEntries(Object.keys(tpl.defaults).map((k) => [k, state[k]])), jobs: picks, audience: state.audience });
+
+    const count = (a) => subscribers.filter((s) => eligibilityOf(s) === a).length;
+    const options = jobs.map((j) => `<option value="${esc(j.slug)}">${esc(j.title)} — ${esc(j.location)} (${esc(j.date)})</option>`).join("");
+    const field = (k, label, rows) => rows
+      ? `<label>${label}<textarea data-field="${k}" rows="${rows}">${esc(state[k])}</textarea></label>`
+      : `<label>${label}<input data-field="${k}" value="${esc(state[k])}"></label>`;
+
+    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email templates</h1><p>Branded emails for job-alert subscribers. The header and footer stay the same; pick a template, edit the text, choose who receives it, then copy the email and the recipient list.</p></section>
+      <section class="et-templates">${TEMPLATES.map((t) => `<button type="button" class="card et-template active" data-template="${t.id}"><strong>✉️ ${esc(t.name)}</strong><small>${esc(t.blurb)}</small></button>`).join("")}<div class="card et-template et-soon"><strong>＋ More templates</strong><small>New templates reuse the same header and footer.</small></div></section>
+      <section class="card"><h2 style="margin-top:0">1 · Who will receive it</h2>
+        <div class="subscriber-eligibility et-audience">${Object.entries(AUDIENCES).map(([k, a]) => `<button class="card ${k === "eligible" ? "eligible" : "not-eligible"}${state.audience === k ? " active" : ""}" type="button" data-audience="${k}" aria-pressed="${state.audience === k}"><span>${a.label}</span><strong>${subError ? "—" : count(k)}</strong><small>Active subscribers</small></button>`).join("")}</div>
+        ${subError ? `<p class="msg error">${esc(subError)}</p>` : ""}
+        <p id="et-audience-warning" class="msg" hidden></p>
+      </section>
+      <div class="et-layout">
+        <section class="card et-form"><h2 style="margin-top:0">2 · Content</h2>
+          ${field("subject", "Subject line")}
+          ${field("preheader", "Preview text (shown after the subject in the inbox)")}
+          ${field("heading", "Heading")}
+          ${field("message", "Message", 5)}
+          <div class="section-title" style="margin:14px 0 6px"><strong>Jobs (${JOB_COUNT})</strong><button type="button" class="btn small" id="et-newest">Use ${JOB_COUNT} newest</button></div>
+          <div id="et-jobs" class="et-jobs">${picks.map((_, i) => `<div class="et-job"><select data-job="${i}">${options}</select><small data-target="${i}" class="muted"></small></div>`).join("")}</div>
+          ${field("button", "Button text")}
+          ${field("notice", "Notice: how we process applications", 4)}
+          <button type="button" class="btn link" id="et-reset">Reset text to default</button>
+        </section>
+        <section class="card et-preview"><div class="section-title" style="margin-top:0"><h2 style="margin:0">3 · Preview &amp; send</h2><span><button type="button" class="btn small" data-width="600">Desktop</button> <button type="button" class="btn small" data-width="375">Mobile</button></span></div>
+          <div class="et-actions">
+            <button type="button" class="btn primary" id="et-copy-email">Copy email</button>
+            <button type="button" class="btn" id="et-copy-subject">Copy subject</button>
+            <button type="button" class="btn" id="et-download">Download HTML</button>
+            <button type="button" class="btn" id="et-copy-recipients">Copy recipients</button>
+            <button type="button" class="btn" id="et-export">Export recipients CSV</button>
+          </div>
+          <p id="et-status" class="msg" role="status">Copy email → paste into a new Gmail/Outlook message, put the recipients in <b>BCC</b>.</p>
+          <iframe id="et-frame" title="Email preview" class="et-frame"></iframe>
+        </section>
+      </div>`;
+
+    const $ = (s) => view.querySelector(s), $$ = (s) => [...view.querySelectorAll(s)];
+    const frame = $("#et-frame"), status = $("#et-status"), warning = $("#et-audience-warning");
+    const say = (msg, bad) => { status.textContent = msg; status.className = `msg${bad ? " error" : ""}`; };
+    const chosen = () => picks.map((s) => bySlug.get(s)).filter(Boolean);
+    const recipients = () => subscribers.filter((s) => eligibilityOf(s) === state.audience);
+    let html = "";
+
+    async function refreshTargets() {
+      const list = chosen();
+      const targets = await Promise.all(list.map((j) => targetLocation(j.slug)));
+      list.forEach((j, i) => { j.target_location = targets[i]; const el = view.querySelector(`[data-target="${i}"]`); if (el) el.textContent = targets[i] ? `Open to: ${targets[i]}` : ""; });
+      const blocked = list.filter((j) => !worldwide(j.target_location));
+      warning.hidden = state.audience !== "not_eligible" || !blocked.length;
+      warning.className = "msg error";
+      warning.textContent = `${blocked.length} of ${list.length} selected jobs only accept residents of Malta/Europe, so these recipients cannot apply for them: ${blocked.map((j) => j.title).join(", ")}. Choose roles marked “International Applicants Welcome” or “Worldwide” for this audience.`;
+      draw();
+    }
+    function draw() {
+      html = tpl.build(state, chosen());
+      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">${html}</body></html>`;
+      $("#et-copy-recipients").textContent = `Copy ${recipients().length} recipients`;
+    }
+
+    $$("[data-job]").forEach((sel) => {
+      sel.value = picks[+sel.dataset.job];
+      sel.addEventListener("change", () => { picks[+sel.dataset.job] = sel.value; persist(); refreshTargets(); });
+    });
+    $$("[data-field]").forEach((el) => el.addEventListener("input", () => { state[el.dataset.field] = el.value; persist(); draw(); }));
+    $$("[data-audience]").forEach((b) => b.addEventListener("click", () => {
+      state.audience = b.dataset.audience; persist();
+      $$("[data-audience]").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); });
+      refreshTargets();
+    }));
+    $("#et-newest").addEventListener("click", () => { picks = newest(); $$("[data-job]").forEach((s) => (s.value = picks[+s.dataset.job])); persist(); refreshTargets(); });
+    $("#et-reset").addEventListener("click", () => {
+      if (!confirm("Reset the subject, message, button and notice to the default text?")) return;
+      Object.assign(state, tpl.defaults); $$("[data-field]").forEach((el) => (el.value = state[el.dataset.field])); persist(); draw();
+    });
+    $$("[data-width]").forEach((b) => b.addEventListener("click", () => (frame.style.maxWidth = `${b.dataset.width}px`)));
+
+    $("#et-copy-email").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([frame.contentDocument?.body?.innerText || ""], { type: "text/plain" }) })]);
+        say("Email copied. Paste it into a new Gmail/Outlook message, add the subject, and put the recipients in BCC.");
+      } catch (e) { say(`Could not copy (${e.message}). Use Download HTML instead.`, true); }
+    });
+    $("#et-copy-subject").addEventListener("click", async () => { await navigator.clipboard.writeText(state.subject); say("Subject copied."); });
+    $("#et-download").addEventListener("click", () => {
+      const doc = `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(state.subject)}</title></head><body style="margin:0">\n${html}\n</body></html>\n`;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], { type: "text/html" }));
+      a.download = `${tpl.id}-${today()}.html`; a.click(); URL.revokeObjectURL(a.href);
+      say("HTML downloaded — import it into your email tool (Brevo, Mailchimp…) as a custom HTML email.");
+    });
+    $("#et-copy-recipients").addEventListener("click", async () => {
+      const list = recipients(); if (!list.length) return say("No active subscribers in this group.", true);
+      await navigator.clipboard.writeText(list.map((r) => r.email).join(", "));
+      say(`${list.length} email addresses copied (${AUDIENCES[state.audience].short}). Paste them into BCC so recipients cannot see each other.`);
+    });
+    $("#et-export").addEventListener("click", () => {
+      const list = recipients(); if (!list.length) return say("No active subscribers in this group.", true);
+      const cell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+      const csv = ["full_name,email,country_name,eu_vacancy_eligibility", ...list.map((r) => [r.full_name, r.email, r.country_name, AUDIENCES[state.audience].label.slice(2)].map(cell).join(","))].join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      a.download = `recipients-${state.audience}-${today()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    });
+
+    draw();
+    refreshTargets();
+  };
+})();
