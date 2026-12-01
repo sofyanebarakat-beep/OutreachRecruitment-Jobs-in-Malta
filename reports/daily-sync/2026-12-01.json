@@ -36,7 +36,7 @@
   "held": [],
   "notes": [],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 129,
   "site_open_before": 126,
@@ -65,5 +65,34 @@
   "salary_coverage": {
     "open": 129,
     "with_salary": 38
+  },
+  "google": {
+    "sent": 3,
+    "ok": 3,
+    "error": "",
+    "sitemap": "submitted"
+  },
+  "live": {
+    "count": 129,
+    "expected": 129,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 1,
+    "ok": [],
+    "flagged": [
+      {
+        "title": "Installation Technician - Glass, Aluminium & Architectural Products",
+        "slug": "installation-technician-glass-aluminium-and-architectural-products",
+        "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products/",
+        "age_days": 5,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "Alternate page with proper canonical tag",
+        "reason": "not indexed yet (Alternate page with proper canonical tag)"
+      }
+    ],
+    "error": ""
   }
 }
