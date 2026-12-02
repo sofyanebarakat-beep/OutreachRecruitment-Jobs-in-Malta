@@ -1,0 +1,26 @@
+name: Jobs in Malta ranking campaign draft
+on:
+  schedule:
+    - cron: "30 5 * * 2,3,4,6" # Tue/Wed/Thu/Sat 06:30 Malta (winter) - draft ready to review before 09:00
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Create a draft even if one was already created today"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: jobs-in-malta-campaign
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the next Jobs in Malta article draft
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FORCE: ${{ inputs.force && '1' || '0' }}
+        run: python3 tools/jobs_in_malta_campaign_draft.py

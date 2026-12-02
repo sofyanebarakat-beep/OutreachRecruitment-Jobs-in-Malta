@@ -98,8 +98,9 @@ def open_jobs(categories: list[str], keywords: list[str], limit: int = 5) -> lis
             if str(j.get("status") or "active").lower() not in ("closed", "expired") and (j.get("valid_through") or "9999") >= today]
     jobs.sort(key=lambda j: str(j.get("date") or ""), reverse=True)
     kw = [k.lower() for k in keywords]
-    match = [j for j in jobs if j.get("category") in categories
-             or any(k in f"{j['title']} {j.get('keywords', '')} {j.get('location', '')}".lower() for k in kw)]
+    by_cat = [j for j in jobs if j.get("category") in categories]
+    by_kw = [j for j in jobs if j not in by_cat and any(k in f"{j['title']} {j.get('location', '')}".lower() for k in kw)]
+    match = by_cat + by_kw
     picked = match[:limit]
     if len(picked) < 3:
         picked += [j for j in jobs if j not in picked][: 3 - len(picked)]

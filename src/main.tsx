@@ -409,6 +409,40 @@ const STUDY_CAMPAIGN_ID = "6b6c7011-9e7f-4159-b59d-713839afd87f";
 const STUDY_TAB_LABEL = "Study in Malta – Daily Market Guides";
 const isStudy = (r: Row) =>
   r.category === "Study in Malta" || r.campaign_id === STUDY_CAMPAIGN_ID;
+const JOBS_RANKING_CAMPAIGN_ID = "a9bb82ec-ae8f-4c34-ace2-d04a2d4141a4";
+
+// Campaigns that get their own tab in Articles ("#/articles/<id>"); their articles
+// are kept out of the general Article library.
+type CampaignTab = {
+  id: string;
+  label: string;
+  campaignId: string;
+  category: string;
+  author: string;
+  icon: typeof FileText;
+  match: (r: Row) => boolean;
+};
+const CAMPAIGN_TABS: CampaignTab[] = [
+  {
+    id: "jobs-ranking",
+    label: "Jobs in Malta – Ranking",
+    campaignId: JOBS_RANKING_CAMPAIGN_ID,
+    category: "Jobs in Malta",
+    author: "Outreach Recruitment",
+    icon: BriefcaseBusiness,
+    match: (r) => r.campaign_id === JOBS_RANKING_CAMPAIGN_ID,
+  },
+  {
+    id: "study",
+    label: STUDY_TAB_LABEL,
+    campaignId: STUDY_CAMPAIGN_ID,
+    category: "Study in Malta",
+    author: "Jeraldin Daniela Bohorquez",
+    icon: BookOpen,
+    match: isStudy,
+  },
+];
+const inCampaignTab = (r: Row) => CAMPAIGN_TABS.some((t) => t.match(r));
 
 // "#/articles/study" -> ["articles", "study"]; the old "#/study" page now lives
 // as a tab inside Articles.
@@ -522,7 +556,7 @@ function Route({ section, sub }: { section: Section; sub: string }) {
   if (section.id === "calendar") return <Calendar />;
   if (section.id === "review") return <Articles review />;
   if (section.id === "articles")
-    return <Articles key={sub} study={sub === "study"} tabs />;
+    return <Articles key={sub} campaign={sub} tabs />;
   if (section.id === "published") return <Articles live />;
   if (section.id === "services") return <Services />;
   if (section.id === "campaigns") return <Campaigns />;
@@ -1660,7 +1694,9 @@ function OfflineDialog({ article, others, close, done }: { article: Row; others:
   );
 }
 
-function Articles({ review = false, live = false, study = false, tabs = false }: { review?: boolean; live?: boolean; study?: boolean; tabs?: boolean }) {
+function Articles({ review = false, live = false, campaign = "", tabs = false }: { review?: boolean; live?: boolean; campaign?: string; tabs?: boolean }) {
+  const tab = CAMPAIGN_TABS.find((t) => t.id === campaign),
+    inTab = !!tab;
   const state = useRows("seo_articles"),
     [edit, setEdit] = useState<Row | null>(null),
     [offline, setOffline] = useState<Row | null>(null),
@@ -1674,9 +1710,9 @@ function Articles({ review = false, live = false, study = false, tabs = false }:
       ? state.rows.filter((r) => r.status === "review")
       : live
         ? state.rows.filter((r) => r.status === "published")
-        : study
-          ? state.rows.filter(isStudy)
-          : state.rows.filter((r) => r.status !== "published" && !isStudy(r))
+        : tab
+          ? state.rows.filter(tab.match)
+          : state.rows.filter((r) => r.status !== "published" && !inCampaignTab(r))
   ).filter((r) => filter === "All categories" || r.category === filter);
   const chosen = rows.filter((r) => selected.has(r.id));
   const toggle = (id: string) =>
@@ -1769,36 +1805,37 @@ function Articles({ review = false, live = false, study = false, tabs = false }:
     state.load();
   }
   const published = state.rows.filter((r) => r.status === "published" && r.published_url);
-  const libraryCount = state.rows.filter((r) => r.status !== "published" && !isStudy(r)).length,
-    studyCount = state.rows.filter(isStudy).length;
+  const libraryCount = state.rows.filter((r) => r.status !== "published" && !inCampaignTab(r)).length;
   return (
     <>
       {tabs && (
         <nav className="article-tabs" role="tablist">
-          <a href="#/articles" role="tab" aria-selected={!study} className={study ? "" : "active"}>
+          <a href="#/articles" role="tab" aria-selected={!tab} className={tab ? "" : "active"}>
             <FileText /> Article library <span>{libraryCount}</span>
           </a>
-          <a href="#/articles/study" role="tab" aria-selected={study} className={study ? "active" : ""}>
-            <BookOpen /> {STUDY_TAB_LABEL} <span>{studyCount}</span>
-          </a>
+          {CAMPAIGN_TABS.map((t) => (
+            <a key={t.id} href={`#/articles/${t.id}`} role="tab" aria-selected={tab === t} className={tab === t ? "active" : ""}>
+              <t.icon /> {t.label} <span>{state.rows.filter(t.match).length}</span>
+            </a>
+          ))}
         </nav>
       )}
       <ListHeader
-        title={review ? "Articles awaiting review" : live ? `Published articles (${rows.length})` : study ? STUDY_TAB_LABEL : "Article library"}
+        title={review ? "Articles awaiting review" : live ? `Published articles (${rows.length})` : tab ? tab.label : "Article library"}
         action={review || live ? undefined : "Create article"}
         onAction={() =>
           setEdit({
-            category: study ? "Study in Malta" : filter === "All categories" ? undefined : filter,
-            ...(study ? { campaign_id: STUDY_CAMPAIGN_ID } : {}),
+            category: tab ? tab.category : filter === "All categories" ? undefined : filter,
+            ...(tab ? { campaign_id: tab.campaignId } : {}),
             status: "draft",
             language: "English",
             indexable: true,
-            author_name: study ? "Jeraldin Daniela Bohorquez" : "Outreach Recruitment",
+            author_name: tab ? tab.author : "Outreach Recruitment",
             template_style: "editorial",
           })
         }
       >
-        {!study && (
+        {!inTab && (
           <label className="inline-filter">
             <select value={filter} onChange={(e) => setFilter(e.target.value)}>
               {["All categories", ...CATEGORIES].map((c) => (
@@ -1807,7 +1844,7 @@ function Articles({ review = false, live = false, study = false, tabs = false }:
             </select>
           </label>
         )}
-        {!live && !study && (
+        {!live && !inTab && (
           <button className="ai" onClick={weeklyArticle} disabled={weekly}>
             {weekly ? <Loader2 className="spin" /> : <BriefcaseBusiness />} This
             week's Jobs in Malta article
