@@ -1,6 +1,6 @@
 # Job Sync Report — 2026-12-02
 
-Generated: 2026-12-02T09:33:22
+Generated: 2026-12-02T10:37:49
 
 ## Summary
 
@@ -8,28 +8,27 @@ Generated: 2026-12-02T09:33:22
 |---|---|
 | Careers Page Jobs | 130 |
 | Careers Jobs Scraped | 130 |
-| Website Jobs | 129 |
-| **Sync Score** | **94.6% — Needs Attention** |
-| Missing from Website | 6 |
+| Website Jobs | 130 |
+| **Sync Score** | **95.0% — Needs Attention** |
+| Missing from Website | 5 |
 | Extra on Website | 3 |
 | Title Mismatches | 3 |
 | Location Mismatches | 0 |
 | Broken Links | 0 |
 | SEO Issues | 31 |
 | Sitemap Missing | 0 |
-| Possible Duplicates | 25 |
+| Possible Duplicates | 26 |
 | Schema Issues | 0 |
 | Google Indexing Submitted | 0 |
 | Google Indexing Successful | 0 |
 | Google Indexing Failed | 0 |
-| Average Ranking Readiness | 84.1/100 |
+| Average Ranking Readiness | 83.9/100 |
 | High-Priority Ranking Jobs | 13 |
-| GSC URLs Checked | 129 |
-| GSC Problem Groups | 118 |
+| GSC URLs Checked | 130 |
+| GSC Problem Groups | 119 |
 
 ## Jobs to Add (Missing from Website)
 
-- Sales Executive
 - Mini Bus Drivers License D
 - Deli Counter Assistant / Salumeria Specialis
 - Chefs de Partie
@@ -107,6 +106,7 @@ Generated: 2026-12-02T09:33:22
 | [Heavy Machine Operator](https://outreachrecruitment.net/jobs/heavy-machine-operator) | [CNC Machine Operator](https://outreachrecruitment.net/jobs/cnc-machine-operator) | 0.81 |
 | [Corporate Insurance Associate](https://outreachrecruitment.net/jobs/corporate-insurance-associate) | [Commercial Insurance Associate](https://outreachrecruitment.net/jobs/commercial-insurance-associate) | 0.81 |
 | [Marine Mechanical Engineer](https://outreachrecruitment.net/jobs/marine-mechanical-engineer) | [Marine Mechanical Foreman](https://outreachrecruitment.net/jobs/marine-mechanical-foreman) | 0.78 |
+| [Sales Executive](https://outreachrecruitment.net/jobs/sales-executive-paola) | [External Sales Executive](https://outreachrecruitment.net/jobs/external-sales-executive) | 0.77 |
 | [HVAC Technician](https://outreachrecruitment.net/jobs/hvac-technician) | [Head of HVAC Technicians](https://outreachrecruitment.net/jobs/head-of-hvac-technicians) | 0.77 |
 | [Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk-luqa) | [Accounts Senior](https://outreachrecruitment.net/jobs/accounts-senior-2) | 0.76 |
 | [Workshop Manager](https://outreachrecruitment.net/jobs/workshop-manager) | [Workshop Assistant Manager](https://outreachrecruitment.net/jobs/workshop-assistant-manager) | 0.76 |
@@ -133,10 +133,10 @@ Generated: 2026-12-02T09:33:22
 ## Ranking Action Plan
 
 1. Fix 13 high-priority job page(s) below 70/100
-2. Fix 112 job page(s) with keyword targeting gaps
-3. Fix 47 job page(s) missing category-page internal links
-4. Fix 113 job page(s) needing deeper content
-5. Fix 25 possible duplicate/cannibalization pair(s) to review
+2. Fix 113 job page(s) with keyword targeting gaps
+3. Fix 48 job page(s) missing category-page internal links
+4. Fix 114 job page(s) needing deeper content
+5. Fix 26 possible duplicate/cannibalization pair(s) to review
 
 ## Google Search Console Action Plan
 
@@ -147,6 +147,7 @@ Generated: 2026-12-02T09:33:22
 
 ## Jobs Not Indexed by Google
 
+- **[Sales Executive](https://outreachrecruitment.net/jobs/sales-executive-paola)**: URL is unknown to Google
 - **[Installation Technician - Glass, Aluminium & Architectural Products](https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products)**: Alternate page with proper canonical tag
 - **[Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk-luqa)**: Alternate page with proper canonical tag
 - **[External Sales Executive](https://outreachrecruitment.net/jobs/external-sales-executive)**: Alternate page with proper canonical tag
@@ -172,7 +173,6 @@ Generated: 2026-12-02T09:33:22
 - **[Customer Experience Assistant](https://outreachrecruitment.net/jobs/customer-experience-assistant)**: URL is unknown to Google
 - **[PDI Leading Hand](https://outreachrecruitment.net/jobs/pdi-leading-hand)**: Alternate page with proper canonical tag
 - **[Facilities, Maintenance and Health & Safety Manager](https://outreachrecruitment.net/jobs/facilities-maintenance-and-health-and-safety-manager)**: URL is unknown to Google
-- **[Maintenance Person](https://outreachrecruitment.net/jobs/maintenance-person)**: Crawled - currently not indexed
 - **[Accounting Officer](https://outreachrecruitment.net/jobs/accounting-officer)**: URL is unknown to Google
 - **[Truck / Trailer Driver](https://outreachrecruitment.net/jobs/truck-trailer-driver)**: Alternate page with proper canonical tag
 - **[Hotel Maintenance Assistant](https://outreachrecruitment.net/jobs/hotel-maintenance-assistant)**: Alternate page with proper canonical tag
@@ -282,10 +282,10 @@ Generated: 2026-12-02T09:33:22
 | Category | Jobs | Average Score | Weak Jobs |
 |---|---|---|---|
 | Marine & Shipping | 13 | 77.8/100 | 12 |
+| Sales | 9 | 79.6/100 | 6 |
 | HR & Recruitment | 2 | 81.0/100 | 1 |
 | Retail | 1 | 81.0/100 | 1 |
 | Engineering & Maintenance | 28 | 81.6/100 | 15 |
-| Sales | 8 | 81.9/100 | 4 |
 | Management | 1 | 83.0/100 | 1 |
 | Finance & Accounting | 11 | 83.2/100 | 7 |
 | Administration | 13 | 83.5/100 | 8 |
@@ -301,6 +301,7 @@ Generated: 2026-12-02T09:33:22
 
 ## Keyword Target Gaps
 
+- **[Sales Executive](https://outreachrecruitment.net/jobs/sales-executive-paola)** — target `Sales Executive jobs in Malta`: Target phrase missing: Sales Executive jobs in Malta
 - **[Sales Associate](https://outreachrecruitment.net/jobs/sales-associate)** — target `Sales Associate jobs in Malta`: Target phrase missing: Sales Associate jobs in Malta
 - **[Accommodations Coordinator](https://outreachrecruitment.net/jobs/accommodations-coordinator)** — target `Accommodations Coordinator jobs in Malta`: Target phrase missing: Accommodations Coordinator jobs in Malta
 - **[All-Round Beauty Therapist](https://outreachrecruitment.net/jobs/all-round-beauty-therapist)** — target `All-Round Beauty Therapist jobs in Malta`: Meta description missing Malta; Target phrase missing: All-Round Beauty Therapist jobs in Malta
@@ -330,10 +331,10 @@ Generated: 2026-12-02T09:33:22
 - **[Leasing Administration Officer](https://outreachrecruitment.net/jobs/leasing-administration-officer)** — target `Leasing Administration Officer jobs in Malta`: Target phrase missing: Leasing Administration Officer jobs in Malta
 - **[Sushi Chef](https://outreachrecruitment.net/jobs/sushi-chef)** — target `Sushi Chef jobs in Malta`: Target phrase missing: Sushi Chef jobs in Malta
 - **[Senior Clerk](https://outreachrecruitment.net/jobs/senior-clerk)** — target `Senior Clerk jobs in Malta`: Target phrase missing: Senior Clerk jobs in Malta
-- **[Customer Experience Assistant](https://outreachrecruitment.net/jobs/customer-experience-assistant)** — target `Customer Experience Assistant jobs in Malta`: Target phrase missing: Customer Experience Assistant jobs in Malta
 
 ## Internal Link Coverage
 
+- **[Sales Executive](https://outreachrecruitment.net/jobs/sales-executive-paola)**: Not linked from a category jobs page
 - **[Sales Associate](https://outreachrecruitment.net/jobs/sales-associate)**: Not linked from a category jobs page
 - **[Accommodations Coordinator](https://outreachrecruitment.net/jobs/accommodations-coordinator)**: Not linked from a category jobs page
 - **[All-Round Beauty Therapist](https://outreachrecruitment.net/jobs/all-round-beauty-therapist)**: Not linked from a category jobs page
@@ -363,10 +364,10 @@ Generated: 2026-12-02T09:33:22
 - **[Tank Cleaner](https://outreachrecruitment.net/jobs/tank-cleaner)**: Not linked from a category jobs page
 - **[Welder / Burner / Pipe Fitter](https://outreachrecruitment.net/jobs/welder-burner-pipe-fitter)**: Not linked from a category jobs page
 - **[Shipyard Sprayer / Painter](https://outreachrecruitment.net/jobs/shipyard-sprayer-painter)**: Not linked from a category jobs page
-- **[Marine Carpenter](https://outreachrecruitment.net/jobs/marine-carpenter)**: Not linked from a category jobs page
 
 ## Content Quality Checks
 
+- **[Sales Executive](https://outreachrecruitment.net/jobs/sales-executive-paola)** — 5251 words: Missing offer/benefits section
 - **[Sales Associate](https://outreachrecruitment.net/jobs/sales-associate)** — 5154 words: Missing offer/benefits section
 - **[Accommodations Coordinator](https://outreachrecruitment.net/jobs/accommodations-coordinator)** — 5414 words: Missing offer/benefits section
 - **[All-Round Beauty Therapist](https://outreachrecruitment.net/jobs/all-round-beauty-therapist)** — 5485 words: Missing offer/benefits section
@@ -396,7 +397,6 @@ Generated: 2026-12-02T09:33:22
 - **[Sushi Chef](https://outreachrecruitment.net/jobs/sushi-chef)** — 5389 words: Missing offer/benefits section
 - **[Senior Clerk](https://outreachrecruitment.net/jobs/senior-clerk)** — 5664 words: Missing offer/benefits section
 - **[Customer Experience Assistant](https://outreachrecruitment.net/jobs/customer-experience-assistant)** — 5800 words: Missing offer/benefits section
-- **[PDI Leading Hand](https://outreachrecruitment.net/jobs/pdi-leading-hand)** — 5356 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
 
 ## JobPosting Rich Results Eligibility
 
@@ -404,9 +404,9 @@ Generated: 2026-12-02T09:33:22
 
 ## Actions Required
 
-1. Add 6 missing job(s) to website
+1. Add 5 missing job(s) to website
 2. Remove 3 closed job(s) from website
 3. Review 3 possible title mismatch(es)
 4. Fix 31 SEO issue(s)
-5. Review 25 possible duplicate job(s)
+5. Review 26 possible duplicate job(s)
 6. Improve 13 high-priority ranking page(s) below 70/100

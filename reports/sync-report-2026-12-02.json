@@ -1,11 +1,10 @@
 {
-  "generated_at": "2026-12-02T09:33:22",
+  "generated_at": "2026-12-02T10:37:49",
   "careers_count_advertised": 130,
   "careers_count_scraped": 130,
-  "website_count": 129,
-  "sync_score": 94.6,
+  "website_count": 130,
+  "sync_score": 95.0,
   "missing_jobs": [
-    "Sales Executive",
     "Mini Bus Drivers License D",
     "Deli Counter Assistant / Salumeria Specialis",
     "Chefs de Partie",
@@ -321,6 +320,13 @@
       "title_b": "Marine Mechanical Foreman",
       "url_b": "https://outreachrecruitment.net/jobs/marine-mechanical-foreman",
       "similarity": 0.78
+    },
+    {
+      "title_a": "Sales Executive",
+      "url_a": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "title_b": "External Sales Executive",
+      "url_b": "https://outreachrecruitment.net/jobs/external-sales-executive",
+      "similarity": 0.77
     },
     {
       "title_a": "HVAC Technician",
@@ -782,6 +788,27 @@
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Accounts Clerk jobs in Malta",
+        "Not linked from a category jobs page",
+        "Missing offer/benefits section"
+      ]
+    },
+    {
+      "title": "Sales Executive",
+      "slug": "sales-executive-paola",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "category": "Sales",
+      "score": 71,
+      "priority": "Medium",
+      "target_keyword": "Sales Executive jobs in Malta",
+      "word_count": 5251,
+      "category_links": 0,
+      "category_sources": "",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-02T10:22:35",
+      "issues": [
+        "Possible duplicate/cannibalization risk",
+        "Target phrase missing: Sales Executive jobs in Malta",
         "Not linked from a category jobs page",
         "Missing offer/benefits section"
       ]
@@ -1271,6 +1298,26 @@
       ]
     },
     {
+      "title": "External Sales Executive",
+      "slug": "external-sales-executive",
+      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
+      "category": "Sales",
+      "score": 81,
+      "priority": "Medium",
+      "target_keyword": "External Sales Executive jobs in Malta",
+      "word_count": 5675,
+      "category_links": 1,
+      "category_sources": "sales-jobs-in-malta.html",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-01T10:11:38",
+      "issues": [
+        "Possible duplicate/cannibalization risk",
+        "Target phrase missing: External Sales Executive jobs in Malta",
+        "Missing offer/benefits section"
+      ]
+    },
+    {
       "title": "Installation Technician - Glass, Aluminium & Architectural Products",
       "slug": "installation-technician-glass-aluminium-and-architectural-products",
       "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products",
@@ -1283,7 +1330,7 @@
       "category_sources": "construction-jobs-in-malta.html",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
+      "last_indexing_date": "2026-12-02T10:33:04",
       "issues": [
         "Meta title does not include exact job title",
         "Meta description does not include exact job title",
@@ -2457,25 +2504,6 @@
       ]
     },
     {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "category": "Sales",
-      "score": 91,
-      "priority": "Low",
-      "target_keyword": "External Sales Executive jobs in Malta",
-      "word_count": 5675,
-      "category_links": 1,
-      "category_sources": "sales-jobs-in-malta.html",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
-      "issues": [
-        "Target phrase missing: External Sales Executive jobs in Malta",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
       "title": "Forklift Operator",
       "slug": "forklift-operator",
       "url": "https://outreachrecruitment.net/jobs/forklift-operator",
@@ -3364,6 +3392,14 @@
     }
   ],
   "keyword_issues": [
+    {
+      "title": "Sales Executive",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "target_keyword": "Sales Executive jobs in Malta",
+      "issues": [
+        "Target phrase missing: Sales Executive jobs in Malta"
+      ]
+    },
     {
       "title": "Sales Associate",
       "url": "https://outreachrecruitment.net/jobs/sales-associate",
@@ -4300,6 +4336,13 @@
   ],
   "internal_link_issues": [
     {
+      "title": "Sales Executive",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "issues": [
+        "Not linked from a category jobs page"
+      ]
+    },
+    {
       "title": "Sales Associate",
       "url": "https://outreachrecruitment.net/jobs/sales-associate",
       "issues": [
@@ -4630,6 +4673,14 @@
     }
   ],
   "content_quality_issues": [
+    {
+      "title": "Sales Executive",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "word_count": 5251,
+      "issues": [
+        "Missing offer/benefits section"
+      ]
+    },
     {
       "title": "Sales Associate",
       "url": "https://outreachrecruitment.net/jobs/sales-associate",
@@ -5572,6 +5623,12 @@
       "weak_jobs": 12
     },
     {
+      "category": "Sales",
+      "jobs": 9,
+      "average_score": 79.6,
+      "weak_jobs": 6
+    },
+    {
       "category": "HR & Recruitment",
       "jobs": 2,
       "average_score": 81.0,
@@ -5588,12 +5645,6 @@
       "jobs": 28,
       "average_score": 81.6,
       "weak_jobs": 15
-    },
-    {
-      "category": "Sales",
-      "jobs": 8,
-      "average_score": 81.9,
-      "weak_jobs": 4
     },
     {
       "category": "Management",
@@ -5669,6 +5720,12 @@
     }
   ],
   "schema_eligibility": [
+    {
+      "title": "Sales Executive",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "eligible": true,
+      "issues": []
+    },
     {
       "title": "Sales Associate",
       "url": "https://outreachrecruitment.net/jobs/sales-associate",
@@ -6446,12 +6503,33 @@
   ],
   "ranking_action_plan": [
     "Fix 13 high-priority job page(s) below 70/100",
-    "Fix 112 job page(s) with keyword targeting gaps",
-    "Fix 47 job page(s) missing category-page internal links",
-    "Fix 113 job page(s) needing deeper content",
-    "Fix 25 possible duplicate/cannibalization pair(s) to review"
+    "Fix 113 job page(s) with keyword targeting gaps",
+    "Fix 48 job page(s) missing category-page internal links",
+    "Fix 114 job page(s) needing deeper content",
+    "Fix 26 possible duplicate/cannibalization pair(s) to review"
   ],
   "gsc_url_inspection": [
+    {
+      "title": "Sales Executive",
+      "slug": "sales-executive-paola",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "status": 200,
+      "ok": true,
+      "indexed": false,
+      "verdict": "NEUTRAL",
+      "coverage_state": "URL is unknown to Google",
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "last_crawl_time": "",
+      "user_canonical": "",
+      "google_canonical": "",
+      "canonical_match": false,
+      "sitemap": "",
+      "rich_results_verdict": "",
+      "rich_result_types": "",
+      "error": ""
+    },
     {
       "title": "Sales Associate",
       "slug": "sales-associate",
@@ -7128,22 +7206,22 @@
       "title": "Maintenance Person",
       "slug": "maintenance-person",
       "url": "https://outreachrecruitment.net/jobs/maintenance-person",
-      "status": 200,
-      "ok": true,
+      "status": 500,
+      "ok": false,
       "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Crawled - currently not indexed",
-      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-02T08:37:54Z",
+      "verdict": "",
+      "coverage_state": "",
+      "indexing_state": "",
+      "page_fetch_state": "",
+      "robots_txt_state": "",
+      "last_crawl_time": "",
       "user_canonical": "",
       "google_canonical": "",
       "canonical_match": false,
       "sitemap": "",
       "rich_results_verdict": "",
       "rich_result_types": "",
-      "error": ""
+      "error": "Internal error encountered."
     },
     {
       "title": "Accounting Officer",
@@ -8900,7 +8978,7 @@
       "indexing_state": "INDEXING_ALLOWED",
       "page_fetch_state": "SUCCESSFUL",
       "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-01T18:32:53Z",
+      "last_crawl_time": "2026-12-02T09:27:04Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/cnc-machine-operator",
       "google_canonical": "https://outreachrecruitment.net/jobs/cnc-machine-operator/",
       "canonical_match": true,
@@ -9163,6 +9241,22 @@
     }
   ],
   "gsc_search_performance": [
+    {
+      "title": "Sales Executive",
+      "slug": "sales-executive-paola",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "status": 200,
+      "ok": true,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "top_query": "",
+      "target_keyword": "Sales Executive jobs in Malta",
+      "target_query_visible": false,
+      "queries": "",
+      "error": ""
+    },
     {
       "title": "Sales Associate",
       "slug": "sales-associate",
@@ -11230,6 +11324,13 @@
   ],
   "gsc_indexing_problems": [
     {
+      "title": "Sales Executive",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "problems": [
+        "URL is unknown to Google"
+      ]
+    },
+    {
       "title": "Sales Associate",
       "url": "https://outreachrecruitment.net/jobs/sales-associate",
       "problems": [
@@ -11459,7 +11560,7 @@
       "title": "Maintenance Person",
       "url": "https://outreachrecruitment.net/jobs/maintenance-person",
       "problems": [
-        "Crawled - currently not indexed"
+        "URL Inspection API error: Internal error encountered."
       ]
     },
     {
@@ -12071,6 +12172,27 @@
   "gsc_canonical_conflicts": [],
   "gsc_not_indexed_jobs": [
     {
+      "title": "Sales Executive",
+      "slug": "sales-executive-paola",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "status": 200,
+      "ok": true,
+      "indexed": false,
+      "verdict": "NEUTRAL",
+      "coverage_state": "URL is unknown to Google",
+      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+      "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "last_crawl_time": "",
+      "user_canonical": "",
+      "google_canonical": "",
+      "canonical_match": false,
+      "sitemap": "",
+      "rich_results_verdict": "",
+      "rich_result_types": "",
+      "error": ""
+    },
+    {
       "title": "Installation Technician - Glass, Aluminium & Architectural Products",
       "slug": "installation-technician-glass-aluminium-and-architectural-products",
       "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products",
@@ -12587,27 +12709,6 @@
       "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
       "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
       "last_crawl_time": "",
-      "user_canonical": "",
-      "google_canonical": "",
-      "canonical_match": false,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "Maintenance Person",
-      "slug": "maintenance-person",
-      "url": "https://outreachrecruitment.net/jobs/maintenance-person",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Crawled - currently not indexed",
-      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-02T08:37:54Z",
       "user_canonical": "",
       "google_canonical": "",
       "canonical_match": false,
