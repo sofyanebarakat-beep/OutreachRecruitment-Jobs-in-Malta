@@ -1049,6 +1049,22 @@
   from = "/study-english-in-malta-from-latin-america/"
   to = "/blog/study-english-in-malta-from-latin-america.html"
   status = 200
+[[redirects]]
+  from = "/engineering-and-maintenance-jobs-in-malta"
+  to = "/engineering-and-maintenance-jobs-in-malta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/engineering-and-maintenance-jobs-in-malta.html"
+  to = "/engineering-and-maintenance-jobs-in-malta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/engineering-and-maintenance-jobs-in-malta/"
+  to = "/blog/engineering-and-maintenance-jobs-in-malta.html"
+  status = 200
 # ── Study in Malta Complete Guide — canonical trailing-slash URL ───────────
 [[redirects]]
   from = "/study-in-malta-complete-guide"
