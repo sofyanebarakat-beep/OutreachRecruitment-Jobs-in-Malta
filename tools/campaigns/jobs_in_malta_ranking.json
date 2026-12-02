@@ -1,0 +1,732 @@
+{
+ "campaign": {
+  "name": "Jobs in Malta – Ranking Campaign (4 articles/week)",
+  "target_location": "Malta and Europe",
+  "language": "English",
+  "objective": "Make https://outreachrecruitment.net/jobs/ rank on Google's first page (goal: top 3) for \"jobs in Malta\" and related searches. Four supporting articles per week (Tue job-type guide, Wed job-search how-to, Thu salary & working conditions, Sat moving & living in Malta) for people living in Malta and Europeans moving to Malta. Each article targets a related long-tail keyword (never the head term itself, so it does not compete with /jobs/), links to /jobs/ with the anchor \"jobs in Malta\" near the top and again in the conclusion, links to the matching sector page, and lists live openings from the job board.",
+  "status": "active",
+  "start_date": "2026-12-03",
+  "articles_per_month": 17,
+  "publishing_schedule": "Tuesday, Wednesday, Thursday and Saturday at 09:00 Malta time",
+  "publish_days": [
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Saturday"
+  ],
+  "publish_time": "09:00:00",
+  "auto_generate": false,
+  "target_words": 1600,
+  "author_name": "Outreach Recruitment",
+  "category": "Jobs in Malta",
+  "campaign_type": "standard",
+  "service_id": "8647af30-5e45-4886-aae6-71d31716e641",
+  "notes": "Drafts are written automatically by .github/workflows/jobs-in-malta-campaign.yml (tools/jobs_in_malta_campaign_draft.py) on Tue/Wed/Thu/Sat and appear in Articles → Jobs in Malta – Ranking. Check facts and figures, replace the image if needed, then Publish now."
+ },
+ "topics": [
+  {
+   "order": 1,
+   "week": 1,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "engineering and maintenance jobs in malta",
+   "title": "Engineering and Maintenance Jobs in Malta: Roles, Skills and How to Apply",
+   "hub": "https://outreachrecruitment.net/engineering-jobs-in-malta",
+   "image": "/assets/blog-featured/construction-worker-salary-malta.png",
+   "job_categories": [
+    "Engineering & Maintenance"
+   ],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Typical roles (maintenance technician, electrician, HVAC, mechanical/electrical engineer), skills and certificates employers ask for, shift patterns, how to apply."
+  },
+  {
+   "order": 2,
+   "week": 1,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "how to find a job in malta",
+   "title": "How to Find a Job in Malta: A Step-by-Step Guide for 2026",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Practical step-by-step job search: where real vacancies are listed, CV for Malta, applying, interviews, timelines. Link to existing guides /cv-writing-tips-how-to-get-hired-in-malta/ and /what-to-expect-in-a-job-interview-in-malta/."
+  },
+  {
+   "order": 3,
+   "week": 1,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "average salary in malta",
+   "title": "Average Salary in Malta in 2026: What Different Jobs Pay",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "How pay differs by sector and experience, gross vs net, using the Malta salary calculator. Only official/published figures (NSO) with year; otherwise ranges."
+  },
+  {
+   "order": 4,
+   "week": 1,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "working in malta as an eu citizen",
+   "title": "Working in Malta as an EU Citizen: Rights, Registration and First Steps",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "No work permit needed, Identità e-residence registration, social security number, Jobsplus, bank account. Link to /moving-to-malta-for-work/."
+  },
+  {
+   "order": 5,
+   "week": 2,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "hotel jobs in malta",
+   "title": "Hotel Jobs in Malta: Front Office, Housekeeping, Kitchen and F&B Roles Explained",
+   "hub": "https://outreachrecruitment.net/hospitality-jobs-in-malta/",
+   "image": "/assets/blog-featured/hospitality-jobs-market-malta-2026.png",
+   "job_categories": [
+    "Hospitality"
+   ],
+   "job_keywords": [
+    "hotel",
+    "front office",
+    "housekeep",
+    "chef",
+    "waiter",
+    "receptionist"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Departments and roles in Maltese hotels, seasonality, shifts, what hotels look for, how to apply."
+  },
+  {
+   "order": 6,
+   "week": 2,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "jobs in malta for english speakers",
+   "title": "Jobs in Malta for English Speakers: Do You Need Maltese?",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "English is an official language; which jobs require Maltese (public-facing government, some local services) and which don't; other languages that help (Italian, German, Nordic)."
+  },
+  {
+   "order": 7,
+   "week": 2,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "minimum wage in malta",
+   "title": "Minimum Wage in Malta: Rates, Overtime and Reading Your Payslip",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "National minimum wage as published by DIER for the current year (state the year and tell readers to check dier.gov.mt), overtime, payslip items. No invented figures."
+  },
+  {
+   "order": 8,
+   "week": 2,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "cost of living in malta for workers",
+   "title": "Cost of Living in Malta for Workers: Rent, Transport and Everyday Costs",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Rent by area (ranges, say they vary), public transport (Tallinja card), groceries, utilities; how to plan a budget against a typical salary."
+  },
+  {
+   "order": 9,
+   "week": 3,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "maritime jobs in malta",
+   "title": "Maritime and Shipping Jobs in Malta: Shipyard, Port and Yacht Roles",
+   "hub": "https://outreachrecruitment.net/marine-jobs-in-malta/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [
+    "Marine & Shipping"
+   ],
+   "job_keywords": [
+    "marine",
+    "ship",
+    "yacht",
+    "port",
+    "vessel"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Malta's maritime sector, typical roles, certificates (STCW where relevant), where these jobs are based, how to apply."
+  },
+  {
+   "order": 10,
+   "week": 3,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "where to find job vacancies in malta",
+   "title": "Job Vacancies in Malta: Where to Find Real, Up-to-Date Openings",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Where genuine vacancies are listed (Jobsplus, company careers pages, recruitment job boards), how to spot fake job ads, how often to check. The live job board /jobs/ is the main recommendation."
+  },
+  {
+   "order": 11,
+   "week": 3,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "net salary malta",
+   "title": "Malta Income Tax and Net Salary: How Much Will You Take Home?",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Gross to net, tax bands as published by MTCA for the current year (cite, tell readers to verify), social security contributions, using the salary calculator."
+  },
+  {
+   "order": 12,
+   "week": 3,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "finding accommodation in malta for work",
+   "title": "Finding Accommodation in Malta When You Start a New Job",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Areas near main employment hubs, rental contracts and the Housing Authority registration, deposits, shared flats, timing your move. Ranges only."
+  },
+  {
+   "order": 13,
+   "week": 4,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "warehouse and logistics jobs in malta",
+   "title": "Warehouse and Logistics Jobs in Malta: Forklift, Storekeeper and Delivery Roles",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [
+    "Logistics"
+   ],
+   "job_keywords": [
+    "forklift",
+    "storekeeper",
+    "store keeper",
+    "warehouse",
+    "driver",
+    "delivery"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Typical logistics roles, licences/certificates (forklift), shifts, where warehouses are located, how to apply."
+  },
+  {
+   "order": 14,
+   "week": 4,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "part time jobs in malta",
+   "title": "Part-Time Jobs in Malta: Sectors, Hours and Your Rights",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Sectors that offer part-time work, part-time rights under Maltese law (pro-rata), combining jobs, registering part-time work. EU citizens vs non-EU rules."
+  },
+  {
+   "order": 15,
+   "week": 4,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "working hours and annual leave in malta",
+   "title": "Working Hours, Overtime and Annual Leave in Malta: What Employees Should Know",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Standard working week, overtime, rest periods, annual leave and public holidays as published by DIER (state the year)."
+  },
+  {
+   "order": 16,
+   "week": 4,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "jobs in gozo",
+   "title": "Jobs in Gozo: Working and Living on Malta's Sister Island",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [
+    "gozo",
+    "victoria"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Main employers and sectors in Gozo, commuting by ferry, cost of living, how to search for Gozo-based roles."
+  },
+  {
+   "order": 17,
+   "week": 5,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "finance and accounting jobs in malta",
+   "title": "Finance and Accounting Jobs in Malta: Roles, Qualifications and Career Paths",
+   "hub": "https://outreachrecruitment.net/finance-jobs-in-malta",
+   "image": "/assets/blog-featured/it-jobs-in-malta-demand-growth.png",
+   "job_categories": [
+    "Finance & Accounting"
+   ],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Accounts clerk to finance manager, ACCA/CPA warrants, iGaming/financial services demand, how to apply."
+  },
+  {
+   "order": 18,
+   "week": 5,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "is it easy to get a job in malta",
+   "title": "Is It Easy to Get a Job in Malta? An Honest Look for Job Seekers",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Honest view: sectors that hire steadily, competition, language, experience, timing, what improves your chances. No promises."
+  },
+  {
+   "order": 19,
+   "week": 5,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "hospitality salaries in malta",
+   "title": "Hospitality Salaries in Malta: Chef, Waiter, Receptionist and Housekeeping Pay",
+   "hub": "https://outreachrecruitment.net/hospitality-jobs-in-malta/",
+   "image": "/assets/blog-featured/hospitality-jobs-market-malta-2026.png",
+   "job_categories": [
+    "Hospitality"
+   ],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Pay ranges by role and seniority, tips/service charge, shift allowances, seasonal differences. Use ranges and say they vary."
+  },
+  {
+   "order": 20,
+   "week": 5,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "residence documents eu citizens malta",
+   "title": "Residence Documents for EU Citizens Working in Malta: Identità Step by Step",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Registering with Identità, documents needed, timelines, ID card. Cite identita.gov.mt and tell readers to check current requirements."
+  },
+  {
+   "order": 21,
+   "week": 6,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "administration and office jobs in malta",
+   "title": "Administration and Office Jobs in Malta: Roles, Skills and Salaries",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [
+    "Administration"
+   ],
+   "job_keywords": [
+    "admin",
+    "office",
+    "clerk",
+    "receptionist",
+    "coordinator"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Typical office roles, software skills, languages, career progression, how to apply."
+  },
+  {
+   "order": 22,
+   "week": 6,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "how to apply for jobs in malta online",
+   "title": "How to Apply for Jobs in Malta Online and Get Noticed",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Online applications, tailoring the CV, cover messages, following up. Link /tailor-your-cv-for-jobs-in-malta/ and /how-to-follow-up-after-job-interview-malta/."
+  },
+  {
+   "order": 23,
+   "week": 6,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "employment contracts in malta",
+   "title": "Employment Contracts in Malta: Probation, Notice Periods and Contract Types",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Definite vs indefinite contracts, probation, notice periods per DIER rules (say to verify), what must be in a contract."
+  },
+  {
+   "order": 24,
+   "week": 6,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "starting work in malta checklist",
+   "title": "Starting Work in Malta: Your First-Week Checklist",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Social security number, bank account, tax registration, transport card, GP/health cover, emergency numbers."
+  },
+  {
+   "order": 25,
+   "week": 7,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "sales jobs in malta",
+   "title": "Sales Jobs in Malta: Retail, B2B and Account Management Roles",
+   "hub": "https://outreachrecruitment.net/sales-jobs-in-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [
+    "Sales",
+    "Retail"
+   ],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Types of sales roles, commission structures (generally), languages, how to apply."
+  },
+  {
+   "order": 26,
+   "week": 7,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "jobs in malta with no experience",
+   "title": "Jobs in Malta With No Experience: Entry-Level Roles That Hire",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Entry-level roles (hospitality, retail, logistics, customer service), how to present transferable skills, training options."
+  },
+  {
+   "order": 27,
+   "week": 7,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "salary negotiation in malta",
+   "title": "How to Negotiate Your Salary in a Malta Job Offer",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Researching pay, timing, benefits beyond salary (bonuses, transport, meals), wording examples."
+  },
+  {
+   "order": 28,
+   "week": 7,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "commuting to work in malta",
+   "title": "Getting to Work in Malta: Buses, Driving and Commute Times by Area",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Public transport (Malta Public Transport, Tallinja card), driving licence exchange for EU citizens, traffic, choosing where to live near work."
+  },
+  {
+   "order": 29,
+   "week": 8,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "insurance jobs in malta",
+   "title": "Insurance Jobs in Malta: Claims, Underwriting and Customer Roles",
+   "hub": "https://outreachrecruitment.net/insurance-jobs-in-malta/",
+   "image": "/assets/blog-featured/it-jobs-in-malta-demand-growth.png",
+   "job_categories": [
+    "Insurance"
+   ],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Malta's insurance sector, typical roles, qualifications, how to apply."
+  },
+  {
+   "order": 30,
+   "week": 8,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "jobs in malta with accommodation",
+   "title": "Jobs in Malta With Accommodation: What to Expect and What to Check",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [
+    "accommodation"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Which sectors sometimes provide housing (hotels, some seasonal roles), what to check in the offer, deductions; never assume it is included."
+  },
+  {
+   "order": 31,
+   "week": 8,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "statutory bonuses in malta",
+   "title": "Statutory Bonuses in Malta: What Appears on Your Payslip",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Statutory bonuses and the weekly allowance as published by DIER (state the year, tell readers to verify), how they are paid."
+  },
+  {
+   "order": 32,
+   "week": 8,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "social security number malta",
+   "title": "Social Security Number in Malta: How New Employees Get One",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Getting a social security number, healthcare entitlement for EU workers (EHIC vs local registration), Jobsplus registration. Cite official sites."
+  },
+  {
+   "order": 33,
+   "week": 9,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "technician jobs in malta",
+   "title": "Technician Jobs in Malta: Electrical, HVAC and Maintenance Roles",
+   "hub": "https://outreachrecruitment.net/engineering-jobs-in-malta",
+   "image": "/assets/blog-featured/construction-worker-salary-malta.png",
+   "job_categories": [
+    "Engineering & Maintenance"
+   ],
+   "job_keywords": [
+    "technician",
+    "electric",
+    "hvac",
+    "maintenance"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Typical technician roles, licences (e.g. electrician licence through the relevant Maltese authority — say to check), tools and shifts, how to apply."
+  },
+  {
+   "order": 34,
+   "week": 9,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "seasonal jobs in malta",
+   "title": "Seasonal and Summer Jobs in Malta: When and Where to Apply",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Tourism season timing, which roles are seasonal, when to apply, EU citizens vs non-EU rules."
+  },
+  {
+   "order": 35,
+   "week": 9,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "highest paying jobs in malta",
+   "title": "Highest-Paying Jobs in Malta in 2026",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Sectors and roles with higher pay (financial services, iGaming, engineering, management) in ranges; requirements to reach them."
+  },
+  {
+   "order": 36,
+   "week": 9,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "working in malta from italy",
+   "title": "Working in Malta from Italy, Spain or Portugal: What to Know Before You Move",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Why southern Europeans move to Malta, language advantages, sectors, practical move steps, cost of living comparison in general terms."
+  },
+  {
+   "order": 37,
+   "week": 10,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "cnc operator jobs in malta",
+   "title": "CNC Operator and Production Jobs in Malta: Skills, Shifts and How to Apply",
+   "hub": "https://outreachrecruitment.net/manufacturing-jobs-in-malta",
+   "image": "/assets/blog-featured/construction-worker-salary-malta.png",
+   "job_categories": [
+    "Manufacturing",
+    "Engineering & Maintenance"
+   ],
+   "job_keywords": [
+    "machine",
+    "cnc",
+    "operator",
+    "production"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Manufacturing roles, CNC skills, shift patterns, safety training, how to apply."
+  },
+  {
+   "order": 38,
+   "week": 10,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "linkedin job search malta",
+   "title": "Using LinkedIn to Find Jobs in Malta",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Optimising a LinkedIn profile for Malta employers, job alerts, networking, combining with the live job board."
+  },
+  {
+   "order": 39,
+   "week": 10,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "office and administration salaries in malta",
+   "title": "Office and Administration Salaries in Malta",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [
+    "Administration"
+   ],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Ranges for office roles by experience, benefits, how to compare offers."
+  },
+  {
+   "order": 40,
+   "week": 10,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "working in malta from eastern europe",
+   "title": "Working in Malta from Poland, Romania, Bulgaria and the Baltics",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Sectors that hire, language, practical relocation steps, registering as an EU worker."
+  },
+  {
+   "order": 41,
+   "week": 11,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "driver jobs in malta",
+   "title": "Driver Jobs in Malta: Delivery, Chauffeur and Heavy Vehicle Roles",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [
+    "Logistics"
+   ],
+   "job_keywords": [
+    "driver",
+    "delivery",
+    "chauffeur"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Types of driving jobs, licences (exchanging an EU licence, professional CPC where relevant), shifts. Link /bus-driver-jobs-in-malta/ for bus roles."
+  },
+  {
+   "order": 42,
+   "week": 11,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "how to change jobs in malta",
+   "title": "How to Change Jobs in Malta: Notice, References and Timing",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents)",
+   "focus": "Resigning properly, notice periods, references, Jobsplus records, non-EU residents need a new permit (say to check with Identità)."
+  },
+  {
+   "order": 43,
+   "week": 11,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "malta payslip and fs3 explained",
+   "title": "Payslips and the FS3 in Malta: Understanding Your Pay Documents",
+   "hub": "https://outreachrecruitment.net/salary-calculator-malta",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "What each payslip line means, the FS3 end-of-year statement (MTCA), keeping records."
+  },
+  {
+   "order": 44,
+   "week": 11,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "working in malta as a uk citizen",
+   "title": "Working in Malta as a UK Citizen After Brexit",
+   "hub": "https://outreachrecruitment.net/moving-to-malta-for-work/",
+   "image": "/assets/blog-featured/moving-to-malta-for-work-aerial.jpg",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "UK citizens considering work in Malta",
+   "focus": "UK nationals are now third-country nationals: permits depend on status (Withdrawal Agreement beneficiaries vs new arrivals). Be precise and cite identita.gov.mt; never promise outcomes."
+  },
+  {
+   "order": 45,
+   "week": 12,
+   "slot": "Tuesday – job-type guide",
+   "keyword": "supervisor and management jobs in malta",
+   "title": "Supervisor and Management Jobs in Malta: What Employers Look For",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [
+    "Management",
+    "Hospitality"
+   ],
+   "job_keywords": [
+    "supervisor",
+    "manager",
+    "head of"
+   ],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Supervisory roles across sectors, experience employers expect, leadership skills, how to apply."
+  },
+  {
+   "order": 46,
+   "week": 12,
+   "slot": "Wednesday – job search how-to",
+   "keyword": "graduate jobs in malta",
+   "title": "Graduate Jobs in Malta: Starting Your Career",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Graduate programmes, entry roles by degree, internships, how to stand out."
+  },
+  {
+   "order": 47,
+   "week": 12,
+   "slot": "Thursday – salary & working conditions",
+   "keyword": "malta job market outlook 2027",
+   "title": "Malta Job Market Outlook 2027: Sectors Expected to Keep Hiring",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "Sectors with ongoing demand based on published sources (Jobsplus, NSO, Budget 2027 measures), without invented statistics."
+  },
+  {
+   "order": 48,
+   "week": 12,
+   "slot": "Saturday – moving & living in Malta",
+   "keyword": "public holidays in malta 2027",
+   "title": "Public Holidays in Malta 2027: What Workers Need to Know",
+   "hub": "https://outreachrecruitment.net/jobs/",
+   "image": "/assets/blog-featured/best-industries-hiring-in-malta.png",
+   "job_categories": [],
+   "job_keywords": [],
+   "audience": "people living in Malta (Maltese and foreign residents) and EU/EEA and Swiss citizens planning to move to Malta for work",
+   "focus": "List of Malta's public holidays (they are fixed by law — verify the 2027 calendar), holidays falling on weekends and leave entitlement per DIER."
+  }
+ ]
+}

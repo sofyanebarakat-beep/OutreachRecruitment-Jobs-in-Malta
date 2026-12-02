@@ -1,0 +1,1050 @@
+email sender: skipped (404; run supabase/migrations/20261201120000_email_campaigns.sql)
+email sender: skipped (404; run supabase/migrations/20261201120000_email_campaigns.sql)
+email sender: skipped (404; run supabase/migrations/20261201120000_email_campaigns.sql)
+email sender: campaign e6b72714-bd35-4086-b957-313d4370d81e started, 1 recipients
+email sender: campaign e6b72714-bd35-4086-b957-313d4370d81e finished
+2026-12-01 14:25 email sender: sent 1
+email sender: campaign 8fb4c93c-3aad-4538-af00-9c552e4231bd started, 290 recipients
+2026-12-01 14:27 email sender: sent 1
+2026-12-01 14:28 email sender: sent 1
+2026-12-01 14:52 email sender: sent 1
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-01T13:54:38.81569+00:00'
+2026-12-01 22:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-01 23:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-02 00:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-02 01:00 email sender: waiting (outside 08:00–20:00 Malta)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-02 09:10 email sender: sent 1
+2026-12-02 09:14 email sender: sent 1
+2026-12-02 09:15 email sender: sent 1
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 247, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 202, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
+    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
