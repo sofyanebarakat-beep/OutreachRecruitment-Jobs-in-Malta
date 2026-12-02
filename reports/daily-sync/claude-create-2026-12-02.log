@@ -1,0 +1,20 @@
+I built the Sales Executive page for Paola and `tools/verify_job_page.py sales-executive-paola` passed, including the headless render. Nothing was committed or pushed, and no other job was touched.
+
+**Created:**
+- **Page files:** `jobs/sales-executive-paola/index.html` and `jobs/sales-executive-paola.html`, which are identical. The page was cloned from `jobs/hotel-general-manager/index.html` using `tools/build_job_page.py`. Its spec is saved as `tools/job_specs/sales-executive-paola.json`.
+- **Registry:** a new entry at the top of `tools/jobs_registry.json` with category Sales, Paola, Malta, On-Site, Full-Time, valid_through 2029-12-30, the fact sheet's apply_url, salary "€30,000–€35,000 per year" and no status key.
+- **Package:** the 12-section write-up is in `reports/job-seo-sales-executive-paola-2026-12-02.md`.
+
+**What's on the page:**
+- **Salary:** €30,000–€35,000 per year appears in the header chip, sidebar, offer list, FAQ and meta description. The schema's baseSalary is EUR 30000–35000 per YEAR, and the word "gross" is not used anywhere.
+- **Details from the fact sheet:** On-site, Maltese and/or English, 3 years' experience, a clean driving licence, and the benefits (company car and fuel, health insurance, mobile phone).
+- **Private details:** the reference (OR-SEPA-2026-001) is only in an HTML comment. The 2029-12-30 deadline is only in the schema and the registry.
+- **FAQ:** 6 questions, closed by default. The FAQPage schema has the same questions as the page.
+- **Apply:** the iframe lazy-loads only this job's apply URL, with the job-specific title "Apply for Sales Executive".
+- **Similar jobs:** four other open Sales jobs. I found no text left over from the template.
+
+**One change from the brief:** the shared application files use `?v=20261107`, plus one file at `?v=20261111`, not the `?v=20261106` you specified. Those are the versions the template page and current job pages already use, so I kept them.
+
+CREATED 1bc4bf22-9159-4d6c-870e-777b9fad4e95 sales-executive-paola
+
+--- stderr ---

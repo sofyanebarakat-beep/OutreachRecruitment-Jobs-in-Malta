@@ -11,8 +11,8 @@
     "max": 14000.0,
     "currency": "EUR",
     "unit": "YEAR",
-    "text": "Offer Competitive salary of €13,000–€14,000 gross per year, plus commissio",
-    "source": "description"
+    "text": "",
+    "source": "ats_schema"
   },
   "salary_note": "",
   "work_mode": "On-site",
@@ -26,5 +26,5 @@
   "description_hash": "80eeb0a128738b69",
   "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/6c003cf5-2f68-40f5-829b-85f9eafc48de",
   "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/6c003cf5-2f68-40f5-829b-85f9eafc48de/apply",
-  "fetched_at": "2026-12-01T09:24:42"
+  "fetched_at": "2026-12-02T10:01:37"
 }

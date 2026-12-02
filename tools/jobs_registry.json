@@ -1,5 +1,21 @@
 [
   {
+    "slug": "sales-executive-paola",
+    "title": "Sales Executive",
+    "category": "Sales",
+    "location": "Paola, Malta",
+    "location_slug": "paola, malta",
+    "employment_type": "Full-Time",
+    "work_mode": "On-Site",
+    "date": "2026-12-01",
+    "valid_through": "2029-12-30",
+    "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/1bc4bf22-9159-4d6c-870e-777b9fad4e95/apply",
+    "keywords": "sales executive horeca sales wine sales winery food and beverage sales hotels restaurants bars catering business development company car paola malta",
+    "featured": true,
+    "lastmod": "2026-12-02",
+    "salary": "€30,000–€35,000 per year"
+  },
+  {
     "slug": "sales-associate",
     "title": "Sales Associate",
     "category": "Retail",

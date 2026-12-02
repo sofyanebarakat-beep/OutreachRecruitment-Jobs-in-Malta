@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-02",
+  "created": [
+    {
+      "uuid": "1bc4bf22-9159-4d6c-870e-777b9fad4e95",
+      "title": "Sales Executive",
+      "city": "Paola",
+      "slug": "sales-executive-paola",
+      "salary_label": "€30,000–€35,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/1bc4bf22-9159-4d6c-870e-777b9fad4e95",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola/"
+    }
+  ],
+  "reopened": [],
+  "closed": [],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 130,
+  "site_open_before": 129,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 129,
+    "ok": 126,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 130,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 130,
+  "salary_coverage": {
+    "open": 130,
+    "with_salary": 39
+  }
+}

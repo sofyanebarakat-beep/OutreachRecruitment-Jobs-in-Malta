@@ -9,13 +9,13 @@
   {
    "q": "Looking for a job in Malta or Europe?",
    "a": "Browse our open positions and apply directly on our jobs page. Once you submit your application, our recruitment team will review it and get back to you within 2–3 working days to discuss next steps.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 303
   },
   {
    "q": "How do I apply for a role through Outreach Recruitment?",
    "a": "Visit our Jobs page, find a role that fits your profile, and click Apply. You can also send your CV directly to hr@outreachrecruitment.net and we will match you with suitable openings.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 303
   },
   {
@@ -46,18 +46,24 @@
    "q": "How do I apply?",
    "a": "Open the job you are interested in, read the full description and use the apply button on the job page. You can also browse all 131+ open positions on our jobs page.",
    "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 72
+   "pages": 74
   },
   {
    "q": "Is a salary stated for this role?",
    "a": "The careers page does not give a figure; the role offers a competitive salary, health insurance and an employee loyalty card.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 26
+  },
+  {
+   "q": "How much experience do I need?",
+   "a": "A minimum of 2–3 years of experience in accounting or a similar role, with a solid understanding of accounting principles and tax regulations.",
+   "url": "/jobs/",
+   "pages": 25
   },
   {
    "q": "Where is the job based?",
    "a": "The role is full-time and on-site at a beauty and skin clinic in Victoria, Gozo.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 24
   },
   {
@@ -67,57 +73,51 @@
    "pages": 23
   },
   {
-   "q": "How much experience do I need?",
-   "a": "A minimum of 2–3 years of experience in accounting or a similar role, with a solid understanding of accounting principles and tax regulations.",
-   "url": "/jobs",
-   "pages": 23
-  },
-  {
    "q": "Is this role remote or on-site?",
    "a": "It is a full-time, on-site role in the Finance Department in Gżira, Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 16
   },
   {
    "q": "Do I need to speak Maltese?",
    "a": "Yes. Fluency in both Maltese and English is essential for this role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 16
   },
   {
    "q": "What experience is required?",
    "a": "Previous experience in external sales, business development or a similar commercial role, with a proven ability to generate new business. Existing contacts in the hospitality, construction or commercial sectors are a strong advantage.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 16
-  },
-  {
-   "q": "What experience do I need?",
-   "a": "Previous experience in billing, invoicing, accounts administration or a similar administrative role, good numerical skills and good knowledge of Microsoft Office, particularly Excel.",
-   "url": "/jobs",
-   "pages": 13
   },
   {
    "q": "Do I need a driving licence?",
    "a": "Yes. A valid Category B driving licence is required.",
-   "url": "/jobs",
-   "pages": 11
+   "url": "/jobs/",
+   "pages": 13
+  },
+  {
+   "q": "What experience do I need?",
+   "a": "Previous experience in billing, invoicing, accounts administration or a similar administrative role, good numerical skills and good knowledge of Microsoft Office, particularly Excel.",
+   "url": "/jobs/",
+   "pages": 13
   },
   {
    "q": "Is training provided?",
    "a": "Yes. Professional training and development opportunities are part of the offer.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 11
   },
   {
    "q": "Do I need to be living in Malta to apply?",
    "a": "Yes. This role is open to candidates already residing in Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 11
   },
   {
    "q": "Which languages do I need?",
    "a": "Excellent written and spoken English is required. Additional languages are considered an advantage.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 11
   },
   {
@@ -129,13 +129,31 @@
   {
    "q": "What qualifications do I need?",
    "a": "A minimum A-Level qualification in Accounts is required, along with strong attention to detail and Excel proficiency.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 9
+  },
+  {
+   "q": "Where can I find current opportunities in Malta?",
+   "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
+   "url": "/blog/factory-jobs-malta-foreigners",
+   "pages": 8
+  },
+  {
+   "q": "Should I confirm legal or permit details?",
+   "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
+   "url": "/blog/factory-jobs-malta-foreigners",
+   "pages": 8
   },
   {
    "q": "What qualifications are required?",
    "a": "A diploma in Accounting, a degree in Economics or a related qualification.",
-   "url": "/jobs",
+   "url": "/jobs/",
+   "pages": 8
+  },
+  {
+   "q": "Which languages are required?",
+   "a": "Fluency in both Maltese and English, written and spoken, is required.",
+   "url": "/jobs/",
    "pages": 8
   },
   {
@@ -143,18 +161,6 @@
    "a": "Our team is happy to help. Reach out to us directly:Email: hr@outreachrecruitment.net",
    "url": "/customer-service-jobs-in-malta",
    "pages": 7
-  },
-  {
-   "q": "Where can I find current opportunities in Malta?",
-   "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 6
-  },
-  {
-   "q": "Should I confirm legal or permit details?",
-   "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 6
   },
   {
    "q": "Are degrees from Malta recognised internationally?",
@@ -165,43 +171,37 @@
   {
    "q": "Is this role on-site?",
    "a": "Yes, this is a full-time, on-site Accounts Billing Officer position based in Mellieħa.",
-   "url": "/jobs",
-   "pages": 6
-  },
-  {
-   "q": "Which languages are required?",
-   "a": "Fluency in both Maltese and English, written and spoken, is required.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 6
   },
   {
    "q": "What does the Hotel General Manager job pay?",
    "a": "A gross annual salary of €52,000–€55,000 depending on experience and suitability, plus a performance-related bonus of up to 10–15% of gross annual basic salary and a company-paid mobile phone.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 6
   },
   {
    "q": "When does the hotel open?",
    "a": "The hotel is expected to open in June 2027, subject to project readiness. The successful candidate will join sufficiently in advance to lead the pre-opening; the joining date is agreed with the applicant.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 6
   },
   {
    "q": "How big is the hotel?",
    "a": "It will have approximately 60 guest rooms and operate in the 3-star hotel segment in St Julian's.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 6
   },
   {
    "q": "Who does the General Manager report to?",
    "a": "The role reports directly to the Directors, with regular performance updates on challenges and opportunities.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 6
   },
   {
    "q": "Do I need pre-opening experience?",
    "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 6
   },
   {
@@ -219,37 +219,37 @@
   {
    "q": "What industry is this job in?",
    "a": "Construction and engineering services — the company provides drilling, laboratory testing, surveying and engineering consultancy in Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 5
   },
   {
    "q": "Do I need to be based in Malta to apply?",
    "a": "Yes. Candidates must currently be residing in Malta and legally authorised to work in Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 5
   },
   {
    "q": "Is this a full-time position?",
    "a": "Yes, this is a full-time, on-site role based in Marsa, Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 5
   },
   {
    "q": "What licence do I need for this role?",
    "a": "A valid Category B driving licence is mandatory, along with good knowledge of Maltese roads and traffic regulations.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 5
   },
   {
    "q": "What does the role involve day to day?",
    "a": "Safely moving, loading, unloading and storing materials, organising inventory, and carrying out routine equipment maintenance checks.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 5
   },
   {
    "q": "What qualifications do I need to apply?",
    "a": "You'll need to be currently enrolled in a Law degree programme (minimum first year completed), with strong legal research, analytical, and legal writing skills, plus office administration knowledge.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 5
   },
   {
@@ -339,61 +339,61 @@
   {
    "q": "What benefits are offered with this role?",
    "a": "The employer offers career advancement opportunities, professional development programmes, staff discounts, flexible working hours, staff meals, and a mobile plan.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "What does an Accounts Clerk do in this role?",
    "a": "You post sales, purchase and nominal ledger invoices, process local and international payments, carry out bank reconciliations, post vehicle registration payments and support month-end and year-end closing.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "Which language is required?",
    "a": "Maltese is required for this role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "Do I need previous experience?",
    "a": "Previous experience in a similar administrative role is an asset but not essential. You need an O-Level standard of education and good Microsoft Office skills.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "What education is required?",
    "a": "A minimum O-Level standard of education, with good computer literacy.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "Will I work shifts?",
    "a": "Yes. You should be flexible and able to work different shifts as required by the restaurant.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "Is this role office-based or remote?",
    "a": "This is an on-site role based in Luqa, Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "What is the pay for this role?",
    "a": "This role pays €10 per hour, negotiable based on experience.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "Who can apply for this job?",
    "a": "Candidates must be residing in Malta or be EU citizens.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
    "q": "What is the salary for this role?",
    "a": "The salary is €50,000–€60,000 per year for this full-time role based in Kirkop, Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 4
   },
   {
@@ -411,19 +411,19 @@
   {
    "q": "Which software do I need to know?",
    "a": "Proficiency in AutoCAD is essential. Knowledge of Revit, SketchUp or other architectural design software is an advantage.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 3
   },
   {
    "q": "Do I need previous cleaning experience?",
    "a": "No. Previous cleaning experience will be considered an asset rather than a requirement.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 3
   },
   {
    "q": "Is Maltese residency required for this role?",
    "a": "Yes. Only candidates currently residing in Malta will be considered for this role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 3
   },
   {
@@ -1561,6 +1561,12 @@
    "pages": 2
   },
   {
+   "q": "What is the first step with study english in malta from latin america?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
    "q": "Is the consultation call free?",
    "a": "Yes. The 20-minute call with an Outreach adviser is free. You book it directly from your personal dashboard.",
    "url": "/blog/study-in-malta-platform-step-by-step-guidance",
@@ -1953,169 +1959,169 @@
   {
    "q": "What does the Accommodations Coordinator job in Luqa pay?",
    "a": "The Accommodations Coordinator job pays €22,500 per year.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does an Accommodations Coordinator do day to day?",
    "a": "Welcoming international employees on arrival, coordinating their accommodation, inspecting apartments and inventories, scheduling cleaning and maintenance with contractors, recording meter readings and keeping tenancy records up to date.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What experience and education do I need?",
    "a": "A minimum O-Level standard of education is required. Experience in real estate, property management, hotel reservations or a similar environment is an asset.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Will I need to work outside office hours?",
    "a": "Occasionally. The role includes assistance with emergencies outside normal working hours, including weekends, according to an on-call rota.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Accountant in Gozo do?",
    "a": "You manage the accounting for a portfolio of corporate clients: overseeing bookkeeping, preparing and reviewing management accounts, annual financial statements and VAT and tax returns, and liaising with clients and external auditors.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need an accountancy warrant?",
    "a": "Yes. A valid Accountancy Warrant (CPA or CPAA) is essential, together with a relevant degree or equivalent professional qualification in Accountancy.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is Corporate Service Provider experience required?",
    "a": "Yes. Previous experience within a Corporate Service Provider (CSP) is essential, along with good knowledge of Maltese accounting, taxation and VAT requirements.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for this Accountant job?",
    "a": "The salary is €37,000–€45,000 per year for this full-time, on-site role in Gozo.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Can I apply if I live in Malta but not in Gozo?",
    "a": "No. Only candidates currently residing in Gozo will be considered, and fluency in both Maltese and English is essential.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Accounting Officer job pay?",
    "a": "The Accounting Officer job pays €25,000–€30,000 per year.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need to speak Italian?",
    "a": "Yes. Fluency in both Italian and English, written and spoken, is essential for this role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is remote work possible?",
    "a": "No. The role is on-site in Paola; remote working is not offered.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need accounting experience?",
    "a": "Previous experience in a similar accounting or finance role is an asset but not essential.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for this Accounts Clerk job in Luqa?",
    "a": "The role pays €1,500–€1,600 per month for a full-time, on-site position in Luqa.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Which accounting software is used?",
    "a": "Experience with accounting software is required, preferably Sage or Microsoft Dynamics 365 Business Central, along with a good working knowledge of Microsoft Office 365, particularly Excel.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does an Aftersales Administrator do?",
    "a": "You support the Parts and Service departments with orders, customs documents, stock records and GRNs, run the Parts Warranty Room, help with warranty claims and assist Service Advisors and Customer Care with filing, spreadsheets and data entry.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Where is the role based?",
    "a": "It is a full-time, on-site role with the automotive group in Gżira, Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does an Aftersales Receptionist do?",
    "a": "You are the first point of contact at the showroom: welcoming customers, answering calls and emails, giving general information on vehicle models, pricing and services, and supporting the sales and aftersales teams with administration.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need previous receptionist experience?",
    "a": "It is not essential. Previous experience in a receptionist, customer service or similar role is considered an advantage, and a minimum O-Level standard of education is required.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the All-Round Beauty Therapist job in Gozo pay?",
    "a": "The All-Round Beauty Therapist job pays €1,200–€1,600 per month.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Which treatments will I perform?",
    "a": "Customised facials with extractions and facial massage, skin analysis, manicures and pedicures including gel polish, builder gel overlays and infills, and full-body relaxation and back, neck and shoulder massages.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Which extra skills are an advantage?",
    "a": "Experience with Dermalogica, superficial chemical peels, microdermabrasion, LED, laser hair removal, brow and lash treatments, nail extensions, deep-tissue or lymphatic drainage massage, or cupping therapy is an asset.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Architect / Draughtsperson do?",
    "a": "You prepare architectural plans, elevations, sections and construction drawings, translate concepts and sketches into technical drawings, help with planning and permit documentation, and coordinate with architects, engineers and contractors.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need a degree in Architecture?",
    "a": "A qualification in Architecture, Architectural Technology or a related field is an asset but not essential; previous experience in an architectural, technical drawing or draughtsperson role is required.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Can candidates from abroad apply?",
    "a": "No. Only candidates currently residing in Malta will be considered for this full-time, on-site role in Mellieħa.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is this a shift-based role?",
    "a": "Yes. The Assistance Operations Coordinator works a 24/7 shift pattern that includes weekends and night shifts. A shift allowance is paid on top of the base salary.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the pay and benefits package?",
    "a": "The package includes paid breaks, a shift allowance, an entry performance bonus, comprehensive training, birthday leave and off-peak leave, and discounted insurance products. After probation you receive the full performance bonus and health insurance, and a variable salary component is added after one year.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Can I work from home?",
    "a": "The role is on-site in Floriana during onboarding. After three months you move to two remote days per week.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
@@ -2127,175 +2133,175 @@
   {
    "q": "Do I need to be living in Malta?",
    "a": "Yes. This role is open to candidates already residing in Malta and able to work on-site in Floriana.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What qualifications and experience do I need?",
    "a": "You need to be fully ACCA qualified (or equivalent) with at least 3 years of experience within an audit team.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Back Office Administrator do here?",
    "a": "You run the administrative side of the aftersales department: booking service appointments, preparing job cards, updating the CRM, keeping customers informed about estimates and repairs, coordinating recalls and processing invoices and warranty documents.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need automotive knowledge?",
    "a": "A basic understanding of motor vehicle components and automotive services is required. Previous administration or customer service experience is an advantage.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need a Food Handling Licence?",
    "a": "Yes. You'll need a valid local Food Handling Licence issued in accordance with the Food Safety Commission of Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is this a full-time job?",
    "a": "Yes. This is a full-time position.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Billing Administrator do in this role?",
    "a": "You prepare and issue customer invoices, verify billing details, process credit notes and adjustments, keep customer accounts up to date, answer billing queries and help follow up on outstanding invoices.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for the Billing Administrator job in Mosta?",
    "a": "The starting gross monthly salary is €1,700, with a review after six months (possible increase to €1,800) and after one year (possible increase to €1,900), subject to performance and mutual agreement.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is this role full-time and on-site?",
    "a": "Yes. It is a full-time, on-site position with the company in Mosta, Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Business Development Manager HoReCa job pay?",
    "a": "The role pays €30,000–€35,000 per year plus performance-related bonuses, a company car, fuel allowance, company mobile phone and health insurance.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does HoReCa mean?",
    "a": "HoReCa stands for hotels, restaurants and cafés/catering — the hospitality businesses you will sell to and look after in this role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is wine industry knowledge required?",
    "a": "It is not required, but knowledge of the local HoReCa sector and the wine industry is considered an advantage.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Chef de Partie (Breakfast) job pay?",
    "a": "The role pays €19,000–€21,000 per year, plus performance bonuses.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What hours does the breakfast Chef de Partie work?",
    "a": "It is a full-time breakfast role, so shifts start early in the morning. You must be able to work early mornings, weekends and public holidays.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Cleaner role involve?",
    "a": "You will clean and maintain offices, common areas and washrooms in Marsa, Malta, including sweeping, mopping, vacuuming, emptying bins and following health and safety procedures.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is salary disclosed for this role?",
    "a": "The employer offers a competitive, basic salary with the possibility of an increment after the probation period, subject to performance evaluation.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What language skills are required?",
    "a": "Basic communication skills in English are required for this role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Driver License B role pay?",
    "a": "The salary for this role is not publicly disclosed. Apply and our recruitment team will share full compensation details with matching candidates.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need previous driving experience?",
    "a": "Previous driving or logistics experience is preferred but not mandatory — operational training is provided on the job.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does an External Sales Executive do in this role?",
    "a": "You find and win new business in the field: approaching potential clients, arranging face-to-face visits, presenting products, preparing quotations, negotiating terms and managing each sale through to closing, while keeping in regular contact with existing customers.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for this sales job in Luqa?",
    "a": "The role pays €2,000 per month, with a guaranteed minimum income during the first three months and an attractive commission structure thereafter based on sales performance.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Which clients and products will I work with?",
    "a": "You will sell to hotels, restaurants, care homes, contractors, architects and other commercial clients, covering hotel and restaurant furniture, hotel supplies, internal and hotel doors, glass and aluminium products, pergolas and balcony railings.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Facilities, Maintenance and Health & Safety Manager job pay?",
    "a": "The salary is competitive and is discussed with shortlisted candidates.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Who will I manage?",
    "a": "You will supervise the Facilities and Sustainability Executive, the Health & Safety Officer and the maintenance staff.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Does the role cover more than one site?",
    "a": "Yes. You will oversee buildings, infrastructure, plant and equipment across all of the organisation's sites, excluding workshop equipment.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need a forklift licence?",
    "a": "Yes. A valid forklift operating licence or certification and prior forklift experience are required.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Heavy Equipment Mechanic role pay?",
    "a": "The employer offers a competitive salary and excellent benefits. The exact figure is not published, so apply and our team will share details with matching candidates.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Where is the Heavy Equipment Mechanic job based?",
    "a": "On-site in Żejtun, Malta, maintaining heavy equipment used on construction projects.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What equipment will I work on?",
    "a": "Heavy equipment used in construction projects, including excavators, bulldozers, loaders and other heavy machinery.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
@@ -2307,433 +2313,445 @@
   {
    "q": "What type of contract is this Host / Receptionist job?",
    "a": "It is a full-time position on a subcontracting contract arranged through Outreach Recruitment. Our team explains the contract details to shortlisted candidates.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Host / Receptionist job pay?",
    "a": "The salary is not stated in the job listing. The role offers a competitive salary, and our team shares the full package with shortlisted candidates.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Where is the Host / Receptionist job based?",
    "a": "The job is based at a rooftop restaurant in St Julian's (San Ġiljan), Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does an Installation Technician for glass and aluminium products do?",
    "a": "You install glass balcony railings and balustrades, aluminium pergolas (including motorised systems), glass and aluminium partitions and enclosures, internal and hotel doors, shower cubicles and other made-to-measure products across residential, commercial and hospitality projects.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for this Installation Technician job in Luqa?",
    "a": "The role pays up to €30,000 per year, depending on experience and technical capabilities, for a full-time, on-site position based in Luqa, Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Can international candidates apply?",
    "a": "Yes. The client will consider suitable candidates already based in Malta as well as experienced international applicants who are willing to relocate to Malta. Candidates holding an EU passport will be particularly advantageous.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is the Learning & Development Executive role hybrid or fully remote?",
    "a": "This is a hybrid role based in Ta' Xbiex, combining office days with remote flexibility.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What experience do I need for this role?",
    "a": "A minimum of 2 years' experience in a Learning & Development role is required, along with strong communication and organisational skills.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is Maltese language required?",
    "a": "English fluency is required; Maltese is advantageous but not essential.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the L&D Executive role involve day-to-day?",
    "a": "You'll coordinate onboarding programmes, identify learning needs, develop training materials, manage training records, and liaise with external training providers.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "How do I apply for this position?",
    "a": "Click Apply Now on this page to submit your application online. Our recruitment team will review it and get back to you.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Leasing Administration Officer do?",
    "a": "You manage the daily administration of a vehicle leasing fleet: new-vehicle documentation, insurance and road licences, CVA payments, VRT testing, citations and penalty points, supplier and client invoicing, and opening and closing vehicle files.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is Maltese language required for this role?",
    "a": "Yes. Fluency in both English and Maltese, verbal and written, is required for this Legal Intern position.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "How much experience is required?",
    "a": "A minimum of 5 years of proven experience as a Maintenance Manager or in a senior maintenance management position.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Maintenance Person job pay?",
    "a": "The salary is competitive and is discussed with shortlisted candidates. Benefits include reduced summer hours, health insurance, staff discounts and sponsorship for professional qualifications.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need maintenance experience?",
    "a": "Previous experience in maintenance, repairs or a similar role is an advantage but not essential. Training and an induction period are provided before you work independently.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What are the main requirements?",
    "a": "A valid driving licence, good spoken Maltese and English and a clean police conduct certificate.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What kind of work is involved?",
    "a": "General maintenance and minor repairs, assisting with basic electrical and plumbing works, routine inspections and responding to maintenance requests.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a PDI Leading Hand do?",
    "a": "PDI stands for pre-delivery inspection. You inspect, prepare and valet new vehicles before they are handed to customers, keep used vehicles presentable, report any damage and coordinate vehicle movements with the Service and Sales Managers.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the PDI Leading Hand job pay?",
    "a": "The salary is competitive and is discussed with shortlisted candidates. Benefits include health insurance and a loyalty card.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need automotive experience?",
    "a": "It is not essential. Previous experience in a similar role, or a certificate or qualification in Automotive, will be considered an asset.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Procurement Officer role pay?",
    "a": "The role offers a gross salary of €30,000 per year, plus long-term full-time employment with an established Malta-based mechanical and electrical contractor.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What software will I use?",
    "a": "You should be comfortable with Microsoft Excel and have experience working with an ERP system for purchase orders, supplier data and cost tracking.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Receptionist job pay?",
    "a": "The Receptionist job pays €18,500–€19,000 per year.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need previous reception experience?",
    "a": "It is not required, but previous experience in reception, front office, customer service or hospitality is considered an asset.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need to know Opera PMS?",
    "a": "No, but previous experience with hotel management systems such as Opera PMS is an advantage. Basic computer literacy and the ability to learn the hotel's system are required.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Where is the Receptionist job based?",
    "a": "The job is based at a modern hotel in St Julian's (San Ġiljan), Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Residential Finishing Projects Manager do?",
    "a": "You oversee the finishing stages of multiple residential developments: supervising trades and subcontractors, inspecting workmanship, preparing BOQs and programmes of works, certifying completed works and managing snagging and handover with clients.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is this an office-based or site-based job?",
    "a": "It is a hands-on, on-site role. The employer is looking for someone willing to spend most of the working time on site.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need knowledge of the Maltese construction industry?",
    "a": "Yes. Strong knowledge of the Maltese construction industry and local building practices is required.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Restoration/Construction Worker do?",
    "a": "The role involves restoration and general construction work, including the repair, renovation, and maintenance of buildings and structures.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What construction skills are useful?",
    "a": "Masonry, plastering, rendering, bricklaying, and stonework are useful, depending on experience.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Retail Shop Supervisor job pay?",
    "a": "The Retail Shop Supervisor job pays €3,000 per month.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Will I need to work weekends?",
    "a": "Yes. Flexibility to work shifts, weekends and public holidays when required is part of the role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Sales Associate job in Valletta pay?",
    "a": "The Sales Associate job pays €13,000–€14,000 per year, plus commission.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need previous retail experience?",
    "a": "No. Previous retail or sales experience is considered an asset but is not essential. A genuine passion for fashion and customer service matters most.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Sales Consultant do in this role?",
    "a": "You welcome showroom customers, recommend and sell premium powersports products such as jet skis, electric surfboards and superyacht water toys, support product demonstrations, follow up enquiries and work towards individual sales targets.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for the Sales Consultant job in Marsa?",
    "a": "The role offers a base salary of €23,000–€30,000 per year plus commission.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Can candidates from outside Malta apply?",
    "a": "This vacancy is for candidates residing in Malta.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Sales Director do in this role?",
    "a": "You lead the group's sales performance across several wellness brands: setting targets and strategy, building and coaching remote and on-site sales teams, improving conversion and the customer journey, and reporting forecasts and KPIs to management.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for the Sales Director job in St. Julian's?",
    "a": "The salary is €40,000–€50,000 per year for this full-time, on-site leadership role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need experience in the wellness industry?",
    "a": "It is an asset rather than a requirement. Experience in wellness, healthcare, aesthetics, beauty or other consumer-focused service industries is a plus.",
-   "url": "/jobs",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does this Sales Executive do?",
+   "a": "You develop new business for an established Maltese winery within the HoReCa sector — hotels, restaurants, bars and catering establishments — while looking after existing customers, promoting the product portfolio, negotiating commercial terms and supporting promotional events and product presentations.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What is the salary for this sales job in Paola?",
+   "a": "The role pays €30,000–€35,000 per year. The package also includes a company car and fuel, health insurance and a mobile phone.",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does this Sales Manager role involve?",
    "a": "You lead MG vehicle sales: promoting the brand, presenting models and arranging test drives, managing sales paperwork and payments, coordinating deliveries, running the showroom to franchise standards and supporting budgets, reports and stock orders.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Senior Clerk job pay?",
    "a": "The role pays €18,015 per year for full-time work, Monday to Friday.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is transport industry experience required?",
    "a": "No. Previous administration, clerical, HR support or operational administration experience is preferred, and transport or workforce administration experience is an advantage.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for the Senior Corporate Administrator job?",
    "a": "The role offers a gross salary of €35,000 per year.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Where is this Senior Corporate Administrator role based?",
    "a": "The position is based on-site in Birkirkara, Malta, and is full-time.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Who can apply for this role?",
    "a": "Only candidates who currently reside in Malta will be considered.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What will I manage in this position?",
    "a": "You will own a client portfolio, handle incorporations and corporate changes, oversee statutory filings, support junior administrators and assist with complex corporate matters and Scottish Partnerships.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Senior HR Coordinator role pay?",
    "a": "The gross salary for this role is €25,000–€25,600 per year, within an established organisation that also offers career development opportunities.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need to speak Spanish?",
    "a": "Strong written and spoken English is essential. Spanish fluency is a significant advantage because the role supports Spanish-speaking staff; Maltese is also an advantage.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "How much HR experience do I need?",
    "a": "A minimum of two years in a Human Resources role, education to A-Level standard or equivalent, and hands-on experience with recruitment, onboarding and an HRIS.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is this a generalist or a specialist role?",
    "a": "It is a broad generalist role — recruitment, onboarding, HR administration and compliance, employee relations, training coordination, performance support and HR reporting for a large engineering department.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Senior Technician do in this role?",
    "a": "You diagnose and repair mechanical and electrical faults, carry out servicing, wiring harness repairs and road tests to manufacturer standards, and give technical guidance and training to other technicians.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is previous workshop experience required?",
    "a": "Previous experience in an automotive workshop or a similar technical role is an asset. Strong technical knowledge of vehicle mechanics and electrical systems is essential.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Service Delivery Manager do in this role?",
    "a": "You are the main management contact for service performance and escalations, supervise a multidisciplinary IT team, run monthly service reviews, track SLAs and KPIs, and lead continuous service improvement and problem management for a major client's IT services.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Is an ITIL certification required?",
    "a": "Yes. A valid ITIL Managing Professional (ITIL MP) or ITIL 4 Strategic Leader (ITIL SL) certification, or equivalent, is mandatory.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Showroom Sales & Administration Assistant do?",
    "a": "You welcome showroom customers and advise them on furniture, fabrics, wallpapers, lighting and home accessories, then handle the administration behind each sale: quotations, invoices, order processing, delivery coordination and follow-up with suppliers and customers.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What is the salary for this job in Msida?",
    "a": "The role pays €2,000–€2,300 per month depending on experience, plus percentage-based commission on sales. A company laptop and mobile phone and 28 days of annual leave are also included.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Sushi Chef job in St. Julian's pay?",
    "a": "The position pays €1,900 per month, full-time.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What kind of restaurant is it?",
    "a": "Our client is a prestigious international restaurant specialising in Asian-inspired cuisine, with a sophisticated, high-end dining environment in St. Julian's.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What dishes will I prepare?",
    "a": "Sushi, sashimi, nigiri, maki rolls and other Japanese specialities, plus support with menu development, seasonal specials and creative sushi presentations.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does the Truck / Trailer Driver role involve?",
    "a": "You will transport goods, materials or equipment to designated locations in and around Marsa, Malta, inspect the vehicle, secure loads safely, and follow delivery schedules and road traffic regulations.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need previous truck or trailer driving experience?",
    "a": "Previous experience driving trucks and/or trailers is preferred but not mandatory.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need a Driver CPC?",
    "a": "A valid Driver CPC and other professional driving authorisations are required where legally applicable to the vehicle category.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Warranty Administrator do?",
    "a": "You process vehicle warranty paperwork and claims in manufacturer systems, correct and follow up rejected claims, advise the workshop on recalls, reconcile warranty receivables with accounts and support manufacturer audits.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need warranty experience?",
    "a": "It is not essential. Previous experience in warranty claims will be considered an asset.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Workshop Assistant Manager do?",
    "a": "You support the Workshop Manager in running the automotive workshop: supervising technicians, planning schedules, checking repair quality and times, coordinating parts and warranty work, and keeping customers updated on their vehicles.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Workshop Manager do?",
    "a": "A Workshop Manager oversees the service reception, parts department and workshop day to day: monitoring team productivity against KPIs, checking repair estimates, invoices and warranty claims, resolving customer complaints and keeping tools, equipment and facilities to manufacturer requirements.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Which departments does the Workshop Manager oversee?",
    "a": "The role covers the Service Department (including service reception), the Parts Department and the Workshop, and coordinates with other departments on daily operations and stock management.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "What does a Workshop Team Leader do?",
    "a": "You supervise and guide the technicians, help with complex diagnostics, plan and allocate workshop jobs, check repair quality against manufacturer standards and coordinate with Service Advisors on priorities and deadlines.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
    "q": "Do I need previous supervisory experience?",
    "a": "It is an advantage but not required. The role is ideal for a senior automotive technician who wants to move into a leadership role.",
-   "url": "/jobs",
+   "url": "/jobs/",
    "pages": 2
   },
   {
@@ -4015,6 +4033,30 @@
    "a": "Wellness — the employer is a growing group with brands in slimming, aesthetics, spa and wellness.",
    "slug": "sales-director",
    "title": "Sales Director"
+  },
+  {
+   "q": "What does this Sales Executive do?",
+   "a": "You develop new business for an established Maltese winery within the HoReCa sector — hotels, restaurants, bars and catering establishments — while looking after existing customers, promoting the product portfolio, negotiating commercial terms and supporting promotional events and product presentations.",
+   "slug": "sales-executive-paola",
+   "title": "Sales Executive"
+  },
+  {
+   "q": "What is the salary for this sales job in Paola?",
+   "a": "The role pays €30,000–€35,000 per year. The package also includes a company car and fuel, health insurance and a mobile phone.",
+   "slug": "sales-executive-paola",
+   "title": "Sales Executive"
+  },
+  {
+   "q": "Which languages are required?",
+   "a": "You need to be fluent in Maltese and/or English.",
+   "slug": "sales-executive-paola",
+   "title": "Sales Executive"
+  },
+  {
+   "q": "Do I need a driving licence?",
+   "a": "Yes. A clean driving licence is required, and the role comes with a company car and fuel.",
+   "slug": "sales-executive-paola",
+   "title": "Sales Executive"
   },
   {
    "q": "What does this Sales Manager role involve?",
