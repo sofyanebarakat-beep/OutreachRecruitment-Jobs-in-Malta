@@ -76,6 +76,15 @@ def iso(d: datetime) -> str:
     return d.isoformat().replace("+00:00", "Z")
 
 
+def parse_ts(v: str) -> datetime:
+    """Parse a Supabase timestamptz. Python < 3.11 fromisoformat needs exactly 0/3/6 fraction digits."""
+    v = v.replace("Z", "+00:00")
+    m = re.match(r"^(.*?T\d\d:\d\d:\d\d)(?:\.(\d+))?(.*)$", v)
+    if m:
+        v = m.group(1) + (("." + (m.group(2) + "000000")[:6]) if m.group(2) else "") + m.group(3)
+    return datetime.fromisoformat(v)
+
+
 def eligibility(row: dict) -> str:
     return "eligible" if "eu_eligible" in (row.get("sources") or []) or str(row.get("country_code") or "").upper() in EU else "not_eligible"
 
@@ -139,7 +148,7 @@ def due(camp: dict, send: dict) -> tuple[bool, str]:
     today = api("GET", f"email_sends?select=sent_at&status=eq.sent&sent_at=gte.{iso(start.astimezone(timezone.utc))}&order=sent_at.desc&limit={cap}") or []
     if len(today) >= cap:
         return False, f"daily cap {cap} reached"
-    ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
+    ref = parse_ts(today[0]["sent_at"]).astimezone(MALTA) if today else start
     base = (end - ref).total_seconds() / (cap - len(today))
     if not today:
         base = min(base, 3600)  # first email of the day: some time in the first ~1.5 h

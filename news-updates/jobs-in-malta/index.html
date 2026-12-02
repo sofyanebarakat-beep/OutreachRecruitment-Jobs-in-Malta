@@ -112,14 +112,6 @@ body { background: #fff; }
   border: 0; cursor: pointer; font-family: inherit; color: var(--ink); transition: background .2s ease, color .2s ease; }
 .nu-chip:hover { background: #e6e6e6; }
 .nu-chip.is-active { background: var(--brand); color: #fff; }
-/* Pinned announcement */
-.nu-pinned { display: grid; gap: .4rem; margin: 0 0 1.75rem; padding: 1.25rem 1.5rem; border-radius: 18px; border: 1px solid #f4c7c3;
-  background: #fef3f2; color: #1c2623 !important; text-decoration: none !important; transition: box-shadow .2s ease; }
-.nu-pinned:hover { box-shadow: 0 12px 30px rgba(180,35,24,.12); }
-.nu-pinned-tag { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b42318; }
-.nu .nu-pinned strong { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.15; }
-.nu-pinned-text { color: rgba(28,38,35,.75); line-height: 1.55; }
-.nu-pinned-more { font-weight: 600; color: #b42318; }
 /* Featured */
 .nu-featured { position: relative; display: flex; align-items: center; min-height: 460px; overflow: hidden; background: #222; isolation: isolate; }
 .nu-featured img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s ease; }
@@ -337,7 +329,6 @@ body { background: #fff; }
       <div class="nu-head-btns"><a class="nu-btn accent" href="#newsletter">Subscribe<span class="nu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="nu-btn light" href="#latest" data-filter="all" data-scroll>Browse all articles<span class="nu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
     <p class="nu-intro">Weekly vacancy round-ups, salary guides and job-market news from the Outreach Recruitment team. Find out which roles are hiring in Malta right now, what they pay and how to apply — then browse all <a href="/jobs/">open jobs in Malta</a>.</p><ul class="nu-links" role="list"><li><a href="/jobs/">All jobs in Malta</a></li><li><a href="/hospitality-jobs-in-malta">Hospitality jobs</a></li><li><a href="/customer-service-jobs-in-malta">Customer service jobs</a></li><li><a href="/construction-jobs-in-malta">Construction jobs</a></li><li><a href="/finance-jobs-in-malta">Finance jobs</a></li><li><a href="/it-jobs-in-malta">IT jobs</a></li><li><a href="/engineering-jobs-in-malta">Engineering jobs</a></li><li><a href="/retail-jobs-in-malta">Retail jobs</a></li></ul>
     <ul class="nu-chips" role="list"><li><a class="nu-chip" href="/news-updates">All articles</a></li><li><a class="nu-chip is-active" href="/news-updates/jobs-in-malta/">Jobs in Malta</a></li><li><a class="nu-chip" href="/news-updates?category=study-in-malta">Study in Malta</a></li><li><a class="nu-chip" href="/news-updates?category=employers">Employers</a></li><li><a class="nu-chip" href="/news-updates?category=candidates">Candidates</a></li></ul>
-    <a class="nu-pinned" href="/fraud-notice/"><span class="nu-pinned-tag">📌 Public notice</span><strong>Fraudulent job offers using our company name</strong><span class="nu-pinned-text">Individuals are fraudulently using the Outreach Recruitment name to offer remote jobs in Malta. They are not affiliated with us. Our jobs are only on outreachrecruitment.net.</span><span class="nu-pinned-more">Read the notice →</span></a>
     <a class="nu-featured" href="/jobs-in-malta-this-week-30-november-2026/">
       <img src="https://atcitaqyraeqngcsaeun.supabase.co/storage/v1/object/public/seo-content/articles/49fb5cbc-b3cc-46c3-9186-aff13249bf1a.png" alt="New jobs in Malta this week — 30 November 2026" width="1240" height="460">
       <div class="nu-featured-body"><div class="nu-meta"><span class="nu-badge">Jobs in Malta</span><time datetime="2026-11-30">Nov 30, 2026</time></div>
