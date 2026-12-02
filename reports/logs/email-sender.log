@@ -3336,3 +3336,4 @@ Traceback (most recent call last):
   File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 142, in due
     ref = datetime.fromisoformat(today[0]["sent_at"].replace("Z", "+00:00")).astimezone(MALTA) if today else start
 ValueError: Invalid isoformat string: '2026-12-02T08:19:57.06444+00:00'
+2026-12-02 16:01 email sender: sent 1
