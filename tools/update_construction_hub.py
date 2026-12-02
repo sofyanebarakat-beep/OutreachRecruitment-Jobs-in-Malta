@@ -361,7 +361,7 @@ def update_head(s: str, jobs: list[dict], today_d: date) -> str:
     }
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
-        {"@type": "ListItem", "position": 2, "name": "Jobs in Malta", "item": f"{BASE}/jobs"},
+        {"@type": "ListItem", "position": 2, "name": "Jobs in Malta", "item": f"{BASE}/jobs/"},
         {"@type": "ListItem", "position": 3, "name": "Construction Jobs in Malta", "item": HUB_URL}]}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items(jobs)]}

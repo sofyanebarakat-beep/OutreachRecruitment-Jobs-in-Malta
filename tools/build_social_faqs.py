@@ -80,7 +80,7 @@ def main() -> None:
             return "/employers"
         if re.search(r"contact|different question", ql):
             return "/contact-us"
-        return next((s for s in srcs if not s.startswith("/jobs") and s not in ("/", "/index")), "/jobs")
+        return next((s for s in srcs if not s.startswith("/jobs") and s not in ("/", "/index")), "/jobs/")
 
     general = []
     for q, n in count.most_common():

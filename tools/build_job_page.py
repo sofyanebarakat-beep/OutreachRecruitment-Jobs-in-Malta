@@ -110,7 +110,7 @@ def build(spec: dict) -> str:
         elif t == "BreadcrumbList":
             d["itemListElement"] = [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-                {"@type": "ListItem", "position": 2, "name": "Jobs in Malta", "item": f"{SITE}/jobs"},
+                {"@type": "ListItem", "position": 2, "name": "Jobs in Malta", "item": f"{SITE}/jobs/"},
                 {"@type": "ListItem", "position": 3, "name": sp["hub_name"], "item": SITE + sp["hub_url"]},
                 {"@type": "ListItem", "position": 4, "name": title, "item": url}]
         elif t == "FAQPage":
@@ -124,7 +124,7 @@ def build(spec: dict) -> str:
     # breadcrumb + header
     # breadcrumb hub = 3rd link of the visible breadcrumb, whatever category the template currently has
     b0 = s.index('class="job-breadcrumb"'); b1 = s.index("</nav>", b0)
-    bc = re.sub(r'(<a href="/jobs">[^<]*</a><span aria-hidden="true">›</span>)<a href="[^"]*">[^<]*</a>',
+    bc = re.sub(r'(<a href="/jobs/?">[^<]*</a><span aria-hidden="true">›</span>)<a href="[^"]*">[^<]*</a>',
                 lambda m: m.group(1) + f'<a href="{sp["hub_url"]}">{E(sp["hub_name"])}</a>', s[b0:b1], count=1)
     s = s[:b0] + bc + s[b1:]
     s = s.replace(f'<span aria-current="page">{T_TITLE}</span>', f'<span aria-current="page">{E(title)}</span>')

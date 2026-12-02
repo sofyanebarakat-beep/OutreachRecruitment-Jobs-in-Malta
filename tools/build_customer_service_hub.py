@@ -122,7 +122,7 @@ ld_page = {
 }
 ld_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://outreachrecruitment.net/"},
-    {"@type": "ListItem", "position": 2, "name": "Jobs in Malta", "item": "https://outreachrecruitment.net/jobs"},
+    {"@type": "ListItem", "position": 2, "name": "Jobs in Malta", "item": "https://outreachrecruitment.net/jobs/"},
     {"@type": "ListItem", "position": 3, "name": H1, "item": URL}]}
 ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in FAQS]}
@@ -244,7 +244,7 @@ guide_html = f'''<section class="section padding-top-large" aria-labelledby="cus
 </ul>
 
 <h3>How to Apply for Customer Service Jobs in Malta</h3>
-<p>Choose the role that matches your languages and experience above, open the listing and apply online. Outreach Recruitment reviews every application personally, runs a short phone screen, and arranges your interview with the client &mdash; prepare with our <a href="/call-centre-interview-questions-malta/">call centre interview questions and sample answers</a>. Due to the urgent hiring requirements for these positions, only EU nationals will be considered. You can also browse all <a href="/jobs">jobs in Malta</a> or our <a href="/insurance-jobs-in-malta">insurance jobs in Malta</a>.</p>
+<p>Choose the role that matches your languages and experience above, open the listing and apply online. Outreach Recruitment reviews every application personally, runs a short phone screen, and arranges your interview with the client &mdash; prepare with our <a href="/call-centre-interview-questions-malta/">call centre interview questions and sample answers</a>. Due to the urgent hiring requirements for these positions, only EU nationals will be considered. You can also browse all <a href="/jobs/">jobs in Malta</a> or our <a href="/insurance-jobs-in-malta">insurance jobs in Malta</a>.</p>
 
 </div></div></div></div></div></section>'''
 

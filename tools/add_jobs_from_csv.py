@@ -449,7 +449,7 @@ def generate_job_page(job: dict, other_jobs: list[dict] | None = None) -> str:
 
     # ── 16. Breadcrumb (visible nav + JSON-LD) — rebuilt from the real category ─
     hub = CATEGORY_HUBS.get(category)
-    crumbs = [("Home", "/"), ("Jobs in Malta", "/jobs")]
+    crumbs = [("Home", "/"), ("Jobs in Malta", "/jobs/")]
     if hub:
         hub_slug, hub_name = hub
         crumbs.append((hub_name, f"/{hub_slug}"))
@@ -609,7 +609,7 @@ def rebuild_sitemap(jobs: list[dict]) -> None:
     today = date.today().isoformat()
     entries = [
         '  <url>\n'
-        f'    <loc>{BASE_URL}/jobs</loc>\n'
+        f'    <loc>{BASE_URL}/jobs/</loc>\n'
         f'    <lastmod>{today}</lastmod>\n'
         '    <changefreq>daily</changefreq>\n'
         '    <priority>0.9</priority>\n'

@@ -33,10 +33,10 @@ CAT_SLUG = {"Jobs in Malta": "jobs-in-malta", "Study in Malta": "study-in-malta"
 # Categories that also get their own indexable landing page at /news-updates/<slug>/ (SEO).
 CAT_PAGES = {
     "Jobs in Malta": {
-        "title": "Jobs in Malta: News, Vacancies & Hiring Updates | Outreach Recruitment",
-        "desc": "Jobs in Malta news from Outreach Recruitment: new vacancies every week, salaries, in-demand roles "
-                "and job-market updates for candidates living in Malta.",
-        "h1": "Jobs in Malta",
+        "title": "Malta Job Market News & Weekly Vacancy Round-ups | Outreach Recruitment",
+        "desc": "Malta job market news from Outreach Recruitment: weekly vacancy round-ups, salaries, in-demand roles "
+                "and hiring updates for candidates living in Malta.",
+        "h1": "Malta Job Market News",
         "intro": 'Weekly vacancy round-ups, salary guides and job-market news from the Outreach Recruitment team. '
                  'Find out which roles are hiring in Malta right now, what they pay and how to apply — then browse all '
                  '<a href="/jobs/">open jobs in Malta</a>.',

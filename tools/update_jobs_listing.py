@@ -318,7 +318,7 @@ def update_jobs_sitemap(all_jobs: list[dict], today: str) -> None:
     jobs_sorted = sorted(all_jobs, key=lambda j: (j["date"], j["slug"]), reverse=True)
     entries = [
         '  <url>\n'
-        f'    <loc>{BASE_URL}/jobs</loc>\n'
+        f'    <loc>{BASE_URL}/jobs/</loc>\n'
         f'    <lastmod>{today}</lastmod>\n'
         '    <changefreq>daily</changefreq>\n'
         '    <priority>0.9</priority>\n'
