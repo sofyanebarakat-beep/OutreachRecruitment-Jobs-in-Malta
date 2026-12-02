@@ -179,6 +179,8 @@ def check_links(body: str) -> str:
 
     def fix(m: re.Match) -> str:
         text, url = m.group(1), m.group(2)
+        if url.startswith("/"):
+            return fix_relative(text, url)
         if url.startswith(SITE) or not url.startswith("http"):
             return m.group(0)
         if url not in cache:
@@ -189,7 +191,23 @@ def check_links(body: str) -> str:
             return m.group(0)
         BROKEN.append(url)
         return text
-    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", fix, body)
+    return re.sub(r"\[([^\]]+)\]\(((?:https?://|/)[^)\s]*)\)", fix, body)
+
+
+OFFICIAL = {"identita": "https://identita.gov.mt/", "dier": "https://dier.gov.mt/", "jobsplus": "https://jobsplus.gov.mt/",
+            "mtca": "https://mtca.gov.mt/", "cfr": "https://mtca.gov.mt/", "nso": "https://nso.gov.mt/", "eures": "https://eures.europa.eu/"}
+
+
+def fix_relative(text: str, path: str) -> str:
+    """The AI sometimes writes /identita or /dier: point to the official site, or keep real site pages."""
+    clean = path.split("#")[0].split("?")[0].strip("/")
+    key = re.sub(r"[^a-z]", "", clean.lower())
+    if key in OFFICIAL:
+        return f"[{text}]({OFFICIAL[key]})"
+    if clean == "" or (ROOT / clean / "index.html").exists() or (ROOT / f"{clean}.html").exists() or (ROOT / clean).is_file():
+        return f"[{text}]({SITE}/{clean}{'/' if (ROOT / clean / 'index.html').exists() else ''})"
+    BROKEN.append(path)
+    return text
 
 
 def review_flags(body: str) -> list[str]:
@@ -200,7 +218,7 @@ def review_flags(body: str) -> list[str]:
         s2 = sent.strip()
         if not s2 or s2.startswith("- [") or "](https://outreachrecruitment.net/jobs/" in s2:
             continue
-        if re.search(r"€\s?\d|\d\s?(?:euro|EUR)\b|minimum wage|per cent|\d+\s?%|IELTS|\bNVQ\b|create (?:a|your) profile|register on outreach", s2, re.I):
+        if re.search(r"€\s?\d|\d\s?(?:euro|EUR)\b|minimum wage|per cent|\d+\s?%|IELTS|\bNVQ\b|create (?:a|your) profile|register on outreach|licen[cs]e|licensing|within \d+ days|\bNEBOSH\b|\bIOSH\b", s2, re.I):
             flags.append(f"Check: {s2[:220]}")
     return flags[:15]
 
