@@ -34,7 +34,9 @@ RULES = """Jobs in Malta campaign rules (follow strictly):
 - Audience: people living in Malta and Europeans (EU/EEA/Swiss) who want to move to Malta for work. Write for job seekers, not employers. Practical, specific, friendly, no hype.
 - Internal links: in the first two paragraphs link to https://outreachrecruitment.net/jobs/ with the exact anchor text "jobs in Malta". Link to it again in the ## Conclusion with a natural anchor such as "browse all current jobs in Malta". Also link once to the Hub page given in the brief with a descriptive anchor.
 - Do not make "jobs in Malta" the main topic or the H1: focus on the keyword in the brief so this article supports the /jobs/ page instead of competing with it.
-- Facts: no invented salaries, statistics, employer names, laws or fees. For wages, minimum wage, tax, leave, bonuses or holidays give only widely published official figures with the year and the source, and tell readers to check the current figure. Otherwise use ranges and say pay varies by employer, role and experience.
+- Facts: no invented salaries, statistics, employer names, laws, certificates or fees. Do NOT state the minimum wage, tax rates, bonus amounts, leave days or any legal figure unless the topic is specifically about it; instead say which official body publishes the current figure (DIER for minimum wage, leave and bonuses; MTCA for tax) and link its homepage. Salary ranges only as broad ranges that say pay varies by employer, role and experience.
+- Only link to homepages of official sources (e.g. https://dier.gov.mt/), never invent deeper URLs.
+- Outreach Recruitment's job board has no candidate accounts or profiles: readers open a job and apply online through that job's Apply button.
 - Work rights: EU/EEA/Swiss citizens do not need a work permit for Malta but register their residence with Identità. Non-EU nationals need a Single Permit applied for with an employer. Never promise jobs, permits, visas or outcomes.
 - Use correct names: Jobsplus (Malta's public employment service), DIER (Department for Industrial and Employment Relations), MTCA (Malta Tax and Customs Administration), Identità, NSO (National Statistics Office), EURES.
 - Official sources to prefer: https://jobsplus.gov.mt/, https://dier.gov.mt/, https://identita.gov.mt/, https://mtca.gov.mt/, https://nso.gov.mt/, https://eures.europa.eu/.
@@ -121,6 +123,9 @@ def openings_section(jobs: list[dict], hub: str) -> str:
 def tidy_body(body: str, keyword: str, hub: str, jobs: list[dict]) -> str:
     if "\\n" in body and body.count("\\n") >= body.count("\n"):
         body = body.replace("\\r\\n", "\n").replace("\\n", "\n").replace('\\"', '"')
+    # The AI sometimes writes its own (empty) openings section: drop it, ours is added below.
+    body = re.sub(r"^##\s+[^\n]*current openings[^\n]*\n.*?(?=^##\s|\Z)", "", body, flags=re.S | re.M | re.I)
+    body = check_links(body)
     body = re.sub(r"\]\(https://outreachrecruitment\.net/jobs\)", f"]({JOBS})", body)
     # 1) "jobs in Malta" -> /jobs/ near the top (first two paragraphs after the answer box).
     head, _, rest_ = body.partition("\n## ")
@@ -141,9 +146,63 @@ def tidy_body(body: str, keyword: str, hub: str, jobs: list[dict]) -> str:
     # 4) Conclusion links back to /jobs/.
     m = re.search(r"^##\s+Conclusion.*?(?=^##\s|\Z)", body, re.S | re.M)
     if m and JOBS not in m.group(0):
+        linked = re.sub(r"(?<![\[\w])(browse all current jobs in Malta|jobs in Malta)(?![\w\]])", rf"[\1]({JOBS})", m.group(0), count=1, flags=re.I)
+        if linked != m.group(0):
+            body = body[:m.start()] + linked + body[m.end():]
+            m = None
+    if m and JOBS not in m.group(0):
         cta = f"\n\nWhen you are ready, [browse all current jobs in Malta]({JOBS}) and apply online in a few minutes."
         body = body[:m.end()].rstrip() + cta + "\n\n" + body[m.end():].lstrip()
     return body.strip() + "\n"
+
+
+BROKEN: list[str] = []
+UNVERIFIED: list[str] = []
+
+
+def check_links(body: str) -> str:
+    """Unlink external URLs that do not open (the AI sometimes invents deep links)."""
+    def ok(url: str) -> bool | None:
+        """True = opens, False = broken, None = site blocks checks (403/429): cannot tell."""
+        for method in ("HEAD", "GET"):
+            try:
+                with urlopen(Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 (link check)"}), timeout=15) as r:
+                    if r.status < 400:
+                        return True
+            except HTTPError as e:
+                if e.code in (401, 403, 405, 429, 503):
+                    return None
+            except Exception:
+                continue
+        return False
+    cache: dict[str, bool | None] = {}
+
+    def fix(m: re.Match) -> str:
+        text, url = m.group(1), m.group(2)
+        if url.startswith(SITE) or not url.startswith("http"):
+            return m.group(0)
+        if url not in cache:
+            cache[url] = ok(url)
+        if cache[url] is None and re.sub(r"^https?://[^/]+", "", url).strip("/"):
+            UNVERIFIED.append(url)  # deep link on a site that blocks checks: a human must open it
+        if cache[url] is not False:
+            return m.group(0)
+        BROKEN.append(url)
+        return text
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", fix, body)
+
+
+def review_flags(body: str) -> list[str]:
+    """Sentences a human must verify before publishing."""
+    flags = [f"Removed a link that does not open: {u}" for u in BROKEN]
+    flags += [f"Open this link and check it is the right page (the site blocks automatic checks): {u}" for u in UNVERIFIED]
+    for sent in re.split(r"(?<=[.!?])\s+|\n", body):
+        s2 = sent.strip()
+        if not s2 or s2.startswith("- [") or "](https://outreachrecruitment.net/jobs/" in s2:
+            continue
+        if re.search(r"€\s?\d|\d\s?(?:euro|EUR)\b|minimum wage|per cent|\d+\s?%|IELTS|\bNVQ\b|create (?:a|your) profile|register on outreach", s2, re.I):
+            flags.append(f"Check: {s2[:220]}")
+    return flags[:15]
 
 
 def main() -> int:
@@ -167,7 +226,7 @@ def main() -> int:
     cats = [c.strip() for c in note(notes, "Job categories").split(";") if c.strip()]
     kws = [k.strip() for k in note(notes, "Job keywords").split(";") if k.strip()]
     brief = (f"{t['suggested_title']}\n\nAudience: {note(notes, 'Audience')}\nWhat to cover: {note(notes, 'Focus')}\n"
-             f"Hub page to link: {hub}\nCampaign objective: {camp.get('objective') or ''}\n\n{RULES}")
+             f"Sector page to link: {hub}\nCampaign objective: {camp.get('objective') or ''}\n\n{RULES}")
     content = call("POST", f"{URL}/functions/v1/generate-seo-content", {
         "action": "article", "title": brief, "keyword": t["keyword"], "tone": "professional",
         "language": camp.get("language") or "English", "target_words": camp.get("target_words") or 1600}, timeout=180)
@@ -179,13 +238,15 @@ def main() -> int:
         print("Generator returned the offline fallback; no draft saved.")
         return 1
     jobs = open_jobs(cats, kws)
+    final_body = tidy_body(body, t["keyword"], hub, jobs)
+    flags = review_flags(final_body)
     title = (content.get("title") or t["suggested_title"]).split("\n")[0].strip()
     img = note(notes, "Image") or "/assets/blog-featured/best-industries-hiring-in-malta.png"
     links = [JOBS] + ([hub] if hub != JOBS else []) + [f"{JOBS}{j['slug']}/" for j in jobs]
     row = {k: content.get(k) for k in ("excerpt", "seo_title", "meta_description", "faqs", "suggested_image_prompt") if content.get(k) is not None}
     row.update({
         "title": title, "slug": unique_slug(content.get("slug") or t["keyword"]),
-        "body": tidy_body(body, t["keyword"], hub, jobs), "social_copy": content.get("social_posts") or {},
+        "body": final_body, "social_copy": content.get("social_posts") or {},
         "internal_links": links + [u for u in (content.get("internal_links") or []) if isinstance(u, str) and u not in links],
         "focus_keyword": t["keyword"], "topic_id": t["id"], "service_id": t.get("service_id") or camp.get("service_id"),
         "campaign_id": CAMPAIGN_ID, "category": "Jobs in Malta", "status": "review", "language": "English",
@@ -193,8 +254,8 @@ def main() -> int:
         "indexable": True, "featured_image_url": SITE + img, "featured_image_alt": f"{t['keyword'].capitalize()} - Outreach Recruitment",
         "auto_selected": False,
         "quality_notes": f"Jobs in Malta ranking draft ({note(notes, 'Slot')}, {today}). Links to /jobs/ and lists {len(jobs)} live jobs. "
-                         "Check every figure against the named official source, replace the image if you have a better one, "
-                         "complete the review and click Publish now.",
+                         "Replace the image if you have a better one, complete the review and click Publish now."
+                         + ("\n\nFIX BEFORE PUBLISHING (verify against the official source or delete):\n- " + "\n- ".join(flags) if flags else ""),
     })
     art = rest("POST", "seo_articles", row)[0]
     rest("PATCH", f"seo_topics?id=eq.{t['id']}", {"status": "drafted", "updated_at": datetime.now(timezone.utc).isoformat()})
