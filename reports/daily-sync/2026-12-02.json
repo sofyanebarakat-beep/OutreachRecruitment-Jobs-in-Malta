@@ -18,7 +18,7 @@
   "held": [],
   "notes": [],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 130,
   "site_open_before": 129,
@@ -47,5 +47,62 @@
   "salary_coverage": {
     "open": 130,
     "with_salary": 39
+  },
+  "google": {
+    "sent": 1,
+    "ok": 1,
+    "error": "",
+    "sitemap": "submitted"
+  },
+  "live": {
+    "count": 130,
+    "expected": 130,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 4,
+    "ok": [
+      {
+        "title": "Sales Associate",
+        "slug": "sales-associate",
+        "url": "https://outreachrecruitment.net/jobs/sales-associate/",
+        "age_days": 2,
+        "indexed": true,
+        "job_posting": true,
+        "coverage": "Submitted and indexed"
+      },
+      {
+        "title": "Accommodations Coordinator",
+        "slug": "accommodations-coordinator",
+        "url": "https://outreachrecruitment.net/jobs/accommodations-coordinator/",
+        "age_days": 2,
+        "indexed": true,
+        "job_posting": true,
+        "coverage": "Submitted and indexed"
+      },
+      {
+        "title": "All-Round Beauty Therapist",
+        "slug": "all-round-beauty-therapist",
+        "url": "https://outreachrecruitment.net/jobs/all-round-beauty-therapist/",
+        "age_days": 2,
+        "indexed": true,
+        "job_posting": true,
+        "coverage": "Submitted and indexed"
+      }
+    ],
+    "flagged": [
+      {
+        "title": "Installation Technician - Glass, Aluminium & Architectural Products",
+        "slug": "installation-technician-glass-aluminium-and-architectural-products",
+        "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products/",
+        "age_days": 6,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "Alternate page with proper canonical tag",
+        "reason": "not indexed yet (Alternate page with proper canonical tag)"
+      }
+    ],
+    "error": ""
   }
 }
