@@ -310,9 +310,47 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         rf'\g<1>{loc_opts}\2', html, count=1, flags=re.S,
     )
 
+    html = update_jobs_page_meta(html, open_n)
+
     path.write_text(html, encoding="utf-8")
     print(f"  jobs/index.html — {n} job(s), {featured} featured, {len(cats)} categories")
 
+
+
+def update_jobs_page_meta(html: str, open_n: int) -> str:
+    """Title, description, og/twitter and WebPage name on /jobs/: live open count + current month.
+
+    Runs daily with the job sync, so the count and "(December 2026)" never go stale.
+    """
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    month = datetime.now(ZoneInfo("Europe/Malta")).strftime("%B %Y")
+    vac = "Vacancy" if open_n == 1 else "Vacancies"
+    title = f"Jobs in Malta – {open_n} {vac}, Updated Daily ({month})"
+    desc = (f"Browse {open_n} jobs in Malta — hospitality, finance, IT, construction, sales and more. "
+            f"EU and non-EU candidates welcome. New vacancies added daily; apply online.")
+    social_title = f"Jobs in Malta – {open_n} Current {vac} | Outreach Recruitment"
+    social_desc = (f"{open_n} current job vacancies in Malta — hospitality, finance, IT, healthcare, construction "
+                   f"and more. EU and non-EU candidates welcome. Apply through Outreach Recruitment Agency Malta.")
+    e = lambda t: escape(t, quote=True)
+    subs = [
+        (r"<title>[^<]*</title>", f"<title>{escape(title)}</title>"),
+        (r'<meta content="[^"]*" name="description"/>', f'<meta content="{e(desc)}" name="description"/>'),
+        (r'<meta content="[^"]*" property="og:title"/>', f'<meta content="{e(social_title)}" property="og:title"/>'),
+        (r'<meta content="[^"]*" name="twitter:title"/>', f'<meta content="{e(social_title)}" name="twitter:title"/>'),
+        (r'<meta content="[^"]*" property="og:description"/>', f'<meta content="{e(social_desc)}" property="og:description"/>'),
+        (r'<meta content="[^"]*" name="twitter:description"/>', f'<meta content="{e(social_desc)}" name="twitter:description"/>'),
+        (r'("@type": "WebPage",\s*"name": ")[^"]*(")', None),
+    ]
+    for pat, rep in subs:
+        if rep is None:
+            html, k = re.subn(pat, lambda m: m.group(1) + title + m.group(2), html, count=1)
+        else:
+            html, k = re.subn(pat, lambda m, r=rep: r, html, count=1)
+        if not k:
+            print(f"  WARNING: /jobs/ meta tag not found: {pat[:40]}")
+    return html
 
 def update_jobs_sitemap(all_jobs: list[dict], today: str) -> None:
     jobs_sorted = sorted(all_jobs, key=lambda j: (j["date"], j["slug"]), reverse=True)
