@@ -4,6 +4,16 @@
   const SUPABASE_KEY = "sb_publishable_cpLonCcSvdifHfBvdtlDWQ_cblbcgKY";
   const LIMIT = 6;
 
+  // Shareable job lists: /jobs/?show=<name> (names in tools/job_collections.json → assets/job-lists.js)
+  // or /jobs/?jobs=slug1,slug2. Those jobs go to the top of the board, every other job stays
+  // below, and they are never shown as "Featured".
+  const PINNED = (() => {
+    const params = new URLSearchParams(window.location.search);
+    const list = (window.OR_JOB_LISTS || {})[params.get("show") || ""];
+    if (list) return list.jobs || [];
+    return (params.get("jobs") || "").split(",").map((s) => s.trim()).filter(Boolean);
+  })();
+
   function cardsBySlug() {
     return new Map(
       [...document.querySelectorAll("#opening-jobs-grid [data-opening-job][data-job-slug]")]
@@ -25,8 +35,8 @@
     const grid = document.getElementById("opening-jobs-grid");
     if (!grid) return;
     const cards = cardsBySlug();
-    const chosen = [...new Set(slugs)].filter((slug) => cards.has(slug)).slice(0, LIMIT);
-    fallbackSlugs(cards).forEach((slug) => {
+    const chosen = [...new Set(slugs)].filter((slug) => cards.has(slug) && !PINNED.includes(slug)).slice(0, LIMIT);
+    fallbackSlugs(new Map([...cards].filter(([slug]) => !PINNED.includes(slug)))).forEach((slug) => {
       if (chosen.length < LIMIT && !chosen.includes(slug)) chosen.push(slug);
     });
     if (!chosen.length) return;
@@ -50,6 +60,12 @@
     const chosenCards = new Set(chosen.map((slug) => cards.get(slug)));
     const firstOtherCard = [...grid.children].find((child) => !chosenCards.has(child)) || null;
     chosen.forEach((slug) => grid.insertBefore(cards.get(slug), firstOtherCard));
+    const pinned = PINNED.filter((slug) => cards.has(slug));
+    pinned.slice().reverse().forEach((slug) => {
+      const card = cards.get(slug);
+      card.classList.add("opening-job-card--pinned");
+      grid.insertBefore(card, grid.firstElementChild);
+    });
 
     const featuredTab = document.querySelector('[data-opening-tab="featured"]');
     const featuredCount = featuredTab?.querySelector("span");
@@ -71,6 +87,13 @@
 
   const cards = cardsBySlug();
   if (!cards.size) return;
+  if (PINNED.some((slug) => cards.has(slug))) {
+    // Land on the list, not the hero, when someone opens a shared job list.
+    window.addEventListener("load", () => {
+      const grid = document.getElementById("opening-jobs-grid");
+      if (grid) window.scrollTo({ top: grid.getBoundingClientRect().top + window.pageYOffset - 260 });
+    }, { once: true });
+  }
   const fallback = fallbackSlugs(cards);
   showFeatured(fallback, false);
   loadSelection()
