@@ -122,14 +122,28 @@ def to_text(body: str) -> str:
     return re.sub(r"\n\s*\n\s*(\n\s*)+", "\n\n", "\n".join(line.strip() for line in t.splitlines())).strip() + "\n"
 
 
+def unsubscribed_emails() -> set[str]:
+    """Every address that unsubscribed — by any subscriber row or any campaign's unsubscribe link."""
+    rows = api("GET", "job_alert_subscribers?select=email&status=neq.active&limit=100000") or []
+    rows += api("GET", "email_sends?select=email&unsubscribed_at=not.is.null&limit=100000") or []
+    return {r["email"].strip().lower() for r in rows if r.get("email")}
+
+
+def is_unsubscribed(email: str) -> bool:
+    e = quote(email.strip().lower().replace("_", "\\_"))
+    return bool(api("GET", f"job_alert_subscribers?select=id&email=ilike.{e}&status=neq.active&limit=1")
+                or api("GET", f"email_sends?select=id&email=ilike.{e}&unsubscribed_at=not.is.null&limit=1"))
+
+
 def materialise(camp: dict) -> None:
     """Create one email_sends row per recipient when a queued campaign starts."""
     if camp["audience"] == "test":
         rows = [{"campaign_id": camp["id"], "email": camp["test_email"].lower(), "full_name": "Test"}]
     else:
         subs = api("GET", "job_alert_subscribers?select=id,email,full_name,country_code,sources&status=eq.active") or []
+        blocked = unsubscribed_emails()
         rows = [{"campaign_id": camp["id"], "subscriber_id": s["id"], "email": s["email"].lower(), "full_name": s["full_name"]}
-                for s in subs if eligibility(s) == camp["audience"]]
+                for s in subs if eligibility(s) == camp["audience"] and s["email"].lower() not in blocked]
     for i in range(0, len(rows), 500):
         api("POST", "email_sends?on_conflict=campaign_id,email", rows[i:i + 500], prefer="resolution=ignore-duplicates,return=minimal")
     api("PATCH", f"email_campaigns?id=eq.{camp['id']}", {"status": "sending", "total": len(rows), "started_at": iso(now())})
@@ -213,11 +227,11 @@ def main() -> int:
                     if datetime.now().minute == 0:
                         print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: waiting ({why})")
                     break
-            if send.get("subscriber_id"):
-                sub = (api("GET", f"job_alert_subscribers?select=status&id=eq.{send['subscriber_id']}") or [{}])[0]
-                if sub.get("status") != "active":
-                    api("PATCH", f"email_sends?id=eq.{send['id']}", {"status": "skipped", "error": "unsubscribed before sending"})
-                    continue
+            # Checked right before every email, by address: an unsubscribe from any campaign,
+            # the admin list or a duplicate sign-up blocks every future email.
+            if not is_test and is_unsubscribed(send["email"]):
+                api("PATCH", f"email_sends?id=eq.{send['id']}", {"status": "skipped", "error": "unsubscribed before sending"})
+                continue
             html_doc, text = personalise(camp, send)
             msg = EmailMessage()
             msg["Subject"] = ("[TEST] " if is_test else "") + camp["subject"]

@@ -18,7 +18,7 @@
   window.renderEmailTracking = async function (view, campaignId) {
     clearInterval(timer);
     const store = window.AdminStore;
-    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email tracking</h1><p>Who received each campaign, who clicked, which links, and who unsubscribed. Updates every 30 seconds while sending.</p></section><section class="card" id="trk"><p class="muted" role="status">Loading…</p></section>`;
+    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email tracking</h1><p>Who received each campaign, who clicked, which links, and who unsubscribed. Updates every 30 seconds while sending.</p></section><section class="card" id="trk"><p class="muted" role="status">Loading…</p></section>${campaignId ? "" : `<section class="card" id="trk-unsub" style="margin-top:12px"></section>`}`;
     const host = () => view.querySelector("#trk");
     if (!store || store.mode !== "supabase" || !store.sb) { host().innerHTML = `<p class="msg error">Sign in to the online database to see email tracking.</p>`; return; }
 
@@ -108,6 +108,34 @@
       window.renderEmailTracking(view, campaignId);
     };
 
+    // Unsubscribe list: everyone here gets no campaign emails (checked again before every send).
+    async function unsubList() {
+      const box = view.querySelector("#trk-unsub"); if (!box) return;
+      const { data, error } = await store.sb.from("job_alert_subscribers").select("full_name,email,updated_at").eq("status", "unsubscribed").order("updated_at", { ascending: false }).limit(5000);
+      if (error) { box.innerHTML = `<p class="msg error">${esc(error.message)}</p>`; return; }
+      box.innerHTML = `<h2 style="margin-top:0">Unsubscribe list <span class="muted small">(${data.length})</span></h2>
+        <p class="muted small">People on this list never receive Email Marketing campaigns. Someone who asks by email or phone to stop receiving emails: add their address here. Unsubscribe links in the emails add people automatically.</p>
+        <form id="trk-unsub-form" class="subscriber-toolbar"><label>Email address<input id="trk-unsub-email" type="email" required placeholder="name@example.com" autocomplete="off"></label><button class="btn" type="submit">Unsubscribe</button></form>
+        <p id="trk-unsub-msg" class="small" role="status"></p>
+        ${data.length ? `<div class="table-wrap"><table><thead><tr><th>Person</th><th>Unsubscribed</th></tr></thead><tbody>${data.map((r) => `<tr><td><strong>${esc(r.full_name)}</strong><br><span class="small muted">${esc(r.email)}</span></td><td class="small">${when(r.updated_at)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Nobody has unsubscribed.</div>`}`;
+      box.querySelector("#trk-unsub-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = box.querySelector("#trk-unsub-email"), msg = box.querySelector("#trk-unsub-msg"), btn = e.target.querySelector("button");
+        const email = input.value.trim().toLowerCase(); if (!email) return;
+        btn.disabled = true; msg.className = "small"; msg.textContent = "Saving…";
+        const sub = await store.sb.from("job_alert_subscribers").update({ status: "unsubscribed" }).eq("email", email).select("email");
+        const sends = await store.sb.from("email_sends").update({ unsubscribed_at: new Date().toISOString() }).eq("email", email).is("unsubscribed_at", null).select("id");
+        await store.sb.from("email_sends").update({ status: "skipped", error: "unsubscribed" }).eq("email", email).eq("status", "pending");
+        btn.disabled = false;
+        const err = sub.error || sends.error;
+        if (err) { msg.className = "small msg error"; msg.textContent = err.message; return; }
+        if (!(sub.data || []).length && !(sends.data || []).length) { msg.className = "small msg error"; msg.textContent = `${email} is not on the subscriber list, so they will not receive campaign emails.`; return; }
+        input.value = ""; await unsubList();
+        const m2 = view.querySelector("#trk-unsub-msg"); if (m2) { m2.className = "small msg"; m2.textContent = `${email} unsubscribed — no more campaign emails will be sent to this address.`; }
+      });
+    }
+
+    if (!campaignId) unsubList();
     try { campaignId ? await detail(campaignId) : await list(); }
     catch (e) { const el = view.querySelector("#trk"); if (el) el.innerHTML = `<p class="msg error">${esc(e.message)}</p>`; }
   };
