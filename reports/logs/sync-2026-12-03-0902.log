@@ -1,0 +1,12 @@
+=== Job Sync Agent ===
+Started: Thu Dec  3 09:02:24 CET 2026
+=== Daily Job Sync (open/close) ===
+=== Daily job sync 2026-12-03 09:02  ===
+
+[1] Scraping careers page …
+  pass 1: 136 / 136 advertised
+  careers page: 136 collected / 136 advertised · website open: 130
+
+[2] 0 website job(s) not in the careers-page listing — checking each …
+
+[3] Reading 136 job pages for fact sheets …
