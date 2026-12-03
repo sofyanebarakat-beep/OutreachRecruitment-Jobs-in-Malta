@@ -408,7 +408,7 @@
     "status": "ok"
   },
   "installation-technician-glass-aluminium-and-architectural-products": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "published": "2026-11-26",
     "indexed": false,
     "job_posting": false,
@@ -438,5 +438,13 @@
     "job_posting": true,
     "coverage": "Submitted and indexed",
     "status": "ok"
+  },
+  "sales-executive-paola": {
+    "checked": "2026-12-03",
+    "published": "2026-12-01",
+    "indexed": false,
+    "job_posting": false,
+    "coverage": "URL is unknown to Google",
+    "status": "pending"
   }
 }

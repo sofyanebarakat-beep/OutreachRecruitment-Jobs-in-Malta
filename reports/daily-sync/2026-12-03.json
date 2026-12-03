@@ -63,7 +63,7 @@
   "held": [],
   "notes": [],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 136,
   "site_open_before": 130,
@@ -92,5 +92,44 @@
   "salary_coverage": {
     "open": 136,
     "with_salary": 45
+  },
+  "google": {
+    "sent": 6,
+    "ok": 6,
+    "error": "",
+    "sitemap": "submitted"
+  },
+  "live": {
+    "count": 136,
+    "expected": 136,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 2,
+    "ok": [],
+    "flagged": [
+      {
+        "title": "Sales Executive",
+        "slug": "sales-executive-paola",
+        "url": "https://outreachrecruitment.net/jobs/sales-executive-paola/",
+        "age_days": 2,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "Installation Technician - Glass, Aluminium & Architectural Products",
+        "slug": "installation-technician-glass-aluminium-and-architectural-products",
+        "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products/",
+        "age_days": 7,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "Alternate page with proper canonical tag",
+        "reason": "not indexed yet (Alternate page with proper canonical tag)"
+      }
+    ],
+    "error": ""
   }
 }
