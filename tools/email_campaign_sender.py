@@ -18,7 +18,9 @@ the same files as tools/help_request_alerts.py. Exits quietly if the tables do n
 """
 from __future__ import annotations
 
+import email as emaillib
 import fcntl
+import imaplib
 import hashlib
 import html as htmllib
 import json
@@ -29,7 +31,8 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
-from email.utils import formatdate, make_msgid
+from email.header import decode_header, make_header
+from email.utils import formatdate, make_msgid, parseaddr
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -180,6 +183,99 @@ def finish_if_done(camp: dict) -> bool:
     return False
 
 
+# ── Unsubscribe requests that arrive by email ───────────────────────────────────────────────
+# Gmail's own "Unsubscribe" button (next to the sender name) uses the mailto in List-Unsubscribe:
+# it emails REPLY_TO with the subject "Unsubscribe". People also reply "unsubscribe" / "remove me".
+# Every 5 minutes the inbox is searched (read-only: nothing is marked, moved or deleted) and the
+# sender of each request is unsubscribed — only if that address is on the subscriber list.
+UNSUB_STATE = ROOT / "tools" / "private" / "email-unsub-inbox.json"
+STOP_WORDS = re.compile(r"\b(unsubscribe|remove me|stop sending|stop emailing|no more emails|take me off)\b", re.I)
+
+
+def own_text(msg) -> str:
+    """The reply's own words: plain-text body cut before the quoted original email."""
+    part = next((p for p in msg.walk() if p.get_content_type() == "text/plain"), None)
+    if part is None:
+        part = next((p for p in msg.walk() if p.get_content_type() == "text/html"), None)
+    if part is None:
+        return ""
+    raw = part.get_payload(decode=True) or b""
+    text = raw.decode(part.get_content_charset() or "utf-8", "replace")
+    if part.get_content_type() == "text/html":
+        text = re.sub(r"(?is)<blockquote.*", "", text)
+        text = re.sub(r"(?s)<[^>]+>", " ", htmllib.unescape(text))
+    keep = []
+    for line in text.splitlines():
+        if line.lstrip().startswith(">") or re.match(r"\s*(On .*(wrote:|\b20\d\d\b)|Le .*a écrit|-{2,}\s*Original Message|_{5,}|From:\s)", line):
+            break
+        keep.append(line)
+    return "\n".join(keep)[:2000]
+
+
+def unsubscribe_requests(box, campaign_subjects: list[str]) -> list[tuple[str, str]]:
+    """(message-id, sender) of every unsubscribe request in the last 3 days."""
+    def search(raw: str) -> list[bytes]:
+        typ, data = box.search(None, "X-GM-RAW", '"' + raw.replace('"', '\\"') + '"')
+        return data[0].split() if typ == "OK" and data and data[0] else []
+    base = "newer_than:3d -from:outreachrecruitment.net "
+    found = []
+    # 1) Gmail's Unsubscribe button / a mail titled "Unsubscribe": the subject is the request.
+    for num in search(base + "subject:unsubscribe"):
+        typ, msg = box.fetch(num, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT MESSAGE-ID)])")
+        head = emaillib.message_from_bytes(msg[0][1])
+        if re.match(r"^\s*(re:\s*)?unsubscribe\b", str(make_header(decode_header(head.get("Subject") or ""))), re.I):
+            found.append(((head.get("Message-ID") or "").strip(), head.get("From", "")))
+    # 2) A reply to a campaign whose own words (not the quoted email, whose footer says
+    #    "Unsubscribe") ask to stop.
+    # IMAP search is ASCII-only: use the subject's longest plain-text run ("New job openings in Malta").
+    plain = {max(re.split(r"[^A-Za-z0-9 ,.!?'&-]+", s), key=len).strip()[:80] for s in campaign_subjects if s}
+    for subj in {p for p in plain if len(p) >= 12}:
+        for num in search(base + f'subject:"{subj}"'):
+            typ, msg = box.fetch(num, "(BODY.PEEK[])")
+            full = emaillib.message_from_bytes(msg[0][1])
+            if STOP_WORDS.search(own_text(full)):
+                found.append(((full.get("Message-ID") or "").strip(), full.get("From", "")))
+    return found
+
+
+def unsubscribe_address(addr: str) -> bool:
+    """Unsubscribe one address everywhere. True if it was on the list."""
+    e = quote(addr)
+    hit = api("PATCH", f"job_alert_subscribers?email=eq.{e}&status=eq.active", {"status": "unsubscribed"}, prefer="return=representation") or []
+    sends = api("PATCH", f"email_sends?email=eq.{e}&unsubscribed_at=is.null", {"unsubscribed_at": iso(now())}, prefer="return=representation") or []
+    api("PATCH", f"email_sends?email=eq.{e}&status=eq.pending", {"status": "skipped", "error": "unsubscribed (email request)"})
+    return bool(hit or sends)
+
+
+def process_unsubscribe_inbox(cfg: dict) -> None:
+    state = json.loads(UNSUB_STATE.read_text()) if UNSUB_STATE.exists() else {"last": 0, "seen": []}
+    if time.time() - state.get("last", 0) < 300:
+        return
+    state["last"] = time.time()
+    seen = set(state.get("seen", []))
+    done = 0
+    try:
+        box = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=30)
+        box.login(cfg["smtp_user"], cfg["smtp_pass"])
+        box.select("INBOX", readonly=True)
+        subjects = [c["subject"] for c in api("GET", "email_campaigns?select=subject&audience=neq.test&order=created_at.desc&limit=20") or []]
+        for mid, sender in unsubscribe_requests(box, subjects):
+            if not mid or mid in seen:
+                continue
+            seen.add(mid)
+            addr = parseaddr(sender)[1].strip().lower()
+            if addr and "@" in addr and unsubscribe_address(addr):
+                done += 1
+        box.logout()
+    except Exception as exc:  # offline / IMAP hiccup: try again in 5 minutes
+        print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: inbox check failed ({type(exc).__name__})")
+    state["seen"] = sorted(seen)[-2000:]
+    UNSUB_STATE.parent.mkdir(parents=True, exist_ok=True)
+    UNSUB_STATE.write_text(json.dumps(state))
+    if done:  # no addresses in the log: reports/logs is committed to a public repo
+        print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: unsubscribed {done} person(s) who asked by email")
+
+
 def main() -> int:
     lock = open(ROOT / "reports" / "logs" / ".email-sender.lock", "w")
     try:
@@ -196,6 +292,8 @@ def main() -> int:
     except Exception as exc:  # offline
         print(f"email sender: skipped ({exc})")
         return 0
+    cfg = json.loads((ROOT / "tools" / "sync_config.json").read_text())
+    process_unsubscribe_inbox(cfg)
     if not camps:
         return 0
     # Test emails jump the queue.
@@ -204,7 +302,6 @@ def main() -> int:
         if c["status"] == "queued":
             materialise(c)
 
-    cfg = json.loads((ROOT / "tools" / "sync_config.json").read_text())
     smtp = None
     sent_now = 0
     try:

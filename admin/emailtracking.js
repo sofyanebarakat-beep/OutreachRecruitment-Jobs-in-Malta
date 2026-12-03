@@ -114,7 +114,7 @@
       const { data, error } = await store.sb.from("job_alert_subscribers").select("full_name,email,updated_at").eq("status", "unsubscribed").order("updated_at", { ascending: false }).limit(5000);
       if (error) { box.innerHTML = `<p class="msg error">${esc(error.message)}</p>`; return; }
       box.innerHTML = `<h2 style="margin-top:0">Unsubscribe list <span class="muted small">(${data.length})</span></h2>
-        <p class="muted small">People on this list never receive Email Marketing campaigns. Someone who asks by email or phone to stop receiving emails: add their address here. Unsubscribe links in the emails add people automatically.</p>
+        <p class="muted small">People on this list never receive Email Marketing campaigns. Someone who asks by email or phone to stop receiving emails: add their address here. People are added automatically when they click the unsubscribe link in the email, press Gmail's Unsubscribe button, or reply asking to stop (inbox checked every 5 minutes).</p>
         <form id="trk-unsub-form" class="subscriber-toolbar"><label>Email address<input id="trk-unsub-email" type="email" required placeholder="name@example.com" autocomplete="off"></label><button class="btn" type="submit">Unsubscribe</button></form>
         <p id="trk-unsub-msg" class="small" role="status"></p>
         ${data.length ? `<div class="table-wrap"><table><thead><tr><th>Person</th><th>Unsubscribed</th></tr></thead><tbody>${data.map((r) => `<tr><td><strong>${esc(r.full_name)}</strong><br><span class="small muted">${esc(r.email)}</span></td><td class="small">${when(r.updated_at)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Nobody has unsubscribed.</div>`}`;
