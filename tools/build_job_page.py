@@ -205,7 +205,8 @@ def build(spec: dict) -> str:
     core = re.sub(r'<div[^>]*id="similar-jobs".*?(?=</section>)', " ", core, flags=re.S)
     leaks = [b for b in (T_TITLE, T_SLUG, T_CITY, T_CITY.replace("'", "&#x27;"), "HOGM", old_uuid, "Hotel%20General",
                          "52,000", "55,000", "Hospitality Jobs in Malta", "</svg>Hospitality<")
-             if b in core and b.lower() not in json.dumps(sp, ensure_ascii=False).lower()]
+             if b in core and b.lower() not in json.dumps(sp, ensure_ascii=False).lower()
+             and b != f"</svg>{sp['category']}<"]  # the job's own category chip is not a leftover
     if leaks:
         raise SystemExit(f"Template leftovers found: {leaks}")
     expected_apply_url = sp.get("apply_url", f"{ATS}/jobs/{sp['uuid']}/apply")
