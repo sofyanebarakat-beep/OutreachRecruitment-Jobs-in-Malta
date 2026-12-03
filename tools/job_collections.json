@@ -1,0 +1,20 @@
+{
+  "_comment": "Hand-picked job lists shown with the /jobs/ template at /jobs/<slug>/. Built by tools/build_job_collections.py (also run by update_jobs_listing.py, so closed jobs drop off automatically). Pages are noindex so they never compete with /jobs/ in Google.",
+  "collections": [
+    {
+      "slug": "st-julians-hospitality-jobs",
+      "title": "Hospitality Jobs in St. Julian's, Malta",
+      "h1": "Hospitality Jobs in St. Julian's",
+      "subtitle": "Browse {n} open hospitality {jobs_word} in St. Julian's, Malta — Sous Chef, Restaurant Manager, General Manager and Front of House",
+      "description": "{n} open hospitality jobs in St. Julian's, Malta: Sous Chef, Restaurant Manager, General Manager – Private Members Club and Front of House positions. Salaries shown; apply online.",
+      "jobs": [
+        "sous-chef-st-julian-s",
+        "sous-chef-st-julian-s-2",
+        "restaurant-manager-st-julian-s",
+        "restaurant-manager-st-julian-s-2",
+        "general-manager-private-members-club",
+        "front-of-house-positions"
+      ]
+    }
+  ]
+}

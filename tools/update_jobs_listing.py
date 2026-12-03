@@ -426,6 +426,11 @@ def main() -> None:
     update_jobs_sitemap(open_jobs, today)   # don't index closed pages in sitemap
     update_sitemap_indexes(today)
     try:
+        import build_job_collections  # hand-picked /jobs/<slug>/ lists (tools/job_collections.json)
+        build_job_collections.build_all()
+    except Exception as exc:  # must never block the main listing update
+        print(f"  WARNING: job collections not updated: {exc}")
+    try:
         import update_construction_hub
         update_construction_hub.main()
     except Exception as exc:  # hub refresh must never block the main listing update
