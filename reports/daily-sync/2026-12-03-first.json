@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-03",
+  "created": [
+    {
+      "uuid": "4062889d-2fd2-42df-a37e-c2d4a857e445",
+      "title": "Front of House Positions",
+      "city": "St. Julian's",
+      "slug": "front-of-house-positions",
+      "salary_label": "€19,000–€21,600 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/4062889d-2fd2-42df-a37e-c2d4a857e445",
+      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions/"
+    },
+    {
+      "uuid": "7f5f125a-caf8-4dfd-b477-448fe5bc8fa9",
+      "title": "Sous Chef",
+      "city": "St. Julian's",
+      "slug": "sous-chef-st-julian-s",
+      "salary_label": "€35,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/7f5f125a-caf8-4dfd-b477-448fe5bc8fa9",
+      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s/"
+    },
+    {
+      "uuid": "103edb2d-579d-4237-bd21-0a6563449044",
+      "title": "Sous Chef",
+      "city": "St. Julian's",
+      "slug": "sous-chef-st-julian-s-2",
+      "salary_label": "€35,000–€45,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/103edb2d-579d-4237-bd21-0a6563449044",
+      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/"
+    },
+    {
+      "uuid": "f695fb7f-0056-4b10-8249-1e927ccf84d8",
+      "title": "Restaurant Manager",
+      "city": "St. Julian's",
+      "slug": "restaurant-manager-st-julian-s",
+      "salary_label": "€35,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/f695fb7f-0056-4b10-8249-1e927ccf84d8",
+      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s/"
+    },
+    {
+      "uuid": "bdac1dde-fe58-429e-ad2c-496463140891",
+      "title": "Restaurant Manager",
+      "city": "St. Julian's",
+      "slug": "restaurant-manager-st-julian-s-2",
+      "salary_label": "€35,000–€45,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/bdac1dde-fe58-429e-ad2c-496463140891",
+      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/"
+    },
+    {
+      "uuid": "5b6cc23c-8ba0-4e7c-a121-7d3aabc3e0ac",
+      "title": "General Manager – Private Members Club",
+      "city": "St. Julian's",
+      "slug": "general-manager-private-members-club",
+      "salary_label": "€60,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/5b6cc23c-8ba0-4e7c-a121-7d3aabc3e0ac",
+      "url": "https://outreachrecruitment.net/jobs/general-manager-private-members-club/"
+    }
+  ],
+  "reopened": [],
+  "closed": [],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 136,
+  "site_open_before": 130,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 130,
+    "ok": 127,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 136,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 136,
+  "salary_coverage": {
+    "open": 136,
+    "with_salary": 45
+  }
+}

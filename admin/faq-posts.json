@@ -46,11 +46,17 @@
    "q": "How do I apply?",
    "a": "Open the job you are interested in, read the full description and use the apply button on the job page. You can also browse all 131+ open positions on our jobs page.",
    "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 74
+   "pages": 86
   },
   {
    "q": "Is a salary stated for this role?",
    "a": "The careers page does not give a figure; the role offers a competitive salary, health insurance and an employee loyalty card.",
+   "url": "/jobs/",
+   "pages": 26
+  },
+  {
+   "q": "Where is the job based?",
+   "a": "The role is full-time and on-site at a beauty and skin clinic in Victoria, Gozo.",
    "url": "/jobs/",
    "pages": 26
   },
@@ -61,16 +67,16 @@
    "pages": 25
   },
   {
-   "q": "Where is the job based?",
-   "a": "The role is full-time and on-site at a beauty and skin clinic in Victoria, Gozo.",
-   "url": "/jobs/",
-   "pages": 24
-  },
-  {
    "q": "What are the working hours?",
    "a": "Drivers work early morning, late evening and weekend shifts on a roster. The roster is published four weeks in advance, so you can plan ahead.",
    "url": "/blog/bus-driver-jobs-in-malta",
    "pages": 23
+  },
+  {
+   "q": "What experience is required?",
+   "a": "Previous experience in external sales, business development or a similar commercial role, with a proven ability to generate new business. Existing contacts in the hospitality, construction or commercial sectors are a strong advantage.",
+   "url": "/jobs/",
+   "pages": 20
   },
   {
    "q": "Is this role remote or on-site?",
@@ -85,20 +91,14 @@
    "pages": 16
   },
   {
-   "q": "What experience is required?",
-   "a": "Previous experience in external sales, business development or a similar commercial role, with a proven ability to generate new business. Existing contacts in the hospitality, construction or commercial sectors are a strong advantage.",
+   "q": "What experience do I need?",
+   "a": "Previous experience in billing, invoicing, accounts administration or a similar administrative role, good numerical skills and good knowledge of Microsoft Office, particularly Excel.",
    "url": "/jobs/",
-   "pages": 16
+   "pages": 15
   },
   {
    "q": "Do I need a driving licence?",
    "a": "Yes. A valid Category B driving licence is required.",
-   "url": "/jobs/",
-   "pages": 13
-  },
-  {
-   "q": "What experience do I need?",
-   "a": "Previous experience in billing, invoicing, accounts administration or a similar administrative role, good numerical skills and good knowledge of Microsoft Office, particularly Excel.",
    "url": "/jobs/",
    "pages": 13
   },
@@ -127,8 +127,20 @@
    "pages": 10
   },
   {
+   "q": "What benefits are included?",
+   "a": "A 25% company discount, spa vouchers, day-by-the-pool vouchers, a birthday voucher, health insurance after one year of service and additional company benefits.",
+   "url": "/jobs/",
+   "pages": 10
+  },
+  {
    "q": "What qualifications do I need?",
    "a": "A minimum A-Level qualification in Accounts is required, along with strong attention to detail and Excel proficiency.",
+   "url": "/jobs/",
+   "pages": 9
+  },
+  {
+   "q": "Is this a full-time position?",
+   "a": "Yes, this is a full-time, on-site role based in Marsa, Malta.",
    "url": "/jobs/",
    "pages": 9
   },
@@ -171,6 +183,12 @@
   {
    "q": "Is this role on-site?",
    "a": "Yes, this is a full-time, on-site Accounts Billing Officer position based in Mellieħa.",
+   "url": "/jobs/",
+   "pages": 6
+  },
+  {
+   "q": "Do I need previous experience?",
+   "a": "Previous experience in a similar administrative role is an asset but not essential. You need an O-Level standard of education and good Microsoft Office skills.",
    "url": "/jobs/",
    "pages": 6
   },
@@ -225,12 +243,6 @@
   {
    "q": "Do I need to be based in Malta to apply?",
    "a": "Yes. Candidates must currently be residing in Malta and legally authorised to work in Malta.",
-   "url": "/jobs/",
-   "pages": 5
-  },
-  {
-   "q": "Is this a full-time position?",
-   "a": "Yes, this is a full-time, on-site role based in Marsa, Malta.",
    "url": "/jobs/",
    "pages": 5
   },
@@ -351,12 +363,6 @@
   {
    "q": "Which language is required?",
    "a": "Maltese is required for this role.",
-   "url": "/jobs/",
-   "pages": 4
-  },
-  {
-   "q": "Do I need previous experience?",
-   "a": "Previous experience in a similar administrative role is an asset but not essential. You need an O-Level standard of education and good Microsoft Office skills.",
    "url": "/jobs/",
    "pages": 4
   },
@@ -760,6 +766,30 @@
    "q": "Où trouver les offres en centre d'appels à Malte ?",
    "a": "Toutes nos offres sont sur la page emplois service client à Malte d'Outreach Recruitment, avec le salaire lorsqu'il est publié.",
    "url": "/blog/emploi-centre-appels-malte-francophones",
+   "pages": 2
+  },
+  {
+   "q": "What qualifications do employers typically look for in maintenance technicians?",
+   "a": "Employers often seek Level 3 or 4 vocational qualifications such as NVQ or City & Guilds, along with practical experience and safety certifications like NEBOSH or IOSH.",
+   "url": "/employers",
+   "pages": 2
+  },
+  {
+   "q": "Are there specific certifications required for electricians in Malta?",
+   "a": "Electricians usually need a valid Malta Electrical Licence issued by the Malta Electrical Licensing Board, and many employers prefer candidates with NEBOSH or IET membership.",
+   "url": "/blog/engineering-and-maintenance-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "How can EU/EEA citizens register their residence in Malta?",
+   "a": "EU/EEA citizens can register with Identità within 90 days of arrival, providing proof of employment or study. No work permit is required, but registration is mandatory.",
+   "url": "/blog/engineering-and-maintenance-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "What are typical shift patterns in engineering and maintenance roles?",
+   "a": "Common patterns include day shifts (08:00‑17:00), night shifts (22:00‑07:00), weekend work and rotational 12‑hour shifts. Specific schedules vary by employer and project.",
+   "url": "/blog/engineering-and-maintenance-jobs-in-malta",
    "pages": 2
   },
   {
@@ -2287,6 +2317,48 @@
    "pages": 2
   },
   {
+   "q": "Which Front of House positions are available?",
+   "a": "Bar Supervisor, Bartender, Host, Runner, Waiter, F&B Supervisor and Head Waiter, across a hospitality group's premium dining and private members club operations in St. Julian's.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What do these Front of House jobs pay?",
+   "a": "Pay depends on the position: Bar Supervisor €19,000–€21,600 per year, F&B Supervisor €19,200–€20,400, Bartender €16,800–€19,200, Host €15,600–€19,200, Waiter €15,600–€17,400, Head Waiter €18,000 and Runner €13,200 per year, each plus service charge.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What is different about the private members club roles?",
+   "a": "Team members interact regularly with the same members, so excellent communication skills and the ability to remember individual preferences and provide personalised service are particularly important.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What benefits come with these jobs?",
+   "a": "A 10% company discount, health insurance after one year of service, an employee referral bonus and further opportunities within a growing hospitality group.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does this General Manager job pay?",
+   "a": "Approximately €60,000 per year plus service charge, with a performance-based bonus of up to €5,000 linked to KPIs.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Can hotel managers apply?",
+   "a": "Candidates with a hotel-only background will not be considered. Previous experience in a high-end restaurant or private members club is essential.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does the General Manager focus on?",
+   "a": "Running the club's day-to-day operations, leading the team, building strong member relationships and driving member satisfaction, retention, budgets and KPIs.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "What does the Heavy Equipment Mechanic role pay?",
    "a": "The employer offers a competitive salary and excellent benefits. The exact figure is not published, so apply and our team will share details with matching candidates.",
    "url": "/jobs/",
@@ -2491,6 +2563,48 @@
    "pages": 2
   },
   {
+   "q": "What does this Restaurant Manager job in St. Julian's pay?",
+   "a": "The salary is approximately €35,000 per year, plus service charge.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Who does the Restaurant Manager report to?",
+   "a": "You will work closely with and support the General Manager and Assistant General Manager in overseeing the restaurant's daily operations.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is high-end dining experience required?",
+   "a": "Yes. Previous experience as a Restaurant Manager within a similar high-end restaurant or hospitality brand is required, and high-end dining experience is essential.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What kind of restaurant is this Restaurant Manager job at?",
+   "a": "A vibrant restaurant specialising in South American cuisine, run by a well-established hospitality group in St. Julian's, Malta.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What is the salary and bonus?",
+   "a": "The role pays between €35,000 and €45,000 per year plus service charge, with a performance-based bonus of up to €5,000 linked to KPIs.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Can an Assistant Restaurant Manager apply?",
+   "a": "Yes. Candidates with at least five years of experience as an Assistant Restaurant Manager will also be considered.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Do I need South American cuisine experience?",
+   "a": "It is preferred but not required: Restaurant Manager experience within South American cuisine or a similar dining concept is the ideal background.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "What does a Restoration/Construction Worker do?",
    "a": "The role involves restoration and general construction work, including the repair, renovation, and maintenance of buildings and structures.",
    "url": "/jobs/",
@@ -2673,6 +2787,30 @@
   {
    "q": "What is the salary for this job in Msida?",
    "a": "The role pays €2,000–€2,300 per month depending on experience, plus percentage-based commission on sales. A company laptop and mobile phone and 28 days of annual leave are also included.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does this Sous Chef job in St. Julian's pay?",
+   "a": "The role pays up to €35,000 per year, plus service charge.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What will the Sous Chef be responsible for?",
+   "a": "Supporting the Head Chef in running daily kitchen operations, leading the kitchen team, keeping food quality and presentation consistent, helping with menu development, and managing stock, ordering and food cost control.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "How is this Sous Chef role different from a standard one?",
+   "a": "It is a senior kitchen leadership position with duties and ownership comparable to a Head Chef in a standard restaurant, including running the kitchen when the Head Chef is absent.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What is the salary for this senior Sous Chef job?",
+   "a": "The role pays between €35,000 and €45,000 per year, plus service charge.",
    "url": "/jobs/",
    "pages": 2
   },
@@ -3411,12 +3549,6 @@
    "title": "External Sales Executive"
   },
   {
-   "q": "What experience is required?",
-   "a": "Previous experience in external sales, business development or a similar commercial role, with a proven ability to generate new business. Existing contacts in the hospitality, construction or commercial sectors are a strong advantage.",
-   "slug": "external-sales-executive",
-   "title": "External Sales Executive"
-  },
-  {
    "q": "Do I need a driving licence?",
    "a": "Yes. A valid driving licence and willingness to travel for client visits are required.",
    "slug": "external-sales-executive",
@@ -3477,6 +3609,36 @@
    "title": "Forklift Operator"
   },
   {
+   "q": "Which Front of House positions are available?",
+   "a": "Bar Supervisor, Bartender, Host, Runner, Waiter, F&B Supervisor and Head Waiter, across a hospitality group's premium dining and private members club operations in St. Julian's.",
+   "slug": "front-of-house-positions",
+   "title": "Front of House Positions"
+  },
+  {
+   "q": "What do these Front of House jobs pay?",
+   "a": "Pay depends on the position: Bar Supervisor €19,000–€21,600 per year, F&B Supervisor €19,200–€20,400, Bartender €16,800–€19,200, Host €15,600–€19,200, Waiter €15,600–€17,400, Head Waiter €18,000 and Runner €13,200 per year, each plus service charge.",
+   "slug": "front-of-house-positions",
+   "title": "Front of House Positions"
+  },
+  {
+   "q": "Do I need previous experience?",
+   "a": "Previous experience in a similar hospitality role is preferred. For positions within the private members club, previous experience in a similar high-end environment is essential.",
+   "slug": "front-of-house-positions",
+   "title": "Front of House Positions"
+  },
+  {
+   "q": "What is different about the private members club roles?",
+   "a": "Team members interact regularly with the same members, so excellent communication skills and the ability to remember individual preferences and provide personalised service are particularly important.",
+   "slug": "front-of-house-positions",
+   "title": "Front of House Positions"
+  },
+  {
+   "q": "What benefits come with these jobs?",
+   "a": "A 10% company discount, health insurance after one year of service, an employee referral bonus and further opportunities within a growing hospitality group.",
+   "slug": "front-of-house-positions",
+   "title": "Front of House Positions"
+  },
+  {
    "q": "What does the Front Office Agent role pay?",
    "a": "The gross salary for this role is €18,000 per year.",
    "slug": "front-office-agent",
@@ -3499,6 +3661,30 @@
    "a": "Yes. Candidates must currently be residing in Malta.",
    "slug": "front-office-agent",
    "title": "Front Office Agent"
+  },
+  {
+   "q": "What does this General Manager job pay?",
+   "a": "Approximately €60,000 per year plus service charge, with a performance-based bonus of up to €5,000 linked to KPIs.",
+   "slug": "general-manager-private-members-club",
+   "title": "General Manager – Private Members Club"
+  },
+  {
+   "q": "Can hotel managers apply?",
+   "a": "Candidates with a hotel-only background will not be considered. Previous experience in a high-end restaurant or private members club is essential.",
+   "slug": "general-manager-private-members-club",
+   "title": "General Manager – Private Members Club"
+  },
+  {
+   "q": "What does the General Manager focus on?",
+   "a": "Running the club's day-to-day operations, leading the team, building strong member relationships and driving member satisfaction, retention, budgets and KPIs.",
+   "slug": "general-manager-private-members-club",
+   "title": "General Manager – Private Members Club"
+  },
+  {
+   "q": "What benefits are included?",
+   "a": "A 25% company discount, spa vouchers, day-by-the-pool vouchers, a birthday voucher, health insurance after one year of service and additional company benefits.",
+   "slug": "general-manager-private-members-club",
+   "title": "General Manager – Private Members Club"
   },
   {
    "q": "How much does the Gypsum Installer job pay?",
@@ -3927,6 +4113,66 @@
    "title": "Restaurant Manager - Italian Speaking"
   },
   {
+   "q": "What does this Restaurant Manager job in St. Julian's pay?",
+   "a": "The salary is approximately €35,000 per year, plus service charge.",
+   "slug": "restaurant-manager-st-julian-s",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "Who does the Restaurant Manager report to?",
+   "a": "You will work closely with and support the General Manager and Assistant General Manager in overseeing the restaurant's daily operations.",
+   "slug": "restaurant-manager-st-julian-s",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "Is high-end dining experience required?",
+   "a": "Yes. Previous experience as a Restaurant Manager within a similar high-end restaurant or hospitality brand is required, and high-end dining experience is essential.",
+   "slug": "restaurant-manager-st-julian-s",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "What benefits are included?",
+   "a": "A 15% company discount, gym membership, a birthday voucher, health insurance after one year of service, a day-by-the-pool voucher and additional company benefits.",
+   "slug": "restaurant-manager-st-julian-s",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "Is this a full-time position?",
+   "a": "Yes. It is a full-time, on-site management role at a high-end dining establishment in St. Julian's, Malta.",
+   "slug": "restaurant-manager-st-julian-s",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "What kind of restaurant is this Restaurant Manager job at?",
+   "a": "A vibrant restaurant specialising in South American cuisine, run by a well-established hospitality group in St. Julian's, Malta.",
+   "slug": "restaurant-manager-st-julian-s-2",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "What is the salary and bonus?",
+   "a": "The role pays between €35,000 and €45,000 per year plus service charge, with a performance-based bonus of up to €5,000 linked to KPIs.",
+   "slug": "restaurant-manager-st-julian-s-2",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "Can an Assistant Restaurant Manager apply?",
+   "a": "Yes. Candidates with at least five years of experience as an Assistant Restaurant Manager will also be considered.",
+   "slug": "restaurant-manager-st-julian-s-2",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "Do I need South American cuisine experience?",
+   "a": "It is preferred but not required: Restaurant Manager experience within South American cuisine or a similar dining concept is the ideal background.",
+   "slug": "restaurant-manager-st-julian-s-2",
+   "title": "Restaurant Manager"
+  },
+  {
+   "q": "What benefits are included?",
+   "a": "A 15% company discount, gym membership, a birthday voucher, health insurance after one year of service, a day-by-the-pool voucher and additional company benefits.",
+   "slug": "restaurant-manager-st-julian-s-2",
+   "title": "Restaurant Manager"
+  },
+  {
    "q": "What does a Restoration/Construction Worker do?",
    "a": "The role involves restoration and general construction work, including the repair, renovation, and maintenance of buildings and structures.",
    "slug": "restoration-worker",
@@ -3935,12 +4181,6 @@
   {
    "q": "What is the salary for this role?",
    "a": "The advertised salary is €1,700 per month for this full-time position.",
-   "slug": "restoration-worker",
-   "title": "Restoration/Construction Worker"
-  },
-  {
-   "q": "What experience is required?",
-   "a": "Previous construction experience is required. Restoration or renovation experience is preferred; general construction experience will also be considered.",
    "slug": "restoration-worker",
    "title": "Restoration/Construction Worker"
   },
@@ -3987,12 +4227,6 @@
    "title": "Sales Consultant"
   },
   {
-   "q": "What experience is required?",
-   "a": "Previous experience in sales is essential, together with strong communication, interpersonal and negotiation skills and the confidence to engage with high-end clientele.",
-   "slug": "sales-consultant",
-   "title": "Sales Consultant"
-  },
-  {
    "q": "Which languages do I need?",
    "a": "You must be fluent in both Maltese and English.",
    "slug": "sales-consultant",
@@ -4013,12 +4247,6 @@
   {
    "q": "What is the salary for the Sales Director job in St. Julian's?",
    "a": "The salary is €40,000–€50,000 per year for this full-time, on-site leadership role.",
-   "slug": "sales-director",
-   "title": "Sales Director"
-  },
-  {
-   "q": "What experience is required?",
-   "a": "Proven experience in a senior sales leadership position such as Sales Director, Head of Sales or Senior Sales Manager, with a track record of exceeding targets and managing remote and on-site teams.",
    "slug": "sales-director",
    "title": "Sales Director"
   },
@@ -4061,12 +4289,6 @@
   {
    "q": "What does this Sales Manager role involve?",
    "a": "You lead MG vehicle sales: promoting the brand, presenting models and arranging test drives, managing sales paperwork and payments, coordinating deliveries, running the showroom to franchise standards and supporting budgets, reports and stock orders.",
-   "slug": "sales-manager-gzira",
-   "title": "Sales Manager"
-  },
-  {
-   "q": "What experience is required?",
-   "a": "Previous sales management experience, preferably within the automotive industry, together with diploma-level education and proficiency in Microsoft Office.",
    "slug": "sales-manager-gzira",
    "title": "Sales Manager"
   },
@@ -4131,12 +4353,6 @@
    "title": "Senior Corporate Administrator"
   },
   {
-   "q": "What experience is required?",
-   "a": "You need previous corporate administration experience within a Corporate Service Provider in Malta, preferably at senior level, together with knowledge of Malta Business Registry procedures and statutory obligations.",
-   "slug": "senior-corporate-administrator",
-   "title": "Senior Corporate Administrator"
-  },
-  {
    "q": "What will I manage in this position?",
    "a": "You will own a client portfolio, handle incorporations and corporate changes, oversee statutory filings, support junior administrators and assist with complex corporate matters and Scottish Partnerships.",
    "slug": "senior-corporate-administrator",
@@ -4175,12 +4391,6 @@
   {
    "q": "What is the salary for this job in Msida?",
    "a": "The role pays €2,000–€2,300 per month depending on experience, plus percentage-based commission on sales. A company laptop and mobile phone and 28 days of annual leave are also included.",
-   "slug": "showroom-sales-and-administration-assistant",
-   "title": "Showroom Sales & Administration Assistant"
-  },
-  {
-   "q": "What experience is required?",
-   "a": "Previous sales experience is required, preferably within interiors, furniture, furnishings or a related industry, along with strong administrative skills and confidence in preparing quotations, invoices and managing orders.",
    "slug": "showroom-sales-and-administration-assistant",
    "title": "Showroom Sales & Administration Assistant"
   },
@@ -4225,6 +4435,54 @@
    "a": "The role is open to EU and Latin America nationals with good English communication skills.",
    "slug": "skilled-carpenters",
    "title": "Skilled Carpenters"
+  },
+  {
+   "q": "What does this Sous Chef job in St. Julian's pay?",
+   "a": "The role pays up to €35,000 per year, plus service charge.",
+   "slug": "sous-chef-st-julian-s",
+   "title": "Sous Chef"
+  },
+  {
+   "q": "What will the Sous Chef be responsible for?",
+   "a": "Supporting the Head Chef in running daily kitchen operations, leading the kitchen team, keeping food quality and presentation consistent, helping with menu development, and managing stock, ordering and food cost control.",
+   "slug": "sous-chef-st-julian-s",
+   "title": "Sous Chef"
+  },
+  {
+   "q": "What benefits are included?",
+   "a": "A 15% company discount, gym membership, a birthday voucher, health insurance after one year of service, a day-by-the-pool voucher and additional company benefits.",
+   "slug": "sous-chef-st-julian-s",
+   "title": "Sous Chef"
+  },
+  {
+   "q": "Is this a full-time position?",
+   "a": "Yes. It is a full-time, on-site role at a premium dining establishment in St. Julian's, Malta.",
+   "slug": "sous-chef-st-julian-s",
+   "title": "Sous Chef"
+  },
+  {
+   "q": "How is this Sous Chef role different from a standard one?",
+   "a": "It is a senior kitchen leadership position with duties and ownership comparable to a Head Chef in a standard restaurant, including running the kitchen when the Head Chef is absent.",
+   "slug": "sous-chef-st-julian-s-2",
+   "title": "Sous Chef"
+  },
+  {
+   "q": "What is the salary for this senior Sous Chef job?",
+   "a": "The role pays between €35,000 and €45,000 per year, plus service charge.",
+   "slug": "sous-chef-st-julian-s-2",
+   "title": "Sous Chef"
+  },
+  {
+   "q": "What experience do I need?",
+   "a": "Previous experience as a Head Chef in a smaller restaurant, or as a Sous Chef within a high-end dining establishment, together with proven leadership and kitchen management experience.",
+   "slug": "sous-chef-st-julian-s-2",
+   "title": "Sous Chef"
+  },
+  {
+   "q": "What benefits are included?",
+   "a": "A 15% company discount, gym membership, a birthday voucher, health insurance after one year of service, a day-by-the-pool voucher and additional company benefits.",
+   "slug": "sous-chef-st-julian-s-2",
+   "title": "Sous Chef"
   },
   {
    "q": "What does the Storekeeper role pay?",

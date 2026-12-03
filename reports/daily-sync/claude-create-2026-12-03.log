@@ -1,0 +1,25 @@
+I built all six job pages and they all pass `tools/verify_job_page.py`, including the headless Chrome render. Nothing was committed or pushed, and no other job was changed.
+
+**What was made for each job:**
+- The page, written to both `jobs/<slug>/index.html` and `jobs/<slug>.html` (the two files are identical).
+- A registry entry at the top of `tools/jobs_registry.json`: category Hospitality, St. Julian's, On-Site, Full-Time, `valid_through` 2029-12-30, the fact sheet's `apply_url` and salary, no `status` key.
+- The 12-section package at `reports/job-seo-<slug>-2026-12-03.md`.
+- The input spec at `tools/job_specs/<slug>.json`.
+
+**How the pages were built:** I used the repo's `tools/build_job_page.py`, which clones `jobs/hotel-general-manager/index.html`. That is the page you named for the inline application panel, eligibility gate and job-alert assets. Every job-specific part was regenerated. Each page links only to its own apply URL, and its similar-jobs cards point only to open jobs.
+
+**Things to check:**
+1. **Front of House salary.** The €19,000–€21,600 per year you asked for is only the Bar Supervisor's pay; the other roles go down to €13,200 (Runner). As instructed, it appears in the header chip, sidebar, meta description and JobPosting `baseSalary`. The body, offer list and FAQ list every position's pay so candidates aren't misled. A wider range (€13,200–€21,600) would describe the whole listing more accurately, if you prefer that.
+2. **One-line fix in `tools/build_job_page.py`.** Its leftover check flagged the new job's own "Hospitality" category label as text left over from the template, so it would reject every Hospitality job. I changed it to skip the job's own category.
+3. **Asset version.** The template page uses `?v=20261107`, which is newer than the `?v=20261106` in the brief, so I kept 20261107.
+4. **Duplicate titles.** The H1 keeps the careers-page title, so two pages say "Sous Chef" and two say "Restaurant Manager". The second page of each pair has its own meta title ("Sous Chef (Senior Role)…" and "South American Restaurant Manager…") and its own angle, pay and FAQ.
+5. **Images.** All six use the shared `jobs-malta-hospitality.png`; no new images were made for these jobs.
+
+CREATED 4062889d-2fd2-42df-a37e-c2d4a857e445 front-of-house-positions
+CREATED 7f5f125a-caf8-4dfd-b477-448fe5bc8fa9 sous-chef-st-julian-s
+CREATED 103edb2d-579d-4237-bd21-0a6563449044 sous-chef-st-julian-s-2
+CREATED f695fb7f-0056-4b10-8249-1e927ccf84d8 restaurant-manager-st-julian-s
+CREATED bdac1dde-fe58-429e-ad2c-496463140891 restaurant-manager-st-julian-s-2
+CREATED 5b6cc23c-8ba0-4e7c-a121-7d3aabc3e0ac general-manager-private-members-club
+
+--- stderr ---
