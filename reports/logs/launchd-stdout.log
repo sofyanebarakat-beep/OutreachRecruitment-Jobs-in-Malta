@@ -37723,3 +37723,23 @@ Built 11 service records
   }
 }
 Finished: Wed Dec  2 10:55:14 CET 2026 | Exit: 0
+=== Job Sync Agent ===
+Started: Thu Dec  3 07:10:43 CET 2026
+=== Daily Job Sync (open/close) ===
+=== Daily job sync 2026-12-03 07:10  ===
+
+[1] Scraping careers page …
+    retry 1/5 in 10s (https://outreach-recruitment-agency.careers-page.com/?page=4)
+  pass 1: 136 / 136 advertised
+  careers page: 136 collected / 136 advertised · website open: 130
+
+[2] 0 website job(s) not in the careers-page listing — checking each …
+
+[3] Reading 136 job pages for fact sheets …
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/6c003cf5-2f68-40f5-829b-85f9eafc48de)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/847ec842-e0dd-4db4-970d-225628646d67)
+  20/136
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/a5cdd055-a18e-4aad-b319-7d66d6e85ed9)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/57e0609f-27a2-4a76-849c-9b75bf9910d6)
+  40/136
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/c1c99fd4-9e89-48b3-8f95-338d124f3654)
