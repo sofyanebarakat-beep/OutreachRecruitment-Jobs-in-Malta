@@ -100,10 +100,11 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
 
   const TEMPLATES = [
     { id: "new-jobs", name: "New job openings", blurb: "5 open jobs, an “apply if you have experience” message and the apply-through-the-link notice.", defaults: NEW_JOBS_DEFAULTS, build: newJobsHtml },
+    { id: "study-malta", name: "Study in Malta", blurb: "For “Not eligible for EU-only vacancies” subscribers: King’s story (image → Instagram video) and the Study in Malta link." },
     { id: "sheet-leads", name: "Leads from Google Sheet", blurb: "Automatic: every new lead in the Google Sheet (Facebook / Instagram form) gets the St. Julian’s jobs by email." },
   ];
   const CURRENT_KEY = "admin:email-template:current";
-  const picker = (current) => `<section class="et-templates">${TEMPLATES.map((t) => `<button type="button" class="card et-template${t.id === current ? " active" : ""}" data-template="${t.id}" aria-pressed="${t.id === current}"><strong>${t.id === "sheet-leads" ? "⚡" : "✉️"} ${esc(t.name)}</strong><small>${esc(t.blurb)}</small></button>`).join("")}</section>`;
+  const picker = (current) => `<section class="et-templates">${TEMPLATES.map((t) => `<button type="button" class="card et-template${t.id === current ? " active" : ""}" data-template="${t.id}" aria-pressed="${t.id === current}"><strong>${t.id === "sheet-leads" ? "⚡" : t.id === "study-malta" ? "🎓" : "✉️"} ${esc(t.name)}</strong><small>${esc(t.blurb)}</small></button>`).join("")}</section>`;
   const HERO = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email templates</h1><p>Branded emails with the same header and footer. Pick a template, edit the text, then send it — by hand to subscribers, or automatically to new leads from the Google Sheet.</p></section>`;
 
   // ── Template 2: Leads from Google Sheet (Meta lead-form export) ──
@@ -179,6 +180,185 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
   }
   const sheetCsv = (url) => { const id = (url.match(/\/spreadsheets\/d\/([\w-]+)/) || [])[1]; const gid = (url.match(/[#?&]gid=(\d+)/) || [])[1] || "0"; return id ? `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}` : ""; };
   const isTestLead = (email, name) => /test lead|dummy data/i.test(name || "") || /@(meta|fb|example)\.com$/i.test(email || "");
+
+
+  // ── Template 3: Study in Malta (only "Not eligible for EU-only vacancies") ──
+  // Image (uploaded to the public "marketing" bucket, with a ▶ play button drawn on it) links to
+  // the Instagram video; the button links to the Study in Malta consultation page.
+  const STUDY_DEFAULTS = {
+    subject: "{first_name}, have you thought about studying in Malta?",
+    preheader: "Meet King, 50, from India – now doing an MBA in Entrepreneurship in Malta.",
+    intro: "Hi {first_name},\n\nThank you for your interest in career opportunities in Malta through Outreach Recruitment.\n\nAlthough some of our current vacancies require candidates to already reside in a specific location, we would love to introduce you to another opportunity: Study in Malta.\n\nMeet King, a 50-year-old student from India who chose Malta to pursue an MBA in Entrepreneurship.",
+    videoText: "▶ Watch King’s story on Instagram",
+    videoUrl: "",
+    image: "",
+    after: "Are you interested in pursuing your studies in Malta?\n\nOur team can guide you through course selection, admission requirements and the application process.",
+    button: "Explore Study in Malta Opportunities",
+    buttonUrl: "https://consultation.outreachstudy.eu/study-in-malta",
+    closing: "Your next chapter could start here.",
+    signoff: "Best regards,\nOutreach Recruitment Team",
+  };
+  const studyUtm = (u) => { try { const x = new URL(u); if (!/instagram\.com/.test(x.hostname)) { x.searchParams.set("utm_source", "job-alert-email"); x.searchParams.set("utm_medium", "email"); x.searchParams.set("utm_campaign", "study-in-malta"); } return x.toString(); } catch { return u; } };
+  function studyHtml(f, mode) {
+    const send = mode === "send";
+    const fill = (t) => esc(t).replace(/\{\{?first_name\}?\}/g, send ? "{{FIRST_NAME}}" : "Maria");
+    const paras = (text, style) => String(text || "").trim().split(/\n\s*\n/).filter(Boolean).map((x) => `<p style="${style}">${fill(x.trim()).replace(/\n/g, "<br>")}</p>`).join("\n");
+    const P = "margin:0 0 14px;font-size:16px;line-height:1.6";
+    const video = f.videoUrl || "#";
+    const img = f.image
+      ? `<a href="${esc(video)}" style="display:block;text-decoration:none"><img src="${esc(f.image)}" width="504" alt="${esc((f.videoText || "").replace(/^▶\s*/, ""))}" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:14px"></a>`
+      : `<div style="background:#ecebe6;border-radius:14px;padding:60px 16px;text-align:center;color:#8a8d89;font-size:14px">King’s photo — upload it on the left</div>`;
+    return shell(`    <div style="padding:28px 28px 4px">
+${paras(f.intro, P)}
+    </div>
+    <div style="padding:4px 28px 4px">
+      ${img}
+      <p style="margin:12px 0 18px;text-align:center"><a href="${esc(video)}" style="display:inline-block;color:#442DFA;font-size:15px;font-weight:bold;text-decoration:none">${esc(f.videoText)}</a></p>
+    </div>
+    <div style="padding:0 28px 4px">
+${paras(f.after, P)}
+    </div>
+    <div style="padding:4px 28px 8px;text-align:center">
+      <a href="${esc(studyUtm(f.buttonUrl))}" style="display:inline-block;background:#442DFA;color:#fff;font-size:15px;font-weight:bold;text-decoration:none;padding:13px 24px;border-radius:999px">${esc(f.button)} &rarr;</a>
+    </div>
+    <div style="padding:16px 28px 28px">
+      ${paras(f.closing, "margin:0 0 14px;font-size:16px;line-height:1.6;font-weight:bold")}
+      ${paras(f.signoff, "margin:0;font-size:15px;line-height:1.6")}
+    </div>`, fill(f.preheader), mode);
+  }
+  const studySubject = (f, mode) => f.subject.replace(/\{\{?first_name\}?\}/g, mode === "send" ? "{{FIRST_NAME}}" : "Maria");
+
+  // Resize to ≤1200 px and draw a ▶ play button in the middle, so the image reads as a video.
+  async function playThumbnail(file, addPlay) {
+    const url = URL.createObjectURL(file);
+    try {
+      const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+      const scale = Math.min(1, 1200 / im.naturalWidth), w = Math.round(im.naturalWidth * scale), h = Math.round(im.naturalHeight * scale);
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+      g.drawImage(im, 0, 0, w, h);
+      if (addPlay) {
+        const r = Math.max(34, Math.min(w, h) * 0.11), cx = w / 2, cy = h / 2;
+        g.fillStyle = "rgba(0,0,0,0.18)"; g.fillRect(0, 0, w, h);
+        g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,0.92)"; g.fill();
+        g.beginPath(); g.moveTo(cx - r * 0.32, cy - r * 0.5); g.lineTo(cx - r * 0.32, cy + r * 0.5); g.lineTo(cx + r * 0.52, cy); g.closePath(); g.fillStyle = "#442DFA"; g.fill();
+      }
+      return await new Promise((res) => c.toBlob(res, "image/jpeg", 0.86));
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  function renderStudy(view, subscribers, subError) {
+    const store = window.AdminStore, sb = store?.mode === "supabase" ? store.sb : null;
+    const KEY = "admin:email-template:study-malta";
+    const state = { ...STUDY_DEFAULTS, ...(ls.get(KEY) || {}) };
+    const persist = () => ls.set(KEY, state);
+    const recipients = () => subscribers.filter((x) => eligibilityOf(x) === "not_eligible");
+    const field = (k, label, rows, hint) => `<label>${label}${rows ? `<textarea data-field="${k}" rows="${rows}">${esc(state[k])}</textarea>` : `<input data-field="${k}" value="${esc(state[k])}">`}${hint ? `<small class="muted">${hint}</small>` : ""}</label>`;
+    view.innerHTML = `${HERO}${picker("study-malta")}
+      <section class="card"><h2 style="margin-top:0">1 · Who will receive it</h2>
+        <div class="subscriber-eligibility et-audience"><div class="card not-eligible active"><span>${AUDIENCES.not_eligible.label}</span><strong>${subError ? "—" : recipients().length}</strong><small>Active subscribers — this template is only sent to this group</small></div></div>
+        ${subError ? `<p class="msg error">${esc(subError)}</p>` : ""}
+      </section>
+      <div class="et-layout">
+        <section class="card et-form"><h2 style="margin-top:0">2 · Content</h2>
+          <p class="muted small"><code>{first_name}</code> is replaced by each person’s first name.</p>
+          ${field("subject", "Subject line")}
+          ${field("preheader", "Preview text")}
+          ${field("intro", "Message (before the video)", 8)}
+          <div class="section-title" style="margin:14px 0 6px"><strong>Video image</strong></div>
+          <label>Upload image (King’s photo)<input type="file" id="st-file" accept="image/png,image/jpeg,image/webp"><small class="muted">A ▶ play button is added on the image automatically. Clicking the image opens the Instagram video.</small></label>
+          <label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="st-play" checked style="width:auto;margin:0"> Add ▶ play button on the image</label>
+          ${field("image", "…or image link")}
+          ${field("videoUrl", "Instagram video link", 0, "e.g. https://www.instagram.com/reel/…")}
+          ${field("videoText", "Text under the image")}
+          ${field("after", "Message (after the video)", 4)}
+          ${field("button", "Button text")}
+          ${field("buttonUrl", "Button link")}
+          ${field("closing", "Closing line")}
+          ${field("signoff", "Sign-off", 2)}
+          <button type="button" class="btn link" id="st-reset">Reset text to default</button>
+        </section>
+        <section class="card et-preview"><div class="section-title" style="margin-top:0"><h2 style="margin:0">3 · Preview &amp; send</h2><span><button type="button" class="btn small" data-width="600">Desktop</button> <button type="button" class="btn small" data-width="375">Mobile</button></span></div>
+          <div class="et-send">
+            <div><strong>Send from Google Workspace</strong><p class="muted small">One email per person, personal greeting and unsubscribe link, sent slowly by the Outreach Mac. Track opens, clicks and unsubscribes in <a href="#/email-tracking">Email Tracking</a>.</p></div>
+            <label>Emails per day<select id="st-cap"><option value="25">25 per day</option><option value="50" selected>50 per day</option><option value="100">100 per day</option><option value="200">200 per day</option></select></label>
+            <p id="st-eta" class="muted small"></p>
+            <div class="et-actions"><button type="button" class="btn" id="st-test">Send test to me</button><button type="button" class="btn primary" id="st-send">Start sending</button></div>
+            <div class="et-actions"><button type="button" class="btn small" id="st-copy">Copy email</button><button type="button" class="btn small" id="st-download">Download HTML</button></div>
+          </div>
+          <p id="st-status" class="msg" role="status"></p>
+          <p class="muted small">Preview shows a sample name (Maria).</p>
+          <iframe id="st-frame" title="Email preview" class="et-frame"></iframe>
+        </section>
+      </div>`;
+    const $ = (q) => view.querySelector(q), $$ = (q) => [...view.querySelectorAll(q)];
+    const frame = $("#st-frame"), status = $("#st-status");
+    const say = (m, bad) => { status.textContent = m; status.className = `msg${bad ? " error" : ""}`; };
+    let html = "";
+    function draw() {
+      html = studyHtml(state);
+      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="font:13px Arial;padding:10px 16px;background:#fff;border-bottom:1px solid #eee"><b>Subject:</b> ${esc(studySubject(state))}</div>${html}</body></html>`;
+      const n = recipients().length, perDay = +$("#st-cap").value;
+      $("#st-send").textContent = `Start sending to ${n}`;
+      $("#st-eta").textContent = n ? `${perDay} emails per day at random times between 08:00 and 20:00 (Malta), so about ${Math.ceil(n / perDay)} day(s) for ${n} people. It starts after any campaign that is still sending. The Mac must be on and awake.` : "";
+    }
+    const ready = () => {
+      if (!state.image) return "Upload King’s photo (or paste an image link) first.";
+      if (!/^https:\/\/(www\.)?instagram\.com\//i.test(state.videoUrl)) return "Paste the Instagram video link (https://www.instagram.com/…) first.";
+      if (!/^https:\/\//i.test(state.buttonUrl)) return "The button link must start with https://";
+      return "";
+    };
+    async function queue(audience, testEmail) {
+      if (!sb) return say("Sign in to the online database to send.", true);
+      const row = { template: "study-malta", subject: studySubject(state, "send"), preheader: state.preheader.replace(/\{\{?first_name\}?\}/g, ""), html: studyHtml(state, "send"),
+        audience, test_email: testEmail || null, jobs: [], gap_seconds: 600, daily_cap: +$("#st-cap").value, created_by: testEmail || (await sb.auth.getUser()).data.user?.email || null };
+      const { error } = await sb.from("email_campaigns").insert(row);
+      if (error) return say(error.message, true);
+      return true;
+    }
+    $$("[data-field]").forEach((el) => el.addEventListener("input", () => { state[el.dataset.field] = el.value.trim() === el.value ? el.value : el.value; persist(); draw(); }));
+    $$("[data-width]").forEach((b) => b.addEventListener("click", () => (frame.style.maxWidth = `${b.dataset.width}px`)));
+    $("#st-cap").addEventListener("change", draw);
+    $("#st-reset").addEventListener("click", () => {
+      if (!confirm("Reset the text to the default? (The image and Instagram link are kept.)")) return;
+      const keep = { image: state.image, videoUrl: state.videoUrl };
+      Object.assign(state, STUDY_DEFAULTS, keep); $$("[data-field]").forEach((el) => (el.value = state[el.dataset.field])); persist(); draw();
+    });
+    $("#st-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      if (!sb) return say("Sign in to the online database to upload images.", true);
+      say("Uploading image…");
+      try {
+        const blob = await playThumbnail(file, $("#st-play").checked);
+        const path = `email/study-malta-${Date.now()}.jpg`;
+        const { error } = await sb.storage.from("marketing").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
+        if (error) throw error;
+        state.image = sb.storage.from("marketing").getPublicUrl(path).data.publicUrl;
+        $('[data-field="image"]').value = state.image; persist(); draw(); say("Image uploaded.");
+      } catch (err) { say(`Upload failed: ${err.message || err}`, true); }
+      e.target.value = "";
+    });
+    $("#st-copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([frame.contentDocument?.body?.innerText || ""], { type: "text/plain" }) })]); say("Email copied."); }
+      catch (err) { say(`Could not copy (${err.message}).`, true); }
+    });
+    $("#st-download").addEventListener("click", () => {
+      const doc = `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(studySubject(state))}</title></head><body style="margin:0">\n${html}\n</body></html>\n`;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], { type: "text/html" })); a.download = `study-malta-${today()}.html`; a.click(); URL.revokeObjectURL(a.href);
+    });
+    $("#st-test").addEventListener("click", async () => {
+      const bad = ready(); if (bad) return say(bad, true);
+      const me = (await sb?.auth.getUser())?.data?.user?.email;
+      const to = prompt("Send a test email to:", me || ""); if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return;
+      if (await queue("test", to.trim())) say(`Test queued for ${to}. It arrives within about a minute (Mac must be on). Check the spam folder too.`);
+    });
+    $("#st-send").addEventListener("click", async () => {
+      const bad = ready(); if (bad) return say(bad, true);
+      const n = recipients().length; if (!n) return say("No active subscribers in this group.", true);
+      if (!confirm(`Send “${studySubject(state)}” to ${n} subscribers (${AUDIENCES.not_eligible.label})?\n\n${$("#st-cap").value} emails per day at random times between 08:00 and 20:00 Malta time.`)) return;
+      if (await queue("not_eligible")) { say(`Campaign queued for ${n} subscribers. Follow progress in Email Tracking.`); setTimeout(() => (location.hash = "#/email-tracking"), 1200); }
+    });
+    draw();
+  }
 
   async function renderLeads(view, jobs, bySlug) {
     const store = window.AdminStore, sb = store?.mode === "supabase" ? store.sb : null;
@@ -366,6 +546,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
       ls.set(CURRENT_KEY, b.dataset.template); window.renderEmailTemplates(view);
     };
     if (ls.get(CURRENT_KEY) === "sheet-leads") return renderLeads(view, jobs, bySlug);
+    if (ls.get(CURRENT_KEY) === "study-malta") return renderStudy(view, subscribers, subError);
 
     const tpl = TEMPLATES[0];
     const KEY = `admin:email-template:${tpl.id}`;
