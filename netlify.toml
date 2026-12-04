@@ -1065,6 +1065,54 @@
   from = "/engineering-and-maintenance-jobs-in-malta/"
   to = "/blog/engineering-and-maintenance-jobs-in-malta.html"
   status = 200
+[[redirects]]
+  from = "/how-to-find-a-job-in-malta-2026"
+  to = "/how-to-find-a-job-in-malta-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/how-to-find-a-job-in-malta-2026.html"
+  to = "/how-to-find-a-job-in-malta-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/how-to-find-a-job-in-malta-2026/"
+  to = "/blog/how-to-find-a-job-in-malta-2026.html"
+  status = 200
+[[redirects]]
+  from = "/study-in-malta-for-indian-students"
+  to = "/study-in-malta-for-indian-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/study-in-malta-for-indian-students.html"
+  to = "/study-in-malta-for-indian-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/study-in-malta-for-indian-students/"
+  to = "/blog/study-in-malta-for-indian-students.html"
+  status = 200
+[[redirects]]
+  from = "/mba-in-malta-programmes-and-admission-for-european-students"
+  to = "/mba-in-malta-programmes-and-admission-for-european-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mba-in-malta-programmes-and-admission-for-european-students.html"
+  to = "/mba-in-malta-programmes-and-admission-for-european-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mba-in-malta-programmes-and-admission-for-european-students/"
+  to = "/blog/mba-in-malta-programmes-and-admission-for-european-students.html"
+  status = 200
 # ── Study in Malta Complete Guide — canonical trailing-slash URL ───────────
 [[redirects]]
   from = "/study-in-malta-complete-guide"
