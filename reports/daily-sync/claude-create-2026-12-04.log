@@ -1,19 +1,17 @@
-I built the Waiters page for St. Julian's and it passed `tools/verify_job_page.py`, including the headless Chrome render. Nothing was committed or pushed, and no other job was touched.
+I built the Bartenders page for St. Julian's and it passed `tools/verify_job_page.py`, including the headless Chrome render. Nothing was committed or pushed, and no other job was touched.
 
-- **Page:** `jobs/waiters-st-julian-s/index.html` and `jobs/waiters-st-julian-s.html` (the two files are identical). I used `tools/build_job_page.py`, which clones `jobs/hotel-general-manager/index.html`. The spec is saved in `tools/job_specs/waiters-st-julian-s.json`.
-- **Salary:** "€15,600–€17,400 per year" appears in the header chip, sidebar, offer list, FAQ and meta description, and JobPosting `baseSalary` is EUR 15600–17400 per YEAR. "Plus service charge" is included because the source says it; "gross" appears nowhere.
-- **Details:** Category is Hospitality, Full-Time, On-Site, English (fluent, essential), 6 FAQs closed by default, matching the FAQPage schema.
-- **Private fields:** `validThrough` 2029-12-30 is only in the schema and registry. The reference `OR-WTSJ-2026-001` is only in an HTML comment.
-- **Apply:** the only careers-page link on the page is this job's apply URL. It loads lazily in the inline application panel, titled "Apply for Waiters".
-- **Similar jobs:** all four are open Hospitality roles: front-of-house-positions, restaurant-manager-st-julian-s, sous-chef-st-julian-s and sous-chef-st-julian-s-2.
-- **Registry:** I added an entry at the top of `tools/jobs_registry.json` with no status key, apply URL from the fact sheet, and the salary.
-- **SEO package:** `reports/job-seo-waiters-st-julian-s-2026-12-04.md`.
+- **Page:** `jobs/bartenders-st-julian-s/index.html` and `jobs/bartenders-st-julian-s.html` are identical. I used `tools/build_job_page.py`, which clones `jobs/hotel-general-manager/index.html`. The spec is saved in `tools/job_specs/bartenders-st-julian-s.json`.
+- **Salary:** "€16,800–€19,200 per year" appears in the header chip, sidebar, offer list, FAQ and meta description. The JobPosting `baseSalary` is EUR 16800–19200 per YEAR, and "gross" appears nowhere.
+- **Salary conflict in the source:** the job description says "Salary and benefits will be discussed with shortlisted candidates". The careers page's structured data still gives the €16,800–€19,200 range, so the page shows that range as you asked. Benefits are only described as "discussed with shortlisted candidates", with nothing added.
+- **Details:** Hospitality category, Full-Time, On-Site. The fact sheet lists no languages, so the page uses the English default. The source's "immediate availability strongly preferred" note is on the page. There are 6 FAQs, closed by default, and they match the FAQPage schema.
+- **Private fields:** `validThrough` 2029-12-30 is only in the schema and the registry. The reference `OR-BTSJ-2026-001` is only in an HTML comment.
+- **Apply:** the only careers-page link on the page is this job's apply URL. It loads lazily in the inline application panel, titled "Apply for Bartenders".
+- **Similar jobs:** all four are open Hospitality roles: waiters-st-julian-s, sous-chef-st-julian-s-2, restaurant-manager-st-julian-s-2 and general-manager-private-members-club.
+- **Registry:** I added an entry at the top of `tools/jobs_registry.json` with no status key, the apply URL from the fact sheet, and the salary.
+- **SEO package:** `reports/job-seo-bartenders-st-julian-s-2026-12-04.md`.
+- **Asset versions differ from the brief:** the brief asked for `?v=20261106`. The reference page now uses `?v=20261107b`, and `?v=20261107c` for `job-alert-subscribe.js`, so this page uses those newer versions, the same as today's Waiters page.
+- **Older bartender pages:** seven exist (`bartenders`, `bartender`, `bartender-2` and others), but all are closed or expired, so the new slug doesn't clash with an open page.
 
-**Asset versions differ from the brief:** the brief asked for `?v=20261106`, but the reference page `jobs/hotel-general-manager/index.html` now uses `?v=20261107b`, and `?v=20261107c` for `job-alert-subscribe.js`. The page uses those newer versions, the same as yesterday's pages.
-
-There is an older `waiters` page for Valletta, but it is closed and belongs to a different job, so the new slug doesn't clash with it.
-
-CREATED bb1fa863-fa5d-41a0-8536-fdeed1972396 waiters-st-julian-s
+CREATED d54673ee-8e41-488c-b4a9-1ffbd30111bc bartenders-st-julian-s
 
 --- stderr ---
-Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.

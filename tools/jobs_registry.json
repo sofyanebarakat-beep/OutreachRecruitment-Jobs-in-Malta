@@ -1,5 +1,21 @@
 [
   {
+    "slug": "bartenders-st-julian-s",
+    "title": "Bartenders",
+    "category": "Hospitality",
+    "location": "St. Julian's, Malta",
+    "location_slug": "st. julian's, malta",
+    "employment_type": "Full-Time",
+    "work_mode": "On-Site",
+    "date": "2026-12-04",
+    "valid_through": "2029-12-30",
+    "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/d54673ee-8e41-488c-b4a9-1ffbd30111bc/apply",
+    "keywords": "bartenders bartender bar staff pub drinks service new opening pre-opening hospitality st julians malta",
+    "featured": true,
+    "lastmod": "2026-12-04",
+    "salary": "€16,800–€19,200 per year"
+  },
+  {
     "slug": "waiters-st-julian-s",
     "title": "Waiters",
     "category": "Hospitality",
@@ -28,8 +44,9 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/4062889d-2fd2-42df-a37e-c2d4a857e445/apply",
     "keywords": "front of house jobs waiter bartender host runner head waiter bar supervisor f&b supervisor restaurant private members club hospitality st julians malta",
     "featured": true,
-    "lastmod": "2026-12-03",
-    "salary": "€19,000–€21,600 per year"
+    "lastmod": "2026-12-04",
+    "salary": "€19,000–€21,600 per year",
+    "status": "closed"
   },
   {
     "slug": "sous-chef-st-julian-s",
@@ -44,8 +61,9 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/7f5f125a-caf8-4dfd-b477-448fe5bc8fa9/apply",
     "keywords": "sous chef kitchen management premium dining high-end restaurant chef jobs culinary st julians malta",
     "featured": true,
-    "lastmod": "2026-12-03",
-    "salary": "€35,000 per year"
+    "lastmod": "2026-12-04",
+    "salary": "€35,000 per year",
+    "status": "closed"
   },
   {
     "slug": "sous-chef-st-julian-s-2",
@@ -76,8 +94,9 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/f695fb7f-0056-4b10-8249-1e927ccf84d8/apply",
     "keywords": "restaurant manager high-end dining restaurant management hospitality manager f&b manager st julians malta",
     "featured": true,
-    "lastmod": "2026-12-03",
-    "salary": "€35,000 per year"
+    "lastmod": "2026-12-04",
+    "salary": "€35,000 per year",
+    "status": "closed"
   },
   {
     "slug": "restaurant-manager-st-julian-s-2",
@@ -220,8 +239,9 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/e7c32420-3f49-4b7d-8523-6bd9f53bc431/apply",
     "keywords": "external sales executive business development representative field sales b2b hospitality furniture hotel supplies doors aluminium pergolas commission luqa malta",
     "featured": true,
-    "lastmod": "2026-11-25",
-    "salary": "€2,000 per month"
+    "lastmod": "2026-12-04",
+    "salary": "€2,000 per month",
+    "status": "closed"
   },
   {
     "slug": "showroom-sales-and-administration-assistant",
@@ -486,8 +506,9 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/64da0fe6-144f-41ca-a0f6-9530da9ab3e1/apply",
     "keywords": "hotel general manager hotel manager gm pre-opening new hotel st julians malta 3-star hospitality management revpar",
     "featured": true,
-    "lastmod": "2026-11-04",
-    "salary": "€52,000–€55,000 per year"
+    "lastmod": "2026-12-04",
+    "salary": "€52,000–€55,000 per year",
+    "status": "closed"
   },
   {
     "slug": "workshop-assistant-manager",
