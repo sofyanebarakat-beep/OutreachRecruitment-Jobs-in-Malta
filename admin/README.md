@@ -217,3 +217,13 @@ Every new lead in the Google Sheet (Meta lead-form export) gets one branded emai
 skips Meta test leads and unsubscribed addresses, emails each address once (08:00–20:00 Malta, 60 s gap,
 200/day) and removes cards of jobs that closed after the template was saved. After changing the job list,
 press "Save changes" so new jobs appear in the email.
+
+## Email Tracking: opened / clicked Apply / applied
+
+- **Opened**: a 1×1 image from the Supabase Edge Function `email-open` (`supabase/functions/email-open/index.ts`,
+  deployed from the Supabase dashboard with "Enforce JWT verification" OFF). The sender adds the image
+  only once the function answers. Approximate: some apps block images, and Apple Mail pre-loads them.
+- **Clicked Apply / Applied**: `/email/click/` adds `?et=<token>` to links to our site;
+  `assets/analytics-events.js` keeps it for 30 days and calls `email_track_event()` when the person presses
+  Apply on a job page, or when the embedded careers-page.com form reports a submitted application.
+- Needs `supabase/migrations/20261204150000_email_tracking_opens_applies.sql`.

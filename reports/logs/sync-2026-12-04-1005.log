@@ -39,3 +39,301 @@ Started: Fri Dec  4 10:05:55 CET 2026
     retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/807b3bad-4420-460c-9745-d3d47e499aed)
   120/133
     retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/46186874-9d33-4af6-80e1-96a2d7994739)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/d3d955be-60c4-44d1-9723-6e941b3598f1)
+  133 fact sheets read
+  new: Waiters (St. Julian's) → waiters-st-julian-s · €15,600–€17,400 per year
+  1 new, 0 to reopen, 0 changed
+  page check: 129 ok, 0 to fix (0 today)
+
+# Daily Job Sync — 2026-12-04
+
+**✅ In sync (report only — nothing was changed; lists show what WOULD happen)** — careers page 133, website 136 → 133
+
+## New jobs published (0)
+- none
+
+## Reopened (0)
+- none
+
+## Closed (4)
+- Front of House Positions — https://outreachrecruitment.net/jobs/front-of-house-positions/
+- Sous Chef — https://outreachrecruitment.net/jobs/sous-chef-st-julian-s/
+- External Sales Executive — https://outreachrecruitment.net/jobs/external-sales-executive/
+- Hotel General Manager — https://outreachrecruitment.net/jobs/hotel-general-manager/
+
+## Updated (0)
+- none
+
+## Failed (0)
+- none
+
+## Held back (1)
+- Waiters — https://outreach-recruitment-agency.careers-page.com/jobs/bb1fa863-fa5d-41a0-8536-fdeed1972396 (new job — not created (report-only run))
+
+## Notes
+- Did not change anything: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com.
+
+## Site housekeeping
+- Daily page check: 129 of 132 open job pages pass every check
+- Salary shown on 45 of 136 open jobs (33%) — all salaries come from the careers page
+
+Git: no changes
+
+  email sent to sbarakat@outreachrecruitment.net
+
+=== SEO / GSC analysis (job_sync_agent.py, no email) ===
+============================================================
+  Outreach Recruitment — Job Sync Agent
+  2026-12-04 10:27:04
+============================================================
+
+  State loaded — tracking 4 job(s) for auto-close
+
+[1/5] Scraping careers page …
+  [Careers] page 1 — https://outreach-recruitment-agency.careers-page.com/
+  [Careers] page 2 — https://outreach-recruitment-agency.careers-page.com/?page=2
+  [Careers] page 3 — https://outreach-recruitment-agency.careers-page.com/?page=3
+  [Careers] page 4 — https://outreach-recruitment-agency.careers-page.com/?page=4
+  [Careers] page 5 — https://outreach-recruitment-agency.careers-page.com/?page=5
+  [Careers] page 6 — https://outreach-recruitment-agency.careers-page.com/?page=6
+  [Careers] page 7 — https://outreach-recruitment-agency.careers-page.com/?page=7
+  [Careers] page 8 — https://outreach-recruitment-agency.careers-page.com/?page=8
+  [Careers] page 9 — https://outreach-recruitment-agency.careers-page.com/?page=9
+  [Careers] page 10 — https://outreach-recruitment-agency.careers-page.com/?page=10
+  [Careers] page 11 — https://outreach-recruitment-agency.careers-page.com/?page=11
+  [Careers] page 12 — https://outreach-recruitment-agency.careers-page.com/?page=12
+  [Careers] page 13 — https://outreach-recruitment-agency.careers-page.com/?page=13
+  [Careers] page 14 — https://outreach-recruitment-agency.careers-page.com/?page=14
+  [Careers] page 15 — https://outreach-recruitment-agency.careers-page.com/?page=15
+  Collected 134 jobs (advertised: 134)
+
+[2/5] Scraping public website …
+  [Website] Fetching https://outreachrecruitment.net/jobs/
+  Found 136 job cards
+
+[SEO] Checking 136 job pages …
+  [1/136] front-of-house-positions … OK
+  [2/136] sous-chef-st-julian-s … OK
+  [3/136] sous-chef-st-julian-s-2 … OK
+  [4/136] restaurant-manager-st-julian-s … OK
+  [5/136] restaurant-manager-st-julian-s-2 … OK
+  [6/136] general-manager-private-members-club … OK
+  [7/136] sales-executive-paola … OK
+  [8/136] sales-associate … OK
+  [9/136] accommodations-coordinator … OK
+  [10/136] all-round-beauty-therapist … OK
+  [11/136] installation-technician-glass-aluminium-and-architectural-products … OK
+  [12/136] accounts-clerk-luqa … OK
+  [13/136] external-sales-executive … OK
+  [14/136] showroom-sales-and-administration-assistant … OK
+  [15/136] sales-consultant … OK
+  [16/136] restoration-worker … OK
+  [17/136] accountant … OK
+  [18/136] billing-administrator … OK
+  [19/136] architect-draughtsperson … OK
+  [20/136] sales-director … OK
+  [21/136] workshop-manager … OK
+  [22/136] chef-de-partie-breakfast … OK
+  [23/136] workshop-team-leader … OK
+  [24/136] aftersales-administrator … OK
+  [25/136] senior-technician … OK
+  [26/136] accounts-clerk … OK
+  [27/136] sales-manager-gzira … OK
+  [28/136] senior-corporate-administrator … OK
+  [29/136] hotel-general-manager … OK
+  [30/136] workshop-assistant-manager … OK
+  [31/136] aftersales-receptionist … OK
+  [32/136] warranty-administrator … OK
+  [33/136] back-office-administrator … OK
+  [34/136] leasing-administration-officer … OK
+  [35/136] sushi-chef … OK
+  [36/136] senior-clerk … OK
+  [37/136] customer-experience-assistant … OK
+  [38/136] pdi-leading-hand … OK
+  [39/136] facilities-maintenance-and-health-and-safety-manager … OK
+  [40/136] maintenance-person … OK
+  [41/136] accounting-officer … OK
+  [42/136] cleaner-marsa … OK
+  [43/136] truck-trailer-driver … OK
+  [44/136] hotel-maintenance-assistant … OK
+  [45/136] housekeeper-rabat … OK
+  [46/136] beauty-specialist-nail-technician … OK
+  [47/136] marine-mechanical-engineer … OK
+  [48/136] maintenance-manager-mellieha … OK
+  [49/136] restaurant-manager-italian-speaking … OK
+  [50/136] gypsum-installers … OK
+  [51/136] mini-bus-driver-licence-d … OK
+  [52/136] proposal-engineer-energy-solutions … OK
+  [53/136] storekeeper-zebbug … OK
+  [54/136] driver-license-b … OK
+  [55/136] forklift-operator … OK
+  [56/136] front-office-agent … OK
+  [57/136] banqueting-fb-supervisor … OK
+  [58/136] assistance-operations-coordinator … OK
+  [59/136] procurement-officer … OK
+  [60/136] heavy-equipment-mechanic-2 … OK
+  [61/136] learning-development-executive-hybrid … OK
+  [62/136] auto-electrician-heavy-vehicles … OK
+  [63/136] heavy-equipment-mechanic … OK
+  [64/136] head-chef-steakhouse … OK
+  [65/136] senior-waiter-sommelier … OK
+  [66/136] deli-counter-assistant-salumeria-specialist … OK
+  [67/136] chef-de-partie-4 … OK
+  [68/136] ship-chandler … OK
+  [69/136] fleet-mechanical-superintendent … OK
+  [70/136] customer-care-agent … OK
+  [71/136] hvac-technician … OK
+  [72/136] delivery-man … OK
+  [73/136] head-of-hvac-technicians … OK
+  [74/136] tank-cleaner … OK
+  [75/136] welder-burner-pipe-fitter … OK
+  [76/136] shipyard-sprayer-painter … OK
+  [77/136] marine-carpenter … OK
+  [78/136] electronic-technician … OK
+  [79/136] commercial-divers … OK
+  [80/136] marine-mechanical-foreman … OK
+  [81/136] marine-turner-malta … OK
+  [82/136] plate-shop-foreman-malta … OK
+  [83/136] quality-engineer-marine-malta … OK
+  [84/136] client-accountant-2 … OK
+  [85/136] application-developer-drupal … OK
+  [86/136] fleet-tools-facility-manager … OK
+  [87/136] sales-office-coordinator … OK
+  [88/136] customer-contact-agent … OK
+  [89/136] hr-administration-officer … OK
+  [90/136] project-manager … OK
+  [91/136] estimator … OK
+  [92/136] hsse-coordinator … OK
+  [93/136] housekeeper … OK
+  [94/136] driver-runner-washer … OK
+  [95/136] supervisor … OK
+  [96/136] structural-engineer … OK
+  [97/136] senior-quantity-estimator-me … OK
+  [98/136] sales-representative-in-renewables … OK
+  [99/136] hvac-project-manager … OK
+  [100/136] hvac-sales-representative … OK
+  [101/136] maintenance-technician-electrical-licence-a-or-b … OK
+  [102/136] general-maintenance-technician … OK
+  [103/136] counter-assistant … OK
+  [104/136] kitchen-assistant … OK
+  [105/136] heavy-machine-operator … OK
+  [106/136] client-accountant … OK
+  [107/136] housekeeping-attendant … OK
+  [108/136] tax-manager … OK
+  [109/136] automotive-service-advisor … OK
+  [110/136] high-voltage-motor-vehicle-technician … OK
+  [111/136] audit-senior-associate … OK
+  [112/136] customer-contact-centre-representative … OK
+  [113/136] builders-and-shutterers … OK
+  [114/136] draughtsperson … OK
+  [115/136] sales-executive-luxury-retail … OK
+  [116/136] motor-vehicle-mechanictechnician … OK
+  [117/136] automotive-parts-personnel … OK
+  [118/136] corporate-insurance-associate … OK
+  [119/136] wood-painting-finishing-specialist … OK
+  [120/136] delivery-driver-malta-c-license … OK
+  [121/136] health-claims-associate … OK
+  [122/136] delivery-drivers-c1-malta-license … OK
+  [123/136] auditor … OK
+  [124/136] cnc-machine-operator … OK
+  [125/136] room-attendents … OK
+  [126/136] skilled-carpenters … OK
+  [127/136] delivery-person-with-driving-licence-c1 … OK
+  [128/136] commercial-insurance-associate … OK
+  [129/136] aluminum-install-and-fabrication-foreman … OK
+  [130/136] audit-senior … OK
+  [131/136] volvo-penta-mechanic … OK
+  [132/136] sign-assembler-installer … OK
+  [133/136] boat-maintenance … OK
+  [134/136] semi-senior-accountant … OK
+  [135/136] it-support-executive-2 … OK
+  [136/136] accounts-senior-2 … OK
+
+[4/5] Checking sitemap …
+  Found 137 job URLs in sitemap
+
+[5/5] Building report …
+
+============================================================
+  SYNC SCORE: 93.8%
+============================================================
+  Careers page: 134 advertised, 134 scraped
+  Website:      136 jobs
+  Missing jobs: 7
+    + Bartenders
+    + Waiters
+    + Mini Bus Drivers License D
+    + Deli Counter Assistant / Salumeria Specialis
+    + Chefs de Partie
+    + Application Developer (Drupal) - Hybrid
+    + Heavy equipment mech
+  Extra jobs:   6
+    - Front of House Positions
+    - External Sales Executive
+    - Hotel General Manager
+    - Mini Bus Driver – Licence D
+    - Deli Counter Assistant / Salumeria Specialist
+    - Application Developer (Drupal)
+  Title diffs:  3
+  Location diffs: 0
+  Broken links: 0
+  SEO issues:   31
+  Sitemap missing: 0
+============================================================
+
+  Duplicate suspects: 28
+    'Delivery Driver - Malta C License' ≈ 'Delivery Drivers - C1 Malta License' (91%)
+    'Project Manager' ≈ 'HVAC Project Manager' (86%)
+    'Sous Chef' ≈ 'Sushi Chef' (84%)
+    'Sous Chef' ≈ 'Sushi Chef' (84%)
+    'Leasing Administration Officer' ≈ 'HR Administration Officer' (84%)
+
+  [Auto-Close DISABLED] 3 job(s) have been 'extra' for 3+ runs — review and close manually if genuinely filled:
+    - Deli Counter Assistant / Salumeria Specialist
+    - Application Developer (Drupal)
+    - Mini Bus Driver – Licence D
+  State saved — tracking 6 extra job(s)
+
+  Fetching details for 7 missing job(s) …
+    Bartenders … OK
+    Waiters … OK
+    Mini Bus Drivers License D … OK
+    Deli Counter Assistant / Salumeria Specialis … OK
+    Chefs de Partie … OK
+    Application Developer (Drupal) - Hybrid … OK
+    Heavy equipment mech … /Users/sof/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+OK
+
+[GSC] Checking 136 job URL(s) with Search Console …
+  [1/136] front-of-house-positions … 1 issue(s)
+  [2/136] sous-chef-st-julian-s … 1 issue(s)
+  [3/136] sous-chef-st-julian-s-2 … 1 issue(s)
+  [4/136] restaurant-manager-st-julian-s … 1 issue(s)
+  [5/136] restaurant-manager-st-julian-s-2 … 1 issue(s)
+  [6/136] general-manager-private-members-club … 1 issue(s)
+  [7/136] sales-executive-paola … 1 issue(s)
+  [8/136] sales-associate … 1 issue(s)
+  [9/136] accommodations-coordinator … 1 issue(s)
+  [10/136] all-round-beauty-therapist … 1 issue(s)
+  [11/136] installation-technician-glass-aluminium-and-architectural-products … 1 issue(s)
+  [12/136] accounts-clerk-luqa … 1 issue(s)
+  [13/136] external-sales-executive … 3 issue(s)
+  [14/136] showroom-sales-and-administration-assistant … 1 issue(s)
+  [15/136] sales-consultant … 1 issue(s)
+  [16/136] restoration-worker … 1 issue(s)
+  [17/136] accountant … 1 issue(s)
+  [18/136] billing-administrator … 1 issue(s)
+  [19/136] architect-draughtsperson … 1 issue(s)
+  [20/136] sales-director … 1 issue(s)
+  [21/136] workshop-manager … 1 issue(s)
+  [22/136] chef-de-partie-breakfast … 1 issue(s)
+  [23/136] workshop-team-leader … 1 issue(s)
+  [24/136] aftersales-administrator … 2 issue(s)
+  [25/136] senior-technician … 1 issue(s)
+  [26/136] accounts-clerk … 1 issue(s)
+  [27/136] sales-manager-gzira … 1 issue(s)
+  [28/136] senior-corporate-administrator … 1 issue(s)
+  [29/136] hotel-general-manager … 1 issue(s)
+  [30/136] workshop-assistant-manager … 1 issue(s)
+  [31/136] aftersales-receptionist … 
