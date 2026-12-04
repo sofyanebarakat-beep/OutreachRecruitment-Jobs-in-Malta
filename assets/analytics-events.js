@@ -70,7 +70,42 @@
     };
   }
 
+  // ── Email Tracking: someone who arrived from one of our emails (?et=<token>, added by
+  // /email/click/) clicks Apply or submits an application → recorded for that recipient.
+  var EMAIL_KEY = "or_email_token";
+  function emailToken() {
+    try {
+      var q = new URLSearchParams(location.search), t = q.get("et");
+      if (t && /^[0-9a-f-]{36}$/i.test(t)) {
+        localStorage.setItem(EMAIL_KEY, JSON.stringify({ t: t, at: Date.now() }));
+        q.delete("et");
+        history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+      }
+      var saved = JSON.parse(localStorage.getItem(EMAIL_KEY) || "null");
+      return saved && Date.now() - saved.at < 30 * 864e5 ? saved.t : "";
+    } catch (_) { return ""; }
+  }
+  var EMAIL_TOKEN = emailToken();
+  function emailEvent(kind, job) {
+    if (!EMAIL_TOKEN) return;
+    var key = "or_email_ev:" + kind + ":" + location.pathname;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (_) {}
+    var KEY = "sb_publishable_cpLonCcSvdifHfBvdtlDWQ_cblbcgKY";
+    try {
+      fetch("https://atcitaqyraeqngcsaeun.supabase.co/rest/v1/rpc/email_track_event", {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+        body: JSON.stringify({ p_token: EMAIL_TOKEN, p_kind: kind, p_url: location.href.split("#")[0], p_job: job || null })
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  // window + capture: runs before the eligibility gate, which stops the click on document.
+  window.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("[data-job-apply-trigger]")) emailEvent("apply", jobData().job_title);
+  }, true);
+
   function trackApplicationSuccess() {
+    emailEvent("applied", jobData().job_title);
     var details = jobData();
     if (!details.job_id && !/^\/jobs\//.test(location.pathname)) return;
     details.application_stage = "submitted";

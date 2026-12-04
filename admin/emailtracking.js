@@ -12,20 +12,29 @@
   const pct = (a, b) => b ? `${Math.round((a / b) * 1000) / 10}%` : "—";
   const AUD = { eligible: "✓ Eligible for EU-only vacancies", not_eligible: "! Not eligible for EU-only vacancies", test: "Test", leads: "⚡ Leads from Google Sheet (automatic)" };
   const STATUS = { queued: "Queued", sending: "Sending", paused: "Paused", sent: "Sent", cancelled: "Cancelled" };
+  const subj = (v) => String(v || "").replace(/\{\{FIRST_NAME\}\}/g, "{first name}");
   const shortUrl = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, "") + x.pathname).replace(/\/$/, ""); } catch { return u; } };
   let timer = null;
+  const PLAT = { fb: "Facebook", ig: "Instagram", msg: "Messenger", wa: "WhatsApp" };
+  // New columns (opens / apply / applied / meta) exist only after the tracking migration:
+  // ask for them, and fall back to the basic columns if the database does not have them yet.
+  async function sel(q, extended, basic) {
+    const r = await q(extended);
+    if (r.error && /column|does not exist/i.test(r.error.message)) { const b = await q(basic); b.basic = true; return b; }
+    return r;
+  }
 
   window.renderEmailTracking = async function (view, campaignId) {
     clearInterval(timer);
     const store = window.AdminStore;
-    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email tracking</h1><p>Who received each campaign, who clicked, which links, and who unsubscribed. Updates every 30 seconds while sending.</p></section><section class="card" id="trk"><p class="muted" role="status">Loading…</p></section>${campaignId ? "" : `<section class="card" id="trk-unsub" style="margin-top:12px"></section>`}`;
+    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email tracking</h1><p>Who received each email, who opened it, who clicked, who pressed Apply and who applied — and who unsubscribed. Updates every 30 seconds while sending.</p></section><section class="card" id="trk"><p class="muted" role="status">Loading…</p></section>${campaignId ? "" : `<section class="card" id="trk-unsub" style="margin-top:12px"></section>`}`;
     const host = () => view.querySelector("#trk");
     if (!store || store.mode !== "supabase" || !store.sb) { host().innerHTML = `<p class="msg error">Sign in to the online database to see email tracking.</p>`; return; }
 
     async function load() {
       const [c, s] = await Promise.all([
         store.sb.from("email_campaigns").select("id,template,subject,audience,test_email,status,gap_seconds,daily_cap,total,created_by,created_at,started_at,finished_at").order("created_at", { ascending: false }).limit(100),
-        store.sb.from("email_sends").select("campaign_id,status,clicks,unsubscribed_at,sent_at").limit(50000),
+        sel((c) => store.sb.from("email_sends").select(c).limit(50000), "campaign_id,status,clicks,unsubscribed_at,sent_at,opens,apply_clicks,applied_at", "campaign_id,status,clicks,unsubscribed_at,sent_at"),
       ]);
       if (c.error || s.error) throw new Error((c.error || s.error).message);
       return { camps: c.data || [], sends: s.data || [] };
@@ -36,6 +45,7 @@
         failed: sends.filter((x) => x.status === "failed").length, skipped: sends.filter((x) => x.status === "skipped").length,
         clicked: sent.filter((x) => x.clicks > 0).length, clicks: sent.reduce((a, x) => a + x.clicks, 0),
         unsub: sends.filter((x) => x.unsubscribed_at).length,
+        opened: sent.filter((x) => x.opens > 0).length, apply: sent.filter((x) => x.apply_clicks > 0).length, applied: sent.filter((x) => x.applied_at).length,
         last: sent.map((x) => x.sent_at).sort().pop() };
     }
     const bar = (st) => `<div class="trk-bar" title="${st.sent} of ${st.total} sent"><span style="width:${st.total ? (st.sent / st.total) * 100 : 0}%"></span></div>`;
@@ -50,17 +60,19 @@
       const lastAny = sends.filter((x) => x.sent_at).map((x) => x.sent_at).sort().pop();
       const stale = active && (!lastAny || Date.now() - new Date(lastAny) > 5 * 60 * 1000) && camps.some((c) => c.status === "sending" && by.get(c.id).some((x) => x.status === "pending"));
       host().outerHTML = `<section id="trk">
-        <section class="subscriber-stats"><div class="card"><span>Campaigns</span><strong>${real.length}</strong></div><div class="card"><span>Emails sent</span><strong>${all.sent}</strong></div><div class="card"><span>Clicked</span><strong>${all.clicked}</strong><small class="muted">${pct(all.clicked, all.sent)} click rate</small></div><div class="card"><span>Unsubscribed</span><strong>${all.unsub}</strong><small class="muted">${pct(all.unsub, all.sent)}</small></div><div class="card"><span>Failed</span><strong>${all.failed}</strong></div></section>
+        <section class="subscriber-stats"><div class="card"><span>Campaigns</span><strong>${real.length}</strong></div><div class="card"><span>Emails sent</span><strong>${all.sent}</strong></div><div class="card"><span>Opened</span><strong>${all.opened}</strong><small class="muted">${pct(all.opened, all.sent)} open rate</small></div><div class="card"><span>Clicked</span><strong>${all.clicked}</strong><small class="muted">${pct(all.clicked, all.sent)} click rate</small></div><div class="card"><span>Clicked Apply</span><strong>${all.apply}</strong></div><div class="card"><span>Applied</span><strong>${all.applied}</strong><small class="muted">${pct(all.applied, all.sent)}</small></div><div class="card"><span>Unsubscribed</span><strong>${all.unsub}</strong><small class="muted">${pct(all.unsub, all.sent)}</small></div><div class="card"><span>Failed</span><strong>${all.failed}</strong></div></section>
         ${stale ? `<p class="msg error" style="margin:12px 0">Emails are waiting but nothing was sent in the last 5 minutes. Is the Outreach Mac on and awake? (launch agent <code>net.outreachrecruitment.email-sender</code>)</p>` : ""}
-        <section class="card" style="margin-top:12px">${camps.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Audience</th><th>Status</th><th>Progress</th><th>Clicked</th><th>Unsub.</th><th>Failed</th><th></th></tr></thead><tbody>${camps.map((c) => { const st = stats(by.get(c.id)); return `<tr>
-          <td><a href="#/email-tracking/${c.id}"><strong>${esc(c.subject)}</strong></a><br><span class="muted small">${when(c.created_at)} · ${esc(c.created_by || "")}</span></td>
+        <section class="card" style="margin-top:12px">${camps.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Audience</th><th>Status</th><th>Progress</th><th>Opened</th><th>Clicked</th><th>Applied</th><th>Unsub.</th><th>Failed</th><th></th></tr></thead><tbody>${camps.map((c) => { const st = stats(by.get(c.id)); return `<tr>
+          <td><a href="#/email-tracking/${c.id}"><strong>${esc(subj(c.subject))}</strong></a><br><span class="muted small">${when(c.created_at)} · ${esc(c.created_by || "")}</span></td>
           <td class="small">${esc(c.audience === "test" ? `Test → ${c.test_email}` : AUD[c.audience])}</td>
           <td><span class="trk-status ${c.status}">${STATUS[c.status]}</span></td>
           <td style="min-width:140px">${bar(st)}<span class="small muted">${st.sent}/${st.total || c.total} sent${st.pending && c.status === "sending" && c.audience !== "leads" ? ` · ~${Math.ceil(st.pending / (c.daily_cap || 50))} day(s) left` : ""}</span></td>
+          <td>${st.opened} <span class="muted small">${pct(st.opened, st.sent)}</span></td>
           <td><strong>${st.clicked}</strong> <span class="muted small">${pct(st.clicked, st.sent)}</span></td>
+          <td><strong>${st.applied}</strong>${st.apply ? ` <span class="muted small">${st.apply} clicked Apply</span>` : ""}</td>
           <td>${st.unsub}</td><td>${st.failed}</td>
           <td class="trk-actions">${actions(c)}</td></tr>`; }).join("")}</tbody></table></div>` : `<div class="empty">No campaigns yet. Create one in <a href="#/email-templates">Email Templates</a>.</div>`}
-          <p class="muted small" style="margin-top:10px">Opens are not tracked when sending from Google Workspace (no tracking server, and Apple Mail pre-opens every email). A click is the reliable sign that someone read the email.</p></section></section>`;
+          <p class="muted small" style="margin-top:10px"><b>Opened</b> is approximate: some apps block images (not counted) and Apple Mail pre-loads every email (counted as opened). <b>Clicked</b> = clicked a link. <b>Clicked Apply</b> = came from the email and pressed Apply on a job page. <b>Applied</b> = submitted the application form on our job page after coming from the email.</p></section></section>`;
       if (active) timer = setInterval(() => { if (location.hash === "#/email-tracking") list(); else clearInterval(timer); }, 30000);
     }
     const actions = (c) => c.status === "sending" || c.status === "queued" ? `<button class="btn small" data-act="paused" data-id="${c.id}">Pause</button> <button class="btn small" data-act="cancelled" data-id="${c.id}">Cancel</button>`
@@ -69,30 +81,35 @@
     async function detail(id) {
       const [c, s, k] = await Promise.all([
         store.sb.from("email_campaigns").select("*").eq("id", id).maybeSingle(),
-        store.sb.from("email_sends").select("email,full_name,status,error,sent_at,clicks,first_click_at,last_click_at,unsubscribed_at").eq("campaign_id", id).order("sent_at", { ascending: false, nullsFirst: false }).limit(10000),
-        store.sb.from("email_clicks").select("url,clicked_at").eq("campaign_id", id).limit(20000),
+        sel((c) => store.sb.from("email_sends").select(c).eq("campaign_id", id).order("sent_at", { ascending: false, nullsFirst: false }).limit(10000),
+          "email,full_name,status,error,sent_at,clicks,first_click_at,last_click_at,unsubscribed_at,opens,first_open_at,last_open_at,apply_clicks,first_apply_at,applied_at,applied_jobs,meta,created_at",
+          "email,full_name,status,error,sent_at,clicks,first_click_at,last_click_at,unsubscribed_at"),
+        sel((c) => store.sb.from("email_clicks").select(c).eq("campaign_id", id).limit(20000), "url,clicked_at,kind", "url,clicked_at"),
       ]);
       if (c.error || !c.data) { host().innerHTML = `<p class="msg error">${esc(c.error?.message || "Campaign not found.")}</p><a href="#/email-tracking">← All campaigns</a>`; return; }
       const camp = c.data, rows = s.data || [], st = stats(rows.map((r) => ({ ...r, campaign_id: id })));
-      const links = Object.entries((k.data || []).reduce((a, x) => ((a[x.url] = (a[x.url] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]);
+      const setupNote = s.basic ? `<p class="msg" style="margin:12px 0">Opened / Clicked Apply / Applied appear after running <code>supabase/migrations/20261204150000_email_tracking_opens_applies.sql</code> in Supabase → SQL Editor.</p>` : "";
+      const links = Object.entries((k.data || []).filter((x) => !x.kind || x.kind === "click").reduce((a, x) => ((a[x.url] = (a[x.url] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]);
+      const isLeads = camp.audience === "leads" || camp.template === "sheet-leads";
+      const source = (r) => { const m = r.meta || {}; return [m.form_name, PLAT[(m.platform || "").toLowerCase()] || m.platform].filter(Boolean).join(" · "); };
       host().outerHTML = `<section id="trk">
-        <p><a href="#/email-tracking">← All campaigns</a></p>
-        <section class="card"><div class="section-title"><h2 style="margin:0">${esc(camp.subject)}</h2><span><span class="trk-status ${camp.status}">${STATUS[camp.status]}</span> ${actions(camp)}</span></div>
-          <p class="muted small">${esc(camp.audience === "test" ? `Test → ${camp.test_email}` : AUD[camp.audience])} · created ${when(camp.created_at)} · started ${when(camp.started_at)} · finished ${when(camp.finished_at)} · ${camp.audience === "test" ? "sent right away" : `${camp.daily_cap} per day, random times 08:00–20:00 Malta`}</p>${bar(st)}</section>
-        <section class="subscriber-stats" style="margin-top:12px"><div class="card"><span>Sent</span><strong>${st.sent}</strong><small class="muted">of ${st.total}</small></div><div class="card"><span>Waiting</span><strong>${st.pending}</strong></div><div class="card"><span>Clicked</span><strong>${st.clicked}</strong><small class="muted">${pct(st.clicked, st.sent)} · ${st.clicks} clicks</small></div><div class="card"><span>Unsubscribed</span><strong>${st.unsub}</strong></div><div class="card"><span>Failed / skipped</span><strong>${st.failed + st.skipped}</strong></div></section>
+        <p><a href="#/email-tracking">← All campaigns</a></p>${setupNote}
+        <section class="card"><div class="section-title"><h2 style="margin:0">${esc(subj(camp.subject))}</h2><span><span class="trk-status ${camp.status}">${STATUS[camp.status]}</span> ${actions(camp)}</span></div>
+          <p class="muted small">${esc(camp.audience === "test" ? `Test → ${camp.test_email}` : AUD[camp.audience])} · created ${when(camp.created_at)} · started ${when(camp.started_at)} · finished ${when(camp.finished_at)} · ${camp.audience === "test" ? "sent right away" : camp.audience === "leads" ? `each new lead from the Google Sheet, one at a time about ${Math.round((camp.gap_seconds || 600) / 60)} min apart, 08:00–20:00 Malta` : `${camp.daily_cap} per day, random times 08:00–20:00 Malta`}</p>${bar(st)}</section>
+        <section class="subscriber-stats" style="margin-top:12px"><div class="card"><span>Sent</span><strong>${st.sent}</strong><small class="muted">of ${st.total}</small></div><div class="card"><span>Waiting</span><strong>${st.pending}</strong></div><div class="card"><span>Opened</span><strong>${st.opened}</strong><small class="muted">${pct(st.opened, st.sent)}</small></div><div class="card"><span>Clicked</span><strong>${st.clicked}</strong><small class="muted">${pct(st.clicked, st.sent)} · ${st.clicks} clicks</small></div><div class="card"><span>Clicked Apply</span><strong>${st.apply}</strong></div><div class="card"><span>Applied</span><strong>${st.applied}</strong><small class="muted">${pct(st.applied, st.sent)}</small></div><div class="card"><span>Unsubscribed</span><strong>${st.unsub}</strong></div><div class="card"><span>Failed / skipped</span><strong>${st.failed + st.skipped}</strong></div></section>
         <section class="card" style="margin-top:12px"><h3 style="margin-top:0">Most clicked links</h3>${links.length ? `<table><tbody>${links.map(([u, n]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(shortUrl(u))}</a></td><td style="text-align:right"><strong>${n}</strong></td></tr>`).join("")}</tbody></table>` : `<div class="empty">No clicks yet.</div>`}</section>
-        <section class="card" style="margin-top:12px"><div class="subscriber-toolbar"><label>Search<input id="trk-q" type="search" placeholder="Name or email"></label><label>Show<select id="trk-f"><option value="all">Everyone</option><option value="clicked">Clicked</option><option value="not_clicked">Sent, not clicked</option><option value="unsub">Unsubscribed</option><option value="pending">Waiting</option><option value="failed">Failed / skipped</option></select></label><button class="btn" id="trk-csv" type="button">Export CSV</button></div><p id="trk-n" class="muted small"></p><div id="trk-t"></div></section></section>`;
+        <section class="card" style="margin-top:12px"><div class="subscriber-toolbar"><label>Search<input id="trk-q" type="search" placeholder="Name or email"></label><label>Show<select id="trk-f"><option value="all">Everyone</option><option value="opened">Opened</option><option value="not_opened">Sent, not opened</option><option value="clicked">Clicked</option><option value="apply">Clicked Apply</option><option value="applied">Applied</option><option value="not_clicked">Sent, not clicked</option><option value="unsub">Unsubscribed</option><option value="pending">Waiting</option><option value="failed">Failed / skipped</option></select></label><button class="btn" id="trk-csv" type="button">Export CSV</button></div><p id="trk-n" class="muted small"></p><div id="trk-t"></div></section></section>`;
       const q = view.querySelector("#trk-q"), f = view.querySelector("#trk-f"), t = view.querySelector("#trk-t");
       const pick = () => rows.filter((r) => {
-        const ok = { all: true, clicked: r.clicks > 0, not_clicked: r.status === "sent" && !r.clicks, unsub: !!r.unsubscribed_at, pending: r.status === "pending", failed: r.status === "failed" || r.status === "skipped" }[f.value];
+        const ok = { all: true, opened: r.opens > 0, not_opened: r.status === "sent" && !r.opens, apply: r.apply_clicks > 0, applied: !!r.applied_at, clicked: r.clicks > 0, not_clicked: r.status === "sent" && !r.clicks, unsub: !!r.unsubscribed_at, pending: r.status === "pending", failed: r.status === "failed" || r.status === "skipped" }[f.value];
         const s2 = q.value.trim().toLowerCase(); return ok && (!s2 || `${r.full_name} ${r.email}`.toLowerCase().includes(s2));
       });
       const draw = () => { const items = pick(); view.querySelector("#trk-n").textContent = `${items.length} people`;
-        t.innerHTML = items.length ? `<div class="table-wrap"><table><thead><tr><th>Person</th><th>Status</th><th>Sent</th><th>Clicks</th><th>Last click</th><th>Unsubscribed</th></tr></thead><tbody>${items.map((r) => `<tr><td><strong>${esc(r.full_name)}</strong><br><span class="small muted">${esc(r.email)}</span></td><td><span class="trk-status ${r.status}">${esc(r.status)}</span>${r.error ? `<br><span class="small muted">${esc(r.error)}</span>` : ""}</td><td class="small">${when(r.sent_at)}</td><td>${r.clicks ? `<strong>${r.clicks}</strong>` : "—"}</td><td class="small">${when(r.last_click_at)}</td><td class="small">${r.unsubscribed_at ? when(r.unsubscribed_at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Nobody matches.</div>`; };
+        t.innerHTML = items.length ? `<div class="table-wrap"><table><thead><tr><th>Person</th>${isLeads ? "<th>Lead from</th>" : ""}<th>Status</th><th>Sent</th><th>Opened</th><th>Clicks</th><th>Apply</th><th>Applied</th><th>Unsubscribed</th></tr></thead><tbody>${items.map((r) => `<tr><td><strong>${esc(r.full_name)}</strong><br><span class="small muted">${esc(r.email)}</span></td>${isLeads ? `<td class="small">${esc(source(r) || "—")}${r.meta?.created_time ? `<br><span class="muted">${when(r.meta.created_time)}</span>` : ""}</td>` : ""}<td><span class="trk-status ${r.status}">${esc(r.status)}</span>${r.error ? `<br><span class="small muted">${esc(r.error)}</span>` : ""}</td><td class="small">${when(r.sent_at)}</td><td class="small">${r.opens ? `✓ ${when(r.first_open_at)}${r.opens > 1 ? ` <span class="muted">(${r.opens}×)</span>` : ""}` : "—"}</td><td>${r.clicks ? `<strong>${r.clicks}</strong> <span class="small muted">${when(r.last_click_at)}</span>` : "—"}</td><td class="small">${r.apply_clicks ? `✓ ${when(r.first_apply_at)}` : "—"}</td><td class="small">${r.applied_at ? `<strong style="color:#0a7a3d">✓ Applied</strong> ${when(r.applied_at)}${(r.applied_jobs || []).length ? `<br>${esc(r.applied_jobs.join(", "))}` : ""}` : "—"}</td><td class="small">${r.unsubscribed_at ? when(r.unsubscribed_at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Nobody matches.</div>`; };
       q.addEventListener("input", draw); f.addEventListener("change", draw);
       view.querySelector("#trk-csv").addEventListener("click", () => {
         const cell = (v) => { const x = String(v ?? ""); return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
-        const csv = ["full_name,email,status,sent_at,clicks,last_click_at,unsubscribed_at", ...pick().map((r) => [r.full_name, r.email, r.status, r.sent_at, r.clicks, r.last_click_at, r.unsubscribed_at].map(cell).join(","))].join("\n");
+        const csv = ["full_name,email,lead_from,status,sent_at,opens,first_open_at,clicks,last_click_at,clicked_apply_at,applied_at,applied_jobs,unsubscribed_at", ...pick().map((r) => [r.full_name, r.email, source(r), r.status, r.sent_at, r.opens, r.first_open_at, r.clicks, r.last_click_at, r.first_apply_at, r.applied_at, (r.applied_jobs || []).join("; "), r.unsubscribed_at].map(cell).join(","))].join("\n");
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = `email-tracking-${id.slice(0, 8)}.csv`; a.click(); URL.revokeObjectURL(a.href);
       });
       draw();

@@ -228,6 +228,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
         <section class="card et-preview"><div class="section-title" style="margin-top:0"><h2 style="margin:0">3 · Preview &amp; automatic sending</h2><span><button type="button" class="btn small" data-width="600">Desktop</button> <button type="button" class="btn small" data-width="375">Mobile</button></span></div>
           <div class="et-send">
             <div><strong id="lt-state"></strong><p class="muted small" id="lt-state-text"></p></div>
+            <label>Time between lead emails<select id="lt-gap"><option value="300">About 5 minutes</option><option value="600">About 10 minutes</option><option value="1200">About 20 minutes</option><option value="1800">About 30 minutes</option></select><small class="muted">Leads are emailed one at a time; each gap varies ±30 % so emails never go out in a burst.</small></label>
             <label id="lt-existing-wrap" style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="lt-existing" checked style="width:auto;margin:0"> Also email the leads already in the sheet</label>
             <div class="et-actions"><button type="button" class="btn" id="lt-test">Send test to me</button><button type="button" class="btn primary" id="lt-on"></button><button type="button" class="btn" id="lt-off" hidden>Turn off</button></div>
           </div>
@@ -249,7 +250,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
       frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="font:13px Arial;padding:10px 16px;background:#fff;border-bottom:1px solid #eee"><b>Subject:</b> ${esc(leadSubject(state))}</div>${leadsHtml(state, js, list, undefined, lists)}</body></html>`;
       const on = camp && camp.status === "sending", paused = camp && camp.status === "paused";
       $("#lt-state").textContent = on ? "🟢 Automatic sending is ON" : paused ? "⏸ Automatic sending is OFF" : "Automatic sending is not set up yet";
-      $("#lt-state-text").innerHTML = on ? `New leads get this email within a few minutes (08:00–20:00 Malta; leads arriving at night get it from 08:00). ${camp.total || 0} lead(s) so far — see <a href="#/email-tracking/${camp.id}">Email Tracking</a>. After editing the text, press “Save changes”.`
+      $("#lt-state-text").innerHTML = on ? `New leads get this email one at a time, about ${Math.round((camp.gap_seconds || 600) / 60)} minutes apart (08:00–20:00 Malta; leads arriving at night get it from 08:00). ${camp.total || 0} lead(s) so far — see <a href="#/email-tracking/${camp.id}">Email Tracking</a>. After editing the text, press “Save changes”.`
         : `When it is on, the Outreach Mac checks the sheet every 2 minutes and emails every new lead once, from noreply@outreachrecruitment.net (replies go to sbarakat@outreachrecruitment.net). The Mac must be on and awake.`;
       $("#lt-on").textContent = on ? "Save changes" : "Save & turn on";
       $("#lt-off").hidden = !on;
@@ -279,7 +280,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
     async function save(statusValue, testEmail) {
       if (!sb) return say("Sign in to the online database first.", true);
       const html = leadsHtml(state, listJobs(), list, "send", lists);
-      const base = { template: "sheet-leads", subject: leadSubject(state, "send"), preheader: state.preheader.replace(/\{[a-z_]+\}/g, ""), html, jobs: listJobs().map((j) => j.slug), source_url: sheet };
+      const base = { gap_seconds: +$("#lt-gap").value, template: "sheet-leads", subject: leadSubject(state, "send"), preheader: state.preheader.replace(/\{[a-z_]+\}/g, ""), html, jobs: listJobs().map((j) => j.slug), source_url: sheet };
       if (testEmail) {
         const { error } = await sb.from("email_campaigns").insert({ ...base, audience: "test", test_email: testEmail, gap_seconds: 60, daily_cap: 50, created_by: testEmail });
         if (error) return say(/source_url|meta|audience/.test(error.message) ? "One-time setup: run supabase/migrations/20261204120000_email_sheet_leads.sql in Supabase → SQL Editor." : error.message, true);
@@ -288,7 +289,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
       const me = (await sb.auth.getUser()).data.user?.email || null;
       const res = camp
         ? await sb.from("email_campaigns").update({ ...base, status: statusValue }).eq("id", camp.id).select("*").single()
-        : await sb.from("email_campaigns").insert({ ...base, audience: "leads", status: statusValue, gap_seconds: 60, daily_cap: 200, created_by: me,
+        : await sb.from("email_campaigns").insert({ ...base, audience: "leads", status: statusValue, daily_cap: 200, created_by: me,
             started_at: new Date().toISOString(), leads_since: $("#lt-existing").checked ? null : new Date().toISOString() }).select("*").single();
       if (res.error) return say(/source_url|leads_since|audience_check|meta/.test(res.error.message) ? "One-time setup: run supabase/migrations/20261204120000_email_sheet_leads.sql in Supabase → SQL Editor, then try again." : res.error.message, true);
       camp = res.data; draw(); return true;
@@ -326,6 +327,8 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
     });
     $("#lt-off").addEventListener("click", async () => { if (await save("paused")) say("Automatic sending is OFF. Leads stay in the sheet; nothing is emailed until you turn it on again."); });
 
+    $("#lt-gap").value = String(camp && [300, 600, 1200, 1800].includes(camp.gap_seconds) ? camp.gap_seconds : 600);
+    $("#lt-gap").addEventListener("change", () => { if (camp) say("Press “Save changes” to apply the new time between emails."); });
     draw(); checkSheet();
   }
 

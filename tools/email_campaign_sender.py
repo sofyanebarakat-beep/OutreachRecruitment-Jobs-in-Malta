@@ -116,6 +116,10 @@ def personalise(camp: dict, send: dict) -> tuple[str, str]:
         return f'{m.group(1)}{SITE}/email/click/?t={send["token"]}&amp;u={quote(url, safe="")}{m.group(3)}'
 
     body = re.sub(r'(href=")([^"]+)(")', wrap, body)
+    if open_tracking_live():  # 1×1 image from the email-open Edge Function = "opened"
+        pixel = (f'<img src="{E["SUPABASE_URL"].rstrip("/")}/functions/v1/email-open?t={send["token"]}" width="1" height="1" alt="" '
+                 f'style="display:block;width:1px;height:1px;border:0;opacity:0">')
+        body = body + pixel
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<title>{htmllib.escape(camp["subject"])}</title></head><body style="margin:0">{body}</body></html>')
     return doc, to_text(body)
@@ -224,8 +228,12 @@ def lead_due(camp: dict) -> tuple[bool, str]:
                        f"&sent_at=gte.{iso(start.astimezone(timezone.utc))}&order=sent_at.desc&limit={camp['daily_cap']}") or []
     if len(today) >= camp["daily_cap"]:
         return False, f"daily cap {camp['daily_cap']} reached"
-    if today and (now() - parse_ts(today[0]["sent_at"])).total_seconds() < camp["gap_seconds"]:
-        return False, "gap between emails"
+    if today:
+        # Spread out: the chosen gap ±30 %, different for every email, so leads never go out in a burst.
+        jitter = 0.7 + (int(hashlib.sha1(f"{camp['id']}{len(today)}".encode()).hexdigest()[:6], 16) % 600) / 1000
+        wait = camp["gap_seconds"] * jitter - (now() - parse_ts(today[0]["sent_at"])).total_seconds()
+        if wait > 0:
+            return False, f"next lead email in {int(wait // 60)} min"
     return True, ""
 
 
@@ -236,6 +244,26 @@ def personal_subject(subject: str, send: dict) -> str:
         return subject.replace("{{FIRST_NAME}}", name)
     out = re.sub(r"^\s*\{\{FIRST_NAME\}\}\s*[,:–-]\s*", "", subject).replace("{{FIRST_NAME}}", "").strip()
     return out[:1].upper() + out[1:]
+
+
+OPEN_STATE = ROOT / "tools" / "private" / "email-open-check.json"
+
+
+def open_tracking_live() -> bool:
+    """Is the email-open Edge Function deployed (and public)? Re-checked every hour (10 min while not yet live)."""
+    state = json.loads(OPEN_STATE.read_text()) if OPEN_STATE.exists() else {}
+    if time.time() - state.get("at", 0) < (3600 if state.get("live") else 600):
+        return bool(state.get("live"))
+    live = False
+    try:
+        url = E["SUPABASE_URL"].rstrip("/") + "/functions/v1/email-open?t=check"
+        with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=15) as r:
+            live = r.status == 200 and r.headers.get("Content-Type", "").startswith("image/")
+    except Exception:
+        live = False
+    OPEN_STATE.parent.mkdir(parents=True, exist_ok=True)
+    OPEN_STATE.write_text(json.dumps({"at": time.time(), "live": live}))
+    return live
 
 
 def to_text(body: str) -> str:

@@ -17,6 +17,11 @@
   var q = new URLSearchParams(location.search), t = q.get("t") || "", u = q.get("u") || "";
   var ok = /^https:\/\/([a-z0-9-]+\.)*(outreachrecruitment\.net|outreachstudy\.eu|careers-page\.com|linkedin\.com|facebook\.com|instagram\.com|tiktok\.com|x\.com|youtube\.com)(\/|$)/i;
   var dest = ok.test(u) ? u : "https://outreachrecruitment.net/jobs/";
+  // Our own pages get the email token (?et=) so a job page can tell Email Tracking about
+  // "clicked Apply" and "applied" (assets/analytics-events.js).
+  if (/^[0-9a-f-]{36}$/i.test(t) && /^https:\/\/(www\.)?outreachrecruitment\.net(\/|$)/i.test(dest)) {
+    try { var d = new URL(dest); d.searchParams.set("et", t); dest = d.toString(); } catch (e) {}
+  }
   document.getElementById("go").href = dest;
   var done = false, go = function () { if (!done) { done = true; location.replace(dest); } };
   if (/^[0-9a-f-]{36}$/i.test(t)) {
