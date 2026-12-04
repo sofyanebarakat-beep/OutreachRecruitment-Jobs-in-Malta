@@ -174,7 +174,7 @@ def extract(path):
 
 
 # Articles whose hero is a designed graphic (text in the image): show it whole, never cropped.
-FULL_HERO: set[str] = set()
+FULL_HERO: set[str] = {"study-in-malta-king-mba-story"}
 
 
 def team_member(name):
