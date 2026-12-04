@@ -37746,3 +37746,35 @@ Started: Thu Dec  3 07:10:43 CET 2026
     retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/ac25f9e3-c6df-40bb-bbde-b24f1cee07f3)
   60/136
     retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/7f491566-3151-46f1-8751-e0dcdc91058e)
+=== Job Sync Agent ===
+Started: Fri Dec  4 10:05:55 CET 2026
+=== Daily Job Sync (open/close) ===
+=== Daily job sync 2026-12-04 10:05  ===
+  PREFLIGHT: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com — running report-only
+
+[1] Scraping careers page …
+    retry 1/5 in 10s (https://outreach-recruitment-agency.careers-page.com/)
+  pass 1: 133 / 133 advertised
+  careers page: 133 collected / 133 advertised · website open: 136
+
+[2] 4 website job(s) not in the careers-page listing — checking each …
+  Front of House Positions (4062889d) → CLOSED
+  Sous Chef (7f5f125a) → CLOSED
+  External Sales Executive (e7c32420) → CLOSED
+  Hotel General Manager (64da0fe6) → CLOSED
+
+[3] Reading 133 job pages for fact sheets …
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/bdac1dde-fe58-429e-ad2c-496463140891)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/847ec842-e0dd-4db4-970d-225628646d67)
+  20/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/f046a446-d5aa-4bf2-aaa2-ae9c184f40fb)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/c9d68a7c-031e-43de-9abb-1ace8fb4fe24)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/bc3bebeb-1f82-4e7a-ac19-129146faf0dd)
+  40/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/c1c99fd4-9e89-48b3-8f95-338d124f3654)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/e894469d-8078-4539-86fb-e4d8e8d215b4)
+  60/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/784f9a92-69a7-498d-9146-09ea5c669c93)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/b2c8272c-831e-47dd-869c-c6b69555090c)
+  80/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/95c3506b-7365-4f88-9f22-4262c68ffefd)

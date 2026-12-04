@@ -10,7 +10,7 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const when = (v) => v ? new Date(v).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
   const pct = (a, b) => b ? `${Math.round((a / b) * 1000) / 10}%` : "—";
-  const AUD = { eligible: "✓ Eligible for EU-only vacancies", not_eligible: "! Not eligible for EU-only vacancies", test: "Test" };
+  const AUD = { eligible: "✓ Eligible for EU-only vacancies", not_eligible: "! Not eligible for EU-only vacancies", test: "Test", leads: "⚡ Leads from Google Sheet (automatic)" };
   const STATUS = { queued: "Queued", sending: "Sending", paused: "Paused", sent: "Sent", cancelled: "Cancelled" };
   const shortUrl = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, "") + x.pathname).replace(/\/$/, ""); } catch { return u; } };
   let timer = null;
@@ -56,7 +56,7 @@
           <td><a href="#/email-tracking/${c.id}"><strong>${esc(c.subject)}</strong></a><br><span class="muted small">${when(c.created_at)} · ${esc(c.created_by || "")}</span></td>
           <td class="small">${esc(c.audience === "test" ? `Test → ${c.test_email}` : AUD[c.audience])}</td>
           <td><span class="trk-status ${c.status}">${STATUS[c.status]}</span></td>
-          <td style="min-width:140px">${bar(st)}<span class="small muted">${st.sent}/${st.total || c.total} sent${st.pending && c.status === "sending" ? ` · ~${Math.ceil(st.pending / (c.daily_cap || 50))} day(s) left` : ""}</span></td>
+          <td style="min-width:140px">${bar(st)}<span class="small muted">${st.sent}/${st.total || c.total} sent${st.pending && c.status === "sending" && c.audience !== "leads" ? ` · ~${Math.ceil(st.pending / (c.daily_cap || 50))} day(s) left` : ""}</span></td>
           <td><strong>${st.clicked}</strong> <span class="muted small">${pct(st.clicked, st.sent)}</span></td>
           <td>${st.unsub}</td><td>${st.failed}</td>
           <td class="trk-actions">${actions(c)}</td></tr>`; }).join("")}</tbody></table></div>` : `<div class="empty">No campaigns yet. Create one in <a href="#/email-templates">Email Templates</a>.</div>`}

@@ -36,7 +36,7 @@
 
   // ── Shared header + footer (same design as tools/help_request_alerts.py) ──
   // mode "send": placeholders filled per recipient by the sender; mode "copy": generic values.
-  function shell(inner, preheader, mode) {
+  function shell(inner, preheader, mode, note) {
     const unsub = mode === "send" ? "{{UNSUBSCRIBE_URL}}" : "mailto:sbarakat@outreachrecruitment.net?subject=Unsubscribe";
     const icon = (href, name, file) => `<a href="${href}" style="display:inline-block;margin:0 5px"><img src="${SITE}/assets/email/icon-${file}.png" width="36" height="36" alt="${name}" style="display:block;border:0"></a>`;
     return `<div style="margin:0;background:#f4f3ee;padding:32px 16px;font-family:Arial,sans-serif;color:#1c2623">
@@ -49,7 +49,7 @@ ${inner}
       <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#e4e0ff">We support your career move.</p>
       <div style="font-size:13px;margin-bottom:18px"><a href="${SITE}/" style="color:#fff;text-decoration:none;margin:0 8px">Website</a>&middot;<a href="${SITE}/jobs/" style="color:#fff;text-decoration:none;margin:0 8px">Jobs</a>&middot;<a href="${SITE}/news-updates" style="color:#fff;text-decoration:none;margin:0 8px">News &amp; Updates</a>&middot;<a href="${SITE}/help-center/" style="color:#fff;text-decoration:none;margin:0 8px">Help Center</a></div>
       <div style="margin-bottom:18px">${icon("https://www.linkedin.com/company/outreach-recruitment-agency/", "LinkedIn", "linkedin")}${icon("https://www.facebook.com/outreachrecruit/", "Facebook", "facebook")}${icon("https://www.instagram.com/outreachrecruitment_agency", "Instagram", "instagram")}${icon("https://www.tiktok.com/@outreachrecruitment", "TikTok", "tiktok")}</div>
-      <div style="font-size:11px;line-height:1.5;color:#cfc9ff">Outreach Recruitment · 230, Seaspeed, Triq Ninu Cremona, Paola PLA 1576, Malta<br>You received this email because you subscribed to Outreach Recruitment job alerts.<br><a href="${unsub}" style="color:#fff;text-decoration:underline">Unsubscribe</a></div>
+      <div style="font-size:11px;line-height:1.5;color:#cfc9ff">Outreach Recruitment · 230, Seaspeed, Triq Ninu Cremona, Paola PLA 1576, Malta<br>${note || "You received this email because you subscribed to Outreach Recruitment job alerts."}<br><a href="${unsub}" style="color:#fff;text-decoration:underline">Unsubscribe</a></div>
     </div>
   </div>
 </div>`;
@@ -100,7 +100,197 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
 
   const TEMPLATES = [
     { id: "new-jobs", name: "New job openings", blurb: "5 open jobs, an “apply if you have experience” message and the apply-through-the-link notice.", defaults: NEW_JOBS_DEFAULTS, build: newJobsHtml },
+    { id: "sheet-leads", name: "Leads from Google Sheet", blurb: "Automatic: every new lead in the Google Sheet (Facebook / Instagram form) gets the St. Julian’s jobs by email." },
   ];
+  const CURRENT_KEY = "admin:email-template:current";
+  const picker = (current) => `<section class="et-templates">${TEMPLATES.map((t) => `<button type="button" class="card et-template${t.id === current ? " active" : ""}" data-template="${t.id}" aria-pressed="${t.id === current}"><strong>${t.id === "sheet-leads" ? "⚡" : "✉️"} ${esc(t.name)}</strong><small>${esc(t.blurb)}</small></button>`).join("")}</section>`;
+  const HERO = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email templates</h1><p>Branded emails with the same header and footer. Pick a template, edit the text, then send it — by hand to subscribers, or automatically to new leads from the Google Sheet.</p></section>`;
+
+  // ── Template 2: Leads from Google Sheet (Meta lead-form export) ──
+  // Saved as one always-on email_campaigns row (template "sheet-leads", audience "leads").
+  // tools/email_campaign_sender.py reads the sheet every 2 minutes and emails each new lead once.
+  // {{FORM_NAME}} / {{PLATFORM}} / {{FIRST_NAME}} are filled per lead; job cards of jobs that have
+  // closed since saving are removed by the sender (<!--job:slug--> markers).
+  const LEADS_SHEET = "https://docs.google.com/spreadsheets/d/15P3ONXkSgxODKFKDLOpYqRTtY3gn29e4hdC2jio41do/edit?gid=0#gid=0";
+  const LEADS_DEFAULTS = {
+    subject: "{first_name}, hospitality jobs in St. Julian’s are open – apply today",
+    preheader: "Thanks for your interest. Here are the roles we are hiring for in St. Julian’s, Malta.",
+    heading: "Thank you for your interest, {first_name}!",
+    message: "We received your details through our {form_name} form on {platform} – thank you for getting in touch.\n\nOur client in St. Julian’s, Malta is hiring right now. If you have experience in one of the roles below, apply today – it only takes a few minutes.",
+    notice: NEW_JOBS_DEFAULTS.notice,
+    button: "Apply now",
+    allButton: "See all jobs in St. Julian’s",
+  };
+  const leadUtm = "utm_source=lead-email&utm_medium=email&utm_campaign=sheet-leads";
+  function leadsHtml(f, jobs, list, mode) {
+    const send = mode === "send";
+    const fill = (t) => esc(t).replace(/\{first_name\}/g, send ? "{{FIRST_NAME}}" : "Maria")
+      .replace(/\{form_name\}/g, send ? "{{FORM_NAME}}" : "Outreach Recruitment – Hospitality Malta")
+      .replace(/\{platform\}/g, send ? "{{PLATFORM}}" : "Facebook");
+    const paras = (text, style) => String(text || "").trim().split(/\n\s*\n/).filter(Boolean).map((x) => `<p style="${style}">${fill(x.trim()).replace(/\n/g, "<br>")}</p>`).join("\n");
+    const link = (job) => `${SITE}/jobs/${job.slug}/?${leadUtm}`;
+    const cards = jobs.map((job) => {
+      const facts = [job.location, job.employment_type].filter(Boolean).map(esc).join(" &middot; ");
+      return `<!--job:${job.slug}-->      <div style="border:1px solid #e5e3dc;border-radius:14px;padding:16px 18px;margin:0 0 12px">
+        <p style="margin:0 0 4px;font-size:17px;font-weight:bold;line-height:1.35"><a href="${link(job)}" style="color:#1c2623;text-decoration:none">${esc(job.title)}</a></p>
+        <p style="margin:0 0 ${job.salary ? 6 : 12}px;font-size:14px;line-height:1.5;color:#626762">📍 ${facts}</p>
+        ${job.salary ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:#1c2623">💶 <b>${esc(job.salary)}</b></p>` : ""}
+        <a href="${link(job)}" style="display:inline-block;background:#442DFA;color:#fff;font-size:14px;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:999px">${esc(f.button || "Apply now")} &rarr;</a>
+      </div><!--/job:${job.slug}-->`;
+    }).join("\n");
+    const source = send ? `{{FORM_NAME}}` : "Outreach Recruitment – Hospitality Malta";
+    return shell(`    <div style="padding:28px 28px 8px">
+      <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25">${fill(f.heading)}</h1>
+${paras(f.message, "margin:0 0 14px;font-size:16px;line-height:1.6")}
+      <div style="margin:4px 0 18px;background:#f4f3ee;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;color:#626762">📝 <b style="color:#1c2623">Your enquiry</b><br>Form: ${send ? "{{FORM_NAME}}" : esc(source)} &middot; Received via ${send ? "{{PLATFORM}}" : "Facebook"}</div>
+    </div>
+    <div style="padding:0 28px 8px">
+${cards}
+    </div>
+    <div style="margin:8px 28px 24px;background:#fff4e0;border:1px solid #ffd99a;border-radius:12px;padding:14px 16px">
+      <p style="margin:0 0 6px;font-size:14px;font-weight:bold;color:#7a4a00">&#9888;&#65039; How we process applications</p>
+${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
+    </div>
+    <div style="padding:0 28px 28px;text-align:center">
+      <a href="${SITE}/jobs/?show=${encodeURIComponent(list)}&${leadUtm}" style="display:inline-block;color:#442DFA;font-size:15px;font-weight:bold;text-decoration:none;border:2px solid #442DFA;padding:10px 20px;border-radius:999px">${esc(f.allButton)} &rarr;</a>
+      <p style="margin:18px 0 0;font-size:15px;line-height:1.6">Kind regards,<br><b>The Outreach Recruitment Team</b></p>
+    </div>`, fill(f.preheader), mode, `You received this email because you asked about jobs in Malta through our ${send ? "{{FORM_NAME}}" : esc(source)} form.`);
+  }
+  const leadSubject = (f, mode) => f.subject.replace(/\{first_name\}/g, mode === "send" ? "{{FIRST_NAME}}" : "Maria");
+
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    const head = (rows.shift() || []).map((h) => h.trim().toLowerCase());
+    return rows.filter((r) => r.some(Boolean)).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+  }
+  const sheetCsv = (url) => { const id = (url.match(/\/spreadsheets\/d\/([\w-]+)/) || [])[1]; const gid = (url.match(/[#?&]gid=(\d+)/) || [])[1] || "0"; return id ? `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}` : ""; };
+  const isTestLead = (email, name) => /test lead|dummy data/i.test(name || "") || /@(meta|fb|example)\.com$/i.test(email || "");
+
+  async function renderLeads(view, jobs, bySlug) {
+    const store = window.AdminStore, sb = store?.mode === "supabase" ? store.sb : null;
+    const KEY = "admin:email-template:sheet-leads";
+    const saved = ls.get(KEY) || {};
+    const state = { ...LEADS_DEFAULTS, ...saved.fields };
+    let sheet = saved.sheet || LEADS_SHEET, list = saved.list || "st-julians-hospitality";
+    const lists = await new Promise((res) => {
+      if (window.OR_JOB_LISTS) return res(window.OR_JOB_LISTS);
+      const sc = document.createElement("script"); sc.src = `/assets/job-lists.js?t=${Date.now()}`;
+      sc.onload = () => res(window.OR_JOB_LISTS || {}); sc.onerror = () => res({}); document.head.appendChild(sc);
+    });
+    let camp = null, campErr = "";
+    if (sb) { const { data, error } = await sb.from("email_campaigns").select("*").eq("template", "sheet-leads").order("created_at", { ascending: false }).limit(1); if (error) campErr = error.message; else camp = (data || [])[0] || null; }
+    if (camp) { if (camp.source_url) sheet = camp.source_url; }
+    const persist = () => ls.set(KEY, { fields: state, sheet, list });
+    const field = (k, label, rows, hint) => `<label>${label}${rows ? `<textarea data-field="${k}" rows="${rows}">${esc(state[k])}</textarea>` : `<input data-field="${k}" value="${esc(state[k])}">`}${hint ? `<small class="muted">${hint}</small>` : ""}</label>`;
+    const listJobs = () => ((lists[list] || {}).jobs || []).map((s) => bySlug.get(s)).filter(Boolean);
+
+    view.innerHTML = `${HERO}${picker("sheet-leads")}
+      <section class="card"><h2 style="margin-top:0">1 · Google Sheet with the leads</h2>
+        <div class="subscriber-toolbar"><label style="flex:1">Google Sheet link<input id="lt-sheet" value="${esc(sheet)}"></label><button type="button" class="btn" id="lt-check">Check sheet</button><a class="btn" id="lt-open" href="${esc(sheet)}" target="_blank" rel="noopener">Open sheet ↗</a></div>
+        <p id="lt-sheet-info" class="muted small">Checking the sheet…</p>
+        <p class="muted small">The sheet must be shared as <b>Anyone with the link → Viewer</b> so the Outreach Mac can read it. Columns used: <code>email</code>, <code>full_name</code>, <code>form_name</code>, <code>platform</code> (fb / ig), <code>created_time</code>. Meta test leads are skipped. Each address is emailed once.</p>
+      </section>
+      <div class="et-layout">
+        <section class="card et-form"><h2 style="margin-top:0">2 · Content</h2>
+          <p class="muted small">Personalised per lead: <code>{first_name}</code>, <code>{form_name}</code>, <code>{platform}</code>.</p>
+          ${field("subject", "Subject line")}
+          ${field("preheader", "Preview text")}
+          ${field("heading", "Heading")}
+          ${field("message", "Message", 6)}
+          <label>Jobs in the email<select id="lt-list">${Object.entries(lists).map(([k, v]) => `<option value="${esc(k)}"${k === list ? " selected" : ""}>${esc(v.title || k)} (${(v.jobs || []).length} open)</option>`).join("")}</select><small class="muted" id="lt-jobs"></small></label>
+          ${field("button", "Button under each job")}
+          ${field("allButton", "Button at the end (opens the job list on /jobs/)")}
+          ${field("notice", "Notice: how we process applications", 4)}
+          <button type="button" class="btn link" id="lt-reset">Reset text to default</button>
+        </section>
+        <section class="card et-preview"><div class="section-title" style="margin-top:0"><h2 style="margin:0">3 · Preview &amp; automatic sending</h2><span><button type="button" class="btn small" data-width="600">Desktop</button> <button type="button" class="btn small" data-width="375">Mobile</button></span></div>
+          <div class="et-send">
+            <div><strong id="lt-state"></strong><p class="muted small" id="lt-state-text"></p></div>
+            <label id="lt-existing-wrap" style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="lt-existing" checked style="width:auto;margin:0"> Also email the leads already in the sheet</label>
+            <div class="et-actions"><button type="button" class="btn" id="lt-test">Send test to me</button><button type="button" class="btn primary" id="lt-on"></button><button type="button" class="btn" id="lt-off" hidden>Turn off</button></div>
+          </div>
+          <p id="lt-status" class="msg" role="status"></p>
+          <p class="muted small">Preview shows sample lead details (Maria · Facebook).</p>
+          <iframe id="lt-frame" title="Email preview" class="et-frame"></iframe>
+        </section>
+      </div>`;
+
+    const $ = (q) => view.querySelector(q), $$ = (q) => [...view.querySelectorAll(q)];
+    const frame = $("#lt-frame"), status = $("#lt-status");
+    const say = (m, bad) => { status.textContent = m; status.className = `msg${bad ? " error" : ""}`; };
+    function draw() {
+      const js = listJobs();
+      $("#lt-jobs").textContent = js.length ? js.map((j) => j.title).join(" · ") : "No open jobs in this list.";
+      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="font:13px Arial;padding:10px 16px;background:#fff;border-bottom:1px solid #eee"><b>Subject:</b> ${esc(leadSubject(state))}</div>${leadsHtml(state, js, list)}</body></html>`;
+      const on = camp && camp.status === "sending", paused = camp && camp.status === "paused";
+      $("#lt-state").textContent = on ? "🟢 Automatic sending is ON" : paused ? "⏸ Automatic sending is OFF" : "Automatic sending is not set up yet";
+      $("#lt-state-text").innerHTML = on ? `New leads get this email within a few minutes (08:00–20:00 Malta; leads arriving at night get it from 08:00). ${camp.total || 0} lead(s) so far — see <a href="#/email-tracking/${camp.id}">Email Tracking</a>. After editing the text, press “Save changes”.`
+        : `When it is on, the Outreach Mac checks the sheet every 2 minutes and emails every new lead once, from noreply@outreachrecruitment.net (replies go to sbarakat@outreachrecruitment.net). The Mac must be on and awake.`;
+      $("#lt-on").textContent = on ? "Save changes" : "Save & turn on";
+      $("#lt-off").hidden = !on;
+      $("#lt-existing-wrap").hidden = !!camp;
+    }
+    async function checkSheet() {
+      const info = $("#lt-sheet-info"), url = sheetCsv(sheet);
+      if (!url) { info.textContent = "This is not a Google Sheets link."; info.className = "msg error"; return; }
+      try {
+        const r = await fetch(url, { cache: "no-store" }); const text = await r.text();
+        if (!r.ok || /^\s*</.test(text)) throw new Error("not shared — set Share → Anyone with the link → Viewer");
+        const rows = parseCsv(text);
+        const real = rows.filter((x) => /@/.test(x.email || "") && !isTestLead(x.email, x.full_name));
+        const forms = [...new Set(real.map((x) => x.form_name).filter(Boolean))];
+        const last = real.map((x) => x.created_time).filter(Boolean).sort().pop();
+        info.className = "muted small";
+        info.textContent = `✓ Sheet readable · ${real.length} lead(s)${rows.length - real.length ? ` (+${rows.length - real.length} test/invalid skipped)` : ""}${forms.length ? ` · form: ${forms.join(", ")}` : ""}${last ? ` · newest: ${new Date(last).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}`;
+      } catch (e) { info.className = "msg error"; info.textContent = `Cannot read the sheet: ${e.message}`; }
+    }
+    async function save(statusValue, testEmail) {
+      if (!sb) return say("Sign in to the online database first.", true);
+      const html = leadsHtml(state, listJobs(), list, "send");
+      const base = { template: "sheet-leads", subject: leadSubject(state, "send"), preheader: state.preheader.replace(/\{[a-z_]+\}/g, ""), html, jobs: listJobs().map((j) => j.slug), source_url: sheet };
+      if (testEmail) {
+        const { error } = await sb.from("email_campaigns").insert({ ...base, audience: "test", test_email: testEmail, gap_seconds: 60, daily_cap: 50, created_by: testEmail });
+        if (error) return say(/source_url|meta|audience/.test(error.message) ? "One-time setup: run supabase/migrations/20261204120000_email_sheet_leads.sql in Supabase → SQL Editor." : error.message, true);
+        return true;
+      }
+      const me = (await sb.auth.getUser()).data.user?.email || null;
+      const res = camp
+        ? await sb.from("email_campaigns").update({ ...base, status: statusValue }).eq("id", camp.id).select("*").single()
+        : await sb.from("email_campaigns").insert({ ...base, audience: "leads", status: statusValue, gap_seconds: 60, daily_cap: 200, created_by: me,
+            started_at: new Date().toISOString(), leads_since: $("#lt-existing").checked ? null : new Date().toISOString() }).select("*").single();
+      if (res.error) return say(/source_url|leads_since|audience_check|meta/.test(res.error.message) ? "One-time setup: run supabase/migrations/20261204120000_email_sheet_leads.sql in Supabase → SQL Editor, then try again." : res.error.message, true);
+      camp = res.data; draw(); return true;
+    }
+
+    $$("[data-field]").forEach((el) => el.addEventListener("input", () => { state[el.dataset.field] = el.value; persist(); draw(); }));
+    $("#lt-list").addEventListener("change", (e) => { list = e.target.value; persist(); draw(); });
+    $("#lt-sheet").addEventListener("change", (e) => { sheet = e.target.value.trim(); $("#lt-open").href = sheet; persist(); checkSheet(); });
+    $("#lt-check").addEventListener("click", checkSheet);
+    $("#lt-reset").addEventListener("click", () => { if (!confirm("Reset the text to the default?")) return; Object.assign(state, LEADS_DEFAULTS); $$("[data-field]").forEach((el) => (el.value = state[el.dataset.field])); persist(); draw(); });
+    $$("[data-width]").forEach((b) => b.addEventListener("click", () => (frame.style.maxWidth = `${b.dataset.width}px`)));
+    $("#lt-test").addEventListener("click", async () => {
+      const me = (await sb?.auth.getUser())?.data?.user?.email;
+      const to = prompt("Send a test email to:", me || ""); if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return;
+      if (await save(null, to.trim())) say(`Test queued for ${to}. It arrives within about a minute (Mac must be on). Check the spam folder too.`);
+    });
+    $("#lt-on").addEventListener("click", async () => {
+      if (!listJobs().length) return say("This job list has no open jobs.", true);
+      const first = !camp || camp.status !== "sending";
+      if (first && !confirm(`Turn on automatic emails?\n\nEvery ${camp || !$("#lt-existing").checked ? "new " : ""}lead in the Google Sheet gets this email once, within a few minutes (08:00–20:00 Malta).`)) return;
+      if (await save("sending")) say(first ? "Automatic sending is ON. New leads are picked up within 2 minutes." : "Changes saved — new leads get the updated email.");
+    });
+    $("#lt-off").addEventListener("click", async () => { if (await save("paused")) say("Automatic sending is OFF. Leads stay in the sheet; nothing is emailed until you turn it on again."); });
+
+    draw(); checkSheet();
+  }
 
   // ── Data ──
   const targetCache = new Map();
@@ -131,6 +321,11 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
       if (error) subError = error.message; else subscribers = data || [];
     } else subError = "Sign in to the online database to load the recipient lists.";
     const bySlug = new Map(jobs.map((j) => [j.slug, j]));
+    view.onclick = (e) => {
+      const b = e.target.closest("[data-template]"); if (!b) return;
+      ls.set(CURRENT_KEY, b.dataset.template); window.renderEmailTemplates(view);
+    };
+    if (ls.get(CURRENT_KEY) === "sheet-leads") return renderLeads(view, jobs, bySlug);
 
     const tpl = TEMPLATES[0];
     const KEY = `admin:email-template:${tpl.id}`;
@@ -148,7 +343,7 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
       : `<label>${label}<input data-field="${k}" value="${esc(state[k])}"></label>`;
 
     view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email templates</h1><p>Branded emails for job-alert subscribers. The header and footer stay the same; pick a template, edit the text, choose who receives it, then copy the email and the recipient list.</p></section>
-      <section class="et-templates">${TEMPLATES.map((t) => `<button type="button" class="card et-template active" data-template="${t.id}"><strong>✉️ ${esc(t.name)}</strong><small>${esc(t.blurb)}</small></button>`).join("")}<div class="card et-template et-soon"><strong>＋ More templates</strong><small>New templates reuse the same header and footer.</small></div></section>
+      ${picker("new-jobs")}
       <section class="card"><h2 style="margin-top:0">1 · Who will receive it</h2>
         <div class="subscriber-eligibility et-audience">${Object.entries(AUDIENCES).map(([k, a]) => `<button class="card ${k === "eligible" ? "eligible" : "not-eligible"}${state.audience === k ? " active" : ""}" type="button" data-audience="${k}" aria-pressed="${state.audience === k}"><span>${a.label}</span><strong>${subError ? "—" : count(k)}</strong><small>Active subscribers</small></button>`).join("")}</div>
         ${subError ? `<p class="msg error">${esc(subError)}</p>` : ""}
