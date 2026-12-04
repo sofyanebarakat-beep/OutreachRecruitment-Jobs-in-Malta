@@ -3676,3 +3676,33 @@ email sender: campaign 890c92aa-54c0-4901-b601-846ed7c4aa75 finished
 2026-12-04 11:35 email sender: sent 1
 2026-12-04 11:37 email sender: sent 1
 2026-12-04 11:40 email sender: sent 1
+2026-12-04 11:44 email sender: sent 1
+2026-12-04 11:47 email sender: sent 1
+2026-12-04 11:49 email sender: sent 1
+2026-12-04 11:50 email sender: sent 1
+2026-12-04 11:53 email sender: sent 1
+2026-12-04 11:57 email sender: sent 1
+2026-12-04 12:00 email sender: waiting (next at 12:01)
+2026-12-04 12:00 email sender: sent 1
+2026-12-04 12:02 email sender: sent 1
+2026-12-04 12:05 email sender: sent 1
+2026-12-04 12:07 email sender: sent 1
+2026-12-04 12:08 email sender: sent 1
+2026-12-04 12:09 email sender: 1 new lead(s) from the Google Sheet
+2026-12-04 12:09 email sender: sent 1
+2026-12-04 12:12 email sender: sent 1
+2026-12-04 12:13 email sender: sent 1
+2026-12-04 12:15 email sender: sent 1
+2026-12-04 12:17 email sender: sent 1
+2026-12-04 12:19 email sender: sent 1
+2026-12-04 12:22 email sender: sent 1
+2026-12-04 12:23 email sender: sent 1
+2026-12-04 12:25 email sender: sent 1
+2026-12-04 12:29 email sender: sent 1
+email sender: campaign 8fb4c93c-3aad-4538-af00-9c552e4231bd finished
+2026-12-04 12:31 email sender: sent 1
+2026-12-04 13:06 email sender: 1 new lead(s) from the Google Sheet
+2026-12-04 13:06 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)

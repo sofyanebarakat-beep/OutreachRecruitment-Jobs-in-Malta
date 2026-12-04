@@ -1,12 +1,10 @@
 {
-  "generated_at": "2026-12-04T10:30:57",
-  "careers_count_advertised": 134,
-  "careers_count_scraped": 134,
-  "website_count": 136,
-  "sync_score": 93.8,
+  "generated_at": "2026-12-04T11:38:35",
+  "careers_count_advertised": 133,
+  "careers_count_scraped": 133,
+  "website_count": 133,
+  "sync_score": 95.1,
   "missing_jobs": [
-    "Bartenders",
-    "Waiters",
     "Mini Bus Drivers License D",
     "Deli Counter Assistant / Salumeria Specialis",
     "Chefs de Partie",
@@ -14,9 +12,6 @@
     "Heavy equipment mech"
   ],
   "extra_jobs": [
-    "Front of House Positions",
-    "External Sales Executive",
-    "Hotel General Manager",
     "Mini Bus Driver – Licence D",
     "Deli Counter Assistant / Salumeria Specialist",
     "Application Developer (Drupal)"
@@ -293,13 +288,6 @@
     },
     {
       "title_a": "Sous Chef",
-      "url_a": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
-      "title_b": "Sushi Chef",
-      "url_b": "https://outreachrecruitment.net/jobs/sushi-chef",
-      "similarity": 0.84
-    },
-    {
-      "title_a": "Sous Chef",
       "url_a": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
       "title_b": "Sushi Chef",
       "url_b": "https://outreachrecruitment.net/jobs/sushi-chef",
@@ -339,13 +327,6 @@
       "title_b": "Marine Mechanical Foreman",
       "url_b": "https://outreachrecruitment.net/jobs/marine-mechanical-foreman",
       "similarity": 0.78
-    },
-    {
-      "title_a": "Sales Executive",
-      "url_a": "https://outreachrecruitment.net/jobs/sales-executive-paola",
-      "title_b": "External Sales Executive",
-      "url_b": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "similarity": 0.77
     },
     {
       "title_a": "HVAC Technician",
@@ -667,7 +648,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Sales Manager jobs in Malta",
-      "word_count": 5394,
+      "word_count": 5393,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -812,28 +793,6 @@
       ]
     },
     {
-      "title": "Front of House Positions",
-      "slug": "front-of-house-positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
-      "category": "Hospitality",
-      "score": 71,
-      "priority": "Medium",
-      "target_keyword": "Front of House Positions jobs in Malta",
-      "word_count": 5603,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:27:55",
-      "issues": [
-        "Meta title does not include exact job title",
-        "Meta description does not include exact job title",
-        "Target phrase missing: Front of House Positions jobs in Malta",
-        "Not linked from a category jobs page",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
       "title": "General Manager – Private Members Club",
       "slug": "general-manager-private-members-club",
       "url": "https://outreachrecruitment.net/jobs/general-manager-private-members-club",
@@ -841,37 +800,16 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "General Manager – Private Members Club jobs in Malta",
-      "word_count": 5421,
+      "word_count": 5419,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:27:55",
+      "last_indexing_date": "2026-12-04T11:34:26",
       "issues": [
         "Meta title does not include exact job title",
         "Meta description does not include exact job title",
         "Target phrase missing: General Manager – Private Members Club jobs in Malta",
-        "Not linked from a category jobs page",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Sales Executive",
-      "slug": "sales-executive-paola",
-      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
-      "category": "Sales",
-      "score": 71,
-      "priority": "Medium",
-      "target_keyword": "Sales Executive jobs in Malta",
-      "word_count": 5251,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:38:16",
-      "issues": [
-        "Possible duplicate/cannibalization risk",
-        "Target phrase missing: Sales Executive jobs in Malta",
         "Not linked from a category jobs page",
         "Missing offer/benefits section"
       ]
@@ -884,7 +822,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Showroom Sales & Administration Assistant jobs in Malta",
-      "word_count": 5571,
+      "word_count": 5570,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -900,39 +838,18 @@
     },
     {
       "title": "Sous Chef",
-      "slug": "sous-chef-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
-      "category": "Hospitality",
-      "score": 71,
-      "priority": "Medium",
-      "target_keyword": "Sous Chef jobs in Malta",
-      "word_count": 5312,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:27:55",
-      "issues": [
-        "Possible duplicate/cannibalization risk",
-        "Target phrase missing: Sous Chef jobs in Malta",
-        "Not linked from a category jobs page",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Sous Chef",
       "slug": "sous-chef-st-julian-s-2",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
       "category": "Hospitality",
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Sous Chef jobs in Malta",
-      "word_count": 5470,
+      "word_count": 5468,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:27:55",
+      "last_indexing_date": "2026-12-04T11:34:26",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Sous Chef jobs in Malta",
@@ -1403,26 +1320,6 @@
       ]
     },
     {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "category": "Sales",
-      "score": 81,
-      "priority": "Medium",
-      "target_keyword": "External Sales Executive jobs in Malta",
-      "word_count": 5675,
-      "category_links": 1,
-      "category_sources": "sales-jobs-in-malta.html",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
-      "issues": [
-        "Possible duplicate/cannibalization risk",
-        "Target phrase missing: External Sales Executive jobs in Malta",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
       "title": "Installation Technician - Glass, Aluminium & Architectural Products",
       "slug": "installation-technician-glass-aluminium-and-architectural-products",
       "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products",
@@ -1435,31 +1332,11 @@
       "category_sources": "construction-jobs-in-malta.html",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:38:16",
+      "last_indexing_date": "2026-12-04T11:34:26",
       "issues": [
         "Meta title does not include exact job title",
         "Meta description does not include exact job title",
         "Target phrase missing: Installation Technician - Glass, Aluminium & Architectural Products jobs in Malta",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Restaurant Manager",
-      "slug": "restaurant-manager-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
-      "category": "Hospitality",
-      "score": 81,
-      "priority": "Medium",
-      "target_keyword": "Restaurant Manager jobs in Malta",
-      "word_count": 5310,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:27:55",
-      "issues": [
-        "Target phrase missing: Restaurant Manager jobs in Malta",
-        "Not linked from a category jobs page",
         "Missing offer/benefits section"
       ]
     },
@@ -1471,12 +1348,12 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Restaurant Manager jobs in Malta",
-      "word_count": 5383,
+      "word_count": 5381,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-03T09:27:55",
+      "last_indexing_date": "2026-12-04T11:34:26",
       "issues": [
         "Target phrase missing: Restaurant Manager jobs in Malta",
         "Not linked from a category jobs page",
@@ -1511,7 +1388,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sales Consultant jobs in Malta",
-      "word_count": 5333,
+      "word_count": 5332,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1531,7 +1408,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sales Director jobs in Malta",
-      "word_count": 5793,
+      "word_count": 5792,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1632,7 +1509,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sushi Chef jobs in Malta",
-      "word_count": 5389,
+      "word_count": 5387,
       "category_links": 5,
       "category_sources": "engineering-jobs-in-malta.html, finance-jobs-in-malta.html, hospitality-jobs-in-malta.html, it-jobs-in-malta.html, sales-jobs-in-malta.html",
       "schema_eligible": true,
@@ -1641,6 +1518,26 @@
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Sushi Chef jobs in Malta",
+        "Missing offer/benefits section"
+      ]
+    },
+    {
+      "title": "Waiters",
+      "slug": "waiters-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
+      "category": "Hospitality",
+      "score": 81,
+      "priority": "Medium",
+      "target_keyword": "Waiters jobs in Malta",
+      "word_count": 5486,
+      "category_links": 0,
+      "category_sources": "",
+      "schema_eligible": true,
+      "last_indexing_status": "Not recorded",
+      "last_indexing_date": "",
+      "issues": [
+        "Target phrase missing: Waiters jobs in Malta",
+        "Not linked from a category jobs page",
         "Missing offer/benefits section"
       ]
     },
@@ -2171,7 +2068,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "Front Office Agent jobs in Malta",
-      "word_count": 5001,
+      "word_count": 4999,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2523,7 +2420,7 @@
       "score": 89,
       "priority": "Low",
       "target_keyword": "Hotel Maintenance Assistant jobs in Malta",
-      "word_count": 5002,
+      "word_count": 5000,
       "category_links": 2,
       "category_sources": "hospitality-jobs-in-malta.html, retail-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2612,6 +2509,25 @@
       ]
     },
     {
+      "title": "Bartenders",
+      "slug": "bartenders-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
+      "category": "Hospitality",
+      "score": 91,
+      "priority": "Low",
+      "target_keyword": "Bartenders jobs in Malta",
+      "word_count": 5446,
+      "category_links": 2,
+      "category_sources": "hospitality-jobs-in-malta.html, retail-jobs-in-malta.html",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-04T11:23:45",
+      "issues": [
+        "Target phrase missing: Bartenders jobs in Malta",
+        "Missing offer/benefits section"
+      ]
+    },
+    {
       "title": "Billing Administrator",
       "slug": "billing-administrator",
       "url": "https://outreachrecruitment.net/jobs/billing-administrator",
@@ -2688,21 +2604,21 @@
       ]
     },
     {
-      "title": "Hotel General Manager",
-      "slug": "hotel-general-manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "category": "Hospitality",
+      "title": "Sales Executive",
+      "slug": "sales-executive-paola",
+      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
+      "category": "Sales",
       "score": 91,
       "priority": "Low",
-      "target_keyword": "Hotel General Manager jobs in Malta",
-      "word_count": 6192,
-      "category_links": 2,
-      "category_sources": "hospitality-jobs-in-malta.html, retail-jobs-in-malta.html",
+      "target_keyword": "Sales Executive jobs in Malta",
+      "word_count": 5250,
+      "category_links": 1,
+      "category_sources": "sales-jobs-in-malta.html",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
+      "last_indexing_date": "2026-12-04T11:34:26",
       "issues": [
-        "Target phrase missing: Hotel General Manager jobs in Malta",
+        "Target phrase missing: Sales Executive jobs in Malta",
         "Missing offer/benefits section"
       ]
     },
@@ -2790,7 +2706,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Deli Counter Assistant / Salumeria Specialist jobs in Malta",
-      "word_count": 5037,
+      "word_count": 5035,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta.html",
       "schema_eligible": true,
@@ -3392,7 +3308,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Sales Manager jobs in Malta",
-      "word_count": 5394,
+      "word_count": 5393,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3539,21 +3455,19 @@
   ],
   "keyword_issues": [
     {
-      "title": "Front of House Positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
-      "target_keyword": "Front of House Positions jobs in Malta",
+      "title": "Bartenders",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
+      "target_keyword": "Bartenders jobs in Malta",
       "issues": [
-        "Meta title does not include exact job title",
-        "Meta description does not include exact job title",
-        "Target phrase missing: Front of House Positions jobs in Malta"
+        "Target phrase missing: Bartenders jobs in Malta"
       ]
     },
     {
-      "title": "Sous Chef",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
-      "target_keyword": "Sous Chef jobs in Malta",
+      "title": "Waiters",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
+      "target_keyword": "Waiters jobs in Malta",
       "issues": [
-        "Target phrase missing: Sous Chef jobs in Malta"
+        "Target phrase missing: Waiters jobs in Malta"
       ]
     },
     {
@@ -3562,14 +3476,6 @@
       "target_keyword": "Sous Chef jobs in Malta",
       "issues": [
         "Target phrase missing: Sous Chef jobs in Malta"
-      ]
-    },
-    {
-      "title": "Restaurant Manager",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
-      "target_keyword": "Restaurant Manager jobs in Malta",
-      "issues": [
-        "Target phrase missing: Restaurant Manager jobs in Malta"
       ]
     },
     {
@@ -3639,14 +3545,6 @@
       "target_keyword": "Accounts Clerk jobs in Malta",
       "issues": [
         "Target phrase missing: Accounts Clerk jobs in Malta"
-      ]
-    },
-    {
-      "title": "External Sales Executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "target_keyword": "External Sales Executive jobs in Malta",
-      "issues": [
-        "Target phrase missing: External Sales Executive jobs in Malta"
       ]
     },
     {
@@ -3769,14 +3667,6 @@
       "target_keyword": "Senior Corporate Administrator jobs in Malta",
       "issues": [
         "Target phrase missing: Senior Corporate Administrator jobs in Malta"
-      ]
-    },
-    {
-      "title": "Hotel General Manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "target_keyword": "Hotel General Manager jobs in Malta",
-      "issues": [
-        "Target phrase missing: Hotel General Manager jobs in Malta"
       ]
     },
     {
@@ -4534,15 +4424,8 @@
   ],
   "internal_link_issues": [
     {
-      "title": "Front of House Positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
-      "issues": [
-        "Not linked from a category jobs page"
-      ]
-    },
-    {
-      "title": "Sous Chef",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
+      "title": "Waiters",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
       "issues": [
         "Not linked from a category jobs page"
       ]
@@ -4550,13 +4433,6 @@
     {
       "title": "Sous Chef",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
-      "issues": [
-        "Not linked from a category jobs page"
-      ]
-    },
-    {
-      "title": "Restaurant Manager",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
       "issues": [
         "Not linked from a category jobs page"
       ]
@@ -4571,13 +4447,6 @@
     {
       "title": "General Manager – Private Members Club",
       "url": "https://outreachrecruitment.net/jobs/general-manager-private-members-club",
-      "issues": [
-        "Not linked from a category jobs page"
-      ]
-    },
-    {
-      "title": "Sales Executive",
-      "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
       "issues": [
         "Not linked from a category jobs page"
       ]
@@ -4914,17 +4783,17 @@
   ],
   "content_quality_issues": [
     {
-      "title": "Front of House Positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
-      "word_count": 5603,
+      "title": "Bartenders",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
+      "word_count": 5446,
       "issues": [
         "Missing offer/benefits section"
       ]
     },
     {
-      "title": "Sous Chef",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
-      "word_count": 5312,
+      "title": "Waiters",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
+      "word_count": 5486,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4932,15 +4801,7 @@
     {
       "title": "Sous Chef",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
-      "word_count": 5470,
-      "issues": [
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Restaurant Manager",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
-      "word_count": 5310,
+      "word_count": 5468,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4948,7 +4809,7 @@
     {
       "title": "Restaurant Manager",
       "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2",
-      "word_count": 5383,
+      "word_count": 5381,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4956,7 +4817,7 @@
     {
       "title": "General Manager – Private Members Club",
       "url": "https://outreachrecruitment.net/jobs/general-manager-private-members-club",
-      "word_count": 5421,
+      "word_count": 5419,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4964,7 +4825,7 @@
     {
       "title": "Sales Executive",
       "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
-      "word_count": 5251,
+      "word_count": 5250,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5010,17 +4871,9 @@
       ]
     },
     {
-      "title": "External Sales Executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "word_count": 5675,
-      "issues": [
-        "Missing offer/benefits section"
-      ]
-    },
-    {
       "title": "Showroom Sales & Administration Assistant",
       "url": "https://outreachrecruitment.net/jobs/showroom-sales-and-administration-assistant",
-      "word_count": 5571,
+      "word_count": 5570,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5028,7 +4881,7 @@
     {
       "title": "Sales Consultant",
       "url": "https://outreachrecruitment.net/jobs/sales-consultant",
-      "word_count": 5333,
+      "word_count": 5332,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5061,7 +4914,7 @@
     {
       "title": "Sales Director",
       "url": "https://outreachrecruitment.net/jobs/sales-director",
-      "word_count": 5793,
+      "word_count": 5792,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5122,7 +4975,7 @@
     {
       "title": "Sales Manager",
       "url": "https://outreachrecruitment.net/jobs/sales-manager-gzira",
-      "word_count": 5394,
+      "word_count": 5393,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5132,14 +4985,6 @@
       "title": "Senior Corporate Administrator",
       "url": "https://outreachrecruitment.net/jobs/senior-corporate-administrator",
       "word_count": 5659,
-      "issues": [
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Hotel General Manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "word_count": 6192,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5192,7 +5037,7 @@
     {
       "title": "Sushi Chef",
       "url": "https://outreachrecruitment.net/jobs/sushi-chef",
-      "word_count": 5389,
+      "word_count": 5387,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5267,7 +5112,7 @@
     {
       "title": "Hotel Maintenance Assistant",
       "url": "https://outreachrecruitment.net/jobs/hotel-maintenance-assistant",
-      "word_count": 5002,
+      "word_count": 5000,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5316,7 +5161,7 @@
     {
       "title": "Front Office Agent",
       "url": "https://outreachrecruitment.net/jobs/front-office-agent",
-      "word_count": 5001,
+      "word_count": 4999,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5373,7 +5218,7 @@
     {
       "title": "Deli Counter Assistant / Salumeria Specialist",
       "url": "https://outreachrecruitment.net/jobs/deli-counter-assistant-salumeria-specialist",
-      "word_count": 5037,
+      "word_count": 5035,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5911,12 +5756,6 @@
       "weak_jobs": 12
     },
     {
-      "category": "Sales",
-      "jobs": 9,
-      "average_score": 79.6,
-      "weak_jobs": 6
-    },
-    {
       "category": "HR & Recruitment",
       "jobs": 2,
       "average_score": 81.0,
@@ -5933,6 +5772,12 @@
       "jobs": 28,
       "average_score": 81.6,
       "weak_jobs": 15
+    },
+    {
+      "category": "Sales",
+      "jobs": 8,
+      "average_score": 81.9,
+      "weak_jobs": 4
     },
     {
       "category": "Management",
@@ -5959,16 +5804,16 @@
       "weak_jobs": 5
     },
     {
-      "category": "Hospitality",
-      "jobs": 21,
-      "average_score": 84.6,
-      "weak_jobs": 9
-    },
-    {
       "category": "Wellness",
       "jobs": 2,
       "average_score": 85.0,
       "weak_jobs": 1
+    },
+    {
+      "category": "Hospitality",
+      "jobs": 19,
+      "average_score": 86.0,
+      "weak_jobs": 7
     },
     {
       "category": "Insurance",
@@ -6009,26 +5854,20 @@
   ],
   "schema_eligibility": [
     {
-      "title": "Front of House Positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
+      "title": "Bartenders",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
       "eligible": true,
       "issues": []
     },
     {
-      "title": "Sous Chef",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
+      "title": "Waiters",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
       "eligible": true,
       "issues": []
     },
     {
       "title": "Sous Chef",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
-      "eligible": true,
-      "issues": []
-    },
-    {
-      "title": "Restaurant Manager",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
       "eligible": true,
       "issues": []
     },
@@ -6077,12 +5916,6 @@
     {
       "title": "Accounts Clerk",
       "url": "https://outreachrecruitment.net/jobs/accounts-clerk-luqa",
-      "eligible": true,
-      "issues": []
-    },
-    {
-      "title": "External Sales Executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
       "eligible": true,
       "issues": []
     },
@@ -6173,12 +6006,6 @@
     {
       "title": "Senior Corporate Administrator",
       "url": "https://outreachrecruitment.net/jobs/senior-corporate-administrator",
-      "eligible": true,
-      "issues": []
-    },
-    {
-      "title": "Hotel General Manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
       "eligible": true,
       "issues": []
     },
@@ -6827,16 +6654,16 @@
   ],
   "ranking_action_plan": [
     "Fix 13 high-priority job page(s) below 70/100",
-    "Fix 119 job page(s) with keyword targeting gaps",
-    "Fix 54 job page(s) missing category-page internal links",
-    "Fix 120 job page(s) needing deeper content",
-    "Fix 28 possible duplicate/cannibalization pair(s) to review"
+    "Fix 116 job page(s) with keyword targeting gaps",
+    "Fix 51 job page(s) missing category-page internal links",
+    "Fix 117 job page(s) needing deeper content",
+    "Fix 26 possible duplicate/cannibalization pair(s) to review"
   ],
   "gsc_url_inspection": [
     {
-      "title": "Front of House Positions",
-      "slug": "front-of-house-positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
+      "title": "Bartenders",
+      "slug": "bartenders-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
       "status": 200,
       "ok": true,
       "indexed": false,
@@ -6855,9 +6682,9 @@
       "error": ""
     },
     {
-      "title": "Sous Chef",
-      "slug": "sous-chef-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
+      "title": "Waiters",
+      "slug": "waiters-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
       "status": 200,
       "ok": true,
       "indexed": false,
@@ -6879,27 +6706,6 @@
       "title": "Sous Chef",
       "slug": "sous-chef-st-julian-s-2",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "URL is unknown to Google",
-      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-      "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "last_crawl_time": "",
-      "user_canonical": "",
-      "google_canonical": "",
-      "canonical_match": false,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "Restaurant Manager",
-      "slug": "restaurant-manager-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
       "status": 200,
       "ok": true,
       "indexed": false,
@@ -7079,27 +6885,6 @@
       "last_crawl_time": "2026-11-29T07:14:03Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/accounts-clerk-luqa",
       "google_canonical": "https://outreachrecruitment.net/jobs/accounts-clerk-luqa",
-      "canonical_match": true,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Alternate page with proper canonical tag",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-01T16:32:12Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "google_canonical": "https://outreachrecruitment.net/jobs/external-sales-executive",
       "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "",
@@ -7422,27 +7207,6 @@
       "error": ""
     },
     {
-      "title": "Hotel General Manager",
-      "slug": "hotel-general-manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Alternate page with proper canonical tag",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-23T04:53:50Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "google_canonical": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "canonical_match": true,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
       "title": "Workshop Assistant Manager",
       "slug": "workshop-assistant-manager",
       "url": "https://outreachrecruitment.net/jobs/workshop-assistant-manager",
@@ -7706,7 +7470,7 @@
       "indexing_state": "INDEXING_ALLOWED",
       "page_fetch_state": "SUCCESSFUL",
       "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-26T23:18:03Z",
+      "last_crawl_time": "2026-12-04T09:45:37Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/cleaner-marsa",
       "google_canonical": "https://outreachrecruitment.net/jobs/cleaner-marsa/",
       "canonical_match": true,
@@ -9692,9 +9456,9 @@
   ],
   "gsc_search_performance": [
     {
-      "title": "Front of House Positions",
-      "slug": "front-of-house-positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
+      "title": "Bartenders",
+      "slug": "bartenders-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
       "status": 200,
       "ok": true,
       "clicks": 0,
@@ -9702,15 +9466,15 @@
       "ctr": 0,
       "position": 0,
       "top_query": "",
-      "target_keyword": "Front of House Positions jobs in Malta",
+      "target_keyword": "Bartenders jobs in Malta",
       "target_query_visible": false,
       "queries": "",
       "error": ""
     },
     {
-      "title": "Sous Chef",
-      "slug": "sous-chef-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
+      "title": "Waiters",
+      "slug": "waiters-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
       "status": 200,
       "ok": true,
       "clicks": 0,
@@ -9718,7 +9482,7 @@
       "ctr": 0,
       "position": 0,
       "top_query": "",
-      "target_keyword": "Sous Chef jobs in Malta",
+      "target_keyword": "Waiters jobs in Malta",
       "target_query_visible": false,
       "queries": "",
       "error": ""
@@ -9735,22 +9499,6 @@
       "position": 0,
       "top_query": "",
       "target_keyword": "Sous Chef jobs in Malta",
-      "target_query_visible": false,
-      "queries": "",
-      "error": ""
-    },
-    {
-      "title": "Restaurant Manager",
-      "slug": "restaurant-manager-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 0,
-      "ctr": 0,
-      "position": 0,
-      "top_query": "",
-      "target_keyword": "Restaurant Manager jobs in Malta",
       "target_query_visible": false,
       "queries": "",
       "error": ""
@@ -9881,22 +9629,6 @@
       "target_keyword": "Accounts Clerk jobs in Malta",
       "target_query_visible": true,
       "queries": "account clerk job; account clerk jobs; accounts clerk; invoice clerk",
-      "error": ""
-    },
-    {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0.0,
-      "position": 21.0,
-      "top_query": "outreach recruitment qatar",
-      "target_keyword": "External Sales Executive jobs in Malta",
-      "target_query_visible": false,
-      "queries": "outreach recruitment qatar",
       "error": ""
     },
     {
@@ -10135,22 +9867,6 @@
       "position": 0,
       "top_query": "",
       "target_keyword": "Senior Corporate Administrator jobs in Malta",
-      "target_query_visible": false,
-      "queries": "",
-      "error": ""
-    },
-    {
-      "title": "Hotel General Manager",
-      "slug": "hotel-general-manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 0,
-      "ctr": 0,
-      "position": 0,
-      "top_query": "",
-      "target_keyword": "Hotel General Manager jobs in Malta",
       "target_query_visible": false,
       "queries": "",
       "error": ""
@@ -11870,15 +11586,15 @@
   ],
   "gsc_indexing_problems": [
     {
-      "title": "Front of House Positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
+      "title": "Bartenders",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
       "problems": [
         "URL is unknown to Google"
       ]
     },
     {
-      "title": "Sous Chef",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
+      "title": "Waiters",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
       "problems": [
         "URL is unknown to Google"
       ]
@@ -11886,13 +11602,6 @@
     {
       "title": "Sous Chef",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
-      "problems": [
-        "URL is unknown to Google"
-      ]
-    },
-    {
-      "title": "Restaurant Manager",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
       "problems": [
         "URL is unknown to Google"
       ]
@@ -11951,15 +11660,6 @@
       "url": "https://outreachrecruitment.net/jobs/accounts-clerk-luqa",
       "problems": [
         "Alternate page with proper canonical tag"
-      ]
-    },
-    {
-      "title": "External Sales Executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "problems": [
-        "Alternate page with proper canonical tag",
-        "Average position worse than 20 (21.0)",
-        "Target keyword not visible in top Search Console queries"
       ]
     },
     {
@@ -12066,13 +11766,6 @@
       "url": "https://outreachrecruitment.net/jobs/senior-corporate-administrator",
       "problems": [
         "URL is unknown to Google"
-      ]
-    },
-    {
-      "title": "Hotel General Manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "problems": [
-        "Alternate page with proper canonical tag"
       ]
     },
     {
@@ -12759,9 +12452,9 @@
   "gsc_canonical_conflicts": [],
   "gsc_not_indexed_jobs": [
     {
-      "title": "Front of House Positions",
-      "slug": "front-of-house-positions",
-      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions",
+      "title": "Bartenders",
+      "slug": "bartenders-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
       "status": 200,
       "ok": true,
       "indexed": false,
@@ -12780,9 +12473,9 @@
       "error": ""
     },
     {
-      "title": "Sous Chef",
-      "slug": "sous-chef-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s",
+      "title": "Waiters",
+      "slug": "waiters-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
       "status": 200,
       "ok": true,
       "indexed": false,
@@ -12804,27 +12497,6 @@
       "title": "Sous Chef",
       "slug": "sous-chef-st-julian-s-2",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "URL is unknown to Google",
-      "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-      "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "last_crawl_time": "",
-      "user_canonical": "",
-      "google_canonical": "",
-      "canonical_match": false,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "Restaurant Manager",
-      "slug": "restaurant-manager-st-julian-s",
-      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s",
       "status": 200,
       "ok": true,
       "indexed": false,
@@ -12941,27 +12613,6 @@
       "last_crawl_time": "2026-11-29T07:14:03Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/accounts-clerk-luqa",
       "google_canonical": "https://outreachrecruitment.net/jobs/accounts-clerk-luqa",
-      "canonical_match": true,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Alternate page with proper canonical tag",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-01T16:32:12Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "google_canonical": "https://outreachrecruitment.net/jobs/external-sales-executive",
       "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "",
@@ -13215,27 +12866,6 @@
       "user_canonical": "",
       "google_canonical": "",
       "canonical_match": false,
-      "sitemap": "",
-      "rich_results_verdict": "",
-      "rich_result_types": "",
-      "error": ""
-    },
-    {
-      "title": "Hotel General Manager",
-      "slug": "hotel-general-manager",
-      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "status": 200,
-      "ok": true,
-      "indexed": false,
-      "verdict": "NEUTRAL",
-      "coverage_state": "Alternate page with proper canonical tag",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-23T04:53:50Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "google_canonical": "https://outreachrecruitment.net/jobs/hotel-general-manager",
-      "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "",
       "rich_result_types": "",
@@ -14631,22 +14261,6 @@
   ],
   "gsc_ranking_opportunities": [
     {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0.0,
-      "position": 21.0,
-      "top_query": "outreach recruitment qatar",
-      "target_keyword": "External Sales Executive jobs in Malta",
-      "target_query_visible": false,
-      "queries": "outreach recruitment qatar",
-      "error": ""
-    },
-    {
       "title": "Aftersales Administrator",
       "slug": "aftersales-administrator",
       "url": "https://outreachrecruitment.net/jobs/aftersales-administrator",
@@ -14728,22 +14342,6 @@
     }
   ],
   "gsc_query_match_issues": [
-    {
-      "title": "External Sales Executive",
-      "slug": "external-sales-executive",
-      "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0.0,
-      "position": 21.0,
-      "top_query": "outreach recruitment qatar",
-      "target_keyword": "External Sales Executive jobs in Malta",
-      "target_query_visible": false,
-      "queries": "outreach recruitment qatar",
-      "error": ""
-    },
     {
       "title": "Sales Consultant",
       "slug": "sales-consultant",
@@ -15243,9 +14841,9 @@
   ],
   "gsc_rich_result_issues": [],
   "gsc_action_plan": [
-    "Fix 60 job URL(s) not indexed or not passing URL Inspection",
+    "Fix 57 job URL(s) not indexed or not passing URL Inspection",
     "Fix 38 job URL(s) with zero Search Console impressions",
-    "Fix 6 job URL(s) ranking worse than average position 20",
-    "Fix 32 job URL(s) missing target keyword visibility in top queries"
+    "Fix 5 job URL(s) ranking worse than average position 20",
+    "Fix 31 job URL(s) missing target keyword visibility in top queries"
   ]
 }
