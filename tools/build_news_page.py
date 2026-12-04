@@ -50,7 +50,7 @@ PER_PAGE = 6
 E = lambda s: html.escape(str(s or ""), quote=True)
 
 # Study in Malta guide pages that are not in blog/ but belong in the Study category.
-STUDY_PAGES = ["study-in-malta-king-mba-story", "study-in-malta-complete-guide", "study-in-malta-from-india", "study-in-malta-from-morocco", "malta-study-guide"]
+STUDY_PAGES = ["study-in-malta-complete-guide", "study-in-malta-from-india", "study-in-malta-from-morocco", "malta-study-guide"]
 
 
 def categories(tag: str) -> list[str]:
