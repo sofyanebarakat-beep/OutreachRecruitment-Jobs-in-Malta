@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-04",
+  "created": [
+    {
+      "uuid": "d54673ee-8e41-488c-b4a9-1ffbd30111bc",
+      "title": "Bartenders",
+      "city": "St. Julian's",
+      "slug": "bartenders-st-julian-s",
+      "salary_label": "€16,800–€19,200 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/d54673ee-8e41-488c-b4a9-1ffbd30111bc",
+      "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s/"
+    },
+    {
+      "title": "Waiters",
+      "slug": "waiters-st-julian-s",
+      "uuid": "bb1fa863-fa5d-41a0-8536-fdeed1972396",
+      "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s/",
+      "city": "St. Julian's",
+      "salary_label": "€15,600–€17,400 per year",
+      "reason": "added manually (job-seo-generator)"
+    }
+  ],
+  "reopened": [],
+  "closed": [
+    {
+      "title": "Front of House Positions",
+      "slug": "front-of-house-positions",
+      "url": "https://outreachrecruitment.net/jobs/front-of-house-positions/",
+      "city": "St. Julian's, Malta"
+    },
+    {
+      "title": "Sous Chef",
+      "slug": "sous-chef-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s/",
+      "city": "St. Julian's, Malta"
+    },
+    {
+      "title": "Restaurant Manager",
+      "slug": "restaurant-manager-st-julian-s",
+      "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s/",
+      "city": "St. Julian's, Malta"
+    },
+    {
+      "title": "External Sales Executive",
+      "slug": "external-sales-executive",
+      "url": "https://outreachrecruitment.net/jobs/external-sales-executive/",
+      "city": "Luqa, Malta"
+    },
+    {
+      "title": "Hotel General Manager",
+      "slug": "hotel-general-manager",
+      "url": "https://outreachrecruitment.net/jobs/hotel-general-manager/",
+      "city": "St. Julian's, Malta"
+    }
+  ],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 133,
+  "site_open_before": 137,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 132,
+    "ok": 129,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {
+      "hospitality-jobs-in-malta.html": {
+        "replaced": 1,
+        "removed": 0
+      },
+      "retail-jobs-in-malta.html": {
+        "replaced": 1,
+        "removed": 0
+      },
+      "salary-calculator-malta.html": {
+        "replaced": 1,
+        "removed": 0
+      },
+      "sales-jobs-in-malta.html": {
+        "replaced": 1,
+        "removed": 0
+      }
+    },
+    "hubs_now_empty": [],
+    "carousel_swaps": 48,
+    "itemlist_items": 133,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 5,
+    "pages_reopened": 0
+  },
+  "site_open_after": 133,
+  "salary_coverage": {
+    "open": 133,
+    "with_salary": 42
+  }
+}

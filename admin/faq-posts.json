@@ -2191,6 +2191,42 @@
    "pages": 2
   },
   {
+   "q": "What experience do I need for this Bartenders job in St. Julian's?",
+   "a": "Previous experience as a Bartender or in a similar hospitality role is preferred. You should also have good knowledge of alcoholic and non-alcoholic beverages and excellent customer service skills.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What is the salary for this Bartenders role?",
+   "a": "The salary is €16,800–€19,200 per year. Further benefits will be discussed with shortlisted candidates.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is this Bartenders job full-time or part-time?",
+   "a": "This is a full-time, on-site position at a lively pub in St. Julian's, Malta. You need flexibility to work shifts, including evenings, weekends and public holidays.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "When does the job start?",
+   "a": "Immediate availability is strongly preferred, as the pub is preparing to open shortly. Candidates who can start as soon as possible will be given priority.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What will I do day to day?",
+   "a": "You will prepare and serve drinks, welcome customers, take orders and process payments, keep the bar clean and well-stocked, help with inventory and follow responsible alcohol service procedures.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "How do I apply for this Bartenders position?",
+   "a": "Click Apply Now on this page and complete the online application form with your CV. We aim to respond to all applications within 3–5 business days.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "Is this a full-time job?",
    "a": "Yes. This is a full-time position.",
    "url": "/jobs/",
@@ -3387,6 +3423,42 @@
    "title": "Banqueting F&B Supervisor"
   },
   {
+   "q": "What experience do I need for this Bartenders job in St. Julian's?",
+   "a": "Previous experience as a Bartender or in a similar hospitality role is preferred. You should also have good knowledge of alcoholic and non-alcoholic beverages and excellent customer service skills.",
+   "slug": "bartenders-st-julian-s",
+   "title": "Bartenders"
+  },
+  {
+   "q": "What is the salary for this Bartenders role?",
+   "a": "The salary is €16,800–€19,200 per year. Further benefits will be discussed with shortlisted candidates.",
+   "slug": "bartenders-st-julian-s",
+   "title": "Bartenders"
+  },
+  {
+   "q": "Is this Bartenders job full-time or part-time?",
+   "a": "This is a full-time, on-site position at a lively pub in St. Julian's, Malta. You need flexibility to work shifts, including evenings, weekends and public holidays.",
+   "slug": "bartenders-st-julian-s",
+   "title": "Bartenders"
+  },
+  {
+   "q": "When does the job start?",
+   "a": "Immediate availability is strongly preferred, as the pub is preparing to open shortly. Candidates who can start as soon as possible will be given priority.",
+   "slug": "bartenders-st-julian-s",
+   "title": "Bartenders"
+  },
+  {
+   "q": "What will I do day to day?",
+   "a": "You will prepare and serve drinks, welcome customers, take orders and process payments, keep the bar clean and well-stocked, help with inventory and follow responsible alcohol service procedures.",
+   "slug": "bartenders-st-julian-s",
+   "title": "Bartenders"
+  },
+  {
+   "q": "How do I apply for this Bartenders position?",
+   "a": "Click Apply Now on this page and complete the online application form with your CV. We aim to respond to all applications within 3–5 business days.",
+   "slug": "bartenders-st-julian-s",
+   "title": "Bartenders"
+  },
+  {
    "q": "What does the Beauty Specialist / Nail Technician job pay?",
    "a": "The listing offers an attractive salary package. The exact figure is not stated; our team shares the details with shortlisted candidates.",
    "slug": "beauty-specialist-nail-technician",
@@ -3561,30 +3633,6 @@
    "title": "Driver License B"
   },
   {
-   "q": "What does an External Sales Executive do in this role?",
-   "a": "You find and win new business in the field: approaching potential clients, arranging face-to-face visits, presenting products, preparing quotations, negotiating terms and managing each sale through to closing, while keeping in regular contact with existing customers.",
-   "slug": "external-sales-executive",
-   "title": "External Sales Executive"
-  },
-  {
-   "q": "What is the salary for this sales job in Luqa?",
-   "a": "The role pays €2,000 per month, with a guaranteed minimum income during the first three months and an attractive commission structure thereafter based on sales performance.",
-   "slug": "external-sales-executive",
-   "title": "External Sales Executive"
-  },
-  {
-   "q": "Which clients and products will I work with?",
-   "a": "You will sell to hotels, restaurants, care homes, contractors, architects and other commercial clients, covering hotel and restaurant furniture, hotel supplies, internal and hotel doors, glass and aluminium products, pergolas and balcony railings.",
-   "slug": "external-sales-executive",
-   "title": "External Sales Executive"
-  },
-  {
-   "q": "Do I need a driving licence?",
-   "a": "Yes. A valid driving licence and willingness to travel for client visits are required.",
-   "slug": "external-sales-executive",
-   "title": "External Sales Executive"
-  },
-  {
    "q": "What does the Facilities, Maintenance and Health & Safety Manager job pay?",
    "a": "The salary is competitive and is discussed with shortlisted candidates.",
    "slug": "facilities-maintenance-and-health-and-safety-manager",
@@ -3637,36 +3685,6 @@
    "a": "Yes, candidates must be based in Malta. Check the Target Location on this page for full eligibility.",
    "slug": "forklift-operator",
    "title": "Forklift Operator"
-  },
-  {
-   "q": "Which Front of House positions are available?",
-   "a": "Bar Supervisor, Bartender, Host, Runner, Waiter, F&B Supervisor and Head Waiter, across a hospitality group's premium dining and private members club operations in St. Julian's.",
-   "slug": "front-of-house-positions",
-   "title": "Front of House Positions"
-  },
-  {
-   "q": "What do these Front of House jobs pay?",
-   "a": "Pay depends on the position: Bar Supervisor €19,000–€21,600 per year, F&B Supervisor €19,200–€20,400, Bartender €16,800–€19,200, Host €15,600–€19,200, Waiter €15,600–€17,400, Head Waiter €18,000 and Runner €13,200 per year, each plus service charge.",
-   "slug": "front-of-house-positions",
-   "title": "Front of House Positions"
-  },
-  {
-   "q": "Do I need previous experience?",
-   "a": "Previous experience in a similar hospitality role is preferred. For positions within the private members club, previous experience in a similar high-end environment is essential.",
-   "slug": "front-of-house-positions",
-   "title": "Front of House Positions"
-  },
-  {
-   "q": "What is different about the private members club roles?",
-   "a": "Team members interact regularly with the same members, so excellent communication skills and the ability to remember individual preferences and provide personalised service are particularly important.",
-   "slug": "front-of-house-positions",
-   "title": "Front of House Positions"
-  },
-  {
-   "q": "What benefits come with these jobs?",
-   "a": "A 10% company discount, health insurance after one year of service, an employee referral bonus and further opportunities within a growing hospitality group.",
-   "slug": "front-of-house-positions",
-   "title": "Front of House Positions"
   },
   {
    "q": "What does the Front Office Agent role pay?",
@@ -3781,42 +3799,6 @@
    "a": "A high school diploma or equivalent, plus the ability to read technical manuals and diagrams and strong troubleshooting skills.",
    "slug": "heavy-equipment-mechanic-2",
    "title": "Heavy Equipment Mechanic"
-  },
-  {
-   "q": "What does the Hotel General Manager job pay?",
-   "a": "A gross annual salary of €52,000–€55,000 depending on experience and suitability, plus a performance-related bonus of up to 10–15% of gross annual basic salary and a company-paid mobile phone.",
-   "slug": "hotel-general-manager",
-   "title": "Hotel General Manager"
-  },
-  {
-   "q": "When does the hotel open?",
-   "a": "The hotel is expected to open in June 2027, subject to project readiness. The successful candidate will join sufficiently in advance to lead the pre-opening; the joining date is agreed with the applicant.",
-   "slug": "hotel-general-manager",
-   "title": "Hotel General Manager"
-  },
-  {
-   "q": "How big is the hotel?",
-   "a": "It will have approximately 60 guest rooms and operate in the 3-star hotel segment in St Julian's.",
-   "slug": "hotel-general-manager",
-   "title": "Hotel General Manager"
-  },
-  {
-   "q": "Who does the General Manager report to?",
-   "a": "The role reports directly to the Directors, with regular performance updates on challenges and opportunities.",
-   "slug": "hotel-general-manager",
-   "title": "Hotel General Manager"
-  },
-  {
-   "q": "Do I need pre-opening experience?",
-   "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
-   "slug": "hotel-general-manager",
-   "title": "Hotel General Manager"
-  },
-  {
-   "q": "Do I need to speak Maltese?",
-   "a": "No. Fluent spoken and written English is required; knowledge of Maltese or other languages is an advantage.",
-   "slug": "hotel-general-manager",
-   "title": "Hotel General Manager"
   },
   {
    "q": "What does an Installation Technician for glass and aluminium products do?",
@@ -4143,36 +4125,6 @@
    "title": "Restaurant Manager - Italian Speaking"
   },
   {
-   "q": "What does this Restaurant Manager job in St. Julian's pay?",
-   "a": "The salary is approximately €35,000 per year, plus service charge.",
-   "slug": "restaurant-manager-st-julian-s",
-   "title": "Restaurant Manager"
-  },
-  {
-   "q": "Who does the Restaurant Manager report to?",
-   "a": "You will work closely with and support the General Manager and Assistant General Manager in overseeing the restaurant's daily operations.",
-   "slug": "restaurant-manager-st-julian-s",
-   "title": "Restaurant Manager"
-  },
-  {
-   "q": "Is high-end dining experience required?",
-   "a": "Yes. Previous experience as a Restaurant Manager within a similar high-end restaurant or hospitality brand is required, and high-end dining experience is essential.",
-   "slug": "restaurant-manager-st-julian-s",
-   "title": "Restaurant Manager"
-  },
-  {
-   "q": "What benefits are included?",
-   "a": "A 15% company discount, gym membership, a birthday voucher, health insurance after one year of service, a day-by-the-pool voucher and additional company benefits.",
-   "slug": "restaurant-manager-st-julian-s",
-   "title": "Restaurant Manager"
-  },
-  {
-   "q": "Is this a full-time position?",
-   "a": "Yes. It is a full-time, on-site management role at a high-end dining establishment in St. Julian's, Malta.",
-   "slug": "restaurant-manager-st-julian-s",
-   "title": "Restaurant Manager"
-  },
-  {
    "q": "What kind of restaurant is this Restaurant Manager job at?",
    "a": "A vibrant restaurant specialising in South American cuisine, run by a well-established hospitality group in St. Julian's, Malta.",
    "slug": "restaurant-manager-st-julian-s-2",
@@ -4465,30 +4417,6 @@
    "a": "The role is open to EU and Latin America nationals with good English communication skills.",
    "slug": "skilled-carpenters",
    "title": "Skilled Carpenters"
-  },
-  {
-   "q": "What does this Sous Chef job in St. Julian's pay?",
-   "a": "The role pays up to €35,000 per year, plus service charge.",
-   "slug": "sous-chef-st-julian-s",
-   "title": "Sous Chef"
-  },
-  {
-   "q": "What will the Sous Chef be responsible for?",
-   "a": "Supporting the Head Chef in running daily kitchen operations, leading the kitchen team, keeping food quality and presentation consistent, helping with menu development, and managing stock, ordering and food cost control.",
-   "slug": "sous-chef-st-julian-s",
-   "title": "Sous Chef"
-  },
-  {
-   "q": "What benefits are included?",
-   "a": "A 15% company discount, gym membership, a birthday voucher, health insurance after one year of service, a day-by-the-pool voucher and additional company benefits.",
-   "slug": "sous-chef-st-julian-s",
-   "title": "Sous Chef"
-  },
-  {
-   "q": "Is this a full-time position?",
-   "a": "Yes. It is a full-time, on-site role at a premium dining establishment in St. Julian's, Malta.",
-   "slug": "sous-chef-st-julian-s",
-   "title": "Sous Chef"
   },
   {
    "q": "How is this Sous Chef role different from a standard one?",
