@@ -432,3 +432,13 @@ label.btn { font-weight: 600; }
 .trk-status.paused, .trk-status.skipped { background:var(--warn-bg); color:var(--warn); }
 .trk-status.cancelled, .trk-status.failed { background:var(--bad-bg); color:var(--bad); }
 .trk-actions { white-space:nowrap; }
+
+/* Email Templates › Leads: job picker */
+.lt-picked { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+.lt-chip { display:inline-flex; align-items:center; gap:6px; background:#eeebff; border:1px solid #d6d0ff; border-radius:999px; padding:4px 6px 4px 12px; font-size:13px; }
+.lt-chip small { color:#6b6f6c; }
+.lt-chip button { border:0; background:#fff; border-radius:999px; width:22px; height:22px; cursor:pointer; line-height:1; font-size:13px; }
+.lt-joblist { max-height:260px; overflow:auto; border:1px solid #e5e3dc; border-radius:12px; padding:6px 10px; }
+.lt-jobrow { display:flex !important; flex-direction:row !important; align-items:flex-start; gap:8px; padding:6px 0; border-bottom:1px solid #f0eee8; font-weight:400 !important; cursor:pointer; }
+.lt-jobrow:last-child { border-bottom:0; }
+.lt-jobrow input { width:auto !important; margin-top:3px; }
