@@ -3,12 +3,9 @@ window.OR_JOB_LISTS = {
   "st-julians-hospitality": {
     "title": "Hospitality jobs in St. Julian's",
     "jobs": [
-      "sous-chef-st-julian-s",
       "sous-chef-st-julian-s-2",
-      "restaurant-manager-st-julian-s",
       "restaurant-manager-st-julian-s-2",
-      "general-manager-private-members-club",
-      "front-of-house-positions"
+      "general-manager-private-members-club"
     ]
   }
 };
