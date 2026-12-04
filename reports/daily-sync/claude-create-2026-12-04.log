@@ -1,0 +1,19 @@
+I built the Waiters page for St. Julian's and it passed `tools/verify_job_page.py`, including the headless Chrome render. Nothing was committed or pushed, and no other job was touched.
+
+- **Page:** `jobs/waiters-st-julian-s/index.html` and `jobs/waiters-st-julian-s.html` (the two files are identical). I used `tools/build_job_page.py`, which clones `jobs/hotel-general-manager/index.html`. The spec is saved in `tools/job_specs/waiters-st-julian-s.json`.
+- **Salary:** "€15,600–€17,400 per year" appears in the header chip, sidebar, offer list, FAQ and meta description, and JobPosting `baseSalary` is EUR 15600–17400 per YEAR. "Plus service charge" is included because the source says it; "gross" appears nowhere.
+- **Details:** Category is Hospitality, Full-Time, On-Site, English (fluent, essential), 6 FAQs closed by default, matching the FAQPage schema.
+- **Private fields:** `validThrough` 2029-12-30 is only in the schema and registry. The reference `OR-WTSJ-2026-001` is only in an HTML comment.
+- **Apply:** the only careers-page link on the page is this job's apply URL. It loads lazily in the inline application panel, titled "Apply for Waiters".
+- **Similar jobs:** all four are open Hospitality roles: front-of-house-positions, restaurant-manager-st-julian-s, sous-chef-st-julian-s and sous-chef-st-julian-s-2.
+- **Registry:** I added an entry at the top of `tools/jobs_registry.json` with no status key, apply URL from the fact sheet, and the salary.
+- **SEO package:** `reports/job-seo-waiters-st-julian-s-2026-12-04.md`.
+
+**Asset versions differ from the brief:** the brief asked for `?v=20261106`, but the reference page `jobs/hotel-general-manager/index.html` now uses `?v=20261107b`, and `?v=20261107c` for `job-alert-subscribe.js`. The page uses those newer versions, the same as yesterday's pages.
+
+There is an older `waiters` page for Valletta, but it is closed and belongs to a different job, so the new slug doesn't clash with it.
+
+CREATED bb1fa863-fa5d-41a0-8536-fdeed1972396 waiters-st-julian-s
+
+--- stderr ---
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
