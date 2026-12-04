@@ -192,7 +192,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
       sc.onload = () => res(window.OR_JOB_LISTS || {}); sc.onerror = () => res({}); document.head.appendChild(sc);
     });
     let camp = null, campErr = "";
-    if (sb) { const { data, error } = await sb.from("email_campaigns").select("*").eq("template", "sheet-leads").order("created_at", { ascending: false }).limit(1); if (error) campErr = error.message; else camp = (data || [])[0] || null; }
+    if (sb) { const { data, error } = await sb.from("email_campaigns").select("*").eq("template", "sheet-leads").eq("audience", "leads").order("created_at", { ascending: false }).limit(1); if (error) campErr = error.message; else camp = (data || [])[0] || null; }
     if (camp) { if (camp.source_url) sheet = camp.source_url; }
     const presetOf = (k) => ((lists[k] || {}).jobs || []).filter((s) => bySlug.has(s));
     // Chosen jobs: the live campaign's, else the last edit in this browser, else the preset list.
