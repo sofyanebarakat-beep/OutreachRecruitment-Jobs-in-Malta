@@ -127,6 +127,12 @@
    "pages": 10
   },
   {
+   "q": "Which languages are required?",
+   "a": "Fluency in both Maltese and English, written and spoken, is required.",
+   "url": "/jobs/",
+   "pages": 10
+  },
+  {
    "q": "What benefits are included?",
    "a": "A 25% company discount, spa vouchers, day-by-the-pool vouchers, a birthday voucher, health insurance after one year of service and additional company benefits.",
    "url": "/jobs/",
@@ -159,12 +165,6 @@
   {
    "q": "What qualifications are required?",
    "a": "A diploma in Accounting, a degree in Economics or a related qualification.",
-   "url": "/jobs/",
-   "pages": 8
-  },
-  {
-   "q": "Which languages are required?",
-   "a": "Fluency in both Maltese and English, written and spoken, is required.",
    "url": "/jobs/",
    "pages": 8
   },
@@ -2851,6 +2851,36 @@
    "pages": 2
   },
   {
+   "q": "What experience do I need for this Waiters job in St. Julian's?",
+   "a": "You need previous and substantial experience as a Waiter or Waitress, preferably in a high-end restaurant or premium hospitality environment. Experience in a similar high-end setting is essential for this role.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What is the salary for this Waiters role?",
+   "a": "The salary is €15,600–€17,400 per year, plus service charge. Benefits include a 10% company discount, health insurance after one year of service and an employee referral bonus.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is this Waiters job full-time or part-time?",
+   "a": "This is a full-time, on-site position with the Front of House team of an exclusive private members club in St. Julian's, Malta.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What makes working in a private members club different?",
+   "a": "You will regularly serve the same members, so remembering their individual preferences, anticipating their needs and delivering consistently personalised service are key parts of the job.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "How do I apply for this Waiters position?",
+   "a": "Click Apply Now on this page and complete the online application form with your CV. We aim to respond to all applications within 3–5 business days.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "What does a Warranty Administrator do?",
    "a": "You process vehicle warranty paperwork and claims in manufacturer systems, correct and follow up rejected claims, advise the workshop on recalls, reconcile warranty receivables with accounts and support manufacturer audits.",
    "url": "/jobs/",
@@ -4579,6 +4609,42 @@
    "a": "Yes, this is a full-time, on-site role based in Marsa, Malta.",
    "slug": "truck-trailer-driver",
    "title": "Truck / Trailer Driver"
+  },
+  {
+   "q": "What experience do I need for this Waiters job in St. Julian's?",
+   "a": "You need previous and substantial experience as a Waiter or Waitress, preferably in a high-end restaurant or premium hospitality environment. Experience in a similar high-end setting is essential for this role.",
+   "slug": "waiters-st-julian-s",
+   "title": "Waiters"
+  },
+  {
+   "q": "What is the salary for this Waiters role?",
+   "a": "The salary is €15,600–€17,400 per year, plus service charge. Benefits include a 10% company discount, health insurance after one year of service and an employee referral bonus.",
+   "slug": "waiters-st-julian-s",
+   "title": "Waiters"
+  },
+  {
+   "q": "Is this Waiters job full-time or part-time?",
+   "a": "This is a full-time, on-site position with the Front of House team of an exclusive private members club in St. Julian's, Malta.",
+   "slug": "waiters-st-julian-s",
+   "title": "Waiters"
+  },
+  {
+   "q": "Which languages are required?",
+   "a": "Fluency in English is essential, as you will interact with members every day and build lasting professional relationships with them.",
+   "slug": "waiters-st-julian-s",
+   "title": "Waiters"
+  },
+  {
+   "q": "What makes working in a private members club different?",
+   "a": "You will regularly serve the same members, so remembering their individual preferences, anticipating their needs and delivering consistently personalised service are key parts of the job.",
+   "slug": "waiters-st-julian-s",
+   "title": "Waiters"
+  },
+  {
+   "q": "How do I apply for this Waiters position?",
+   "a": "Click Apply Now on this page and complete the online application form with your CV. We aim to respond to all applications within 3–5 business days.",
+   "slug": "waiters-st-julian-s",
+   "title": "Waiters"
   },
   {
    "q": "What does a Warranty Administrator do?",
