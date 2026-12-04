@@ -122,7 +122,13 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
     allButton: "See all jobs in St. Julian’s",
   };
   const leadUtm = "utm_source=lead-email&utm_medium=email&utm_campaign=sheet-leads";
-  function leadsHtml(f, jobs, list, mode) {
+  // "See all" link: the named list when the jobs match it exactly, otherwise the chosen jobs.
+  const allJobsUrl = (jobs, list, lists) => {
+    const preset = ((lists || {})[list] || {}).jobs || [];
+    const same = preset.length === jobs.length && jobs.every((j) => preset.includes(j.slug));
+    return `${SITE}/jobs/?${same ? `show=${encodeURIComponent(list)}` : `jobs=${jobs.map((j) => encodeURIComponent(j.slug)).join(",")}`}`;
+  };
+  function leadsHtml(f, jobs, list, mode, lists) {
     const send = mode === "send";
     const fill = (t) => esc(t).replace(/\{first_name\}/g, send ? "{{FIRST_NAME}}" : "Maria")
       .replace(/\{form_name\}/g, send ? "{{FORM_NAME}}" : "Outreach Recruitment – Hospitality Malta")
@@ -152,7 +158,7 @@ ${cards}
 ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
     </div>
     <div style="padding:0 28px 28px;text-align:center">
-      <a href="${SITE}/jobs/?show=${encodeURIComponent(list)}&${leadUtm}" style="display:inline-block;color:#442DFA;font-size:15px;font-weight:bold;text-decoration:none;border:2px solid #442DFA;padding:10px 20px;border-radius:999px">${esc(f.allButton)} &rarr;</a>
+      <a href="${allJobsUrl(jobs, list, lists)}&${leadUtm}" style="display:inline-block;color:#442DFA;font-size:15px;font-weight:bold;text-decoration:none;border:2px solid #442DFA;padding:10px 20px;border-radius:999px">${esc(f.allButton)} &rarr;</a>
       <p style="margin:18px 0 0;font-size:15px;line-height:1.6">Kind regards,<br><b>The Outreach Recruitment Team</b></p>
     </div>`, fill(f.preheader), mode, `You received this email because you asked about jobs in Malta through our ${send ? "{{FORM_NAME}}" : esc(source)} form.`);
   }
@@ -188,9 +194,12 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
     let camp = null, campErr = "";
     if (sb) { const { data, error } = await sb.from("email_campaigns").select("*").eq("template", "sheet-leads").order("created_at", { ascending: false }).limit(1); if (error) campErr = error.message; else camp = (data || [])[0] || null; }
     if (camp) { if (camp.source_url) sheet = camp.source_url; }
-    const persist = () => ls.set(KEY, { fields: state, sheet, list });
+    const presetOf = (k) => ((lists[k] || {}).jobs || []).filter((s) => bySlug.has(s));
+    // Chosen jobs: the live campaign's, else the last edit in this browser, else the preset list.
+    let picks = ((camp && camp.jobs && camp.jobs.length ? camp.jobs : saved.picks) || presetOf(list)).filter((s) => bySlug.has(s));
+    const persist = () => ls.set(KEY, { fields: state, sheet, list, picks });
     const field = (k, label, rows, hint) => `<label>${label}${rows ? `<textarea data-field="${k}" rows="${rows}">${esc(state[k])}</textarea>` : `<input data-field="${k}" value="${esc(state[k])}">`}${hint ? `<small class="muted">${hint}</small>` : ""}</label>`;
-    const listJobs = () => ((lists[list] || {}).jobs || []).map((s) => bySlug.get(s)).filter(Boolean);
+    const listJobs = () => picks.map((s) => bySlug.get(s)).filter(Boolean);
 
     view.innerHTML = `${HERO}${picker("sheet-leads")}
       <section class="card"><h2 style="margin-top:0">1 · Google Sheet with the leads</h2>
@@ -205,7 +214,12 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
           ${field("preheader", "Preview text")}
           ${field("heading", "Heading")}
           ${field("message", "Message", 6)}
-          <label>Jobs in the email<select id="lt-list">${Object.entries(lists).map(([k, v]) => `<option value="${esc(k)}"${k === list ? " selected" : ""}>${esc(v.title || k)} (${(v.jobs || []).length} open)</option>`).join("")}</select><small class="muted" id="lt-jobs"></small></label>
+          <div class="section-title" style="margin:14px 0 6px"><strong>Jobs in the email <span class="muted small" id="lt-count"></span></strong></div>
+          <label>Start from a job list<span style="display:flex;gap:8px"><select id="lt-list" style="flex:1">${Object.entries(lists).map(([k, v]) => `<option value="${esc(k)}"${k === list ? " selected" : ""}>${esc(v.title || k)} (${(v.jobs || []).length} open)</option>`).join("")}</select><button type="button" class="btn small" id="lt-use-list">Use this list</button></span></label>
+          <label>Choose jobs<input id="lt-search" type="search" placeholder="Search by job title, location or category"></label>
+          <div id="lt-picked" class="lt-picked"></div>
+          <div id="lt-joblist" class="lt-joblist"></div>
+          <small class="muted" id="lt-jobs"></small>
           ${field("button", "Button under each job")}
           ${field("allButton", "Button at the end (opens the job list on /jobs/)")}
           ${field("notice", "Notice: how we process applications", 4)}
@@ -228,8 +242,11 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
     const say = (m, bad) => { status.textContent = m; status.className = `msg${bad ? " error" : ""}`; };
     function draw() {
       const js = listJobs();
-      $("#lt-jobs").textContent = js.length ? js.map((j) => j.title).join(" · ") : "No open jobs in this list.";
-      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="font:13px Arial;padding:10px 16px;background:#fff;border-bottom:1px solid #eee"><b>Subject:</b> ${esc(leadSubject(state))}</div>${leadsHtml(state, js, list)}</body></html>`;
+      $("#lt-count").textContent = `(${js.length} selected)`;
+      $("#lt-jobs").textContent = js.length ? "Jobs appear in the email in this order. Click × to remove; tick more jobs above." : "Tick at least one job.";
+      $("#lt-picked").innerHTML = js.map((j, i) => `<span class="lt-chip">${i + 1}. ${esc(j.title)} <small>${esc(j.location || "")}</small>${i ? `<button type="button" data-up="${esc(j.slug)}" title="Move up">↑</button>` : ""}<button type="button" data-remove="${esc(j.slug)}" title="Remove">×</button></span>`).join("");
+      drawJobList();
+      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="font:13px Arial;padding:10px 16px;background:#fff;border-bottom:1px solid #eee"><b>Subject:</b> ${esc(leadSubject(state))}</div>${leadsHtml(state, js, list, undefined, lists)}</body></html>`;
       const on = camp && camp.status === "sending", paused = camp && camp.status === "paused";
       $("#lt-state").textContent = on ? "🟢 Automatic sending is ON" : paused ? "⏸ Automatic sending is OFF" : "Automatic sending is not set up yet";
       $("#lt-state-text").innerHTML = on ? `New leads get this email within a few minutes (08:00–20:00 Malta; leads arriving at night get it from 08:00). ${camp.total || 0} lead(s) so far — see <a href="#/email-tracking/${camp.id}">Email Tracking</a>. After editing the text, press “Save changes”.`
@@ -237,6 +254,13 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
       $("#lt-on").textContent = on ? "Save changes" : "Save & turn on";
       $("#lt-off").hidden = !on;
       $("#lt-existing-wrap").hidden = !!camp;
+    }
+    function drawJobList() {
+      const q = ($("#lt-search").value || "").trim().toLowerCase();
+      const rows = jobs.filter((j) => !q || [j.title, j.location, j.category, j.salary].join(" ").toLowerCase().includes(q)).slice(0, q ? 200 : 60);
+      $("#lt-joblist").innerHTML = rows.map((j) => `<label class="lt-jobrow"><input type="checkbox" data-pick="${esc(j.slug)}"${picks.includes(j.slug) ? " checked" : ""}><span><b>${esc(j.title)}</b> <small class="muted">${esc([j.location, j.category, j.salary].filter(Boolean).join(" · "))}</small></span></label>`).join("")
+        + (!q && jobs.length > 60 ? `<p class="muted small" style="margin:6px 0 0">Showing the 60 newest jobs — search to find others (${jobs.length} open).</p>` : "")
+        + (!rows.length ? `<p class="muted small">No open job matches “${esc(q)}”.</p>` : "");
     }
     async function checkSheet() {
       const info = $("#lt-sheet-info"), url = sheetCsv(sheet);
@@ -254,7 +278,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
     }
     async function save(statusValue, testEmail) {
       if (!sb) return say("Sign in to the online database first.", true);
-      const html = leadsHtml(state, listJobs(), list, "send");
+      const html = leadsHtml(state, listJobs(), list, "send", lists);
       const base = { template: "sheet-leads", subject: leadSubject(state, "send"), preheader: state.preheader.replace(/\{[a-z_]+\}/g, ""), html, jobs: listJobs().map((j) => j.slug), source_url: sheet };
       if (testEmail) {
         const { error } = await sb.from("email_campaigns").insert({ ...base, audience: "test", test_email: testEmail, gap_seconds: 60, daily_cap: 50, created_by: testEmail });
@@ -271,7 +295,20 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
     }
 
     $$("[data-field]").forEach((el) => el.addEventListener("input", () => { state[el.dataset.field] = el.value; persist(); draw(); }));
-    $("#lt-list").addEventListener("change", (e) => { list = e.target.value; persist(); draw(); });
+    $("#lt-list").addEventListener("change", (e) => { list = e.target.value; persist(); });
+    $("#lt-use-list").addEventListener("click", () => { list = $("#lt-list").value; picks = presetOf(list); persist(); draw(); });
+    $("#lt-search").addEventListener("input", drawJobList);
+    $("#lt-joblist").addEventListener("change", (e) => {
+      const slug = e.target.dataset.pick; if (!slug) return;
+      picks = e.target.checked ? [...picks.filter((s) => s !== slug), slug] : picks.filter((s) => s !== slug);
+      persist(); draw();
+    });
+    $("#lt-picked").addEventListener("click", (e) => {
+      const rm = e.target.dataset.remove, up = e.target.dataset.up;
+      if (rm) picks = picks.filter((s) => s !== rm);
+      if (up) { const i = picks.indexOf(up); if (i > 0) [picks[i - 1], picks[i]] = [picks[i], picks[i - 1]]; }
+      if (rm || up) { persist(); draw(); }
+    });
     $("#lt-sheet").addEventListener("change", (e) => { sheet = e.target.value.trim(); $("#lt-open").href = sheet; persist(); checkSheet(); });
     $("#lt-check").addEventListener("click", checkSheet);
     $("#lt-reset").addEventListener("click", () => { if (!confirm("Reset the text to the default?")) return; Object.assign(state, LEADS_DEFAULTS); $$("[data-field]").forEach((el) => (el.value = state[el.dataset.field])); persist(); draw(); });
@@ -282,7 +319,7 @@ ${paras(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")}
       if (await save(null, to.trim())) say(`Test queued for ${to}. It arrives within about a minute (Mac must be on). Check the spam folder too.`);
     });
     $("#lt-on").addEventListener("click", async () => {
-      if (!listJobs().length) return say("This job list has no open jobs.", true);
+      if (!listJobs().length) return say("Choose at least one job.", true);
       const first = !camp || camp.status !== "sending";
       if (first && !confirm(`Turn on automatic emails?\n\nEvery ${camp || !$("#lt-existing").checked ? "new " : ""}lead in the Google Sheet gets this email once, within a few minutes (08:00–20:00 Malta).`)) return;
       if (await save("sending")) say(first ? "Automatic sending is ON. New leads are picked up within 2 minutes." : "Changes saved — new leads get the updated email.");

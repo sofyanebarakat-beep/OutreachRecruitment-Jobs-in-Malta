@@ -3633,3 +3633,8 @@ email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, 
 2026-12-04 10:12 email sender: sent 1
 2026-12-04 10:15 email sender: sent 1
 2026-12-04 10:16 email sender: sent 1
+2026-12-04 10:19 email sender: sent 1
+2026-12-04 10:22 email sender: sent 1
+email sender: campaign 890c92aa-54c0-4901-b601-846ed7c4aa75 started, 1 recipients
+email sender: campaign 890c92aa-54c0-4901-b601-846ed7c4aa75 finished
+2026-12-04 10:23 email sender: sent 1
