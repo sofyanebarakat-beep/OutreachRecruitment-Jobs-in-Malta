@@ -207,3 +207,13 @@ automation status and KPI rows from Supabase. If a protected server sync service
 set its URL as `SYNC_ENDPOINT` in `admin/config.js`; the button will request a new automation
 run first and then refresh the table. The endpoint must keep Google and Supabase service
 credentials on the server—never place private credentials in the browser configuration.
+
+## Email Templates › Leads from Google Sheet (automatic)
+
+Every new lead in the Google Sheet (Meta lead-form export) gets one branded email with a job list
+(`/jobs/?show=<list>` from `tools/job_collections.json`). Turn on in Admin › Email Templates ›
+"Leads from Google Sheet". One-time setup: run `supabase/migrations/20261204120000_email_sheet_leads.sql`.
+`tools/email_campaign_sender.py` reads the sheet every 2 minutes (it must be shared "Anyone with the link → Viewer"),
+skips Meta test leads and unsubscribed addresses, emails each address once (08:00–20:00 Malta, 60 s gap,
+200/day) and removes cards of jobs that closed after the template was saved. After changing the job list,
+press "Save changes" so new jobs appear in the email.

@@ -21,7 +21,9 @@ from __future__ import annotations
 import email as emaillib
 import fcntl
 import imaplib
+import csv
 import hashlib
+import io
 import html as htmllib
 import json
 import random
@@ -29,6 +31,7 @@ import re
 import smtplib
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.header import decode_header, make_header
@@ -93,14 +96,18 @@ def eligibility(row: dict) -> str:
 
 
 def first_name(full: str | None) -> str:
-    parts = (full or "").strip().split()
+    parts = unicodedata.normalize("NFKC", full or "").strip().split()  # 𝐍𝐚𝐦𝐞 → Name
     return htmllib.escape(parts[0].capitalize()) if parts and len(parts[0]) > 1 else "there"
 
 
 def personalise(camp: dict, send: dict) -> tuple[str, str]:
     """Return (html, text) for one recipient."""
     unsub = f"{SITE}/email/unsubscribe/?t={send['token']}"
-    body = camp["html"].replace("{{FIRST_NAME}}", first_name(send.get("full_name"))).replace("{{UNSUBSCRIBE_URL}}", unsub)
+    meta = send.get("meta") or {}
+    body = (camp["html"].replace("{{FIRST_NAME}}", first_name(send.get("full_name"))).replace("{{UNSUBSCRIBE_URL}}", unsub)
+            .replace("{{FORM_NAME}}", htmllib.escape(meta.get("form_name") or "online"))
+            .replace("{{PLATFORM}}", htmllib.escape(PLATFORMS.get((meta.get("platform") or "").lower(), "our website"))))
+    body = drop_closed_jobs(body)
 
     def wrap(m: re.Match) -> str:
         url = htmllib.unescape(m.group(2))
@@ -112,6 +119,123 @@ def personalise(camp: dict, send: dict) -> tuple[str, str]:
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<title>{htmllib.escape(camp["subject"])}</title></head><body style="margin:0">{body}</body></html>')
     return doc, to_text(body)
+
+
+PLATFORMS = {"fb": "Facebook", "facebook": "Facebook", "ig": "Instagram", "instagram": "Instagram",
+             "msg": "Messenger", "wa": "WhatsApp"}
+
+
+def closed_job_slugs() -> set[str]:
+    """Jobs that are no longer open, from the local registry (kept current by the daily sync)."""
+    try:
+        reg = json.loads((ROOT / "tools" / "jobs_registry.json").read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    jobs = reg if isinstance(reg, list) else reg.get("jobs", [])
+    today = datetime.now(MALTA).date().isoformat()
+    return {j["slug"] for j in jobs if str(j.get("status") or "active").lower() in ("closed", "expired")
+            or (j.get("valid_through") or "9999-12-31") < today}
+
+
+def drop_closed_jobs(body: str) -> str:
+    """Remove job cards (<!--job:slug--> … <!--/job:slug-->) whose job has closed since the template was saved."""
+    closed = closed_job_slugs()
+    return re.sub(r"<!--job:([a-z0-9-]+)-->.*?<!--/job:\1-->\s*",
+                  lambda m: "" if m.group(1) in closed else m.group(0), body, flags=re.S)
+
+
+# ── Leads from a Google Sheet (Meta lead-form export) ─────────────────────────────────────────
+LEADS_STATE = ROOT / "tools" / "private" / "email-sheet-leads.json"
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def sheet_csv_url(url: str) -> str:
+    m = re.search(r"/spreadsheets/d/([A-Za-z0-9_-]+)", url or "")
+    if not m:
+        raise ValueError("not a Google Sheets link")
+    gid = re.search(r"[#?&]gid=(\d+)", url)
+    return f"https://docs.google.com/spreadsheets/d/{m.group(1)}/export?format=csv&gid={gid.group(1) if gid else 0}"
+
+
+def is_test_lead(email: str, name: str) -> bool:
+    return bool(re.search(r"test lead|dummy data", name or "", re.I)) or email.endswith(("@meta.com", "@fb.com", "@example.com"))
+
+
+def import_sheet_leads(camp: dict) -> None:
+    """Add every new lead in the campaign's Google Sheet as a pending email (once per address)."""
+    state = json.loads(LEADS_STATE.read_text()) if LEADS_STATE.exists() else {}
+    if time.time() - state.get(camp["id"], 0) < 120:  # read the sheet every 2 minutes
+        return
+    state[camp["id"]] = time.time()
+    LEADS_STATE.parent.mkdir(parents=True, exist_ok=True)
+    LEADS_STATE.write_text(json.dumps(state))
+    try:
+        with urlopen(Request(sheet_csv_url(camp.get("source_url")), headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+            text = r.read().decode("utf-8-sig", "replace")
+    except Exception as exc:
+        if datetime.now().minute % 30 == 0:
+            print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: could not read the leads sheet ({exc})")
+        return
+    if text.lstrip().startswith("<"):  # sign-in page: the sheet is not shared "anyone with the link"
+        if datetime.now().minute % 30 == 0:
+            print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: leads sheet is not readable (share it as 'Anyone with the link: Viewer')")
+        return
+    since = parse_ts(camp["leads_since"]) if camp.get("leads_since") else None
+    blocked = unsubscribed_emails()
+    rows, seen = [], set()
+    for r in csv.DictReader(io.StringIO(text)):
+        r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items()}
+        email = r.get("email", "")
+        if not EMAIL_RE.fullmatch(email):  # Meta exports sometimes shift columns: look in every cell
+            email = next((m.group(0) for v in r.values() for m in [EMAIL_RE.search(v)] if m), "")
+        email = email.lower()
+        name = r.get("full_name") or " ".join(x for x in (r.get("first_name"), r.get("last_name")) if x)
+        if not email or email in seen or email in blocked or is_test_lead(email, name):
+            continue
+        if since and r.get("created_time"):
+            try:
+                if datetime.fromisoformat(r["created_time"]) < since:
+                    continue
+            except ValueError:
+                pass
+        seen.add(email)
+        rows.append({"campaign_id": camp["id"], "email": email, "full_name": name[:120] or None,
+                     "meta": {"form_name": r.get("form_name", ""), "platform": r.get("platform", ""),
+                              "lead_id": r.get("id", ""), "created_time": r.get("created_time", ""),
+                              "campaign_name": r.get("campaign_name", "")}})
+    if rows:
+        api("POST", "email_sends?on_conflict=campaign_id,email", rows, prefer="resolution=ignore-duplicates,return=minimal")
+    total = api("GET", f"email_sends?select=id&campaign_id=eq.{camp['id']}&limit=100000") or []
+    if len(total) != camp.get("total"):
+        new = len(total) - (camp.get("total") or 0)
+        api("PATCH", f"email_campaigns?id=eq.{camp['id']}", {"total": len(total)})
+        camp["total"] = len(total)
+        if new > 0:  # no addresses in the log (public repo)
+            print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: {new} new lead(s) from the Google Sheet")
+
+
+def lead_due(camp: dict) -> tuple[bool, str]:
+    """Leads get their email soon after they arrive: 08:00–20:00 Malta, a short gap, a daily cap."""
+    local = datetime.now(MALTA)
+    start = local.replace(hour=WINDOW[0], minute=0, second=0, microsecond=0)
+    if not start <= local < local.replace(hour=WINDOW[1], minute=0, second=0, microsecond=0):
+        return False, "outside 08:00–20:00 Malta"
+    today = api("GET", f"email_sends?select=sent_at&campaign_id=eq.{camp['id']}&status=eq.sent"
+                       f"&sent_at=gte.{iso(start.astimezone(timezone.utc))}&order=sent_at.desc&limit={camp['daily_cap']}") or []
+    if len(today) >= camp["daily_cap"]:
+        return False, f"daily cap {camp['daily_cap']} reached"
+    if today and (now() - parse_ts(today[0]["sent_at"])).total_seconds() < camp["gap_seconds"]:
+        return False, "gap between emails"
+    return True, ""
+
+
+def personal_subject(subject: str, send: dict) -> str:
+    """{{FIRST_NAME}} in a subject line; without a usable name the greeting part is dropped."""
+    name = htmllib.unescape(first_name(send.get("full_name")))
+    if name != "there":
+        return subject.replace("{{FIRST_NAME}}", name)
+    out = re.sub(r"^\s*\{\{FIRST_NAME\}\}\s*[,:–-]\s*", "", subject).replace("{{FIRST_NAME}}", "").strip()
+    return out[:1].upper() + out[1:]
 
 
 def to_text(body: str) -> str:
@@ -140,8 +264,14 @@ def is_unsubscribed(email: str) -> bool:
 
 def materialise(camp: dict) -> None:
     """Create one email_sends row per recipient when a queued campaign starts."""
+    if camp["audience"] == "leads":
+        api("PATCH", f"email_campaigns?id=eq.{camp['id']}", {"status": "sending", "started_at": iso(now())})
+        camp["status"] = "sending"
+        return
     if camp["audience"] == "test":
         rows = [{"campaign_id": camp["id"], "email": camp["test_email"].lower(), "full_name": "Test"}]
+        if camp.get("template") == "sheet-leads":  # sample lead details for the test email
+            rows[0]["meta"] = {"form_name": "Outreach Recruitment – Hospitality Malta", "platform": "fb"}
     else:
         subs = api("GET", "job_alert_subscribers?select=id,email,full_name,country_code,sources&status=eq.active") or []
         blocked = unsubscribed_emails()
@@ -297,10 +427,12 @@ def main() -> int:
     if not camps:
         return 0
     # Test emails jump the queue.
-    camps.sort(key=lambda c: (c["audience"] != "test", c["created_at"]))
+    camps.sort(key=lambda c: ({"test": 0, "leads": 1}.get(c["audience"], 2), c["created_at"]))
     for c in camps:
         if c["status"] == "queued":
             materialise(c)
+        if c["audience"] == "leads":
+            import_sheet_leads(c)
 
     smtp = None
     sent_now = 0
@@ -309,7 +441,14 @@ def main() -> int:
             camp = None
             for c in camps:
                 fresh = (api("GET", f"email_campaigns?select=status&id=eq.{c['id']}") or [{}])[0]
-                if fresh.get("status") == "sending" and not finish_if_done(c):
+                if fresh.get("status") != "sending":
+                    continue
+                if c["audience"] == "leads":  # always on: never "finished", skip when nobody is waiting
+                    if api("GET", f"email_sends?select=id&campaign_id=eq.{c['id']}&status=eq.pending&limit=1") and lead_due(c)[0]:
+                        camp = c
+                        break
+                    continue
+                if not finish_if_done(c):
                     camp = c
                     break
             if not camp:
@@ -318,7 +457,7 @@ def main() -> int:
             send = (api("GET", f"email_sends?select=*&campaign_id=eq.{camp['id']}&status=eq.pending&order=created_at.asc&limit=1") or [None])[0]
             if not send:
                 continue
-            if not is_test:
+            if not is_test and camp["audience"] != "leads":
                 ok, why = due(camp, send)
                 if not ok:
                     if datetime.now().minute == 0:
@@ -331,7 +470,7 @@ def main() -> int:
                 continue
             html_doc, text = personalise(camp, send)
             msg = EmailMessage()
-            msg["Subject"] = ("[TEST] " if is_test else "") + camp["subject"]
+            msg["Subject"] = ("[TEST] " if is_test else "") + personal_subject(camp["subject"], send)
             msg["From"], msg["To"], msg["Reply-To"] = FROM, send["email"], REPLY_TO
             msg["Date"], msg["Message-ID"] = formatdate(localtime=True), make_msgid(domain="outreachrecruitment.net")
             msg["List-Unsubscribe"] = f"<{SITE}/email/unsubscribe/?t={send['token']}>, <mailto:{REPLY_TO}?subject=Unsubscribe>"
