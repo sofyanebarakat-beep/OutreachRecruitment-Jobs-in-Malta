@@ -1,0 +1,18 @@
+I built the Product Executive page in Luqa and it passes `tools/verify_job_page.py`. Nothing is committed or pushed.
+
+**What was done**
+- **Page:** written to `jobs/product-executive/index.html` and `jobs/product-executive.html`. The two files are identical.
+- **Details:** Sales category, Full-Time, On-site, Direct Job, "Competitive salary" with no `baseSalary` in the schema. `validThrough` is 2029-12-30 and the reference `OR-PREX-2026-001` is only in an HTML comment.
+- **Apply:** the inline application loads only this job's own apply link from the fact sheet, the 6 FAQ questions match the schema, and the similar-jobs cards are 4 open Sales jobs.
+- **Registry:** entry added at the top of `tools/jobs_registry.json` (slug `product-executive`, Sales, Luqa, valid_through 2029-12-30, the fact sheet's apply_url, no salary, no status).
+- **Package:** `reports/job-seo-product-executive-2026-12-05.md`. I also saved the input file at `tools/job_specs/product-executive.json`, as earlier runs did.
+
+**Things to know**
+- **The careers page has no job description.** The fact sheet's description, experience and posting date are all empty. The page says this openly ("The careers page does not list detailed duties…") and describes only what a Product Executive role usually involves, with nothing specific to the employer. It's a thin page and worth rewriting if the client sends a full job description.
+- **Language and date:** English comes from the project defaults. The posting date is today's build date because the fact sheet had none.
+- **The template page is closed.** `jobs/hotel-general-manager` has been marked closed, and the builder failed on it because the apply iframe was switched off. I re-opened a copy in memory with `job_page_state.open_html()` and built from that. The template file on disk is unchanged. Future builds will hit the same failure until `build_job_page.py` points at an open template or does this step itself.
+- **Cache-busting version:** the shared assets use `?v=20261107` (one uses `?v=20261111`), as in the current template. Both are newer than the `?v=20261106` in the brief.
+
+CREATED 0af00c3f-8d63-4aae-aa0f-dbbfd0c7959d product-executive
+
+--- stderr ---

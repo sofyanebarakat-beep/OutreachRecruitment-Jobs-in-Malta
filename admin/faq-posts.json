@@ -46,7 +46,7 @@
    "q": "How do I apply?",
    "a": "Open the job you are interested in, read the full description and use the apply button on the job page. You can also browse all 131+ open positions on our jobs page.",
    "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 86
+   "pages": 88
   },
   {
    "q": "Is a salary stated for this role?",
@@ -121,6 +121,18 @@
    "pages": 11
   },
   {
+   "q": "Where can I find current opportunities in Malta?",
+   "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
+   "url": "/blog/factory-jobs-malta-foreigners",
+   "pages": 10
+  },
+  {
+   "q": "Should I confirm legal or permit details?",
+   "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
+   "url": "/blog/factory-jobs-malta-foreigners",
+   "pages": 10
+  },
+  {
    "q": "Can I apply from abroad?",
    "a": "It depends on the job. Each listing includes a Target Location that tells you who can apply. If the job is marked Worldwide, you can apply directly from abroad. For all other Target Locations check the specific requirements before applying.",
    "url": "/faqs",
@@ -149,18 +161,6 @@
    "a": "Yes, this is a full-time, on-site role based in Marsa, Malta.",
    "url": "/jobs/",
    "pages": 9
-  },
-  {
-   "q": "Where can I find current opportunities in Malta?",
-   "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 8
-  },
-  {
-   "q": "Should I confirm legal or permit details?",
-   "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 8
   },
   {
    "q": "What qualifications are required?",
@@ -407,6 +407,12 @@
    "a": "Yes. Malta welcomes international students from EU and non-EU countries. Non-EU students need a Type D student visa and a residence permit from Identita. All accredited programmes are taught in English and degrees are recognised across all 27 EU member states.",
    "url": "/study-in-malta-complete-guide",
    "pages": 4
+  },
+  {
+   "q": "Are courses in Malta taught in English?",
+   "a": "Yes. English is an official language of Malta alongside Maltese, and most university and college programmes for international students are taught in English.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 3
   },
   {
    "q": "Is Malta safe for international students?",
@@ -1033,6 +1039,12 @@
    "pages": 2
   },
   {
+   "q": "What is the first step with how to find a job in malta?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/blog/how-to-find-a-job-in-malta-2026",
+   "pages": 2
+  },
+  {
    "q": "How soon should I follow up after a job interview in Malta?",
    "a": "Wait a few business days after your interview before sending a follow-up email. This timeframe balances professionalism with showing interest.",
    "url": "/blog/how-to-follow-up-after-job-interview-malta",
@@ -1315,6 +1327,24 @@
    "pages": 2
   },
   {
+   "q": "What is the minimum English proficiency score required?",
+   "a": "Most programmes accept an IELTS overall band of 6.0 or equivalent. Some may require a higher score for specialised courses.",
+   "url": "/blog/mba-in-malta-programmes-and-admission-for-european-students",
+   "pages": 2
+  },
+  {
+   "q": "How long does it take to receive a residence certificate?",
+   "a": "Processing times vary; typically 2–4 weeks after submission of all required documents.",
+   "url": "/blog/mba-in-malta-programmes-and-admission-for-european-students",
+   "pages": 2
+  },
+  {
+   "q": "Can I work full‑time while studying an MBA?",
+   "a": "Full‑time work generally requires a separate work permit. Part‑time work (up to 20 hours per week) is usually allowed for EU/EEA students with a temporary residence permit.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
    "q": "What makes candidate matching important in Malta recruitment?",
    "a": "Candidate matching ensures that hires are a strong fit for both skills and company culture, which reduces turnover and improves job satisfaction in Malta’s competitive market.",
    "url": "/blog/outreach-recruitment-approach-candidate-matching",
@@ -1593,6 +1623,48 @@
   {
    "q": "What is the first step with study english in malta from latin america?",
    "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "What is the average tuition fee for a Master’s programme in Malta?",
+   "a": "Typical fees range from €6,000 to €12,000 per academic year, but they can vary by institution and speciality.",
+   "url": "/blog/study-in-malta-for-indian-students",
+   "pages": 2
+  },
+  {
+   "q": "Can I work part‑time while studying in Malta?",
+   "a": "Work rights depend on the visa type. Long‑term student visas may allow part‑time work up to 20 hours per week, whereas short‑term study visas usually do not permit paid employment. Always confirm with Identità.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "How long does the student visa application take?",
+   "a": "Processing times can range from 4 to 12 weeks depending on the embassy, the completeness of your application and the time of year.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "Is it too late to study in Malta at 50 or older?",
+   "a": "No. Universities and colleges in Malta admit mature students, and many postgraduate programmes such as MBAs welcome applicants with work experience. King started his MBA in Entrepreneurship in Malta at 51. What matters is meeting the entry requirements of the course.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "Can students from India study in Malta?",
+   "a": "Yes. Indian students can apply to accredited institutions in Malta for English, diploma, bachelor's, master's and MBA programmes. As non-EU nationals they need an acceptance letter and the correct student visa and residence permit before starting a long course.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "Do non-EU students need a visa to study in Malta?",
+   "a": "Non-EU students usually need a national (long-stay) visa and a residence permit for courses longer than 90 days. Requirements change, so check the current rules with Identità, Malta's agency for residence permits, before applying.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "How can Outreach Recruitment help me study in Malta?",
+   "a": "We help international students explore study opportunities in Malta, choose the right course and prepare their application, step by step. You can book a free consultation to start.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
@@ -2553,6 +2625,36 @@
   {
    "q": "What software will I use?",
    "a": "You should be comfortable with Microsoft Excel and have experience working with an ERP system for purchase orders, supplier data and cost tracking.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does this Product Executive job pay?",
+   "a": "The Product Executive position in Luqa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Where is the Product Executive job located?",
+   "a": "The job is based in Luqa, Malta, and is an on-site role. Luqa is in the south of Malta, close to Malta International Airport.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is this Product Executive role full-time?",
+   "a": "Yes. This is a full-time, on-site position.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What experience do I need for this job?",
+   "a": "The careers page does not state a minimum level of experience. Commercial, product, sales or marketing experience is an advantage, together with good English and strong organisational skills.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does a Product Executive do?",
+   "a": "A Product Executive typically supports a product range: tracking sales and stock, keeping product information accurate, and working with sales and marketing on launches and promotions. Full duties for this vacancy are shared with shortlisted candidates.",
    "url": "/jobs/",
    "pages": 2
   },
@@ -4065,6 +4167,36 @@
    "title": "Procurement Officer"
   },
   {
+   "q": "What does this Product Executive job pay?",
+   "a": "The Product Executive position in Luqa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "slug": "product-executive",
+   "title": "Product Executive"
+  },
+  {
+   "q": "Where is the Product Executive job located?",
+   "a": "The job is based in Luqa, Malta, and is an on-site role. Luqa is in the south of Malta, close to Malta International Airport.",
+   "slug": "product-executive",
+   "title": "Product Executive"
+  },
+  {
+   "q": "Is this Product Executive role full-time?",
+   "a": "Yes. This is a full-time, on-site position.",
+   "slug": "product-executive",
+   "title": "Product Executive"
+  },
+  {
+   "q": "What experience do I need for this job?",
+   "a": "The careers page does not state a minimum level of experience. Commercial, product, sales or marketing experience is an advantage, together with good English and strong organisational skills.",
+   "slug": "product-executive",
+   "title": "Product Executive"
+  },
+  {
+   "q": "What does a Product Executive do?",
+   "a": "A Product Executive typically supports a product range: tracking sales and stock, keeping product information accurate, and working with sales and marketing on launches and promotions. Full duties for this vacancy are shared with shortlisted candidates.",
+   "slug": "product-executive",
+   "title": "Product Executive"
+  },
+  {
    "q": "What does the Proposal Engineer role pay?",
    "a": "The salary is not published on the job listing. Apply and our recruitment team will share compensation details with matching candidates.",
    "slug": "proposal-engineer-energy-solutions",
@@ -4195,30 +4327,6 @@
    "a": "Yes. Training in embroidery and personalisation techniques is provided.",
    "slug": "sales-associate",
    "title": "Sales Associate"
-  },
-  {
-   "q": "What does the Sales Consultant do in this role?",
-   "a": "You welcome showroom customers, recommend and sell premium powersports products such as jet skis, electric surfboards and superyacht water toys, support product demonstrations, follow up enquiries and work towards individual sales targets.",
-   "slug": "sales-consultant",
-   "title": "Sales Consultant"
-  },
-  {
-   "q": "What is the salary for the Sales Consultant job in Marsa?",
-   "a": "The role offers a base salary of €23,000–€30,000 per year plus commission.",
-   "slug": "sales-consultant",
-   "title": "Sales Consultant"
-  },
-  {
-   "q": "Which languages do I need?",
-   "a": "You must be fluent in both Maltese and English.",
-   "slug": "sales-consultant",
-   "title": "Sales Consultant"
-  },
-  {
-   "q": "Can candidates from outside Malta apply?",
-   "a": "This vacancy is for candidates residing in Malta.",
-   "slug": "sales-consultant",
-   "title": "Sales Consultant"
   },
   {
    "q": "What does the Sales Director do in this role?",

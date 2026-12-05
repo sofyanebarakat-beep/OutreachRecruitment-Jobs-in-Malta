@@ -1,5 +1,20 @@
 [
   {
+    "slug": "product-executive",
+    "title": "Product Executive",
+    "category": "Sales",
+    "location": "Luqa, Malta",
+    "location_slug": "luqa, malta",
+    "employment_type": "Full-Time",
+    "work_mode": "On-Site",
+    "date": "2026-12-05",
+    "valid_through": "2029-12-30",
+    "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/0af00c3f-8d63-4aae-aa0f-dbbfd0c7959d/apply",
+    "keywords": "product executive product management portfolio sales marketing commercial executive luqa malta",
+    "featured": true,
+    "lastmod": "2026-12-05"
+  },
+  {
     "slug": "bartenders-st-julian-s",
     "title": "Bartenders",
     "category": "Hospitality",
@@ -272,8 +287,9 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/e8ac9c55-4226-414a-9a57-ec214f1d3948/apply",
     "keywords": "sales consultant showroom sales powersports jet ski sea-doo can-am seabob luxury water toys marine sales commission marsa malta",
     "featured": true,
-    "lastmod": "2026-11-30",
-    "salary": "€23,000–€30,000 per year"
+    "lastmod": "2026-12-05",
+    "salary": "€23,000–€30,000 per year",
+    "status": "closed"
   },
   {
     "slug": "accountant",
@@ -4021,7 +4037,8 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/f7d47de4-855e-43e1-9287-27c71cea916a/apply",
     "keywords": "volvo penta mechanic engineering & maintenance malta",
     "featured": false,
-    "lastmod": "2026-08-27"
+    "lastmod": "2026-12-05",
+    "status": "closed"
   },
   {
     "slug": "sign-assembler-installer",
@@ -4131,7 +4148,8 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/1c5b7a74-e94c-4294-a35a-3ef4bc5275be/apply",
     "keywords": "boat maintenance engineering & maintenance malta",
     "featured": false,
-    "lastmod": "2026-08-27"
+    "lastmod": "2026-12-05",
+    "status": "closed"
   },
   {
     "slug": "demi-chef-de-partie-breakfast-shift",

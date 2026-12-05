@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-05",
+  "created": [
+    {
+      "uuid": "0af00c3f-8d63-4aae-aa0f-dbbfd0c7959d",
+      "title": "Product Executive",
+      "city": "Luqa",
+      "slug": "product-executive",
+      "salary_label": "Competitive salary",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/0af00c3f-8d63-4aae-aa0f-dbbfd0c7959d",
+      "url": "https://outreachrecruitment.net/jobs/product-executive/"
+    }
+  ],
+  "reopened": [],
+  "closed": [
+    {
+      "title": "Sales Consultant",
+      "slug": "sales-consultant",
+      "url": "https://outreachrecruitment.net/jobs/sales-consultant/",
+      "city": "Marsa, Malta"
+    },
+    {
+      "title": "Volvo Penta Mechanic",
+      "slug": "volvo-penta-mechanic",
+      "url": "https://outreachrecruitment.net/jobs/volvo-penta-mechanic/",
+      "city": "Malta"
+    },
+    {
+      "title": "Boat Maintenance",
+      "slug": "boat-maintenance",
+      "url": "https://outreachrecruitment.net/jobs/boat-maintenance/",
+      "city": "Malta"
+    }
+  ],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [
+    "Product Executive: no salary given on the careers page — page says 'Competitive salary'."
+  ],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 131,
+  "site_open_before": 133,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 130,
+    "ok": 127,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 14,
+    "itemlist_items": 131,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 3,
+    "pages_reopened": 0
+  },
+  "site_open_after": 131,
+  "salary_coverage": {
+    "open": 131,
+    "with_salary": 41
+  }
+}
