@@ -6660,3 +6660,57 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-05T16:37:03,Product Executive,product-executive,https://outreachrecruitment.net/jobs/product-executive/,URL_UPDATED,daily_sync_created,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/product-executive/""
+  }
+}
+"
+2026-12-05T16:37:03,Sales Consultant,sales-consultant,https://outreachrecruitment.net/jobs/sales-consultant/,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-consultant/""
+  }
+}
+"
+2026-12-05T16:37:03,Volvo Penta Mechanic,volvo-penta-mechanic,https://outreachrecruitment.net/jobs/volvo-penta-mechanic/,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/volvo-penta-mechanic/""
+  }
+}
+"
+2026-12-05T16:37:03,Boat Maintenance,boat-maintenance,https://outreachrecruitment.net/jobs/boat-maintenance/,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/boat-maintenance/""
+  }
+}
+"
+2026-12-05T16:48:01,Sous Chef,sous-chef-st-julian-s-2,https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/""
+  }
+}
+"
+2026-12-05T16:48:01,Restaurant Manager,restaurant-manager-st-julian-s-2,https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/""
+  }
+}
+"
+2026-12-05T16:48:01,General Manager – Private Members Club,general-manager-private-members-club,https://outreachrecruitment.net/jobs/general-manager-private-members-club/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/general-manager-private-members-club/""
+  }
+}
+"
+2026-12-05T16:48:01,Sales Executive,sales-executive-paola,https://outreachrecruitment.net/jobs/sales-executive-paola/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-executive-paola/""
+  }
+}
+"
+2026-12-05T16:48:01,"Installation Technician - Glass, Aluminium & Architectural Products",installation-technician-glass-aluminium-and-architectural-products,https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products/""
+  }
+}
+"
