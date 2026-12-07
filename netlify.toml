@@ -1113,6 +1113,54 @@
   from = "/mba-in-malta-programmes-and-admission-for-european-students/"
   to = "/blog/mba-in-malta-programmes-and-admission-for-european-students.html"
   status = 200
+[[redirects]]
+  from = "/malta-student-visa-latin-american-students"
+  to = "/malta-student-visa-latin-american-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/malta-student-visa-latin-american-students.html"
+  to = "/malta-student-visa-latin-american-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/malta-student-visa-latin-american-students/"
+  to = "/blog/malta-student-visa-latin-american-students.html"
+  status = 200
+[[redirects]]
+  from = "/part-time-mba-malta"
+  to = "/part-time-mba-malta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/part-time-mba-malta.html"
+  to = "/part-time-mba-malta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/part-time-mba-malta/"
+  to = "/blog/part-time-mba-malta.html"
+  status = 200
+[[redirects]]
+  from = "/jobs-in-malta-this-week-7-december-2026"
+  to = "/jobs-in-malta-this-week-7-december-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-in-malta-this-week-7-december-2026.html"
+  to = "/jobs-in-malta-this-week-7-december-2026/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs-in-malta-this-week-7-december-2026/"
+  to = "/blog/jobs-in-malta-this-week-7-december-2026.html"
+  status = 200
 # ── Study in Malta Complete Guide — canonical trailing-slash URL ───────────
 [[redirects]]
   from = "/study-in-malta-complete-guide"
