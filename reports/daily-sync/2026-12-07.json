@@ -8,7 +8,7 @@
   "held": [],
   "notes": [],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 131,
   "site_open_before": 131,
@@ -37,5 +37,92 @@
   "salary_coverage": {
     "open": 131,
     "with_salary": 41
+  },
+  "google": {
+    "sent": 0,
+    "ok": 0
+  },
+  "live": {
+    "count": 131,
+    "expected": 131,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 7,
+    "ok": [],
+    "flagged": [
+      {
+        "title": "Product Executive",
+        "slug": "product-executive",
+        "url": "https://outreachrecruitment.net/jobs/product-executive/",
+        "age_days": 2,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "Bartenders",
+        "slug": "bartenders-st-julian-s",
+        "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s/",
+        "age_days": 3,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "Sous Chef",
+        "slug": "sous-chef-st-julian-s-2",
+        "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/",
+        "age_days": 5,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "Restaurant Manager",
+        "slug": "restaurant-manager-st-julian-s-2",
+        "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/",
+        "age_days": 5,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "General Manager – Private Members Club",
+        "slug": "general-manager-private-members-club",
+        "url": "https://outreachrecruitment.net/jobs/general-manager-private-members-club/",
+        "age_days": 5,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "Sales Executive",
+        "slug": "sales-executive-paola",
+        "url": "https://outreachrecruitment.net/jobs/sales-executive-paola/",
+        "age_days": 6,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "Installation Technician - Glass, Aluminium & Architectural Products",
+        "slug": "installation-technician-glass-aluminium-and-architectural-products",
+        "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products/",
+        "age_days": 11,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "Alternate page with proper canonical tag",
+        "reason": "not indexed yet (Alternate page with proper canonical tag)"
+      }
+    ],
+    "error": ""
   }
 }
