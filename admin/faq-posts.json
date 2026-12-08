@@ -4,7 +4,7 @@
    "q": "Can I work while studying in Malta?",
    "a": "Students can work up to 20 hours a week after obtaining a part-time licence from Jobsplus, once they have their residence card.",
    "url": "/study-in-malta-complete-guide",
-   "pages": 316
+   "pages": 315
   },
   {
    "q": "Looking for a job in Malta or Europe?",
@@ -79,6 +79,18 @@
    "pages": 20
   },
   {
+   "q": "Where can I find current opportunities in Malta?",
+   "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
+   "url": "/blog/factory-jobs-malta-foreigners",
+   "pages": 16
+  },
+  {
+   "q": "Should I confirm legal or permit details?",
+   "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
+   "url": "/blog/factory-jobs-malta-foreigners",
+   "pages": 16
+  },
+  {
    "q": "Is this role remote or on-site?",
    "a": "It is a full-time, on-site role in the Finance Department in Gżira, Malta.",
    "url": "/jobs/",
@@ -119,18 +131,6 @@
    "a": "Excellent written and spoken English is required. Additional languages are considered an advantage.",
    "url": "/jobs/",
    "pages": 11
-  },
-  {
-   "q": "Where can I find current opportunities in Malta?",
-   "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 10
-  },
-  {
-   "q": "Should I confirm legal or permit details?",
-   "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 10
   },
   {
    "q": "Can I apply from abroad?",
@@ -175,12 +175,6 @@
    "pages": 7
   },
   {
-   "q": "Are degrees from Malta recognised internationally?",
-   "a": "Yes. Degrees from MFHEA-accredited Maltese institutions are fully recognised within the European Qualifications Framework and accepted across all 27 EU member states for employment, professional licensing, and further study.",
-   "url": "/blog/why-malta-is-becoming-europes-top-destination-for-international-students",
-   "pages": 6
-  },
-  {
    "q": "Is this role on-site?",
    "a": "Yes, this is a full-time, on-site Accounts Billing Officer position based in Mellieħa.",
    "url": "/jobs/",
@@ -221,6 +215,12 @@
    "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
    "url": "/jobs/",
    "pages": 6
+  },
+  {
+   "q": "Are degrees from Malta recognised internationally?",
+   "a": "Yes. Degrees from MFHEA-accredited Maltese institutions are fully recognised within the European Qualifications Framework and accepted across all 27 EU member states for employment, professional licensing, and further study.",
+   "url": "/blog/why-malta-is-becoming-europes-top-destination-for-international-students",
+   "pages": 5
   },
   {
    "q": "Do I need a visa to study in Malta?",
@@ -292,18 +292,6 @@
    "q": "What is candidate drop-off in recruitment?",
    "a": "Candidate drop-off refers to the phenomenon where applicants stop engaging or withdraw from the hiring process before completion, resulting in lost potential hires.",
    "url": "/blog/reduce-candidate-drop-off-during-recruitment",
-   "pages": 4
-  },
-  {
-   "q": "How much does it cost to study in Malta?",
-   "a": "Tuition fees in Malta range from €5,000 to €12,000 per academic year for a Bachelor’s degree, and €6,000 to €15,000 for a Master’s. Living costs average €600–€900 per month, covering accommodation, food, and transport.",
-   "url": "/study-in-malta-complete-guide",
-   "pages": 4
-  },
-  {
-   "q": "How long does it take to get a student visa for Malta?",
-   "a": "The student residence permit application takes approximately 4–6 weeks to process from submission to Identity Malta. Allow 8–12 weeks total from initial application to arrival in Malta.",
-   "url": "/study-in-malta-complete-guide",
    "pages": 4
   },
   {
@@ -411,6 +399,18 @@
   {
    "q": "Are courses in Malta taught in English?",
    "a": "Yes. English is an official language of Malta alongside Maltese, and most university and college programmes for international students are taught in English.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 3
+  },
+  {
+   "q": "How much does it cost to study in Malta?",
+   "a": "Tuition fees in Malta range from €5,000 to €12,000 per academic year for a Bachelor’s degree, and €6,000 to €15,000 for a Master’s. Living costs average €600–€900 per month, covering accommodation, food, and transport.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 3
+  },
+  {
+   "q": "How long does it take to get a student visa for Malta?",
+   "a": "The student residence permit application takes approximately 4–6 weeks to process from submission to Identity Malta. Allow 8–12 weeks total from initial application to arrival in Malta.",
    "url": "/study-in-malta-complete-guide",
    "pages": 3
   },
@@ -1237,6 +1237,12 @@
    "pages": 2
   },
   {
+   "q": "What is the first step with new jobs in Malta?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/blog/jobs-in-malta-this-week-7-december-2026",
+   "pages": 2
+  },
+  {
    "q": "Do I need English for customer service jobs in Malta?",
    "a": "Yes. Fluent English is required for every customer service and call centre role we recruit for in Malta.",
    "url": "/blog/language-requirements-customer-service-jobs-malta",
@@ -1327,6 +1333,12 @@
    "pages": 2
   },
   {
+   "q": "What is the first step with malta student visa for latin american students?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
    "q": "What is the minimum English proficiency score required?",
    "a": "Most programmes accept an IELTS overall band of 6.0 or equivalent. Some may require a higher score for specialised courses.",
    "url": "/blog/mba-in-malta-programmes-and-admission-for-european-students",
@@ -1372,6 +1384,12 @@
    "q": "Can Outreach Recruitment handle urgent hiring requests effectively?",
    "a": "Yes, our streamlined processes and local market knowledge allow us to respond quickly to urgent employer needs without compromising candidate quality.",
    "url": "/employers",
+   "pages": 2
+  },
+  {
+   "q": "What is the first step with part time mba malta?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/blog/part-time-mba-malta",
    "pages": 2
   },
   {
@@ -1864,24 +1882,6 @@
    "q": "What industries in Malta commonly use temporary recruitment?",
    "a": "Hospitality, retail, tourism, events, healthcare, and administration sectors frequently rely on temporary recruitment to manage fluctuating workloads.",
    "url": "/blog/when-to-use-temporary-recruitment-support-malta",
-   "pages": 2
-  },
-  {
-   "q": "Why is Malta a good country to study in?",
-   "a": "Malta offers EU-recognised English-taught degrees at lower costs than the UK, Ireland, or Netherlands. Students benefit from a safe Mediterranean lifestyle, the legal right to work 20 hours per week, and a straightforward student visa process. All degrees are valid across all 27 EU member states.",
-   "url": "/study-in-malta-complete-guide",
-   "pages": 2
-  },
-  {
-   "q": "Do I need a student visa to study in Malta?",
-   "a": "EU citizens do not need a student visa. Non-EU students must apply for a student residence permit from Identity Malta. Required documents include an acceptance letter, proof of funds, health insurance, and proof of accommodation.",
-   "url": "/study-in-malta-complete-guide",
-   "pages": 2
-  },
-  {
-   "q": "What language do they teach in at Maltese universities?",
-   "a": "All accredited universities and colleges in Malta teach in English. Malta is one of two EU member states — alongside Ireland — where English is an official language.",
-   "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
   {
