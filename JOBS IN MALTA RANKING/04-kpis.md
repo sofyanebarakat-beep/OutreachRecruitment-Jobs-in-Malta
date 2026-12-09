@@ -1,7 +1,9 @@
 # KPIs: tracking /jobs/ for "jobs in Malta"
 
-Run `python3 "JOBS IN MALTA RANKING/track_kpis.py"` every Monday. It writes `reports/jobs-in-malta-kpis/<date>.md`
-and appends a row to `kpi-tracker.csv`. Search Console data lags about 3 days; the script handles that.
+**Automatic every day:** `track_kpis.py --commit` runs after the morning job sync. It adds a row to `kpi-tracker.csv`,
+writes `reports/jobs-in-malta-kpis/latest.md` (a dated copy on Mondays), and pushes. View it in **Admin › Jobs in Malta KPIs**
+(`/admin/#/jobs-kpis`). Search Console data lags about 3 days; the script handles that. Make decisions on Mondays using the
+28-day numbers; daily changes are mostly noise.
 
 ## Main KPIs
 

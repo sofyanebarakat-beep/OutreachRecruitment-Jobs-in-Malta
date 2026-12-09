@@ -17,14 +17,20 @@ AI assistants (Google AI Overviews, ChatGPT, Perplexity, Copilot) cite when peop
 | [track_kpis.py](track_kpis.py) | Weekly KPI pull (Search Console + repo). Writes `reports/jobs-in-malta-kpis/<date>.md` |
 | [kpi-tracker.csv](kpi-tracker.csv) | One row per weekly run, for charts |
 
-## Weekly routine (Monday, 10 minutes)
+## Daily, automatic
 
+Every morning, after the 07:00 job sync, `tools/run_sync_agent.sh` runs `track_kpis.py --commit`:
+- adds today's row to `kpi-tracker.csv` (one row per day; a re-run replaces that day),
+- writes `reports/jobs-in-malta-kpis/latest.md` (plus a dated copy every Monday),
+- commits and pushes, so **Admin › Jobs in Malta KPIs** (`/admin/#/jobs-kpis`) shows the latest numbers, the trend chart and the daily history.
+
+Manual run (any time):
 ```bash
 python3 "JOBS IN MALTA RANKING/track_kpis.py"          # 28-day window
-python3 "JOBS IN MALTA RANKING/track_kpis.py" --days 7 # optional: short-term movement
+python3 "JOBS IN MALTA RANKING/track_kpis.py" --days 7 # short-term check (not saved in the history)
 ```
 
-Read the report and compare it with the checkpoint for this week in [04-kpis.md](04-kpis.md), then do
+Each Monday, compare the numbers with the checkpoint in [04-kpis.md](04-kpis.md), then do
 that day's tasks in [06-day-by-day-plan.md](06-day-by-day-plan.md).
 
 Baseline (2026-12-09): "jobs in Malta" is ranked by the **homepage at position 5.3** (0 clicks).
