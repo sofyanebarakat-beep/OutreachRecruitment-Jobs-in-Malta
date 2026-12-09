@@ -3706,3 +3706,725 @@ email sender: campaign 8fb4c93c-3aad-4538-af00-9c552e4231bd finished
 email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
 email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
 email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-04 16:25 email sender: 1 new lead(s) from the Google Sheet
+2026-12-04 16:25 email sender: sent 1
+2026-12-04 17:29 email sender: 1 new lead(s) from the Google Sheet
+2026-12-04 17:29 email sender: sent 1
+email sender: campaign 5fc8ff35-e433-4b13-9d0d-1df94ff9d004 started, 1 recipients
+email sender: campaign 8654fcf2-223c-4b4f-a610-616e4577d4d0 started, 1 recipients
+email sender: campaign 5fc8ff35-e433-4b13-9d0d-1df94ff9d004 finished
+email sender: campaign 8654fcf2-223c-4b4f-a610-616e4577d4d0 finished
+2026-12-04 18:14 email sender: sent 2
+email sender: campaign e10c0323-c6fd-437e-a3da-57d3dcdca05f started, 631 recipients
+2026-12-04 18:18 email sender: sent 1
+2026-12-04 18:24 email sender: sent 1
+2026-12-04 18:27 email sender: sent 1
+2026-12-04 18:29 email sender: sent 1
+2026-12-04 18:34 email sender: sent 1
+2026-12-04 18:38 email sender: sent 1
+2026-12-04 18:41 email sender: sent 1
+2026-12-04 18:45 email sender: sent 1
+2026-12-04 18:49 email sender: sent 1
+2026-12-04 18:52 email sender: sent 1
+2026-12-04 18:54 email sender: sent 1
+2026-12-04 18:56 email sender: sent 1
+2026-12-04 19:00 email sender: waiting (next at 19:01)
+2026-12-04 19:01 email sender: sent 1
+2026-12-04 19:03 email sender: sent 1
+2026-12-04 19:06 email sender: sent 1
+2026-12-04 19:11 email sender: sent 1
+2026-12-04 19:15 email sender: sent 1
+2026-12-04 19:23 email sender: sent 1
+2026-12-04 19:28 email sender: sent 1
+2026-12-04 19:29 email sender: sent 1
+2026-12-04 19:32 email sender: sent 1
+2026-12-04 19:33 email sender: sent 1
+2026-12-04 19:36 email sender: sent 1
+2026-12-04 19:38 email sender: sent 1
+2026-12-04 19:43 email sender: sent 1
+2026-12-04 19:46 email sender: sent 1
+2026-12-04 19:48 email sender: sent 1
+2026-12-04 19:50 email sender: sent 1
+2026-12-04 19:53 email sender: sent 1
+2026-12-04 19:56 email sender: sent 1
+2026-12-04 19:58 email sender: sent 3
+2026-12-04 20:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-04 22:14 email sender: 1 new lead(s) from the Google Sheet
+2026-12-04 23:45 email sender: 1 new lead(s) from the Google Sheet
+2026-12-05 00:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-05 01:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-05 02:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-05 03:00 email sender: waiting (outside 08:00–20:00 Malta)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-05 13:56 email sender: 3 new lead(s) from the Google Sheet
+2026-12-05 13:56 email sender: sent 1
+2026-12-05 13:58 email sender: sent 1
+2026-12-05 14:00 email sender: waiting (next at 14:04)
+2026-12-05 14:06 email sender: sent 1
+2026-12-05 14:12 email sender: sent 1
+2026-12-05 14:15 email sender: sent 1
+2026-12-05 14:16 email sender: sent 1
+2026-12-05 14:19 email sender: sent 1
+2026-12-05 14:22 email sender: sent 1
+2026-12-05 14:28 email sender: sent 1
+2026-12-05 14:30 email sender: sent 1
+2026-12-05 14:36 email sender: sent 1
+2026-12-05 14:40 email sender: sent 1
+2026-12-05 14:45 email sender: sent 1
+2026-12-05 14:51 email sender: sent 1
+2026-12-05 14:57 email sender: sent 1
+2026-12-05 15:00 email sender: waiting (next at 15:01)
+2026-12-05 15:01 email sender: sent 1
+2026-12-05 15:06 email sender: sent 1
+2026-12-05 15:12 email sender: sent 1
+2026-12-05 15:18 email sender: sent 1
+2026-12-05 15:20 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-05 16:34 email sender: 1 new lead(s) from the Google Sheet
+2026-12-05 16:35 email sender: sent 1
+2026-12-05 16:38 email sender: sent 1
+2026-12-05 16:42 email sender: sent 1
+2026-12-05 16:44 email sender: sent 1
+2026-12-05 16:48 email sender: sent 1
+2026-12-05 16:52 email sender: sent 1
+2026-12-05 16:55 email sender: sent 1
+2026-12-05 16:59 email sender: sent 1
+2026-12-05 17:00 email sender: waiting (next at 17:02)
+2026-12-05 17:02 email sender: sent 1
+2026-12-05 17:05 email sender: sent 1
+2026-12-05 17:08 email sender: sent 1
+2026-12-05 17:12 email sender: sent 1
+2026-12-05 17:14 email sender: sent 1
+2026-12-05 17:15 email sender: sent 1
+2026-12-05 17:18 email sender: sent 1
+2026-12-05 17:22 email sender: sent 1
+2026-12-05 17:24 email sender: sent 1
+2026-12-05 17:28 email sender: sent 1
+2026-12-05 17:35 email sender: sent 1
+2026-12-05 17:40 email sender: sent 1
+2026-12-05 17:44 email sender: sent 1
+2026-12-05 17:47 email sender: sent 1
+2026-12-05 17:52 email sender: sent 1
+2026-12-05 17:54 email sender: sent 1
+2026-12-05 17:57 email sender: sent 1
+2026-12-05 18:00 email sender: waiting (next at 18:01)
+2026-12-05 18:02 email sender: sent 1
+2026-12-05 18:04 email sender: sent 1
+2026-12-05 18:07 email sender: sent 1
+2026-12-05 18:10 email sender: sent 1
+2026-12-05 18:14 email sender: sent 1
+2026-12-05 18:17 email sender: sent 1
+2026-12-05 18:19 email sender: sent 1
+2026-12-05 18:24 email sender: sent 1
+2026-12-05 18:26 email sender: sent 1
+2026-12-05 18:29 email sender: sent 1
+2026-12-05 18:31 email sender: sent 1
+2026-12-05 18:35 email sender: sent 1
+2026-12-05 18:37 email sender: sent 1
+2026-12-05 18:40 email sender: sent 1
+2026-12-05 18:44 email sender: sent 1
+2026-12-05 18:47 email sender: sent 1
+2026-12-05 18:49 email sender: sent 1
+2026-12-05 18:52 email sender: sent 1
+2026-12-05 18:56 email sender: sent 1
+2026-12-05 18:59 email sender: sent 1
+2026-12-05 19:00 email sender: waiting (next at 19:03)
+2026-12-05 19:00 email sender: sent 1
+2026-12-05 19:03 email sender: sent 1
+2026-12-05 19:05 email sender: sent 1
+2026-12-05 19:08 email sender: sent 1
+2026-12-05 19:10 email sender: sent 1
+2026-12-05 19:13 email sender: sent 1
+2026-12-05 19:15 email sender: sent 1
+2026-12-05 19:17 email sender: sent 1
+2026-12-05 19:18 email sender: sent 1
+2026-12-05 19:20 email sender: sent 1
+2026-12-05 19:23 email sender: sent 1
+2026-12-05 19:26 email sender: sent 1
+2026-12-05 19:27 email sender: sent 1
+2026-12-05 19:30 email sender: sent 1
+2026-12-05 19:31 email sender: sent 1
+2026-12-05 19:35 email sender: sent 1
+2026-12-05 19:37 email sender: sent 1
+2026-12-05 19:38 email sender: sent 1
+2026-12-05 19:40 email sender: sent 1
+2026-12-05 19:43 email sender: sent 1
+2026-12-05 19:45 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-05 21:58 email sender: 1 new lead(s) from the Google Sheet
+2026-12-05 22:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-05 22:38 email sender: 1 new lead(s) from the Google Sheet
+2026-12-05 23:32 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 00:00 email sender: waiting (outside 08:00–20:00 Malta)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-06 12:56 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 12:56 email sender: sent 1
+2026-12-06 13:00 email sender: waiting (next at 13:00)
+2026-12-06 13:01 email sender: sent 1
+2026-12-06 13:05 email sender: sent 1
+2026-12-06 13:12 email sender: sent 1
+2026-12-06 13:14 email sender: sent 1
+2026-12-06 13:15 email sender: sent 1
+2026-12-06 13:19 email sender: sent 1
+2026-12-06 13:25 email sender: sent 1
+2026-12-06 13:29 email sender: sent 1
+2026-12-06 13:36 email sender: sent 1
+2026-12-06 13:42 email sender: sent 1
+2026-12-06 13:49 email sender: sent 1
+2026-12-06 13:57 email sender: sent 1
+2026-12-06 14:00 email sender: waiting (next at 14:02)
+2026-12-06 14:03 email sender: sent 1
+2026-12-06 14:11 email sender: sent 1
+2026-12-06 14:14 email sender: sent 1
+2026-12-06 14:19 email sender: sent 1
+2026-12-06 14:24 email sender: sent 1
+2026-12-06 14:29 email sender: sent 1
+2026-12-06 14:33 email sender: sent 1
+2026-12-06 14:38 email sender: sent 1
+2026-12-06 14:43 email sender: sent 1
+2026-12-06 14:51 email sender: sent 1
+2026-12-06 14:58 email sender: sent 1
+2026-12-06 15:00 email sender: waiting (next at 15:02)
+2026-12-06 15:02 email sender: sent 1
+2026-12-06 15:07 email sender: sent 1
+2026-12-06 15:12 email sender: sent 1
+2026-12-06 15:17 email sender: sent 1
+2026-12-06 15:20 email sender: sent 1
+2026-12-06 15:24 email sender: sent 1
+2026-12-06 15:30 email sender: sent 1
+2026-12-06 15:33 email sender: sent 1
+2026-12-06 15:36 email sender: sent 1
+2026-12-06 15:39 email sender: sent 1
+2026-12-06 15:46 email sender: sent 1
+2026-12-06 15:52 email sender: sent 1
+2026-12-06 15:54 email sender: sent 1
+2026-12-06 15:58 email sender: sent 1
+2026-12-06 16:00 email sender: waiting (next at 16:01)
+2026-12-06 16:01 email sender: sent 1
+2026-12-06 16:07 email sender: sent 1
+2026-12-06 16:09 email sender: sent 1
+2026-12-06 16:10 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 16:10 email sender: sent 1
+2026-12-06 16:13 email sender: sent 1
+2026-12-06 16:17 email sender: sent 1
+2026-12-06 16:19 email sender: sent 1
+2026-12-06 16:21 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 16:21 email sender: sent 1
+2026-12-06 16:23 email sender: unsubscribed 1 person(s) who asked by email
+2026-12-06 16:26 email sender: sent 1
+2026-12-06 16:30 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 16:31 email sender: sent 1
+2026-12-06 16:34 email sender: sent 1
+2026-12-06 16:38 email sender: sent 1
+2026-12-06 16:43 email sender: sent 1
+2026-12-06 16:49 email sender: sent 1
+2026-12-06 16:52 email sender: sent 1
+2026-12-06 16:57 email sender: sent 1
+2026-12-06 17:02 email sender: sent 1
+2026-12-06 17:06 email sender: sent 1
+2026-12-06 17:14 email sender: sent 1
+2026-12-06 17:20 email sender: sent 1
+2026-12-06 17:24 email sender: sent 1
+2026-12-06 17:28 email sender: sent 1
+2026-12-06 17:33 email sender: sent 1
+2026-12-06 17:36 email sender: sent 1
+2026-12-06 17:39 email sender: sent 1
+2026-12-06 17:42 email sender: sent 1
+2026-12-06 17:46 email sender: sent 1
+2026-12-06 17:48 email sender: sent 1
+2026-12-06 17:50 email sender: sent 1
+2026-12-06 17:55 email sender: sent 1
+2026-12-06 17:59 email sender: sent 1
+2026-12-06 18:00 email sender: waiting (next at 18:01)
+2026-12-06 18:01 email sender: sent 1
+2026-12-06 18:05 email sender: sent 1
+2026-12-06 18:09 email sender: sent 1
+2026-12-06 18:12 email sender: sent 1
+2026-12-06 18:17 email sender: sent 1
+2026-12-06 18:25 email sender: sent 1
+2026-12-06 18:29 email sender: sent 1
+2026-12-06 18:34 email sender: sent 1
+2026-12-06 18:38 email sender: sent 1
+2026-12-06 18:41 email sender: sent 1
+2026-12-06 18:43 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 18:44 email sender: sent 1
+2026-12-06 18:49 email sender: sent 1
+2026-12-06 18:53 email sender: sent 1
+2026-12-06 18:59 email sender: sent 1
+2026-12-06 19:00 email sender: waiting (next at 19:03)
+2026-12-06 19:04 email sender: sent 1
+2026-12-06 19:09 email sender: sent 1
+2026-12-06 19:15 email sender: sent 1
+2026-12-06 19:21 email sender: sent 1
+2026-12-06 19:25 email sender: sent 1
+2026-12-06 19:26 email sender: sent 1
+2026-12-06 19:29 email sender: sent 1
+2026-12-06 19:32 email sender: sent 1
+2026-12-06 19:35 email sender: sent 1
+2026-12-06 19:38 email sender: sent 1
+2026-12-06 19:41 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-06 22:35 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 23:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-06 23:15 email sender: 1 new lead(s) from the Google Sheet
+2026-12-06 23:17 email sender: 1 new lead(s) from the Google Sheet
+2026-12-07 00:00 email sender: 1 new lead(s) from the Google Sheet
+2026-12-07 00:00 email sender: waiting (outside 08:00–20:00 Malta)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-07 09:39 email sender: 2 new lead(s) from the Google Sheet
+2026-12-07 09:39 email sender: sent 1
+2026-12-07 09:49 email sender: sent 1
+2026-12-07 10:00 email sender: waiting (next at 10:10)
+2026-12-07 10:00 email sender: sent 1
+2026-12-07 10:11 email sender: sent 1
+2026-12-07 10:14 email sender: sent 1
+2026-12-07 10:20 email sender: sent 1
+2026-12-07 10:23 email sender: sent 1
+2026-12-07 10:33 email sender: sent 1
+2026-12-07 10:42 email sender: sent 1
+2026-12-07 10:45 email sender: sent 1
+2026-12-07 10:53 email sender: sent 1
+2026-12-07 10:59 email sender: sent 1
+2026-12-07 11:00 email sender: waiting (next at 11:06)
+2026-12-07 11:07 email sender: sent 1
+2026-12-07 11:18 email sender: sent 1
+2026-12-07 11:25 email sender: sent 1
+2026-12-07 11:32 email sender: sent 1
+2026-12-07 11:44 email sender: sent 1
+2026-12-07 11:54 email sender: sent 1
+2026-12-07 12:00 email sender: waiting (next at 12:01)
+2026-12-07 12:02 email sender: sent 1
+2026-12-07 12:07 email sender: sent 1
+2026-12-07 12:13 email sender: sent 1
+2026-12-07 12:23 email sender: sent 1
+2026-12-07 12:27 email sender: sent 1
+2026-12-07 12:37 email sender: sent 1
+2026-12-07 12:40 email sender: sent 1
+2026-12-07 12:48 email sender: sent 1
+2026-12-07 12:52 email sender: sent 1
+2026-12-07 12:56 email sender: sent 1
+2026-12-07 13:00 email sender: waiting (next at 13:03)
+2026-12-07 13:03 email sender: sent 1
+2026-12-07 13:11 email sender: sent 1
+2026-12-07 13:21 email sender: sent 1
+2026-12-07 13:28 email sender: sent 1
+2026-12-07 13:35 email sender: sent 1
+2026-12-07 13:44 email sender: sent 1
+2026-12-07 13:51 email sender: sent 1
+2026-12-07 13:54 email sender: sent 1
+2026-12-07 14:00 email sender: waiting (next at 14:01)
+2026-12-07 14:02 email sender: sent 1
+2026-12-07 14:06 email sender: sent 1
+2026-12-07 14:16 email sender: sent 1
+2026-12-07 14:25 email sender: sent 1
+2026-12-07 14:34 email sender: sent 1
+2026-12-07 14:41 email sender: sent 1
+2026-12-07 14:44 email sender: sent 1
+2026-12-07 14:47 email sender: sent 1
+2026-12-07 14:49 email sender: 1 new lead(s) from the Google Sheet
+2026-12-07 14:49 email sender: sent 1
+2026-12-07 14:56 email sender: sent 1
+2026-12-07 15:00 email sender: waiting (next at 15:02)
+2026-12-07 15:02 email sender: sent 1
+2026-12-07 15:04 email sender: sent 1
+2026-12-07 15:13 email sender: sent 1
+2026-12-07 15:20 email sender: sent 1
+2026-12-07 15:29 email sender: sent 1
+2026-12-07 15:38 email sender: sent 1
+2026-12-07 15:46 email sender: sent 1
+2026-12-07 15:49 email sender: sent 1
+2026-12-07 15:54 email sender: sent 1
+2026-12-07 16:00 email sender: waiting (next at 16:00)
+2026-12-07 16:01 email sender: sent 1
+2026-12-07 16:06 email sender: sent 1
+2026-12-07 16:08 email sender: sent 1
+2026-12-07 16:15 email sender: sent 1
+2026-12-07 16:22 email sender: sent 1
+2026-12-07 16:47 email sender: sent 1
+2026-12-07 18:50 email sender: sent 1
+2026-12-07 23:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-08 00:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-08 01:00 email sender: waiting (outside 08:00–20:00 Malta)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-08 11:24 email sender: 1 new lead(s) from the Google Sheet
+2026-12-08 11:24 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 54] Connection reset by peer>)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1346, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1257, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1303, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1252, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1012, in _send_output
+    self.send(msg)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 952, in send
+    self.connect()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1426, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 500, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1040, in _create
+    self.do_handshake()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1309, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 463, in main
+    import_sheet_leads(c)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 211, in import_sheet_leads
+    api("POST", "email_sends?on_conflict=campaign_id,email", rows, prefer="resolution=ignore-duplicates,return=minimal")
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1349, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
+2026-12-08 11:34 email sender: sent 1
+2026-12-08 11:42 email sender: sent 1
+2026-12-08 11:46 email sender: sent 1
+2026-12-08 11:50 email sender: sent 1
+2026-12-08 11:52 email sender: sent 1
+2026-12-08 11:56 email sender: sent 1
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 463, in main
+    import_sheet_leads(c)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 188, in import_sheet_leads
+    blocked = unsubscribed_emails()
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 283, in unsubscribed_emails
+    rows += api("GET", "email_sends?select=email&unsubscribed_at=not.is.null&limit=100000") or []
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1350, in do_open
+    r = h.getresponse()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
+    response.begin()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 316, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 285, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+2026-12-08 12:00 email sender: waiting (next at 12:05)
+2026-12-08 12:00 email sender: sent 1
+2026-12-08 12:06 email sender: sent 1
+2026-12-08 12:09 email sender: sent 1
+2026-12-08 12:17 email sender: sent 1
+2026-12-08 12:23 email sender: sent 1
+2026-12-08 12:25 email sender: sent 1
+email sender: skipped (<urlopen error EOF occurred in violation of protocol (_ssl.c:1129)>)
+2026-12-08 12:29 email sender: sent 1
+2026-12-08 12:32 email sender: sent 1
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1346, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1257, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1303, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1252, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1012, in _send_output
+    self.send(msg)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 952, in send
+    self.connect()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1426, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 500, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1040, in _create
+    self.do_handshake()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1309, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 463, in main
+    import_sheet_leads(c)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 212, in import_sheet_leads
+    total = api("GET", f"email_sends?select=id&campaign_id=eq.{camp['id']}&limit=100000") or []
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1349, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error EOF occurred in violation of protocol (_ssl.c:1129)>)
+2026-12-08 12:43 email sender: sent 1
+2026-12-08 12:47 email sender: sent 1
+2026-12-08 12:56 email sender: sent 1
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 489, in main
+    ok, why = due(camp, send)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 323, in due
+    today = api("GET", f"email_sends?select=sent_at&status=eq.sent&sent_at=gte.{iso(start.astimezone(timezone.utc))}&order=sent_at.desc&limit={cap}") or []
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1350, in do_open
+    r = h.getresponse()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
+    response.begin()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 316, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 277, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1099, in read
+    return self._sslobj.read(len, buffer)
+socket.timeout: The read operation timed out
+2026-12-08 13:00 email sender: waiting (next at 13:00)
+2026-12-08 13:01 email sender: sent 1
+2026-12-08 13:10 email sender: sent 1
+email sender: skipped (<urlopen error EOF occurred in violation of protocol (_ssl.c:1129)>)
+email sender: skipped (<urlopen error EOF occurred in violation of protocol (_ssl.c:1129)>)
+email sender: skipped (<urlopen error _ssl.c:1112: The handshake operation timed out>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error EOF occurred in violation of protocol (_ssl.c:1129)>)
+email sender: skipped (<urlopen error timed out>)
+email sender: SMTP problem, will retry next run: Connection unexpectedly closed: The read operation timed out
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-08 17:49 email sender: 1 new lead(s) from the Google Sheet
+2026-12-08 17:49 email sender: sent 1
+2026-12-08 17:53 email sender: sent 1
+2026-12-08 17:54 email sender: sent 1
+2026-12-08 17:58 email sender: sent 1
+2026-12-08 18:00 email sender: waiting (next at 18:00)
+2026-12-08 18:02 email sender: sent 1
+email sender: SMTP problem, will retry next run: Connection unexpectedly closed
+2026-12-08 18:05 email sender: sent 1
+2026-12-08 18:07 email sender: sent 1
+2026-12-08 18:08 email sender: sent 1
+2026-12-08 18:11 email sender: sent 1
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 463, in main
+    import_sheet_leads(c)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 188, in import_sheet_leads
+    blocked = unsubscribed_emails()
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 283, in unsubscribed_emails
+    rows += api("GET", "email_sends?select=email&unsubscribed_at=not.is.null&limit=100000") or []
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1350, in do_open
+    r = h.getresponse()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
+    response.begin()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 316, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 277, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1099, in read
+    return self._sslobj.read(len, buffer)
+ConnectionResetError: [Errno 54] Connection reset by peer
+2026-12-08 18:14 email sender: sent 1
+2026-12-08 18:15 email sender: sent 1
+2026-12-08 18:16 email sender: sent 1
+2026-12-08 18:19 email sender: sent 1
+2026-12-08 18:23 email sender: sent 1
+2026-12-08 18:24 email sender: sent 1
+2026-12-08 18:27 email sender: sent 1
+2026-12-08 18:31 email sender: sent 1
+2026-12-08 18:32 email sender: sent 1
+2026-12-08 18:35 email sender: sent 1
+2026-12-08 18:37 email sender: sent 1
+2026-12-08 18:39 email sender: sent 1
+email sender: skipped (<urlopen error EOF occurred in violation of protocol (_ssl.c:1129)>)
+email sender: skipped (<urlopen error [Errno 54] Connection reset by peer>)
+2026-12-08 18:47 email sender: sent 1
+2026-12-08 18:50 email sender: sent 1
+2026-12-08 18:52 email sender: sent 1
+2026-12-08 18:55 email sender: sent 1
+2026-12-08 18:57 email sender: sent 1
+2026-12-08 19:00 email sender: waiting (next at 19:01)
+2026-12-08 19:00 email sender: sent 1
+2026-12-08 19:02 email sender: sent 1
+2026-12-08 19:04 email sender: sent 1
+2026-12-08 19:07 email sender: sent 1
+2026-12-08 19:09 email sender: sent 1
+2026-12-08 19:11 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-08 19:24 email sender: sent 1
+2026-12-08 19:26 email sender: sent 1
+2026-12-08 19:27 email sender: sent 1
+2026-12-08 19:29 email sender: sent 1
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1346, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1257, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1303, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1252, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1012, in _send_output
+    self.send(msg)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 952, in send
+    self.connect()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1426, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 500, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1040, in _create
+    self.do_handshake()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1309, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 485, in main
+    send = (api("GET", f"email_sends?select=*&campaign_id=eq.{camp['id']}&status=eq.pending&order=created_at.asc&limit=1") or [None])[0]
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1349, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
+2026-12-08 19:32 email sender: sent 1
+2026-12-08 19:33 email sender: sent 1
+email sender: skipped (<urlopen error _ssl.c:1112: The handshake operation timed out>)
+2026-12-08 19:37 email sender: sent 1
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1346, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1257, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1303, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1252, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1012, in _send_output
+    self.send(msg)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 952, in send
+    self.connect()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1426, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 500, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1040, in _create
+    self.do_handshake()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1309, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 496, in main
+    if not is_test and is_unsubscribed(send["email"]):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 290, in is_unsubscribed
+    or api("GET", f"email_sends?select=id&email=ilike.{e}&unsubscribed_at=not.is.null&limit=1"))
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1349, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
+2026-12-08 21:20 email sender: 1 new lead(s) from the Google Sheet
+2026-12-09 02:43 email sender: 4 new lead(s) from the Google Sheet
+2026-12-09 05:12 email sender: 1 new lead(s) from the Google Sheet
+2026-12-09 06:00 email sender: waiting (outside 08:00–20:00 Malta)
