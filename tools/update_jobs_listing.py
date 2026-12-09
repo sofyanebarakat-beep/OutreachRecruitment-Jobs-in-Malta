@@ -21,6 +21,7 @@ The homepage and jobs page show only open jobs.
 """
 from __future__ import annotations
 import json
+import unicodedata
 import re
 from html import escape
 from pathlib import Path
@@ -300,10 +301,17 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         rf'\g<1>{cat_opts}\2', html, count=1, flags=re.S,
     )
 
-    # Location filter — unique cities
-    cities = sorted({j["location_slug"].split(",")[0].strip().title() for j in all_jobs})
+    # Town filter — one option per town, spelled as in the registry ("St. Julian's", "Valletta").
+    # A location that is only the country ("Malta") or outside Malta gets no option.
+    towns: dict[str, str] = {}
+    for j in all_jobs:
+        parts = [p.strip() for p in j["location"].split(",")]
+        if len(parts) < 2 or parts[-1].lower() != "malta":
+            continue
+        towns.setdefault(parts[0].lower(), parts[0])
     loc_opts = '<option value="">Choose...</option>' + "".join(
-        f'<option value="{c.lower()}">{c}, Malta</option>' for c in cities
+        f'<option value="{escape(k, quote=True)}">{escape(towns[k])}</option>'
+        for k in sorted(towns, key=lambda k: unicodedata.normalize("NFKD", k).encode("ascii", "ignore"))
     )
     html = re.sub(
         r'(<select class="text-field opening-filter-input" id="opening-location">).*?(</select>)',
@@ -341,7 +349,7 @@ def update_jobs_page_meta(html: str, open_n: int) -> str:
         (r'<meta content="[^"]*" name="twitter:title"/>', f'<meta content="{e(social_title)}" name="twitter:title"/>'),
         (r'<meta content="[^"]*" property="og:description"/>', f'<meta content="{e(social_desc)}" property="og:description"/>'),
         (r'<meta content="[^"]*" name="twitter:description"/>', f'<meta content="{e(social_desc)}" name="twitter:description"/>'),
-        (r'("@type": "WebPage",\s*"name": ")[^"]*(")', None),
+        (r'("@type": "(?:WebPage|CollectionPage)",\s*"name": ")[^"]*(")', None),
     ]
     for pat, rep in subs:
         if rep is None:
