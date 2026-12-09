@@ -13,7 +13,7 @@ Search Console window: 2026-11-09 → 2026-12-06 (28 days)
 | /jobs/ ranking queries (top 10) | 189 (32) | top 10 — | top-10 count rising |
 | Open jobs / with salary | 131 / 41 | salary — | salary on ≥ 60 % |
 | Internal links to /jobs/ (anchor "jobs in Malta") | 6257 (1836) | — | keep, don't inflate |
-| /jobs/ words (incl. cards) | 1752 | — | + 900–1,300 words of guide text |
+| /jobs/ words (incl. cards) | 1712 | — | + 900–1,300 words of guide text |
 | Whole site clicks / impressions | 1618 / 27092 | clicks — | — |
 
 ## Queries /jobs/ appears for
