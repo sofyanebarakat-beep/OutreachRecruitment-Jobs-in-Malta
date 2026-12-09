@@ -1,0 +1,28 @@
+# Jobs in Malta: ranking playbook for /jobs/
+
+**Goal:** https://outreachrecruitment.net/jobs/ ranks **#1 on Google for "jobs in Malta"** and is the page
+AI assistants (Google AI Overviews, ChatGPT, Perplexity, Copilot) cite when people ask where to find jobs in Malta.
+
+| File | What it is |
+|---|---|
+| [SKILL.md](SKILL.md) | Rules for Claude (and anyone) working on this goal. Read first. |
+| [01-diagnosis.md](01-diagnosis.md) | Why /jobs/ doesn't rank today, with Search Console evidence |
+| [02-seo-plan.md](02-seo-plan.md) | The 12-week SEO plan, week by week, with owners |
+| [03-geo-plan.md](03-geo-plan.md) | GEO: how to get /jobs/ cited by AI search |
+| [04-kpis.md](04-kpis.md) | KPIs, targets, checkpoints and how to read them |
+| [05-jobs-page-content-brief.md](05-jobs-page-content-brief.md) | Exact content blocks to add to /jobs/ (intro, guide, FAQ) |
+| [track_kpis.py](track_kpis.py) | Weekly KPI pull (Search Console + repo). Writes `reports/jobs-in-malta-kpis/<date>.md` |
+| [kpi-tracker.csv](kpi-tracker.csv) | One row per weekly run, for charts |
+
+## Weekly routine (Monday, 10 minutes)
+
+```bash
+python3 "JOBS IN MALTA RANKING/track_kpis.py"          # 28-day window
+python3 "JOBS IN MALTA RANKING/track_kpis.py" --days 7 # optional: short-term movement
+```
+
+Read the report and compare it with the checkpoint for this week in [04-kpis.md](04-kpis.md), then do
+the next unchecked tasks in [02-seo-plan.md](02-seo-plan.md).
+
+Baseline (2026-12-09): "jobs in Malta" is ranked by the **homepage at position 5.3** (0 clicks).
+/jobs/ is at **position 24**.
