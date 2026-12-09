@@ -11,6 +11,9 @@ AI assistants (Google AI Overviews, ChatGPT, Perplexity, Copilot) cite when peop
 | [03-geo-plan.md](03-geo-plan.md) | GEO: how to get /jobs/ cited by AI search |
 | [04-kpis.md](04-kpis.md) | KPIs, targets, checkpoints and how to read them |
 | [05-jobs-page-content-brief.md](05-jobs-page-content-brief.md) | Exact content blocks to add to /jobs/ (intro, guide, FAQ) |
+| [06-day-by-day-plan.md](06-day-by-day-plan.md) | **Day-by-day plan**: 10 Dec 2026 → 5 Mar 2027, on-page and off-page tasks for every working day |
+| [07-backlinks-offpage.md](07-backlinks-offpage.md) | Backlinks and off-page: rules, anchor mix, target list by tier, 6 email templates |
+| [backlink-tracker.csv](backlink-tracker.csv) | One row per link requested or earned |
 | [track_kpis.py](track_kpis.py) | Weekly KPI pull (Search Console + repo). Writes `reports/jobs-in-malta-kpis/<date>.md` |
 | [kpi-tracker.csv](kpi-tracker.csv) | One row per weekly run, for charts |
 
@@ -22,7 +25,7 @@ python3 "JOBS IN MALTA RANKING/track_kpis.py" --days 7 # optional: short-term mo
 ```
 
 Read the report and compare it with the checkpoint for this week in [04-kpis.md](04-kpis.md), then do
-the next unchecked tasks in [02-seo-plan.md](02-seo-plan.md).
+that day's tasks in [06-day-by-day-plan.md](06-day-by-day-plan.md).
 
 Baseline (2026-12-09): "jobs in Malta" is ranked by the **homepage at position 5.3** (0 clicks).
 /jobs/ is at **position 24**.
