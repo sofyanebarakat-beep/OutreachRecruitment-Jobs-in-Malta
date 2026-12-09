@@ -68,6 +68,10 @@ python3 "$SCRIPT_DIR/apply_analytics_tracking.py" 2>&1 | tee -a "$LOG_FILE"
 python3 "$SCRIPT_DIR/build_seo_service_catalog.py" 2>&1 | tee -a "$LOG_FILE"
 python3 "$SCRIPT_DIR/seo_course_automation.py" 2>&1 | tee -a "$LOG_FILE"
 SEO_EXIT_CODE=${PIPESTATUS[0]}
+echo "" | tee -a "$LOG_FILE"
+echo "=== Jobs in Malta KPIs (JOBS IN MALTA RANKING/track_kpis.py) ===" | tee -a "$LOG_FILE"
+# Daily row in kpi-tracker.csv + reports/jobs-in-malta-kpis/latest.md, committed and pushed (Admin › Jobs in Malta KPIs).
+python3 "$PROJECT_DIR/JOBS IN MALTA RANKING/track_kpis.py" --commit 2>&1 | grep -v -i "warning" | tail -n 4 | tee -a "$LOG_FILE"
 echo "Finished: $(date) | Exit: $EXIT_CODE" | tee -a "$LOG_FILE"
 
 # Keep only last 20 logs

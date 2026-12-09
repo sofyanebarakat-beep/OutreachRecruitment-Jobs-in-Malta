@@ -6,11 +6,16 @@ tools/seo_course_automation.py) and measures on-site signals from the repo, then
   * writes   reports/jobs-in-malta-kpis/<date>.md   (human report)
   * appends  JOBS IN MALTA RANKING/kpi-tracker.csv  (one row per run, for charts)
 
+Runs automatically every day from tools/run_sync_agent.sh (launchd, after the 07:00 job sync) with --commit.
+One row per day in kpi-tracker.csv (a re-run the same day replaces that day's row).
+Reports: reports/jobs-in-malta-kpis/latest.md every day + a dated copy on Mondays.
+
 Usage:  python3 "JOBS IN MALTA RANKING/track_kpis.py"            # last 28 days (ending 3 days ago)
         python3 "JOBS IN MALTA RANKING/track_kpis.py" --days 7
+        python3 "JOBS IN MALTA RANKING/track_kpis.py" --commit   # also commit + push the CSV and reports
 No personal data is collected: only queries, pages and aggregate numbers.
 """
-import argparse, csv, datetime as dt, json, re, sys
+import argparse, csv, datetime as dt, json, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -80,7 +85,8 @@ def onsite():
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--days", type=int, default=28); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--days", type=int, default=28)
+    ap.add_argument("--commit", action="store_true", help="git commit + push the CSV and reports"); a = ap.parse_args()
     start, end, qp, pages, site = gsc(a.days)
     for r in qp:
         r["q"], r["page"] = r["keys"][0].strip().lower(), norm(r["keys"][1])
@@ -109,36 +115,62 @@ def main():
         "open_jobs": oj, "jobs_with_salary": sal, "internal_links_to_jobs": links, "exact_anchor_links": exact,
         "jobs_page_words": words, "site_clicks": site["clicks"], "site_impr": site["impressions"],
     }
-    new = not CSV_PATH.exists()
-    with CSV_PATH.open("a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        if new:
-            w.writeheader()
-        w.writerow(row)
+    old = []
+    if CSV_PATH.exists():
+        with CSV_PATH.open(newline="", encoding="utf-8") as f:
+            old = [r for r in csv.DictReader(f)]
+    if a.days == 28:  # only the standard window goes into the daily history
+        hist = [r for r in old if r["run_date"] != row["run_date"]] + [{k: row[k] for k in FIELDS}]
+        with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS); w.writeheader(); w.writerows(hist)
+    prev = [r for r in old if r["run_date"] < row["run_date"]]
+    base = prev[0] if prev else None
+    week = next((r for r in reversed(prev) if r["run_date"] <= (dt.date.today() - dt.timedelta(days=7)).isoformat()), None)
+
+    def delta(key, better="up"):
+        out = []
+        for lab, ref in (("7 d", week), ("start", base)):
+            if not ref or ref.get(key) in (None, "") or row[key] in (None, ""):
+                continue
+            d = float(row[key]) - float(ref[key])
+            good = d > 0 if better == "up" else d < 0
+            out.append(f"{'+' if d > 0 else ''}{d:g} vs {lab}{' ✅' if d and good else ' ⚠️' if d else ''}")
+        return " · ".join(out) or "—"
 
     top_jobs = sorted(jq, key=lambda r: -r["impressions"])[:25]
     lost = sorted([r for r in cluster if r["page"].rstrip("/") != TARGET.rstrip("/") and r["q"] in CORE], key=lambda r: -r["impressions"])[:15]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     md = [f"# Jobs in Malta — KPI report {row['run_date']}", f"Search Console window: {row['start']} → {row['end']} ({a.days} days)\n",
-          "| KPI | Value | Target |", "|---|---|---|",
-          f"| Page Google ranks for \"jobs in malta\" | `{row['head_ranking_page'] or '—'}` | `/jobs/` |",
-          f"| /jobs/ position for \"jobs in malta\" | {row['head_pos_jobs'] or 'not shown'} | ≤ 3 (then 1) |",
-          f"| Homepage position for \"jobs in malta\" | {row['head_pos_home'] or 'not shown'} | should fade as /jobs/ takes over |",
-          f"| \"jobs in malta\" impressions / clicks | {row['head_impr']} / {row['head_clicks']} | clicks > 0, CTR ≥ 10 % at top 3 |",
-          f"| Core variants (malta jobs, vacancies malta…) impr / clicks | {row['core_impr']} / {row['core_clicks']} | growing; /jobs/ avg pos {row['core_pos_jobs'] or '—'} → ≤ 5 |",
-          f"| Jobs+Malta cluster: queries / impr / clicks | {row['cluster_queries']} / {row['cluster_impr']} / {row['cluster_clicks']} | +25 % per month |",
-          f"| /jobs/ page clicks / impr / CTR / avg pos | {jc} / {ji} / {row['jobs_page_ctr']} % / {row['jobs_page_pos']} | CTR ≥ 5 %, pos ≤ 8 |",
-          f"| /jobs/ ranking queries (top 10) | {row['jobs_page_queries']} ({row['jobs_top10_queries']}) | top-10 count rising |",
-          f"| Open jobs / with salary | {oj} / {sal} | salary on ≥ 60 % |",
-          f"| Internal links to /jobs/ (anchor \"jobs in Malta\") | {links} ({exact}) | exact-anchor links ≥ 150 |",
-          f"| /jobs/ words of text | {words} | ≥ 1,200 helpful words (not stuffing) |",
-          f"| Whole site clicks / impressions | {site['clicks']} / {site['impressions']} | — |", "",
+          "| KPI | Value | Change | Target |", "|---|---|---|---|",
+          f"| Page Google ranks for \"jobs in malta\" | `{row['head_ranking_page'] or '—'}` | {'✅ /jobs/ is the ranking page' if row['head_ranking_page'].rstrip('/') == '/jobs' else '—'} | `/jobs/` |",
+          f"| /jobs/ position for \"jobs in malta\" | {row['head_pos_jobs'] or 'not shown'} | {delta('head_pos_jobs', 'down')} | ≤ 3 (then 1) |",
+          f"| Homepage position for \"jobs in malta\" | {row['head_pos_home'] or 'not shown'} | {delta('head_pos_home', 'up')} | should fade as /jobs/ takes over |",
+          f"| \"jobs in malta\" impressions / clicks | {row['head_impr']} / {row['head_clicks']} | clicks {delta('head_clicks')} | clicks > 0, CTR ≥ 10 % at top 3 |",
+          f"| Core variants (malta jobs, vacancies malta…) impr / clicks | {row['core_impr']} / {row['core_clicks']} | /jobs/ pos {row['core_pos_jobs'] or '—'}: {delta('core_pos_jobs', 'down')} | /jobs/ avg pos ≤ 5 |",
+          f"| Jobs+Malta cluster: queries / impr / clicks | {row['cluster_queries']} / {row['cluster_impr']} / {row['cluster_clicks']} | clicks {delta('cluster_clicks')} | +25 % per month |",
+          f"| /jobs/ page clicks / impr / CTR / avg pos | {jc} / {ji} / {row['jobs_page_ctr']} % / {row['jobs_page_pos']} | clicks {delta('jobs_page_clicks')} | CTR ≥ 5 %, pos ≤ 8 |",
+          f"| /jobs/ ranking queries (top 10) | {row['jobs_page_queries']} ({row['jobs_top10_queries']}) | top 10 {delta('jobs_top10_queries')} | top-10 count rising |",
+          f"| Open jobs / with salary | {oj} / {sal} | salary {delta('jobs_with_salary')} | salary on ≥ 60 % |",
+          f"| Internal links to /jobs/ (anchor \"jobs in Malta\") | {links} ({exact}) | — | keep, don't inflate |",
+          f"| /jobs/ words (incl. cards) | {words} | {delta('jobs_page_words')} | + 900–1,300 words of guide text |",
+          f"| Whole site clicks / impressions | {site['clicks']} / {site['impressions']} | clicks {delta('site_clicks')} | — |", "",
           "## Queries /jobs/ appears for", "| Query | Impr | Clicks | Pos |", "|---|---|---|---|"]
     md += [f"| {r['q']} | {r['impressions']} | {r['clicks']} | {r['position']:.1f} |" for r in top_jobs]
     md += ["", "## Core queries won by another page (should move to /jobs/)", "| Query | Page | Impr | Pos |", "|---|---|---|---|"]
     md += [f"| {r['q']} | {r['page'].replace('https://outreachrecruitment.net', '')} | {r['impressions']} | {r['position']:.1f} |" for r in lost]
-    (OUT_DIR / f"{row['run_date']}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\n".join(md[:16]))
+    text = "\n".join(md) + "\n"
+    (OUT_DIR / "latest.md").write_text(text, encoding="utf-8")
+    if dt.date.today().weekday() == 0 or not any(OUT_DIR.glob("20*.md")):  # dated snapshot on Mondays
+        (OUT_DIR / f"{row['run_date']}.md").write_text(text, encoding="utf-8")
+    print("\n".join(md[:17]))
+    if a.commit:
+        git = lambda *args: subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+        git("add", "--", str(CSV_PATH.relative_to(ROOT)), str(OUT_DIR.relative_to(ROOT)))
+        if git("diff", "--cached", "--quiet").returncode:
+            git("commit", "-m", f"Jobs in Malta KPIs ({row['run_date']}): /jobs/ pos {row['head_pos_jobs'] or '-'}, ranking page {row['head_ranking_page'] or '-'}")
+            git("pull", "--no-rebase", "--no-edit", "origin", "main")
+            r = git("push", "origin", "main")
+            print("pushed" if r.returncode == 0 else f"push failed: {r.stderr.strip()[:300]}")
 
 
 if __name__ == "__main__":
