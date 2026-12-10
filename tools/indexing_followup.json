@@ -408,12 +408,12 @@
     "status": "ok"
   },
   "installation-technician-glass-aluminium-and-architectural-products": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "published": "2026-11-26",
     "indexed": false,
     "job_posting": false,
     "coverage": "Alternate page with proper canonical tag",
-    "status": "pending"
+    "status": "gave_up"
   },
   "sales-associate": {
     "checked": "2026-12-02",
@@ -440,7 +440,7 @@
     "status": "ok"
   },
   "sales-executive-paola": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "published": "2026-12-01",
     "indexed": false,
     "job_posting": false,
@@ -448,7 +448,7 @@
     "status": "pending"
   },
   "sous-chef-st-julian-s-2": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "published": "2026-12-02",
     "indexed": false,
     "job_posting": false,
@@ -456,7 +456,7 @@
     "status": "pending"
   },
   "restaurant-manager-st-julian-s-2": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "published": "2026-12-02",
     "indexed": false,
     "job_posting": false,
@@ -464,7 +464,7 @@
     "status": "pending"
   },
   "general-manager-private-members-club": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "published": "2026-12-02",
     "indexed": false,
     "job_posting": false,
@@ -488,11 +488,11 @@
     "status": "ok"
   },
   "product-executive": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-10",
     "published": "2026-12-05",
-    "indexed": false,
-    "job_posting": false,
-    "coverage": "URL is unknown to Google",
-    "status": "pending"
+    "indexed": true,
+    "job_posting": true,
+    "coverage": "Submitted and indexed",
+    "status": "ok"
   }
 }
