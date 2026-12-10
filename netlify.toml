@@ -1161,6 +1161,22 @@
   from = "/jobs-in-malta-this-week-7-december-2026/"
   to = "/blog/jobs-in-malta-this-week-7-december-2026.html"
   status = 200
+[[redirects]]
+  from = "/study-in-malta-from-philippines"
+  to = "/study-in-malta-from-philippines/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/study-in-malta-from-philippines.html"
+  to = "/study-in-malta-from-philippines/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/study-in-malta-from-philippines/"
+  to = "/blog/study-in-malta-from-philippines.html"
+  status = 200
 # ── Study in Malta Complete Guide — canonical trailing-slash URL ───────────
 [[redirects]]
   from = "/study-in-malta-complete-guide"
