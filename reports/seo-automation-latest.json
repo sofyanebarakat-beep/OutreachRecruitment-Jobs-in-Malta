@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:34:55.684941+01:00",
+  "generated_at": "2026-12-10T10:47:08.902599+01:00",
   "checks": {
     "gsc": {
       "ok": true,
@@ -15,7 +15,7 @@
     },
     "audit": {
       "ok": true,
-      "issues": 2817
+      "issues": 2816
     },
     "sectors": {
       "ok": true,
@@ -26,11 +26,11 @@
       "rows": 136
     },
     "experiments": {
-      "new": 0
+      "new": 418
     },
     "supabase": {
       "ok": true,
-      "alerts": 23
+      "alerts": 21
     }
   },
   "warnings": [],

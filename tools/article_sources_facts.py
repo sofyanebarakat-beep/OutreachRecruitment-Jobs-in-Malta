@@ -196,6 +196,10 @@ def add_citations(s: str, keys: list[str], touch: bool) -> str:
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, s, flags=re.S)
 
 
+# Articles that must never get the "By the numbers" facts box (user request); their Sources list is kept.
+NO_FACTS = {"part-time-mba-malta"}
+
+
 def process(path: Path, st: dict, facts_only: bool) -> bool:
     s = path.read_text(encoding="utf-8")
     if 'id="odBody"' not in s:
@@ -207,7 +211,7 @@ def process(path: Path, st: dict, facts_only: bool) -> bool:
     # facts box: replace, or insert right after the quick-answer section (else at the top of the body).
     # English articles only — the facts are written in English.
     s = re.sub(r'<div class="or-facts" data-or-facts(?:="")?>.*?</div>', "", s, flags=re.S)
-    box = facts_html(facts_for(key, st), lang) if lang == "en" else ""
+    box = facts_html(facts_for(key, st), lang) if lang == "en" and path.stem not in NO_FACTS else ""
     a, b = odbody_bounds(s)
     body = s[a:b]
     m = re.search(r'<div class="answer-box">.*?</div>\s*</section>', body, re.S)
