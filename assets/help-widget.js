@@ -60,6 +60,7 @@
     ".orh-opt.warn{border-color:#f4c7c3;background:#fff8f7}.orh-opt.warn span{color:#b42318}" +
     ".orfb{position:fixed;top:0;left:0;right:0;z-index:100001;display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:6px 44px 6px 14px;background:#b42318;color:#fff;font:600 14px/1.35 'BDO Grotesk',Arial,sans-serif;text-align:center;box-sizing:border-box}" +
     ".orfb a{color:#fff;text-decoration:underline;text-underline-offset:3px}.orfb button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:18px;line-height:1;cursor:pointer}" +
+    ".orfb a.orfb-link{text-decoration:none;letter-spacing:.02em}.orfb a.orfb-link,.orfb a.orfb-link strong,.orfb a.orfb-link span{color:#fff!important}.orfb a.orfb-link strong{font-weight:800}.orfb .orfb-more{text-decoration:underline;text-underline-offset:3px;white-space:nowrap;margin-left:6px;letter-spacing:0}.orfb a.orfb-link:hover .orfb-more{text-decoration-thickness:2px}" +
     ".orfb button:hover{background:rgba(255,255,255,.3)}html.orfb-on body{padding-top:var(--orfb-h,40px)!important}html.orfb-on.orfb-navfix .navigation.w-nav{top:var(--orfb-h,40px)!important}" +
     "@media(max-width:600px){.orfb{font-size:13px;justify-content:flex-start;text-align:left}}" +
     ".orfb.in-nav{box-sizing:border-box;max-width:100%;position:relative;top:auto;left:auto;right:auto;z-index:2;min-height:34px;padding:6px 44px 6px 18px;border-radius:20px 20px 0 0;font-size:13.5px}" +
@@ -82,12 +83,12 @@
 
   /* ---------- fraud warning bar (dismissible for 7 days) ---------- */
   (function () {
-    var KEYB = "or_fraud_bar_hidden_until_v2", until = 0;
+    var KEYB = "or_fraud_bar_hidden_until_v3", until = 0;
     try { until = +localStorage.getItem(KEYB) || 0; } catch (e) {}
     if (Date.now() < until || /^\/fraud-notice/.test(location.pathname)) return;
     var bar = document.createElement("div");
     bar.className = "orfb"; bar.setAttribute("role", "status");
-    bar.innerHTML = '<span>⚠️ Beware of fake job offers using our name. <a href="/fraud-notice/">Read our notice</a></span><button type="button" aria-label="Hide this notice">×</button>';
+    bar.innerHTML = '<a class="orfb-link" href="/fraud-notice/"><span aria-hidden="true">⚠️</span> <strong>PUBLIC NOTICE:</strong> FRAUDULENT ACTIVITIES USING OUR COMPANY NAME <span class="orfb-more">Read more →</span></a><button type="button" aria-label="Hide this notice">×</button>';
     var root = document.documentElement;
     var nav = document.querySelector(".navigation.w-nav"), pill = nav && nav.querySelector(".navigation-content");
     function size() { root.style.setProperty("--orfb-h", bar.offsetHeight + "px"); }
