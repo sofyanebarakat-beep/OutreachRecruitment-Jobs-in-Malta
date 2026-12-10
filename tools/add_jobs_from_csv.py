@@ -49,6 +49,9 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from normalize_jobposting_enums import normalize_html  # noqa: E402
+
 ROOT   = Path(__file__).resolve().parents[1]
 TOOLS  = ROOT / "tools"
 JOBS   = ROOT / "jobs"
@@ -721,6 +724,8 @@ def main(csv_path: str) -> None:
         # Generate HTML
         try:
             html = generate_job_page(job, other_jobs=registry)
+            # Google-valid enums for experience/educationRequirements (GSC warnings)
+            html = normalize_html(html)
         except Exception as e:
             print(f"  ERROR generating {slug}: {e}")
             continue

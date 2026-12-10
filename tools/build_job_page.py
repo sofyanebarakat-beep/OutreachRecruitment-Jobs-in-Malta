@@ -33,6 +33,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import sync_job_listings as SJL  # noqa: E402
+from normalize_jobposting_enums import normalize_posting  # noqa: E402
 
 SITE = "https://outreachrecruitment.net"
 ATS = "https://outreach-recruitment-agency.careers-page.com"
@@ -117,6 +118,8 @@ def build(spec: dict) -> str:
             d["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sp["faq"]]
         elif t == "ImageObject":
             d.update({"url": img, "caption": f"{title} job opportunity in {city_full} — Outreach Recruitment"})
+        if t == "JobPosting":
+            normalize_posting(d)  # Google-valid enums (GSC "Invalid enum value")
         blocks.append((m.group(0), m.group(1) + json.dumps(d, indent=2, ensure_ascii=False) + m.group(3)))
     for old, new in blocks:
         s = s.replace(old, new, 1)
