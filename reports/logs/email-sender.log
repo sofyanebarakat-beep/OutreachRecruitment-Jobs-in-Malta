@@ -4428,3 +4428,84 @@ urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
 2026-12-09 02:43 email sender: 4 new lead(s) from the Google Sheet
 2026-12-09 05:12 email sender: 1 new lead(s) from the Google Sheet
 2026-12-09 06:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-09 07:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-09 08:00 email sender: waiting (next at 08:06)
+2026-12-09 08:00 email sender: sent 1
+2026-12-09 08:06 email sender: sent 1
+2026-12-09 08:10 email sender: sent 1
+2026-12-09 08:17 email sender: sent 1
+2026-12-09 08:21 email sender: sent 1
+2026-12-09 08:23 email sender: 1 new lead(s) from the Google Sheet
+2026-12-09 08:29 email sender: sent 1
+2026-12-09 08:34 email sender: sent 1
+2026-12-09 08:35 email sender: sent 1
+2026-12-09 08:44 email sender: sent 1
+2026-12-09 08:53 email sender: sent 1
+2026-12-09 09:00 email sender: waiting (next at 09:05)
+2026-12-09 09:05 email sender: sent 1
+2026-12-09 09:16 email sender: sent 1
+2026-12-09 09:36 email sender: sent 1
+2026-12-09 09:38 email sender: 1 new lead(s) from the Google Sheet
+2026-12-09 09:38 email sender: sent 1
+2026-12-09 09:41 email sender: sent 1
+2026-12-09 09:51 email sender: sent 1
+2026-12-09 09:54 email sender: sent 1
+2026-12-09 10:06 email sender: sent 1
+2026-12-09 10:18 email sender: sent 1
+2026-12-09 10:25 email sender: sent 1
+2026-12-09 10:36 email sender: sent 1
+2026-12-09 10:47 email sender: sent 1
+2026-12-09 10:58 email sender: sent 1
+2026-12-09 11:00 email sender: waiting (next at 11:07)
+2026-12-09 11:08 email sender: sent 1
+2026-12-09 11:12 email sender: sent 1
+2026-12-09 11:23 email sender: sent 1
+2026-12-09 11:27 email sender: sent 1
+2026-12-09 11:38 email sender: sent 1
+2026-12-09 11:47 email sender: sent 1
+2026-12-09 11:59 email sender: sent 1
+2026-12-09 12:00 email sender: waiting (next at 12:02)
+2026-12-09 12:02 email sender: sent 1
+2026-12-09 12:08 email sender: sent 1
+2026-12-09 12:20 email sender: sent 1
+2026-12-09 12:26 email sender: sent 1
+2026-12-09 12:30 email sender: sent 1
+2026-12-09 12:37 email sender: sent 1
+2026-12-09 12:44 email sender: sent 1
+2026-12-09 12:55 email sender: sent 1
+2026-12-09 13:00 email sender: waiting (next at 13:03)
+2026-12-09 13:04 email sender: sent 1
+2026-12-09 13:09 email sender: sent 1
+2026-12-09 13:12 email sender: sent 1
+2026-12-09 13:24 email sender: sent 1
+2026-12-09 13:29 email sender: sent 1
+2026-12-09 13:38 email sender: sent 1
+2026-12-09 13:42 email sender: sent 1
+2026-12-09 14:03 email sender: sent 1
+2026-12-09 14:13 email sender: sent 1
+2026-12-09 14:14 email sender: 1 new lead(s) from the Google Sheet
+2026-12-09 14:14 email sender: sent 1
+2026-12-09 14:21 email sender: sent 1
+2026-12-09 14:31 email sender: sent 1
+2026-12-09 14:39 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-09 21:50 email sender: 2 new lead(s) from the Google Sheet
+2026-12-09 22:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-09 23:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-10 00:00 email sender: waiting (outside 08:00–20:00 Malta)
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-10 08:28 email sender: 1 new lead(s) from the Google Sheet
+2026-12-10 08:28 email sender: sent 1
+2026-12-10 09:00 email sender: waiting (next at 09:10)
+2026-12-10 09:00 email sender: sent 1
+2026-12-10 09:10 email sender: sent 1
+2026-12-10 09:21 email sender: sent 1
+2026-12-10 09:32 email sender: sent 1
+2026-12-10 09:37 email sender: sent 1
