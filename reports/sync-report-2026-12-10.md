@@ -1,6 +1,6 @@
 # Job Sync Report — 2026-12-10
 
-Generated: 2026-12-10T09:17:12
+Generated: 2026-12-10T10:30:23
 
 ## Summary
 
@@ -8,24 +8,24 @@ Generated: 2026-12-10T09:17:12
 |---|---|
 | Careers Page Jobs | 130 |
 | Careers Jobs Scraped | 130 |
-| Website Jobs | 131 |
-| **Sync Score** | **94.8% — Needs Attention** |
+| Website Jobs | 130 |
+| **Sync Score** | **95.0% — Needs Attention** |
 | Missing from Website | 5 |
-| Extra on Website | 4 |
+| Extra on Website | 3 |
 | Title Mismatches | 3 |
 | Location Mismatches | 0 |
 | Broken Links | 0 |
 | SEO Issues | 31 |
 | Sitemap Missing | 0 |
-| Possible Duplicates | 26 |
+| Possible Duplicates | 25 |
 | Schema Issues | 0 |
 | Google Indexing Submitted | 0 |
 | Google Indexing Successful | 0 |
 | Google Indexing Failed | 0 |
-| Average Ranking Readiness | 83.7/100 |
+| Average Ranking Readiness | 83.9/100 |
 | High-Priority Ranking Jobs | 13 |
-| GSC URLs Checked | 131 |
-| GSC Problem Groups | 121 |
+| GSC URLs Checked | 130 |
+| GSC Problem Groups | 120 |
 
 ## Jobs to Add (Missing from Website)
 
@@ -37,7 +37,6 @@ Generated: 2026-12-10T09:17:12
 
 ## Jobs to Remove (Extra on Website)
 
-- Sushi Chef
 - Mini Bus Driver – Licence D
 - Deli Counter Assistant / Salumeria Specialist
 - Application Developer (Drupal)
@@ -102,7 +101,6 @@ Generated: 2026-12-10T09:17:12
 |---|---|---|
 | [Delivery Driver - Malta C License](https://outreachrecruitment.net/jobs/delivery-driver-malta-c-license) | [Delivery Drivers - C1 Malta License](https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license) | 0.91 |
 | [Project Manager](https://outreachrecruitment.net/jobs/project-manager) | [HVAC Project Manager](https://outreachrecruitment.net/jobs/hvac-project-manager) | 0.86 |
-| [Sous Chef](https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2) | [Sushi Chef](https://outreachrecruitment.net/jobs/sushi-chef) | 0.84 |
 | [Leasing Administration Officer](https://outreachrecruitment.net/jobs/leasing-administration-officer) | [HR Administration Officer](https://outreachrecruitment.net/jobs/hr-administration-officer) | 0.84 |
 | [Customer Care Agent](https://outreachrecruitment.net/jobs/customer-care-agent) | [Customer Contact Agent](https://outreachrecruitment.net/jobs/customer-contact-agent) | 0.83 |
 | [Heavy Machine Operator](https://outreachrecruitment.net/jobs/heavy-machine-operator) | [CNC Machine Operator](https://outreachrecruitment.net/jobs/cnc-machine-operator) | 0.81 |
@@ -134,10 +132,10 @@ Generated: 2026-12-10T09:17:12
 ## Ranking Action Plan
 
 1. Fix 13 high-priority job page(s) below 70/100
-2. Fix 116 job page(s) with keyword targeting gaps
-3. Fix 49 job page(s) missing category-page internal links
-4. Fix 115 job page(s) needing deeper content
-5. Fix 26 possible duplicate/cannibalization pair(s) to review
+2. Fix 115 job page(s) with keyword targeting gaps
+3. Fix 48 job page(s) missing category-page internal links
+4. Fix 114 job page(s) needing deeper content
+5. Fix 25 possible duplicate/cannibalization pair(s) to review
 
 ## Google Search Console Action Plan
 
@@ -170,7 +168,6 @@ Generated: 2026-12-10T09:17:12
 - **[Warranty Administrator](https://outreachrecruitment.net/jobs/warranty-administrator)**: URL is unknown to Google
 - **[Back Office Administrator](https://outreachrecruitment.net/jobs/back-office-administrator)**: URL is unknown to Google
 - **[Leasing Administration Officer](https://outreachrecruitment.net/jobs/leasing-administration-officer)**: URL is unknown to Google
-- **[Sushi Chef](https://outreachrecruitment.net/jobs/sushi-chef)**: Alternate page with proper canonical tag
 - **[Senior Clerk](https://outreachrecruitment.net/jobs/senior-clerk)**: URL is unknown to Google
 - **[Customer Experience Assistant](https://outreachrecruitment.net/jobs/customer-experience-assistant)**: URL is unknown to Google
 - **[PDI Leading Hand](https://outreachrecruitment.net/jobs/pdi-leading-hand)**: Alternate page with proper canonical tag
@@ -178,6 +175,7 @@ Generated: 2026-12-10T09:17:12
 - **[Maintenance Person](https://outreachrecruitment.net/jobs/maintenance-person)**: Alternate page with proper canonical tag
 - **[Accounting Officer](https://outreachrecruitment.net/jobs/accounting-officer)**: URL is unknown to Google
 - **[Truck / Trailer Driver](https://outreachrecruitment.net/jobs/truck-trailer-driver)**: Alternate page with proper canonical tag
+- **[Hotel Maintenance Assistant](https://outreachrecruitment.net/jobs/hotel-maintenance-assistant)**: Alternate page with proper canonical tag
 
 ## Canonical Conflicts
 
@@ -287,8 +285,8 @@ Generated: 2026-12-10T09:17:12
 | Administration | 13 | 83.5/100 | 8 |
 | Logistics | 11 | 84.1/100 | 5 |
 | Wellness | 2 | 85.0/100 | 1 |
-| Hospitality | 19 | 86.0/100 | 7 |
 | Insurance | 4 | 86.2/100 | 1 |
+| Hospitality | 18 | 87.4/100 | 5 |
 | Customer Service | 3 | 87.7/100 | 1 |
 | Construction | 11 | 88.6/100 | 2 |
 | IT & Technology | 3 | 90.7/100 | 1 |
@@ -331,7 +329,6 @@ Generated: 2026-12-10T09:17:12
 ## Internal Link Coverage
 
 - **[Product Executive](https://outreachrecruitment.net/jobs/product-executive)**: Not linked from a category jobs page
-- **[Waiters](https://outreachrecruitment.net/jobs/waiters-st-julian-s)**: Not linked from a category jobs page
 - **[Sous Chef](https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2)**: Not linked from a category jobs page
 - **[Restaurant Manager](https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2)**: Not linked from a category jobs page
 - **[General Manager – Private Members Club](https://outreachrecruitment.net/jobs/general-manager-private-members-club)**: Not linked from a category jobs page
@@ -360,39 +357,40 @@ Generated: 2026-12-10T09:17:12
 - **[Ship Chandler](https://outreachrecruitment.net/jobs/ship-chandler)**: Not linked from a category jobs page
 - **[Fleet Mechanical Superintendent](https://outreachrecruitment.net/jobs/fleet-mechanical-superintendent)**: Not linked from a category jobs page
 - **[Customer Care Agent](https://outreachrecruitment.net/jobs/customer-care-agent)**: Not linked from a category jobs page
+- **[Tank Cleaner](https://outreachrecruitment.net/jobs/tank-cleaner)**: Not linked from a category jobs page
 
 ## Content Quality Checks
 
-- **[Product Executive](https://outreachrecruitment.net/jobs/product-executive)** — 5165 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Bartenders](https://outreachrecruitment.net/jobs/bartenders-st-julian-s)** — 5446 words: Missing offer/benefits section
-- **[Waiters](https://outreachrecruitment.net/jobs/waiters-st-julian-s)** — 5486 words: Missing offer/benefits section
-- **[Sous Chef](https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2)** — 5468 words: Missing offer/benefits section
-- **[Restaurant Manager](https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2)** — 5381 words: Missing offer/benefits section
-- **[General Manager – Private Members Club](https://outreachrecruitment.net/jobs/general-manager-private-members-club)** — 5419 words: Missing offer/benefits section
-- **[Sales Executive](https://outreachrecruitment.net/jobs/sales-executive-paola)** — 5250 words: Missing offer/benefits section
-- **[Sales Associate](https://outreachrecruitment.net/jobs/sales-associate)** — 5154 words: Missing offer/benefits section
-- **[Accommodations Coordinator](https://outreachrecruitment.net/jobs/accommodations-coordinator)** — 5414 words: Missing offer/benefits section
-- **[All-Round Beauty Therapist](https://outreachrecruitment.net/jobs/all-round-beauty-therapist)** — 5485 words: Missing offer/benefits section
-- **[Installation Technician - Glass, Aluminium & Architectural Products](https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products)** — 5911 words: Missing offer/benefits section
-- **[Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk-luqa)** — 5447 words: Missing offer/benefits section
-- **[Showroom Sales & Administration Assistant](https://outreachrecruitment.net/jobs/showroom-sales-and-administration-assistant)** — 5570 words: Missing offer/benefits section
-- **[Accountant](https://outreachrecruitment.net/jobs/accountant)** — 5519 words: Missing offer/benefits section
-- **[Billing Administrator](https://outreachrecruitment.net/jobs/billing-administrator)** — 5565 words: Missing offer/benefits section
-- **[Architect / Draughtsperson](https://outreachrecruitment.net/jobs/architect-draughtsperson)** — 5381 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Sales Director](https://outreachrecruitment.net/jobs/sales-director)** — 5792 words: Missing offer/benefits section
-- **[Workshop Manager](https://outreachrecruitment.net/jobs/workshop-manager)** — 5486 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Chef de Partie (Breakfast)](https://outreachrecruitment.net/jobs/chef-de-partie-breakfast)** — 5123 words: Missing offer/benefits section
-- **[Workshop Team Leader](https://outreachrecruitment.net/jobs/workshop-team-leader)** — 5454 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Aftersales Administrator](https://outreachrecruitment.net/jobs/aftersales-administrator)** — 5278 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Senior Technician](https://outreachrecruitment.net/jobs/senior-technician)** — 5406 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk)** — 5217 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Sales Manager](https://outreachrecruitment.net/jobs/sales-manager-gzira)** — 5393 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Senior Corporate Administrator](https://outreachrecruitment.net/jobs/senior-corporate-administrator)** — 5659 words: Missing offer/benefits section
-- **[Workshop Assistant Manager](https://outreachrecruitment.net/jobs/workshop-assistant-manager)** — 5685 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Aftersales Receptionist](https://outreachrecruitment.net/jobs/aftersales-receptionist)** — 5397 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Warranty Administrator](https://outreachrecruitment.net/jobs/warranty-administrator)** — 5461 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Back Office Administrator](https://outreachrecruitment.net/jobs/back-office-administrator)** — 5407 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
-- **[Leasing Administration Officer](https://outreachrecruitment.net/jobs/leasing-administration-officer)** — 5377 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Product Executive](https://outreachrecruitment.net/jobs/product-executive)** — 5153 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Bartenders](https://outreachrecruitment.net/jobs/bartenders-st-julian-s)** — 5435 words: Missing offer/benefits section
+- **[Waiters](https://outreachrecruitment.net/jobs/waiters-st-julian-s)** — 5467 words: Missing offer/benefits section
+- **[Sous Chef](https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2)** — 5445 words: Missing offer/benefits section
+- **[Restaurant Manager](https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2)** — 5359 words: Missing offer/benefits section
+- **[General Manager – Private Members Club](https://outreachrecruitment.net/jobs/general-manager-private-members-club)** — 5387 words: Missing offer/benefits section
+- **[Sales Executive](https://outreachrecruitment.net/jobs/sales-executive-paola)** — 5241 words: Missing offer/benefits section
+- **[Sales Associate](https://outreachrecruitment.net/jobs/sales-associate)** — 5145 words: Missing offer/benefits section
+- **[Accommodations Coordinator](https://outreachrecruitment.net/jobs/accommodations-coordinator)** — 5399 words: Missing offer/benefits section
+- **[All-Round Beauty Therapist](https://outreachrecruitment.net/jobs/all-round-beauty-therapist)** — 5467 words: Missing offer/benefits section
+- **[Installation Technician - Glass, Aluminium & Architectural Products](https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products)** — 5885 words: Missing offer/benefits section
+- **[Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk-luqa)** — 5432 words: Missing offer/benefits section
+- **[Showroom Sales & Administration Assistant](https://outreachrecruitment.net/jobs/showroom-sales-and-administration-assistant)** — 5556 words: Missing offer/benefits section
+- **[Accountant](https://outreachrecruitment.net/jobs/accountant)** — 5493 words: Missing offer/benefits section
+- **[Billing Administrator](https://outreachrecruitment.net/jobs/billing-administrator)** — 5552 words: Missing offer/benefits section
+- **[Architect / Draughtsperson](https://outreachrecruitment.net/jobs/architect-draughtsperson)** — 5357 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Sales Director](https://outreachrecruitment.net/jobs/sales-director)** — 5764 words: Missing offer/benefits section
+- **[Workshop Manager](https://outreachrecruitment.net/jobs/workshop-manager)** — 5473 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Chef de Partie (Breakfast)](https://outreachrecruitment.net/jobs/chef-de-partie-breakfast)** — 5113 words: Missing offer/benefits section
+- **[Workshop Team Leader](https://outreachrecruitment.net/jobs/workshop-team-leader)** — 5443 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Aftersales Administrator](https://outreachrecruitment.net/jobs/aftersales-administrator)** — 5268 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Senior Technician](https://outreachrecruitment.net/jobs/senior-technician)** — 5392 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk)** — 5200 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Sales Manager](https://outreachrecruitment.net/jobs/sales-manager-gzira)** — 5384 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Senior Corporate Administrator](https://outreachrecruitment.net/jobs/senior-corporate-administrator)** — 5629 words: Missing offer/benefits section
+- **[Workshop Assistant Manager](https://outreachrecruitment.net/jobs/workshop-assistant-manager)** — 5669 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Aftersales Receptionist](https://outreachrecruitment.net/jobs/aftersales-receptionist)** — 5384 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Warranty Administrator](https://outreachrecruitment.net/jobs/warranty-administrator)** — 5453 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Back Office Administrator](https://outreachrecruitment.net/jobs/back-office-administrator)** — 5393 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
+- **[Leasing Administration Officer](https://outreachrecruitment.net/jobs/leasing-administration-officer)** — 5359 words: Missing offer/benefits section; Salary/baseSalary missing or not specific
 
 ## JobPosting Rich Results Eligibility
 
@@ -401,8 +399,8 @@ Generated: 2026-12-10T09:17:12
 ## Actions Required
 
 1. Add 5 missing job(s) to website
-2. Remove 4 closed job(s) from website
+2. Remove 3 closed job(s) from website
 3. Review 3 possible title mismatch(es)
 4. Fix 31 SEO issue(s)
-5. Review 26 possible duplicate job(s)
+5. Review 25 possible duplicate job(s)
 6. Improve 13 high-priority ranking page(s) below 70/100
