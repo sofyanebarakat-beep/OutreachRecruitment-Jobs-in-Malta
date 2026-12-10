@@ -25,7 +25,7 @@ import unicodedata
 import re
 from html import escape
 from pathlib import Path
-from datetime import date
+from datetime import date, timedelta
 
 ROOT     = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "tools" / "jobs_registry.json"
@@ -318,14 +318,14 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         rf'\g<1>{loc_opts}\2', html, count=1, flags=re.S,
     )
 
-    html = update_jobs_page_meta(html, open_n)
+    html = update_jobs_page_meta(html, open_n, all_jobs)
 
     path.write_text(html, encoding="utf-8")
     print(f"  jobs/index.html — {n} job(s), {featured} featured, {len(cats)} categories")
 
 
 
-def update_jobs_page_meta(html: str, open_n: int) -> str:
+def update_jobs_page_meta(html: str, open_n: int, open_jobs: list[dict] | None = None) -> str:
     """Title, description, og/twitter and WebPage name on /jobs/: live open count + current month.
 
     Runs daily with the job sync, so the count and "(December 2026)" never go stale.
@@ -336,8 +336,14 @@ def update_jobs_page_meta(html: str, open_n: int) -> str:
     month = datetime.now(ZoneInfo("Europe/Malta")).strftime("%B %Y")
     vac = "Vacancy" if open_n == 1 else "Vacancies"
     title = f"Jobs in Malta – {open_n} {vac}, Updated Daily ({month})"
-    desc = (f"Browse {open_n} jobs in Malta — hospitality, finance, IT, construction, sales and more. "
-            f"EU and non-EU candidates welcome. New vacancies added daily; apply online.")
+    open_jobs = open_jobs or []
+    today_mt = datetime.now(ZoneInfo("Europe/Malta")).date()
+    week_ago = (today_mt - timedelta(days=7)).isoformat()
+    new_7d = sum(1 for j in open_jobs if (j.get("date") or "") > week_ago)
+    with_salary = sum(1 for j in open_jobs if j.get("salary"))
+    new_part = f" ({new_7d} new this week)" if new_7d else ""
+    desc = (f"Browse {open_n} jobs in Malta{new_part}. Hospitality, engineering, sales, finance and more. "
+            f"{with_salary} with salary shown. EU and non-EU candidates welcome. Apply online.")
     social_title = f"Jobs in Malta – {open_n} Current {vac} | Outreach Recruitment"
     social_desc = (f"{open_n} current job vacancies in Malta — hospitality, finance, IT, healthcare, construction "
                    f"and more. EU and non-EU candidates welcome. Apply through Outreach Recruitment Agency Malta.")
