@@ -200,6 +200,10 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         if j.get("lastmod") or j.get("date")
     ]
     latest_update = max(updated_dates, default=None)
+    # The list is checked against the careers site on every daily run, so "updated" = the run date.
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo as _Zone
+    latest_update = _dt.now(_Zone("Europe/Malta")).date()
     updated_label = (
         f"{latest_update.strftime('%B')} {latest_update.day}, {latest_update.year}"
         if latest_update else ""
@@ -251,6 +255,7 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         f'{open_n} current job vacancies in Malta',
         html,
     )
+    html = upsert_jobs_answer(html, all_jobs, open_n, latest_update)
     if '/assets/featured-jobs.css' not in html:
         html = html.replace(
             '</head>',
@@ -323,6 +328,37 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
     path.write_text(html, encoding="utf-8")
     print(f"  jobs/index.html — {n} job(s), {featured} featured, {len(cats)} categories")
 
+
+
+ANSWER_RE = re.compile(r'<p class="jobs-answer"[^>]*>.*?</p>', re.S)
+SUBTITLE = 'Find your next job in Malta</p>'
+
+
+def _sector(name: str) -> str:
+    """'Engineering & Maintenance' -> 'engineering & maintenance', keeping acronyms like IT."""
+    return " ".join(w if (w.isupper() and len(w) > 1) else w.lower() for w in name.split())
+
+
+def upsert_jobs_answer(html: str, open_jobs: list[dict], open_n: int, day: date) -> str:
+    """Answer block right under the /jobs/ H1 + subtitle (40–60 words), rebuilt from the registry on every run."""
+    counts: dict[str, int] = {}
+    for j in open_jobs:
+        counts[j["category"]] = counts.get(j["category"], 0) + 1
+    top = [c for c, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:3]]
+    sectors = (", ".join(_sector(c) for c in top[:-1]) + " and " + _sector(top[-1])) if len(top) > 1 else (_sector(top[0]) if top else "")
+    with_salary = sum(1 for j in open_jobs if j.get("salary"))
+    text = (f"{open_n} open jobs in Malta today, updated {day.day} {day.strftime('%B %Y')}. "
+            + (f"Most roles are in {sectors}; " if sectors else "")
+            + f"{with_salary} publish a salary. EU/EEA citizens can apply directly. Non-EU candidates need a work permit "
+              "(Single Permit) arranged with the employer. Every role is checked by our recruitment team before it goes live.")
+    block = ('<p class="jobs-answer" id="jobs-answer" style="max-width:680px;margin:.9rem auto 0;font-size:1.05rem;'
+             f'line-height:1.6;">{escape(text, quote=False)}</p>')
+    if ANSWER_RE.search(html):
+        return ANSWER_RE.sub(lambda m: block, html, count=1)
+    if SUBTITLE not in html:
+        print("  WARNING: /jobs/ subtitle not found — answer block not added")
+        return html
+    return html.replace(SUBTITLE, SUBTITLE + block, 1)
 
 
 def update_jobs_page_meta(html: str, open_n: int, open_jobs: list[dict] | None = None) -> str:
