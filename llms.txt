@@ -1,11 +1,19 @@
 # Outreach Recruitment
 
-> Malta's leading recruitment agency connecting EU candidates with jobs in Malta and across Europe.
+> Outreach Recruitment is a recruitment agency in Malta. It helps employers in Malta hire skilled staff and lists its current job vacancies in Malta on one jobs page: https://outreachrecruitment.net/jobs/
 
-Outreach Recruitment is a Malta-based recruitment agency that connects employers with qualified EU candidates across various sectors. We provide end-to-end recruitment support including candidate sourcing, CV screening, interview coordination, and visa assistance.
+Outreach Recruitment is a Malta-based recruitment agency that connects employers with qualified candidates across hospitality, construction, finance, IT, customer service and other sectors. We provide end-to-end recruitment support including candidate sourcing, CV screening, interview coordination and work-permit guidance.
+
+## Jobs in Malta
+- [Jobs in Malta – all current vacancies](https://outreachrecruitment.net/jobs/): The main page for jobs in Malta. Every open vacancy we recruit for, updated daily from our careers system, with town, job type and salary where the employer publishes one. Filter by category and town; each job has its own page with an online application.
+- [Hospitality jobs in Malta](https://outreachrecruitment.net/hospitality-jobs-in-malta): Chefs, waiters, front office and housekeeping roles
+- [Construction jobs in Malta](https://outreachrecruitment.net/construction-jobs-in-malta): Trades, site and project roles
+- [Customer service jobs in Malta](https://outreachrecruitment.net/customer-service-jobs-in-malta): Multilingual call centre and customer support roles
+- [Subcontracting jobs in Malta](https://outreachrecruitment.net/subcontracting-jobs-in-malta): Roles employed through a subcontracting arrangement
 
 ## Job Seekers
-- [Current job openings](https://outreachrecruitment.net/jobs): Browse open roles in Malta and apply directly
+- [Help Center](https://outreachrecruitment.net/help-center/): Answers about applying, work permits and our process, and a form to contact the team
+- [Fraud notice](https://outreachrecruitment.net/fraud-notice/): Warning about fraudsters using our name. Our team only emails from @outreachrecruitment.net, every job we recruit for is listed on /jobs/, and candidates should never send money, bank details or personal documents to anyone offering a job in our name
 - [Study in Malta](https://outreachrecruitment.net/study-in-malta): Consultation and university program guidance for international students
 - [Blog](https://outreachrecruitment.net/blog): Career advice and Malta job market insights
 
@@ -14,6 +22,7 @@ Outreach Recruitment is a Malta-based recruitment agency that connects employers
 - [Contact us](https://outreachrecruitment.net/contact-us): Get in touch to discuss hiring needs
 
 ## Optional
+- [About us](https://outreachrecruitment.net/about): Who we are
 - [LinkedIn](https://www.linkedin.com/company/outreach-recruitment-agency/): Company updates and job postings
 - [Facebook](https://www.facebook.com/outreachrecruit/): Company updates and job postings
 - [Instagram](https://www.instagram.com/outreachrecruitment_agency): Company updates and job postings
