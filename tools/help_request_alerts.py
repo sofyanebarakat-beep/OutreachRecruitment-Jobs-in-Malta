@@ -4,8 +4,9 @@ help_request_alerts.py — email the team about new Help Center requests.
 
 Reads help_requests where alerted_at is null (Supabase service key from tools/private/seo_automation.env),
 sends an internal alert and, for Hire enquiries, a branded confirmation to the employer, then marks
-them alerted. "Jobs in Malta" requests are routed by current location: Malta -> team as usual; Europe -> hr@;
-outside Europe -> no team alert, a polite automatic reply from noreply@ two hours after the request. A dedicated launch agent checks every minute while the Mac is on.
+them alerted. Job-seeker requests ("Jobs in Malta" and "General") from people located in Malta, Europe (incl. the UK)
+or the United States go to hr@ only. "Jobs in Malta" requests from anywhere else get no team alert, but a polite
+automatic reply from noreply@ two hours after the request. Fraud reports carry a red "Fraud report" banner. A dedicated launch agent checks every minute while the Mac is on.
 
 Usage: python3 tools/help_request_alerts.py [--dry-run]
 """
@@ -29,6 +30,8 @@ HIRE_TO = ["sbarakat@outreachrecruitment.net", "hr@outreachrecruitment.net", "az
 OWNER = {"Hire": "Andrea Zambrano", "Study in Malta": "Jeraldin Daniela Bohorquez", "Jobs in Malta": "Julián Longan Granados", "General": "Katherin"}
 LOGO = "https://outreachrecruitment.net/assets/job-card-logo.jpg"
 EUROPE_TO = ["hr@outreachrecruitment.net"]
+JOBSEEKER_TOPICS = {"Jobs in Malta", "General"}
+USA = {"United States", "United States of America", "USA", "US"}
 NOREPLY = "noreply@outreachrecruitment.net"
 ABROAD_DELAY_HOURS = 2
 # Current-location names exactly as the Help Center country picker writes them (Intl English names), Malta excluded.
@@ -43,11 +46,15 @@ EUROPE = {
 
 
 def region(location: str | None) -> str:
-    """'malta' (or unknown), 'europe' or 'abroad' for a Help Center current location."""
+    """'unknown', 'malta', 'europe', 'usa' or 'abroad' for a Help Center current location."""
     loc = (location or "").strip()
-    if not loc or loc.lower() in ("malta", "gozo", "not given"):
+    if not loc or loc.lower() == "not given":
+        return "unknown"
+    if loc.lower() in ("malta", "gozo"):
         return "malta"
-    return "europe" if loc in EUROPE else "abroad"
+    if loc in EUROPE:
+        return "europe"
+    return "usa" if loc in USA else "abroad"
 
 
 def abroad_reply_html(full_name: str) -> str:
@@ -122,8 +129,9 @@ def main(argv: list[str]) -> int:
     now = datetime.now(timezone.utc)
     for r in rows:
         d = r.get("details") or {}
-        where = region(r.get("current_location")) if r["topic"] == "Jobs in Malta" and d.get("type") != "fraud_report" else "malta"
-        if where == "abroad":
+        fraud = d.get("type") == "fraud_report"
+        where = region(r.get("current_location")) if r["topic"] in JOBSEEKER_TOPICS and not fraud else "unknown"
+        if where == "abroad" and r["topic"] == "Jobs in Malta":
             created = datetime.fromisoformat(re.sub(r"\.(\d+)(?=[+-])", lambda m: "." + m.group(1)[:6].ljust(6, "0"), r["created_at"].replace("Z", "+00:00")))
             if (now - created).total_seconds() < ABROAD_DELAY_HOURS * 3600:
                 continue  # reply a little later, not instantly
@@ -142,17 +150,27 @@ def main(argv: list[str]) -> int:
             sent += 1
             continue
         facts = [("Topic", r["topic"]), ("Name", r["full_name"]), ("Email", r["email"]), ("Phone", r.get("phone")), ("Company", r.get("company")),
-                 ("Current location", r.get("current_location")), ("Nationality", r.get("nationality")), ("Job", r.get("job_title")),
+                 *([] if fraud else [("Current location", r.get("current_location")), ("Nationality", r.get("nationality")),
+                                     ("Job", r.get("job_title"))]),
+                 ("Where they were contacted", d.get("channel") if fraud else None), ("Fake sender", d.get("sender") if fraud else None),
                  ("Wants to study", d.get("study_level")), ("Start", d.get("start_when")), ("Suggested owner", OWNER.get(r["topic"])),
                  ("Received", request_time(r["created_at"]))]
         table = "".join(f"<tr><td style='padding:4px 12px 4px 0;color:#666'>{k}</td><td style='padding:4px 0'><b>{html.escape(str(v))}</b></td></tr>" for k, v in facts if v)
-        body = (f"<div style='font-family:Arial,sans-serif;font-size:15px'><h2 style='margin:0 0 12px'>New Help Center request — {html.escape(r['topic'])}</h2>"
+        banner = ("<div style='background:#fdecec;border:1px solid #f3b4b4;border-left:6px solid #d93025;border-radius:10px;"
+                  "padding:12px 16px;margin:0 0 16px;color:#a50e0e;font-weight:bold'>⚠️ Fraud report — someone reports a scam "
+                  "using the Outreach Recruitment name. See the public notice: "
+                  "<a href='https://outreachrecruitment.net/fraud-notice/' style='color:#a50e0e'>outreachrecruitment.net/fraud-notice</a></div>"
+                  if fraud else "")
+        heading = "⚠️ Fraud report" if fraud else f"New Help Center request — {html.escape(r['topic'])}"
+        body = (f"<div style='font-family:Arial,sans-serif;font-size:15px'>{banner}<h2 style='margin:0 0 12px'>{heading}</h2>"
                 f"<table>{table}</table>"
                 + (f"<p style='background:#f4f2ff;border-radius:10px;padding:12px 14px;white-space:pre-wrap'>{html.escape(r['message'])}</p>" if r.get("message") else "")
                 + "<p><a href='https://outreachrecruitment.net/admin/#/helpdesk'>Open the Help Center inbox</a> — reply to this email to answer the person directly.</p></div>")
         msg = MIMEText(body, "html", "utf-8")
-        msg["Subject"] = f"🆕 Help Center · {r['topic']} · {r['full_name']}"
-        recipients = HIRE_TO if r["topic"] == "Hire" else EUROPE_TO if where == "europe" else DEFAULT_TO
+        msg["Subject"] = (f"⚠️ Fraud report · {r['full_name']}" if fraud else f"🆕 Help Center · {r['topic']} · {r['full_name']}")
+        recipients = (HIRE_TO if r["topic"] == "Hire"
+                      else EUROPE_TO if where in ("malta", "europe", "usa")
+                      else DEFAULT_TO)
         msg["From"], msg["To"], msg["Reply-To"] = cfg["smtp_user"], ", ".join(recipients), r["email"]
         confirmation = None
         if r["topic"] == "Hire":
