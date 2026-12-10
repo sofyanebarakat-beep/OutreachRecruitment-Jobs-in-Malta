@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-10",
+  "created": [],
+  "reopened": [],
+  "closed": [
+    {
+      "title": "Sushi Chef",
+      "slug": "sushi-chef",
+      "url": "https://outreachrecruitment.net/jobs/sushi-chef/",
+      "city": "St. Julian's, Malta"
+    }
+  ],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 130,
+  "site_open_before": 131,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 130,
+    "ok": 127,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {
+      "hospitality-jobs-in-malta.html": {
+        "replaced": 1,
+        "removed": 0
+      },
+      "index.html": {
+        "replaced": 1,
+        "removed": 0
+      }
+    },
+    "hubs_now_empty": [],
+    "carousel_swaps": 34,
+    "itemlist_items": 130,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 1,
+    "pages_reopened": 0
+  },
+  "site_open_after": 130,
+  "salary_coverage": {
+    "open": 130,
+    "with_salary": 40
+  }
+}
