@@ -82,13 +82,13 @@
    "q": "Where can I find current opportunities in Malta?",
    "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
    "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 16
+   "pages": 18
   },
   {
    "q": "Should I confirm legal or permit details?",
    "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
    "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 16
+   "pages": 18
   },
   {
    "q": "Is this role remote or on-site?",
@@ -1659,6 +1659,12 @@
   {
    "q": "How long does the student visa application take?",
    "a": "Processing times can range from 4 to 12 weeks depending on the embassy, the completeness of your application and the time of year.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "What is the first step with study in malta from philippines?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
@@ -3729,6 +3735,30 @@
    "title": "Driver License B"
   },
   {
+   "q": "What does an External Sales Executive do in this role?",
+   "a": "You find and win new business in the field: approaching potential clients, arranging face-to-face visits, presenting products, preparing quotations, negotiating terms and managing each sale through to closing, while keeping in regular contact with existing customers.",
+   "slug": "external-sales-executive",
+   "title": "External Sales Executive"
+  },
+  {
+   "q": "What is the salary for this sales job in Luqa?",
+   "a": "The role pays €2,000 per month, with a guaranteed minimum income during the first three months and an attractive commission structure thereafter based on sales performance.",
+   "slug": "external-sales-executive",
+   "title": "External Sales Executive"
+  },
+  {
+   "q": "Which clients and products will I work with?",
+   "a": "You will sell to hotels, restaurants, care homes, contractors, architects and other commercial clients, covering hotel and restaurant furniture, hotel supplies, internal and hotel doors, glass and aluminium products, pergolas and balcony railings.",
+   "slug": "external-sales-executive",
+   "title": "External Sales Executive"
+  },
+  {
+   "q": "Do I need a driving licence?",
+   "a": "Yes. A valid driving licence and willingness to travel for client visits are required.",
+   "slug": "external-sales-executive",
+   "title": "External Sales Executive"
+  },
+  {
    "q": "What does the Facilities, Maintenance and Health & Safety Manager job pay?",
    "a": "The salary is competitive and is discussed with shortlisted candidates.",
    "slug": "facilities-maintenance-and-health-and-safety-manager",
@@ -4387,36 +4417,6 @@
    "a": "Yes. You will attend local and international product training and share that knowledge with the sales team.",
    "slug": "sales-manager-gzira",
    "title": "Sales Manager"
-  },
-  {
-   "q": "What does the Senior Clerk job pay?",
-   "a": "The role pays €18,015 per year for full-time work, Monday to Friday.",
-   "slug": "senior-clerk",
-   "title": "Senior Clerk"
-  },
-  {
-   "q": "What qualifications do I need?",
-   "a": "A minimum O-Level standard of education, the European Computer Driving Licence (ECDL) and good knowledge of Microsoft Office, particularly Excel and Word.",
-   "slug": "senior-clerk",
-   "title": "Senior Clerk"
-  },
-  {
-   "q": "Do I need to speak Maltese?",
-   "a": "Yes. Good written and verbal communication skills in both Maltese and English are required.",
-   "slug": "senior-clerk",
-   "title": "Senior Clerk"
-  },
-  {
-   "q": "Is transport industry experience required?",
-   "a": "No. Previous administration, clerical, HR support or operational administration experience is preferred, and transport or workforce administration experience is an advantage.",
-   "slug": "senior-clerk",
-   "title": "Senior Clerk"
-  },
-  {
-   "q": "What does the role involve day to day?",
-   "a": "Supporting Depot Management with attendance and leave records, payroll queries, disciplinary and compliance documentation, incident reports, purchase orders, driver alcohol tests, CPC training bookings and regular depot reports.",
-   "slug": "senior-clerk",
-   "title": "Senior Clerk"
   },
   {
    "q": "What is the salary for the Senior Corporate Administrator job?",
