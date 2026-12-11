@@ -102,9 +102,15 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
     { id: "new-jobs", name: "New job openings", blurb: "5 open jobs, an “apply if you have experience” message and the apply-through-the-link notice.", defaults: NEW_JOBS_DEFAULTS, build: newJobsHtml },
     { id: "study-malta", name: "Study in Malta", blurb: "For “Not eligible for EU-only vacancies” subscribers: King’s story (image → Instagram video) and the Study in Malta link." },
     { id: "sheet-leads", name: "Leads from Google Sheet", blurb: "Automatic: every new lead in the Google Sheet (Facebook / Instagram form) gets the St. Julian’s jobs by email." },
+    { id: "sheet-leads-2", name: "Leads from Google Sheet 2", blurb: "Automatic, second sheet: every new lead in the other Google Sheet (Facebook / Instagram form) gets its own email." },
   ];
+  // Each "Leads from Google Sheet" template = its own always-on campaign (template id) and sheet.
+  const LEAD_TEMPLATES = {
+    "sheet-leads": { sheet: "https://docs.google.com/spreadsheets/d/15P3ONXkSgxODKFKDLOpYqRTtY3gn29e4hdC2jio41do/edit?gid=0#gid=0" },
+    "sheet-leads-2": { sheet: "https://docs.google.com/spreadsheets/d/1r1uFYr9ZkKpu1BR4Vx5BJThZQbLgSfW-Pe-z7WzXFCA/edit?usp=sharing" },
+  };
   const CURRENT_KEY = "admin:email-template:current";
-  const picker = (current) => `<section class="et-templates">${TEMPLATES.map((t) => `<button type="button" class="card et-template${t.id === current ? " active" : ""}" data-template="${t.id}" aria-pressed="${t.id === current}"><strong>${t.id === "sheet-leads" ? "⚡" : t.id === "study-malta" ? "🎓" : "✉️"} ${esc(t.name)}</strong><small>${esc(t.blurb)}</small></button>`).join("")}</section>`;
+  const picker = (current) => `<section class="et-templates">${TEMPLATES.map((t) => `<button type="button" class="card et-template${t.id === current ? " active" : ""}" data-template="${t.id}" aria-pressed="${t.id === current}"><strong>${t.id in LEAD_TEMPLATES ? "⚡" : t.id === "study-malta" ? "🎓" : "✉️"} ${esc(t.name)}</strong><small>${esc(t.blurb)}</small></button>`).join("")}</section>`;
   const HERO = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email templates</h1><p>Branded emails with the same header and footer. Pick a template, edit the text, then send it — by hand to subscribers, or automatically to new leads from the Google Sheet.</p></section>`;
 
   // ── Template 2: Leads from Google Sheet (Meta lead-form export) ──
@@ -112,7 +118,6 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
   // tools/email_campaign_sender.py reads the sheet every 2 minutes and emails each new lead once.
   // {{FORM_NAME}} / {{PLATFORM}} / {{FIRST_NAME}} are filled per lead; job cards of jobs that have
   // closed since saving are removed by the sender (<!--job:slug--> markers).
-  const LEADS_SHEET = "https://docs.google.com/spreadsheets/d/15P3ONXkSgxODKFKDLOpYqRTtY3gn29e4hdC2jio41do/edit?gid=0#gid=0";
   const LEADS_DEFAULTS = {
     subject: "{first_name}, hospitality jobs in St. Julian’s are open – apply today",
     preheader: "Thanks for your interest. Here are the roles we are hiring for in St. Julian’s, Malta.",
@@ -122,15 +127,17 @@ ${paragraphs(f.notice, "margin:0;font-size:14px;line-height:1.55;color:#5c3a00")
     button: "Apply now",
     allButton: "See all jobs in St. Julian’s",
   };
-  const leadUtm = "utm_source=lead-email&utm_medium=email&utm_campaign=sheet-leads";
+  const leadUtmFor = (id) => `utm_source=lead-email&utm_medium=email&utm_campaign=${id}`;
+  // Meta names a duplicated form "… -copy": never show that to the lead.
+  const cleanForm = (n) => String(n || "").replace(/\s*[-–(]\s*copy\)?\s*$/i, "");
   // "See all" link: the named list when the jobs match it exactly, otherwise the chosen jobs.
   const allJobsUrl = (jobs, list, lists) => {
     const preset = ((lists || {})[list] || {}).jobs || [];
     const same = preset.length === jobs.length && jobs.every((j) => preset.includes(j.slug));
     return `${SITE}/jobs/?${same ? `show=${encodeURIComponent(list)}` : `jobs=${jobs.map((j) => encodeURIComponent(j.slug)).join(",")}`}`;
   };
-  function leadsHtml(f, jobs, list, mode, lists) {
-    const send = mode === "send";
+  function leadsHtml(f, jobs, list, mode, lists, tplId = "sheet-leads") {
+    const send = mode === "send", leadUtm = leadUtmFor(tplId);
     const fill = (t) => esc(t).replace(/\{first_name\}/g, send ? "{{FIRST_NAME}}" : "Maria")
       .replace(/\{form_name\}/g, send ? "{{FORM_NAME}}" : "Outreach Recruitment – Hospitality Malta")
       .replace(/\{platform\}/g, send ? "{{PLATFORM}}" : "Facebook");
@@ -360,19 +367,20 @@ ${paras(f.after, P)}
     draw();
   }
 
-  async function renderLeads(view, jobs, bySlug) {
+  async function renderLeads(view, jobs, bySlug, tplId = "sheet-leads") {
     const store = window.AdminStore, sb = store?.mode === "supabase" ? store.sb : null;
-    const KEY = "admin:email-template:sheet-leads";
+    const KEY = `admin:email-template:${tplId}`;
     const saved = ls.get(KEY) || {};
-    const state = { ...LEADS_DEFAULTS, ...saved.fields };
-    let sheet = saved.sheet || LEADS_SHEET, list = saved.list || "st-julians-hospitality";
+    // A new sheet template starts from the first one's text (edited in this browser), else the defaults.
+    const state = { ...LEADS_DEFAULTS, ...(tplId !== "sheet-leads" && !saved.fields ? (ls.get("admin:email-template:sheet-leads") || {}).fields : {}), ...saved.fields };
+    let sheet = saved.sheet || LEAD_TEMPLATES[tplId].sheet, list = saved.list || "st-julians-hospitality";
     const lists = await new Promise((res) => {
       if (window.OR_JOB_LISTS) return res(window.OR_JOB_LISTS);
       const sc = document.createElement("script"); sc.src = `/assets/job-lists.js?t=${Date.now()}`;
       sc.onload = () => res(window.OR_JOB_LISTS || {}); sc.onerror = () => res({}); document.head.appendChild(sc);
     });
     let camp = null, campErr = "";
-    if (sb) { const { data, error } = await sb.from("email_campaigns").select("*").eq("template", "sheet-leads").eq("audience", "leads").order("created_at", { ascending: false }).limit(1); if (error) campErr = error.message; else camp = (data || [])[0] || null; }
+    if (sb) { const { data, error } = await sb.from("email_campaigns").select("*").eq("template", tplId).eq("audience", "leads").order("created_at", { ascending: false }).limit(1); if (error) campErr = error.message; else camp = (data || [])[0] || null; }
     if (camp) { if (camp.source_url) sheet = camp.source_url; }
     const presetOf = (k) => ((lists[k] || {}).jobs || []).filter((s) => bySlug.has(s));
     // Chosen jobs: the live campaign's, else the last edit in this browser, else the preset list.
@@ -381,7 +389,7 @@ ${paras(f.after, P)}
     const field = (k, label, rows, hint) => `<label>${label}${rows ? `<textarea data-field="${k}" rows="${rows}">${esc(state[k])}</textarea>` : `<input data-field="${k}" value="${esc(state[k])}">`}${hint ? `<small class="muted">${hint}</small>` : ""}</label>`;
     const listJobs = () => picks.map((s) => bySlug.get(s)).filter(Boolean);
 
-    view.innerHTML = `${HERO}${picker("sheet-leads")}
+    view.innerHTML = `${HERO}${picker(tplId)}
       <section class="card"><h2 style="margin-top:0">1 · Google Sheet with the leads</h2>
         <div class="subscriber-toolbar"><label style="flex:1">Google Sheet link<input id="lt-sheet" value="${esc(sheet)}"></label><button type="button" class="btn" id="lt-check">Check sheet</button><a class="btn" id="lt-open" href="${esc(sheet)}" target="_blank" rel="noopener">Open sheet ↗</a></div>
         <p id="lt-sheet-info" class="muted small">Checking the sheet…</p>
@@ -427,7 +435,7 @@ ${paras(f.after, P)}
       $("#lt-jobs").textContent = js.length ? "Jobs appear in the email in this order. Click × to remove; tick more jobs above." : "Tick at least one job.";
       $("#lt-picked").innerHTML = js.map((j, i) => `<span class="lt-chip">${i + 1}. ${esc(j.title)} <small>${esc(j.location || "")}</small>${i ? `<button type="button" data-up="${esc(j.slug)}" title="Move up">↑</button>` : ""}<button type="button" data-remove="${esc(j.slug)}" title="Remove">×</button></span>`).join("");
       drawJobList();
-      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="font:13px Arial;padding:10px 16px;background:#fff;border-bottom:1px solid #eee"><b>Subject:</b> ${esc(leadSubject(state))}</div>${leadsHtml(state, js, list, undefined, lists)}</body></html>`;
+      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="font:13px Arial;padding:10px 16px;background:#fff;border-bottom:1px solid #eee"><b>Subject:</b> ${esc(leadSubject(state))}</div>${leadsHtml(state, js, list, undefined, lists, tplId)}</body></html>`;
       const on = camp && camp.status === "sending", paused = camp && camp.status === "paused";
       $("#lt-state").textContent = on ? "🟢 Automatic sending is ON" : paused ? "⏸ Automatic sending is OFF" : "Automatic sending is not set up yet";
       $("#lt-state-text").innerHTML = on ? `New leads get this email one at a time, about ${Math.round((camp.gap_seconds || 600) / 60)} minutes apart (08:00–20:00 Malta; leads arriving at night get it from 08:00). ${camp.total || 0} lead(s) so far — see <a href="#/email-tracking/${camp.id}">Email Tracking</a>. After editing the text, press “Save changes”.`
@@ -451,7 +459,7 @@ ${paras(f.after, P)}
         if (!r.ok || /^\s*</.test(text)) throw new Error("not shared — set Share → Anyone with the link → Viewer");
         const rows = parseCsv(text);
         const real = rows.filter((x) => /@/.test(x.email || "") && !isTestLead(x.email, x.full_name));
-        const forms = [...new Set(real.map((x) => x.form_name).filter(Boolean))];
+        const forms = [...new Set(real.map((x) => cleanForm(x.form_name)).filter(Boolean))];
         const last = real.map((x) => x.created_time).filter(Boolean).sort().pop();
         info.className = "muted small";
         info.textContent = `✓ Sheet readable · ${real.length} lead(s)${rows.length - real.length ? ` (+${rows.length - real.length} test/invalid skipped)` : ""}${forms.length ? ` · form: ${forms.join(", ")}` : ""}${last ? ` · newest: ${new Date(last).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}`;
@@ -459,8 +467,8 @@ ${paras(f.after, P)}
     }
     async function save(statusValue, testEmail) {
       if (!sb) return say("Sign in to the online database first.", true);
-      const html = leadsHtml(state, listJobs(), list, "send", lists);
-      const base = { gap_seconds: +$("#lt-gap").value, template: "sheet-leads", subject: leadSubject(state, "send"), preheader: state.preheader.replace(/\{[a-z_]+\}/g, ""), html, jobs: listJobs().map((j) => j.slug), source_url: sheet };
+      const html = leadsHtml(state, listJobs(), list, "send", lists, tplId);
+      const base = { gap_seconds: +$("#lt-gap").value, template: tplId, subject: leadSubject(state, "send"), preheader: state.preheader.replace(/\{[a-z_]+\}/g, ""), html, jobs: listJobs().map((j) => j.slug), source_url: sheet };
       if (testEmail) {
         const { error } = await sb.from("email_campaigns").insert({ ...base, audience: "test", test_email: testEmail, gap_seconds: 60, daily_cap: 50, created_by: testEmail });
         if (error) return say(/source_url|meta|audience/.test(error.message) ? "One-time setup: run supabase/migrations/20261204120000_email_sheet_leads.sql in Supabase → SQL Editor." : error.message, true);
@@ -545,7 +553,7 @@ ${paras(f.after, P)}
       const b = e.target.closest("[data-template]"); if (!b) return;
       ls.set(CURRENT_KEY, b.dataset.template); window.renderEmailTemplates(view);
     };
-    if (ls.get(CURRENT_KEY) === "sheet-leads") return renderLeads(view, jobs, bySlug);
+    if (ls.get(CURRENT_KEY) in LEAD_TEMPLATES) return renderLeads(view, jobs, bySlug, ls.get(CURRENT_KEY));
     if (ls.get(CURRENT_KEY) === "study-malta") return renderStudy(view, subscribers, subError);
 
     const tpl = TEMPLATES[0];

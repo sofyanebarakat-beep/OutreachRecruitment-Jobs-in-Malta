@@ -105,7 +105,7 @@ def personalise(camp: dict, send: dict) -> tuple[str, str]:
     unsub = f"{SITE}/email/unsubscribe/?t={send['token']}"
     meta = send.get("meta") or {}
     body = (camp["html"].replace("{{FIRST_NAME}}", first_name(send.get("full_name"))).replace("{{UNSUBSCRIBE_URL}}", unsub)
-            .replace("{{FORM_NAME}}", htmllib.escape(meta.get("form_name") or "online"))
+            .replace("{{FORM_NAME}}", htmllib.escape(re.sub(r"\s*[-–(]\s*copy\)?\s*$", "", meta.get("form_name") or "", flags=re.I) or "online"))
             .replace("{{PLATFORM}}", htmllib.escape(PLATFORMS.get((meta.get("platform") or "").lower(), "our website"))))
     body = drop_closed_jobs(body)
 
@@ -301,7 +301,7 @@ def materialise(camp: dict) -> None:
         return
     if camp["audience"] == "test":
         rows = [{"campaign_id": camp["id"], "email": camp["test_email"].lower(), "full_name": "Test"}]
-        if camp.get("template") == "sheet-leads":  # sample lead details for the test email
+        if str(camp.get("template") or "").startswith("sheet-leads"):  # sample lead details for the test email
             rows[0]["meta"] = {"form_name": "Outreach Recruitment – Hospitality Malta", "platform": "fb"}
     else:
         subs = api("GET", "job_alert_subscribers?select=id,email,full_name,country_code,sources&status=eq.active") or []

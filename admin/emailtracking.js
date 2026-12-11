@@ -90,7 +90,7 @@
       const camp = c.data, rows = s.data || [], st = stats(rows.map((r) => ({ ...r, campaign_id: id })));
       const setupNote = s.basic ? `<p class="msg" style="margin:12px 0">Opened / Clicked Apply / Applied appear after running <code>supabase/migrations/20261204150000_email_tracking_opens_applies.sql</code> in Supabase → SQL Editor.</p>` : "";
       const links = Object.entries((k.data || []).filter((x) => !x.kind || x.kind === "click").reduce((a, x) => ((a[x.url] = (a[x.url] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]);
-      const isLeads = camp.audience === "leads" || camp.template === "sheet-leads";
+      const isLeads = camp.audience === "leads" || /^sheet-leads/.test(camp.template);
       const source = (r) => { const m = r.meta || {}; return [m.form_name, PLAT[(m.platform || "").toLowerCase()] || m.platform].filter(Boolean).join(" · "); };
       host().outerHTML = `<section id="trk">
         <p><a href="#/email-tracking">← All campaigns</a></p>${setupNote}
