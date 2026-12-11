@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "created": [],
+  "reopened": [
+    {
+      "title": "External Sales Executive",
+      "slug": "external-sales-executive",
+      "uuid": "e7c32420-3f49-4b7d-8523-6bd9f53bc431",
+      "url": "https://outreachrecruitment.net/jobs/external-sales-executive/",
+      "city": "Luqa, Malta"
+    }
+  ],
+  "closed": [
+    {
+      "title": "Senior Clerk",
+      "slug": "senior-clerk",
+      "url": "https://outreachrecruitment.net/jobs/senior-clerk/",
+      "city": "Floriana, Malta"
+    }
+  ],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 130,
+  "site_open_before": 130,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 129,
+    "ok": 126,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 11,
+    "itemlist_items": 130,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 1,
+    "pages_reopened": 1
+  },
+  "site_open_after": 130,
+  "salary_coverage": {
+    "open": 130,
+    "with_salary": 40
+  }
+}
