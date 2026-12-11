@@ -36,7 +36,7 @@ body { background: #fff; }
   letter-spacing: .01em; color: var(--warn); margin: 0 0 1.5rem; padding-bottom: 1.25rem; border-bottom: 2px solid #f4c7c3; }
 .fn-notice p { margin: 0 0 1.1rem; font-size: 1.1rem; line-height: 1.75; color: #2a2a2a; }
 .fn-notice .fn-key { padding: 1rem 1.2rem; border-left: 4px solid var(--warn); background: var(--warn-bg); border-radius: 0 12px 12px 0; font-weight: 600; color: #7a271a; }
-.fn-notice .fn-site a { font-weight: 700; }
+.fn-notice .fn-site a, .fn-notice .fn-team a { font-weight: 700; }
 .fn-notice-sign { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #f1e4e2; }
 .fn-notice-sign img { height: 30px; width: auto; }
 .fn-notice-sign span { font-weight: 800; font-size: 1.1rem; letter-spacing: .02em; }
@@ -53,7 +53,8 @@ body { background: #fff; }
 .fn h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 3rem 0 1rem; }
 .fn ul { padding-left: 1.2rem; margin: 0; } .fn li { margin: .55rem 0; line-height: 1.6; }
 .fn a { color: var(--brand); }
-.fn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 900px) { .fn-grid { grid-template-columns: 1fr 1fr; } }
 .fn-tile { border: 1px solid #ececec; border-radius: 16px; padding: 1.25rem 1.4rem; background: #fff; }
 .fn-tile h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
 .fn-tile p { margin: 0; color: var(--muted); line-height: 1.6; }
@@ -93,6 +94,7 @@ def main() -> None:
       <p class="fn-key">Please be advised that these individuals are NOT affiliated with, authorized by, or representatives of our company.</p>
       <p>We sincerely regret any inconvenience or losses that may have resulted from these fraudulent activities.</p>
       <p class="fn-site">Our jobs can be found on our website - <a href="/jobs/">www.outreachrecruitment.net</a></p>
+      <p class="fn-team">Before you reply to anyone offering you a job in our name, make sure the person contacting you is a member of our team. You can see who we are on our <a href="/our-team">Our Team</a> page. If their name is not there, they do not work for Outreach Recruitment.</p>
       <p>Your safety and trust are important to us. Thank you for your understanding and continued support.</p>
       <footer class="fn-notice-sign"><img src="/assets/outreach-recruitment-logo.svg" alt="Outreach Recruitment" width="150" height="34"><span>Management</span></footer>
     </div>
@@ -101,6 +103,7 @@ def main() -> None:
   <div class="fn-grid">
     <div class="fn-tile"><h3>Our jobs are on our website</h3><p>Every job we recruit for is listed on <a href="/jobs/">outreachrecruitment.net/jobs</a>. If you can't find the job there, treat the offer with caution.</p></div>
     <div class="fn-tile"><h3>Our email address</h3><p>Our team only contacts you from an <b>@outreachrecruitment.net</b> email address.</p></div>
+    <div class="fn-tile"><h3>Check the person is on our team</h3><p>Make sure the person who contacted you is listed on our <a href="/our-team">Our Team</a> page. If you can't find their name there, they are not from Outreach Recruitment: don't reply, and report it to us.</p></div>
   </div>
   <h2>If you receive a suspicious offer</h2>
   <ul>

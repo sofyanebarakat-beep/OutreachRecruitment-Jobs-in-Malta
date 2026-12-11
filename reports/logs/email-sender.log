@@ -4528,3 +4528,128 @@ email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, 
 2026-12-10 11:28 email sender: sent 1
 2026-12-10 11:37 email sender: sent 1
 2026-12-10 11:40 email sender: sent 1
+2026-12-10 11:43 email sender: sent 1
+2026-12-10 11:55 email sender: sent 1
+2026-12-10 11:59 email sender: sent 1
+2026-12-10 12:00 email sender: waiting (next at 12:06)
+2026-12-10 12:07 email sender: sent 1
+2026-12-10 12:12 email sender: sent 1
+2026-12-10 12:16 email sender: sent 1
+2026-12-10 12:26 email sender: sent 1
+2026-12-10 12:36 email sender: sent 1
+2026-12-10 12:40 email sender: sent 1
+2026-12-10 12:49 email sender: sent 1
+2026-12-10 12:52 email sender: sent 1
+2026-12-10 13:00 email sender: waiting (next at 13:01)
+2026-12-10 13:01 email sender: sent 1
+2026-12-10 13:12 email sender: sent 1
+2026-12-10 13:18 email sender: sent 1
+2026-12-10 13:24 email sender: sent 1
+2026-12-10 13:28 email sender: sent 1
+2026-12-10 13:36 email sender: sent 1
+2026-12-10 13:45 email sender: sent 1
+2026-12-10 13:53 email sender: sent 1
+2026-12-10 13:58 email sender: sent 1
+2026-12-10 14:00 email sender: waiting (next at 14:08)
+2026-12-10 14:08 email sender: sent 1
+2026-12-10 14:18 email sender: sent 1
+2026-12-10 14:27 email sender: sent 1
+2026-12-10 14:37 email sender: sent 1
+2026-12-10 14:40 email sender: sent 1
+2026-12-10 14:44 email sender: sent 1
+2026-12-10 14:48 email sender: sent 1
+2026-12-10 14:52 email sender: sent 1
+2026-12-10 14:55 email sender: sent 1
+2026-12-10 14:59 email sender: sent 1
+2026-12-10 15:00 email sender: waiting (next at 15:06)
+2026-12-10 15:06 email sender: sent 1
+2026-12-10 15:12 email sender: sent 1
+2026-12-10 15:21 email sender: sent 1
+2026-12-10 15:29 email sender: sent 1
+2026-12-10 15:35 email sender: sent 1
+2026-12-10 15:44 email sender: sent 1
+2026-12-10 15:47 email sender: sent 1
+2026-12-10 15:55 email sender: sent 1
+2026-12-10 16:00 email sender: waiting (next at 16:03)
+2026-12-10 16:03 email sender: sent 1
+2026-12-10 16:12 email sender: sent 1
+2026-12-10 16:18 email sender: 1 new lead(s) from the Google Sheet
+2026-12-10 16:18 email sender: sent 1
+2026-12-10 16:27 email sender: sent 1
+2026-12-10 16:35 email sender: sent 1
+2026-12-10 16:38 email sender: sent 1
+2026-12-10 16:42 email sender: sent 1
+2026-12-10 16:51 email sender: sent 1
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-10 17:14 email sender: sent 1
+Traceback (most recent call last):
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 534, in <module>
+    sys.exit(main())
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 463, in main
+    import_sheet_leads(c)
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 188, in import_sheet_leads
+    blocked = unsubscribed_emails()
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 282, in unsubscribed_emails
+    rows = api("GET", "job_alert_subscribers?select=email&status=neq.active&limit=100000") or []
+  File "/Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/tools/email_campaign_sender.py", line 72, in api
+    with urlopen(req, timeout=40) as r:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1350, in do_open
+    r = h.getresponse()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
+    response.begin()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 316, in begin
+    version, status, reason = self._read_status()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 277, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
+    return self._sock.recv_into(b)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1099, in read
+    return self._sslobj.read(len, buffer)
+ConnectionResetError: [Errno 54] Connection reset by peer
+2026-12-10 17:21 email sender: sent 1
+2026-12-10 17:29 email sender: sent 1
+2026-12-10 17:31 email sender: sent 1
+2026-12-10 17:39 email sender: sent 1
+2026-12-10 17:44 email sender: sent 1
+2026-12-10 17:50 email sender: sent 1
+2026-12-10 18:06 email sender: sent 1
+2026-12-10 18:11 email sender: sent 1
+2026-12-10 18:14 email sender: sent 1
+2026-12-10 18:18 email sender: sent 1
+2026-12-10 18:27 email sender: sent 1
+2026-12-10 18:30 email sender: sent 1
+2026-12-10 18:36 email sender: sent 1
+2026-12-10 18:44 email sender: sent 1
+2026-12-10 18:57 email sender: sent 1
+2026-12-10 19:03 email sender: sent 1
+2026-12-10 19:08 email sender: sent 1
+2026-12-10 21:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-10 22:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-10 22:27 email sender: 1 new lead(s) from the Google Sheet
+2026-12-10 22:42 email sender: 1 new lead(s) from the Google Sheet
+2026-12-10 23:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-11 00:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-11 00:51 email sender: 1 new lead(s) from the Google Sheet
+2026-12-11 01:00 email sender: waiting (outside 08:00–20:00 Malta)
+2026-12-11 01:41 email sender: 1 new lead(s) from the Google Sheet
+email sender: skipped (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+2026-12-11 09:15 email sender: 3 new lead(s) from the Google Sheet
+2026-12-11 09:15 email sender: sent 1
+2026-12-11 09:22 email sender: sent 1
+2026-12-11 09:25 email sender: sent 1
+2026-12-11 09:31 email sender: sent 1
+2026-12-11 09:36 email sender: sent 1
+2026-12-11 09:42 email sender: sent 1
+2026-12-11 09:49 email sender: sent 1
