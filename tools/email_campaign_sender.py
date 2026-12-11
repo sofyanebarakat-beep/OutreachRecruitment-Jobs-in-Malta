@@ -446,16 +446,16 @@ def process_unsubscribe_inbox(cfg: dict) -> None:
 # matched to the address we sent to; that send becomes "failed" with the reason, every waiting
 # email to the address is skipped, and the subscriber is taken off the mailing list. Addresses
 # with a failed send are never emailed again (unsubscribed_emails / is_unsubscribed).
+# First match wins: (label, regex on subject + body). Anything else from a mail server = "Delivery failed".
 BOUNCE_REASONS = [
-    ("delivery incomplete", "Delivery incomplete"), ("address not found", "Address not found"),
-    ("message blocked", "Message blocked"), ("message not delivered", "Message not delivered"),
-    ("mailbox full", "Mailbox full"), ("over quota", "Mailbox full"), ("does not exist", "Address does not exist"),
-    ("user unknown", "Address does not exist"), ("no such user", "Address does not exist"),
-    ("recipient address rejected", "Recipient address rejected"), ("domain not found", "Domain not found"),
-    ("delivery has failed", "Delivery failed"), ("undeliverable", "Undeliverable"),
-    ("delivery status notification (delay)", "Delivery incomplete"), ("delivery status notification (failure)", "Delivery failed"),
-    ("mail delivery failed", "Delivery failed"), ("returned mail", "Delivery failed"), ("failure notice", "Delivery failed"),
+    ("Recipient inbox full", r"inbox full|mailbox (is )?full|out of storage|over ?quota|quota exceeded|insufficient (system )?storage|\b[45][.-]2[.-]2\b"),
+    ("Domain not found", r"dns error|domain not found|nxdomain|domain (name )?(does not|doesn't) exist|host or domain name not found|no mx"),
+    ("Address not found", r"address not found|\b5[.-]1[.-][01]\b|does not exist|user unknown|no such user|unknown user|mailbox (not found|unavailable)|no mailbox|recipient address rejected|invalid recipient|account (is )?disabled|account .*(inactive|suspended)"),
+    ("Message blocked", r"message blocked|\b5[.-]7[.-]\d+\b|rejected .*(spam|policy)|blocked"),
+    ("Delivery incomplete", r"delivery incomplete|\(delay\)|temporar|will (retry|keep trying)|delayed"),
+    ("Delivery failed", r"."),
 ]
+NOT_A_BOUNCE = re.compile(r"\((success|relay(ed)?)\)|^delivered:|read:|out of office|automatic reply", re.I)
 
 
 def body_text(msg) -> str:
@@ -473,17 +473,20 @@ def body_text(msg) -> str:
 
 def bounce_notices(box, days: int) -> list[tuple[str, str, set[str], datetime]]:
     """(message-id, reason, addresses mentioned, date) of every delivery-failure notice."""
-    typ, data = box.search(None, "X-GM-RAW", f'"newer_than:{days}d from:(mailer-daemon OR postmaster OR mail-daemon)"')
+    q = (f"newer_than:{days}d -from:outreachrecruitment.net (from:(mailer-daemon OR postmaster OR mail-daemon) OR subject:(undeliverable "
+         'OR undelivered OR "delivery status notification" OR "returned mail" OR "mail delivery" OR "inbox full" OR "mailbox full" '
+         'OR "delivery failure" OR "not delivered" OR "delivery has failed" OR "delivery incomplete"))')
+    typ, data = box.search(None, "X-GM-RAW", '"' + q.replace('"', '\\"') + '"')
     found = []
     for num in (data[0].split() if typ == "OK" and data and data[0] else []):
         typ, msg = box.fetch(num, "(BODY.PEEK[])")
         full = emaillib.message_from_bytes(msg[0][1])
         subject = str(make_header(decode_header(full.get("Subject") or "")))
         text = body_text(full)
-        low = (subject + "\n" + text).lower()
-        reason = next((label for key, label in BOUNCE_REASONS if key in low), None)
-        if not reason:
+        if NOT_A_BOUNCE.search(subject):
             continue
+        low = (subject + "\n" + text).lower()
+        reason = next(label for label, rx in BOUNCE_REASONS if re.search(rx, low))
         diag = re.search(r"(?im)^diagnostic-code:\s*(?:smtp;\s*)?(.+)$", text)
         if diag:
             reason += " — " + re.sub(r"\s+", " ", diag.group(1)).strip()[:200]
@@ -493,17 +496,17 @@ def bounce_notices(box, days: int) -> list[tuple[str, str, set[str], datetime]]:
         except Exception:
             when = now()
         found.append(((full.get("Message-ID") or f"num-{num.decode()}").strip(), reason, addrs, when))
-    return found
+    return sorted(found, key=lambda f: f[3])
 
 
 def block_bounced(addr: str, reason: str, when: datetime) -> bool:
     """Mark the latest email sent to addr as failed and stop every future email to it."""
     e = quote(addr)
-    last = api("GET", f"email_sends?select=id,status&email=eq.{e}&status=in.(sent,failed)&sent_at=lte.{quote(iso(when + timedelta(minutes=5)))}"
+    last = api("GET", f"email_sends?select=id,status,error&email=eq.{e}&status=in.(sent,failed)&sent_at=lte.{quote(iso(when + timedelta(minutes=5)))}"
                       "&order=sent_at.desc&limit=1") or []
     if not last:
         return False  # not an address we emailed (e.g. a forwarded or unrelated notice)
-    if last[0]["status"] == "sent":
+    if last[0]["status"] == "sent" or str(last[0].get("error") or "").startswith("Bounced:"):
         api("PATCH", f"email_sends?id=eq.{last[0]['id']}", {"status": "failed", "error": f"Bounced: {reason}"[:500]})
     api("PATCH", f"email_sends?email=eq.{e}&status=eq.pending", {"status": "skipped", "error": "address bounced before"})
     api("PATCH", f"job_alert_subscribers?email=eq.{e}&status=eq.active", {"status": "unsubscribed"})
@@ -511,8 +514,10 @@ def block_bounced(addr: str, reason: str, when: datetime) -> bool:
 
 
 def process_bounces(box, state: dict) -> int:
-    days = 3 if state.get("bounce_backfilled") else 60  # first run: look back over every campaign
-    seen, done = set(state.get("bounce_seen", [])), 0
+    if box.select('"[Gmail]/All Mail"', readonly=True)[0] != "OK":  # notices may have been archived
+        box.select("INBOX", readonly=True)
+    days = 3 if state.get("bounce_backfilled") == 2 else 60  # first run: look back over every campaign
+    seen, done = (set(state.get("bounce_seen", [])) if state.get("bounce_backfilled") == 2 else set()), 0
     ours = None
     for mid, reason, addrs, when in bounce_notices(box, days):
         if mid in seen:
@@ -526,7 +531,7 @@ def process_bounces(box, state: dict) -> int:
             done += block_bounced(addr, reason, when)
         seen.add(mid)
     state["bounce_seen"] = sorted(seen)[-3000:]
-    state["bounce_backfilled"] = True
+    state["bounce_backfilled"] = 2
     return done
 
 

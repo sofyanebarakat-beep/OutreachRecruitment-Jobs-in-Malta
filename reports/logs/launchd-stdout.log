@@ -43900,4 +43900,138 @@ OK
   [79/130] quality-engineer-marine-malta … 1 issue(s)
   [80/130] client-accountant-2 … 1 issue(s)
   [81/130] application-developer-drupal … 2 issue(s)
-  [82/130] fleet-tools-facility-manager … 
+  [82/130] fleet-tools-facility-manager … 1 issue(s)
+  [83/130] sales-office-coordinator … 1 issue(s)
+  [84/130] customer-contact-agent … 2 issue(s)
+  [85/130] hr-administration-officer … 1 issue(s)
+  [86/130] project-manager … 2 issue(s)
+  [87/130] estimator … 1 issue(s)
+  [88/130] hsse-coordinator … 1 issue(s)
+  [89/130] housekeeper … 1 issue(s)
+  [90/130] driver-runner-washer … 1 issue(s)
+  [91/130] supervisor … 1 issue(s)
+  [92/130] structural-engineer … 2 issue(s)
+  [93/130] senior-quantity-estimator-me … 1 issue(s)
+  [94/130] sales-representative-in-renewables … 1 issue(s)
+  [95/130] hvac-project-manager … 1 issue(s)
+  [96/130] hvac-sales-representative … 2 issue(s)
+  [97/130] maintenance-technician-electrical-licence-a-or-b … 1 issue(s)
+  [98/130] general-maintenance-technician … 1 issue(s)
+  [99/130] counter-assistant … 1 issue(s)
+  [100/130] kitchen-assistant … 1 issue(s)
+  [101/130] heavy-machine-operator … 1 issue(s)
+  [102/130] client-accountant … 1 issue(s)
+  [103/130] housekeeping-attendant … OK
+  [104/130] tax-manager … 1 issue(s)
+  [105/130] automotive-service-advisor … OK
+  [106/130] high-voltage-motor-vehicle-technician … 1 issue(s)
+  [107/130] audit-senior-associate … 1 issue(s)
+  [108/130] customer-contact-centre-representative … 1 issue(s)
+  [109/130] builders-and-shutterers … 1 issue(s)
+  [110/130] draughtsperson … 1 issue(s)
+  [111/130] sales-executive-luxury-retail … 1 issue(s)
+  [112/130] motor-vehicle-mechanictechnician … 1 issue(s)
+  [113/130] automotive-parts-personnel … 1 issue(s)
+  [114/130] corporate-insurance-associate … 1 issue(s)
+  [115/130] wood-painting-finishing-specialist … 2 issue(s)
+  [116/130] delivery-driver-malta-c-license … 1 issue(s)
+  [117/130] health-claims-associate … 1 issue(s)
+  [118/130] delivery-drivers-c1-malta-license … 1 issue(s)
+  [119/130] auditor … 1 issue(s)
+  [120/130] cnc-machine-operator … OK
+  [121/130] room-attendents … 1 issue(s)
+  [122/130] skilled-carpenters … 1 issue(s)
+  [123/130] delivery-person-with-driving-licence-c1 … 1 issue(s)
+  [124/130] commercial-insurance-associate … 1 issue(s)
+  [125/130] aluminum-install-and-fabrication-foreman … 1 issue(s)
+  [126/130] audit-senior … 1 issue(s)
+  [127/130] sign-assembler-installer … 1 issue(s)
+  [128/130] semi-senior-accountant … 1 issue(s)
+  [129/130] it-support-executive-2 … 1 issue(s)
+  [130/130] accounts-senior-2 … 1 issue(s)
+
+[Google Indexing] No changed job URLs to submit.
+
+  Markdown report: /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/sync-report-2026-12-11.md
+  JSON report:     /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/sync-report-2026-12-11.json
+  CSVs saved to:   /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/
+  HTML preview:    /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/sync-report-2026-12-11.html
+
+  Email skipped. To send manually, remove --no-email / --dry-run flag.
+
+=== Articles: Sources + By the numbers ===
+ok   blog/study-in-malta-from-philippines.html
+ok   blog/study-in-malta-king-mba-story.html
+pushed
+
+=== Help Center: open-jobs list + bubble on every page ===
+open-jobs.json: 130 jobs, 26 KB
+help widget: 0 page(s) updated
+
+=== SEO Course Automation ===
+GA4 added to 2 content pages; conversion events added to 0 pages.
+Built 11 service records
+/Users/sof/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+{
+  "generated_at": "2026-12-11T10:06:32.070794+01:00",
+  "checks": {
+    "gsc": {
+      "ok": true,
+      "through": "2026-12-09",
+      "days": 150,
+      "queries": 1000,
+      "pages": 468
+    },
+    "ga4": {
+      "ok": true,
+      "days": 150,
+      "property_id": "350506159"
+    },
+    "audit": {
+      "ok": true,
+      "issues": 2823
+    },
+    "sectors": {
+      "ok": true,
+      "rows": 17
+    },
+    "opportunities": {
+      "ok": true,
+      "rows": 145
+    },
+    "experiments": {
+      "new": 5
+    },
+    "supabase": {
+      "ok": true,
+      "alerts": 30
+    }
+  },
+  "warnings": [],
+  "kpi_latest_28d": {
+    "start": "2026-11-12",
+    "end": "2026-12-09",
+    "clicks28": 1677,
+    "impressions28": 27911,
+    "ctr": 6.01,
+    "position": 11.0
+  },
+  "baseline": {
+    "date": "2026-10-13",
+    "clicks28": 2017,
+    "impressions28": 24004,
+    "ctr": 8.4,
+    "position": 9.4,
+    "verified": true,
+    "auto": true,
+    "note": "Verified automatically from the Search Console API: 2026-09-16 to 2026-10-13 (final data, web search)."
+  }
+}
+
+=== Jobs in Malta KPIs (JOBS IN MALTA RANKING/track_kpis.py) ===
+| /jobs/ words (incl. cards) | 1753 | +41 vs start ✅ | + 900–1,300 words of guide text |
+| Whole site clicks / impressions | 1658 / 27607 | clicks +40 vs start ✅ | — |
+
+pushed
+Finished: Fri Dec 11 10:07:05 CET 2026 | Exit: 0
