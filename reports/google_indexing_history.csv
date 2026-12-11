@@ -6906,3 +6906,39 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-11T09:34:28,External Sales Executive,external-sales-executive,https://outreachrecruitment.net/jobs/external-sales-executive/,URL_UPDATED,daily_sync_reopened,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/external-sales-executive/""
+  }
+}
+"
+2026-12-11T09:34:28,Senior Clerk,senior-clerk,https://outreachrecruitment.net/jobs/senior-clerk/,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/senior-clerk/""
+  }
+}
+"
+2026-12-11T09:44:58,Sous Chef,sous-chef-st-julian-s-2,https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/""
+  }
+}
+"
+2026-12-11T09:44:58,Restaurant Manager,restaurant-manager-st-julian-s-2,https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/""
+  }
+}
+"
+2026-12-11T09:44:58,General Manager – Private Members Club,general-manager-private-members-club,https://outreachrecruitment.net/jobs/general-manager-private-members-club/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/general-manager-private-members-club/""
+  }
+}
+"
+2026-12-11T09:44:58,Sales Executive,sales-executive-paola,https://outreachrecruitment.net/jobs/sales-executive-paola/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-executive-paola/""
+  }
+}
+"
