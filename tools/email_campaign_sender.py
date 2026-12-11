@@ -278,16 +278,19 @@ def to_text(body: str) -> str:
 
 
 def unsubscribed_emails() -> set[str]:
-    """Every address that unsubscribed — by any subscriber row or any campaign's unsubscribe link."""
+    """Every address we must not email: unsubscribed (subscriber row or any campaign's unsubscribe
+    link) or failed / bounced before (Admin › Email Tracking › Failed & bounced emails)."""
     rows = api("GET", "job_alert_subscribers?select=email&status=neq.active&limit=100000") or []
     rows += api("GET", "email_sends?select=email&unsubscribed_at=not.is.null&limit=100000") or []
+    rows += api("GET", "email_sends?select=email&status=eq.failed&limit=100000") or []
     return {r["email"].strip().lower() for r in rows if r.get("email")}
 
 
 def is_unsubscribed(email: str) -> bool:
     e = quote(email.strip().lower().replace("_", "\\_"))
     return bool(api("GET", f"job_alert_subscribers?select=id&email=ilike.{e}&status=neq.active&limit=1")
-                or api("GET", f"email_sends?select=id&email=ilike.{e}&unsubscribed_at=not.is.null&limit=1"))
+                or api("GET", f"email_sends?select=id&email=ilike.{e}&unsubscribed_at=not.is.null&limit=1")
+                or api("GET", f"email_sends?select=id&email=ilike.{e}&status=eq.failed&limit=1"))
 
 
 def materialise(camp: dict) -> None:
@@ -424,6 +427,9 @@ def process_unsubscribe_inbox(cfg: dict) -> None:
             addr = parseaddr(sender)[1].strip().lower()
             if addr and "@" in addr and unsubscribe_address(addr):
                 done += 1
+        bounced = process_bounces(box, state)
+        if bounced:  # no addresses in the log (public repo)
+            print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: {bounced} email(s) bounced — those addresses are blocked")
         box.logout()
     except Exception as exc:  # offline / IMAP hiccup: try again in 5 minutes
         print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: inbox check failed ({type(exc).__name__})")
@@ -432,6 +438,96 @@ def process_unsubscribe_inbox(cfg: dict) -> None:
     UNSUB_STATE.write_text(json.dumps(state))
     if done:  # no addresses in the log: reports/logs is committed to a public repo
         print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: unsubscribed {done} person(s) who asked by email")
+
+
+# ── Bounces: "Delivery incomplete", "Address not found", "Message blocked"… ──────────────────
+# Gmail / other servers report a failed delivery with an email from mailer-daemon / postmaster to
+# the sending mailbox. Every 5 minutes (with the unsubscribe check, read-only) each new notice is
+# matched to the address we sent to; that send becomes "failed" with the reason, every waiting
+# email to the address is skipped, and the subscriber is taken off the mailing list. Addresses
+# with a failed send are never emailed again (unsubscribed_emails / is_unsubscribed).
+BOUNCE_REASONS = [
+    ("delivery incomplete", "Delivery incomplete"), ("address not found", "Address not found"),
+    ("message blocked", "Message blocked"), ("message not delivered", "Message not delivered"),
+    ("mailbox full", "Mailbox full"), ("over quota", "Mailbox full"), ("does not exist", "Address does not exist"),
+    ("user unknown", "Address does not exist"), ("no such user", "Address does not exist"),
+    ("recipient address rejected", "Recipient address rejected"), ("domain not found", "Domain not found"),
+    ("delivery has failed", "Delivery failed"), ("undeliverable", "Undeliverable"),
+    ("delivery status notification (delay)", "Delivery incomplete"), ("delivery status notification (failure)", "Delivery failed"),
+    ("mail delivery failed", "Delivery failed"), ("returned mail", "Delivery failed"), ("failure notice", "Delivery failed"),
+]
+
+
+def body_text(msg) -> str:
+    out = []
+    for p in msg.walk():
+        ct = p.get_content_type()
+        if ct in ("text/plain", "text/html", "message/delivery-status"):
+            raw = p.get_payload(decode=True)
+            if raw is None and ct == "message/delivery-status":  # parsed as sub-messages
+                raw = "\n".join(str(x) for x in (p.get_payload() or [])).encode()
+            text = (raw or b"").decode(p.get_content_charset() or "utf-8", "replace")
+            out.append(re.sub(r"(?s)<[^>]+>", " ", htmllib.unescape(text)) if ct == "text/html" else text)
+    return "\n".join(out)[:200000]
+
+
+def bounce_notices(box, days: int) -> list[tuple[str, str, set[str], datetime]]:
+    """(message-id, reason, addresses mentioned, date) of every delivery-failure notice."""
+    typ, data = box.search(None, "X-GM-RAW", f'"newer_than:{days}d from:(mailer-daemon OR postmaster OR mail-daemon)"')
+    found = []
+    for num in (data[0].split() if typ == "OK" and data and data[0] else []):
+        typ, msg = box.fetch(num, "(BODY.PEEK[])")
+        full = emaillib.message_from_bytes(msg[0][1])
+        subject = str(make_header(decode_header(full.get("Subject") or "")))
+        text = body_text(full)
+        low = (subject + "\n" + text).lower()
+        reason = next((label for key, label in BOUNCE_REASONS if key in low), None)
+        if not reason:
+            continue
+        diag = re.search(r"(?im)^diagnostic-code:\s*(?:smtp;\s*)?(.+)$", text)
+        if diag:
+            reason += " — " + re.sub(r"\s+", " ", diag.group(1)).strip()[:200]
+        addrs = {a.lower() for a in re.findall(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", (full.get("X-Failed-Recipients") or "") + "\n" + text)}
+        try:
+            when = emaillib.utils.parsedate_to_datetime(full.get("Date")).astimezone(timezone.utc)
+        except Exception:
+            when = now()
+        found.append(((full.get("Message-ID") or f"num-{num.decode()}").strip(), reason, addrs, when))
+    return found
+
+
+def block_bounced(addr: str, reason: str, when: datetime) -> bool:
+    """Mark the latest email sent to addr as failed and stop every future email to it."""
+    e = quote(addr)
+    last = api("GET", f"email_sends?select=id,status&email=eq.{e}&status=in.(sent,failed)&sent_at=lte.{quote(iso(when + timedelta(minutes=5)))}"
+                      "&order=sent_at.desc&limit=1") or []
+    if not last:
+        return False  # not an address we emailed (e.g. a forwarded or unrelated notice)
+    if last[0]["status"] == "sent":
+        api("PATCH", f"email_sends?id=eq.{last[0]['id']}", {"status": "failed", "error": f"Bounced: {reason}"[:500]})
+    api("PATCH", f"email_sends?email=eq.{e}&status=eq.pending", {"status": "skipped", "error": "address bounced before"})
+    api("PATCH", f"job_alert_subscribers?email=eq.{e}&status=eq.active", {"status": "unsubscribed"})
+    return last[0]["status"] == "sent"
+
+
+def process_bounces(box, state: dict) -> int:
+    days = 3 if state.get("bounce_backfilled") else 60  # first run: look back over every campaign
+    seen, done = set(state.get("bounce_seen", [])), 0
+    ours = None
+    for mid, reason, addrs, when in bounce_notices(box, days):
+        if mid in seen:
+            continue
+        if ours is None:
+            ours = {r["email"].lower() for r in api("GET", "email_sends?select=email&status=in.(sent,failed)&limit=100000") or []}
+        hits = {a for a in addrs & ours if not a.endswith("@outreachrecruitment.net")}
+        if len(hits) > 3:  # a notice quoting many addresses is not about one recipient
+            hits = set()
+        for addr in hits:
+            done += block_bounced(addr, reason, when)
+        seen.add(mid)
+    state["bounce_seen"] = sorted(seen)[-3000:]
+    state["bounce_backfilled"] = True
+    return done
 
 
 def main() -> int:
@@ -514,6 +610,10 @@ def main() -> int:
                 sent_now += 1
             except smtplib.SMTPRecipientsRefused as exc:
                 api("PATCH", f"email_sends?id=eq.{send['id']}", {"status": "failed", "error": str(exc)[:500]})
+                if not is_test:  # never try this address again
+                    e = quote(send["email"])
+                    api("PATCH", f"email_sends?email=eq.{e}&status=eq.pending", {"status": "skipped", "error": "address failed before"})
+                    api("PATCH", f"job_alert_subscribers?email=eq.{e}&status=eq.active", {"status": "unsubscribed"})
             except (smtplib.SMTPException, OSError) as exc:
                 # Gmail limit / network problem: keep the email pending, stop for this run.
                 print(f"email sender: SMTP problem, will retry next run: {exc}")

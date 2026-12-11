@@ -27,7 +27,7 @@
   window.renderEmailTracking = async function (view, campaignId) {
     clearInterval(timer);
     const store = window.AdminStore;
-    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email tracking</h1><p>Who received each email, who opened it, who clicked, who pressed Apply and who applied — and who unsubscribed. Updates every 30 seconds while sending.</p></section><section class="card" id="trk"><p class="muted" role="status">Loading…</p></section>${campaignId ? "" : `<section class="card" id="trk-unsub" style="margin-top:12px"></section>`}`;
+    view.innerHTML = `<section class="card hero"><div class="kicker">Marketing · Email</div><h1>Email tracking</h1><p>Who received each email, who opened it, who clicked, who pressed Apply and who applied — and who unsubscribed. Updates every 30 seconds while sending.</p></section><section class="card" id="trk"><p class="muted" role="status">Loading…</p></section>${campaignId ? "" : `<section class="card" id="trk-bounce" style="margin-top:12px"></section><section class="card" id="trk-unsub" style="margin-top:12px"></section>`}`;
     const host = () => view.querySelector("#trk");
     if (!store || store.mode !== "supabase" || !store.sb) { host().innerHTML = `<p class="msg error">Sign in to the online database to see email tracking.</p>`; return; }
 
@@ -125,11 +125,49 @@
       window.renderEmailTracking(view, campaignId);
     };
 
+    // Failed & bounced emails: "Delivery incomplete", "Address not found", refused by the server…
+    // tools/email_campaign_sender.py reads the bounce notices in the inbox every 5 minutes and marks
+    // the send "failed". An address with a failed send is never emailed again and is taken off the
+    // subscriber list; its waiting emails are skipped.
+    const bounceKind = (err) => { const m = String(err || "").replace(/^Bounced:\s*/, ""); return m.split(" — ")[0] || "Failed"; };
+    let bounced = new Set();
+    async function bounceList() {
+      const box = view.querySelector("#trk-bounce"); if (!box) return;
+      const [s, c] = await Promise.all([
+        store.sb.from("email_sends").select("email,full_name,error,sent_at,created_at,campaign_id").eq("status", "failed").order("sent_at", { ascending: false, nullsFirst: false }).limit(10000),
+        store.sb.from("email_campaigns").select("id,subject,audience").limit(1000),
+      ]);
+      if (s.error) { box.innerHTML = `<p class="msg error">${esc(s.error.message)}</p>`; return; }
+      const camps = new Map((c.data || []).map((x) => [x.id, x]));
+      const people = new Map();
+      (s.data || []).forEach((r) => { const k = r.email.toLowerCase(); if (camps.get(r.campaign_id)?.audience === "test") return; const p = people.get(k) || { ...r, n: 0 }; p.n += 1; people.set(k, p); });
+      bounced = new Set(people.keys());
+      const rows = [...people.values()];
+      const counts = rows.reduce((a, r) => ((a[bounceKind(r.error)] = (a[bounceKind(r.error)] || 0) + 1), a), {});
+      box.innerHTML = `<h2 style="margin-top:0">Failed &amp; bounced emails <span class="muted small">(${rows.length})</span></h2>
+        <p class="muted small">Emails that came back with an error — <b>Delivery incomplete</b> (inbox full), <b>Address not found</b>, a mistyped domain (gmail.con), or refused by the server. These addresses are <b>removed from the mailing list and never emailed again</b>; any email still waiting for them is skipped. The inbox is checked for new error notices every 5 minutes.</p>
+        ${rows.length ? `<p class="small">${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="trk-status failed">${esc(k)}: ${n}</span>`).join(" ")}</p>
+        <div class="subscriber-toolbar"><label>Search<input id="trk-bq" type="search" placeholder="Name, email or error"></label><button class="btn" id="trk-bcsv" type="button">Export CSV</button></div>
+        <div id="trk-bt"></div>` : `<div class="empty">No failed or bounced emails.</div>`}`;
+      if (!rows.length) return;
+      const q = box.querySelector("#trk-bq"), t = box.querySelector("#trk-bt");
+      const pick = () => { const s2 = q.value.trim().toLowerCase(); return rows.filter((r) => !s2 || `${r.full_name} ${r.email} ${r.error}`.toLowerCase().includes(s2)); };
+      const draw = () => { t.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Person</th><th>Error</th><th>Campaign</th><th>When</th></tr></thead><tbody>${pick().map((r) => `<tr><td><strong>${esc(r.full_name)}</strong><br><span class="small muted">${esc(r.email)}</span></td><td class="small"><strong>${esc(bounceKind(r.error))}</strong><br><span class="muted">${esc(String(r.error || "").replace(/^Bounced:\s*/, "").split(" — ").slice(1).join(" — ").slice(0, 160))}</span></td><td class="small"><a href="#/email-tracking/${r.campaign_id}">${esc(subj(camps.get(r.campaign_id)?.subject || "—"))}</a></td><td class="small">${when(r.sent_at || r.created_at)}</td></tr>`).join("")}</tbody></table></div>`; };
+      q.addEventListener("input", draw);
+      box.querySelector("#trk-bcsv").addEventListener("click", () => {
+        const cell = (v) => { const x = String(v ?? ""); return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
+        const csv = ["full_name,email,error,campaign,when", ...pick().map((r) => [r.full_name, r.email, r.error, subj(camps.get(r.campaign_id)?.subject), r.sent_at || r.created_at].map(cell).join(","))].join("\n");
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "email-bounces.csv"; a.click(); URL.revokeObjectURL(a.href);
+      });
+      draw();
+    }
+
     // Unsubscribe list: everyone here gets no campaign emails (checked again before every send).
     async function unsubList() {
       const box = view.querySelector("#trk-unsub"); if (!box) return;
-      const { data, error } = await store.sb.from("job_alert_subscribers").select("full_name,email,updated_at").eq("status", "unsubscribed").order("updated_at", { ascending: false }).limit(5000);
+      const { data: all, error } = await store.sb.from("job_alert_subscribers").select("full_name,email,updated_at").eq("status", "unsubscribed").order("updated_at", { ascending: false }).limit(5000);
       if (error) { box.innerHTML = `<p class="msg error">${esc(error.message)}</p>`; return; }
+      const data = all.filter((r) => !bounced.has(String(r.email).toLowerCase()));
       box.innerHTML = `<h2 style="margin-top:0">Unsubscribe list <span class="muted small">(${data.length})</span></h2>
         <p class="muted small">People on this list never receive Email Marketing campaigns. Someone who asks by email or phone to stop receiving emails: add their address here. People are added automatically when they click the unsubscribe link in the email, press Gmail's Unsubscribe button, or reply asking to stop (inbox checked every 5 minutes).</p>
         <form id="trk-unsub-form" class="subscriber-toolbar"><label>Email address<input id="trk-unsub-email" type="email" required placeholder="name@example.com" autocomplete="off"></label><button class="btn" type="submit">Unsubscribe</button></form>
@@ -152,7 +190,7 @@
       });
     }
 
-    if (!campaignId) unsubList();
+    if (!campaignId) bounceList().then(unsubList, unsubList);
     try { campaignId ? await detail(campaignId) : await list(); }
     catch (e) { const el = view.querySelector("#trk"); if (el) el.innerHTML = `<p class="msg error">${esc(e.message)}</p>`; }
   };
