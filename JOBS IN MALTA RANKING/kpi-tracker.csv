@@ -1,3 +1,4 @@
 run_date,start,end,head_pos_jobs,head_pos_home,head_ranking_page,head_impr,head_clicks,core_impr,core_clicks,core_pos_jobs,cluster_queries,cluster_impr,cluster_clicks,jobs_page_clicks,jobs_page_impr,jobs_page_ctr,jobs_page_pos,jobs_page_queries,jobs_top10_queries,open_jobs,jobs_with_salary,internal_links_to_jobs,exact_anchor_links,jobs_page_words,site_clicks,site_impr
 2026-12-09,2026-11-09,2026-12-06,24.0,5.3,/,155,0,305,0,28.8,316,3156,91,63,2067,3.05,17.3,189,32,131,41,6257,1836,1712,1618,27092
 2026-12-10,2026-11-10,2026-12-07,24.0,5.2,/,153,0,313,0,28.4,322,3235,97,64,2105,3.04,17.6,198,33,130,40,6259,1838,1699,1638,27407
+2026-12-11,2026-11-11,2026-12-08,23.0,5.3,/,148,1,308,1,27.3,322,3265,104,65,2123,3.06,17.8,201,33,130,40,6271,1840,1753,1658,27607
