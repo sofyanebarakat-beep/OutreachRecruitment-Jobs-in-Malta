@@ -4783,3 +4783,29 @@ socket.timeout: The read operation timed out
 2026-12-11 12:26 email sender: sent 1
 2026-12-11 12:30 email sender: sent 1
 2026-12-11 12:37 email sender: sent 1
+email sender: campaign a0c461c5-0407-439e-983f-d3007fe15fa4 started, 1 recipients
+email sender: campaign a0c461c5-0407-439e-983f-d3007fe15fa4 finished
+2026-12-11 12:44 email sender: sent 1
+2026-12-11 12:54 email sender: sent 1
+2026-12-11 13:11 email sender: sent 1
+email sender: SMTP problem, will retry next run: Connection unexpectedly closed: [Errno 54] Connection reset by peer
+2026-12-11 13:43 email sender: sent 1
+2026-12-11 13:53 email sender: sent 1
+2026-12-11 14:00 email sender: waiting (next at 14:01)
+2026-12-11 14:02 email sender: sent 1
+2026-12-11 14:10 email sender: sent 1
+2026-12-11 14:16 email sender: sent 1
+2026-12-11 14:21 email sender: sent 1
+2026-12-11 14:25 email sender: sent 1
+2026-12-11 14:28 email sender: sent 1
+2026-12-11 14:37 email sender: sent 1
+2026-12-11 14:40 email sender: sent 1
+2026-12-11 15:03 email sender: sent 1
+2026-12-11 15:20 email sender: sent 1
+2026-12-11 15:26 email sender: 1 email(s) bounced — those addresses are blocked
+2026-12-11 15:26 email sender: sent 1
+2026-12-11 15:31 email sender: sent 1
+2026-12-11 15:36 email sender: sent 1
+2026-12-11 15:38 email sender: sent 1
+2026-12-11 15:40 email sender: sent 1
+2026-12-11 15:47 email sender: sent 1
