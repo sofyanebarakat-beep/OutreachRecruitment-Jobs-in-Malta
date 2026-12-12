@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "created": [],
+  "reopened": [
+    {
+      "title": "Front Desk Agent",
+      "slug": "front-desk-agent",
+      "uuid": "c9883463-1602-46a1-a4aa-fe00c569cb7b",
+      "url": "https://outreachrecruitment.net/jobs/front-desk-agent/",
+      "city": "St. Julian's, Malta"
+    }
+  ],
+  "closed": [],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 131,
+  "site_open_before": 130,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 130,
+    "ok": 127,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 131,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 1
+  },
+  "site_open_after": 131,
+  "salary_coverage": {
+    "open": 131,
+    "with_salary": 40
+  }
+}
