@@ -1,0 +1,12 @@
+I fixed the Front Desk Agent page and it now passes `tools/verify_job_page.py`, which failed on 6 checks before. Nothing is committed or pushed, as instructed.
+
+Changes, made in both `jobs/front-desk-agent/index.html` and `jobs/front-desk-agent.html` (identical):
+- **Shared files:** the eligibility-gate and job-alert files flagged by the page check now load with `?v=20261106` (`job-alert-subscribe.js` was already versioned and is unchanged). The reference page `jobs/hotel-general-manager/index.html` uses `?v=20261107b`; I followed your instruction instead.
+- **Salary:** the careers page gives no salary. The header chip said "Negotiable" and now says "Competitive salary". I added "Competitive salary" to the meta, Open Graph and Twitter descriptions. There is no `baseSalary` in the schema.
+- **Client description:** the page described the client as "a well-established hotel in St. Julian's", which the careers page doesn't say. I changed it in the visible text and the JobPosting schema to the careers page's wording: "a modern hotel in Malta offering a comfortable and welcoming environment for both leisure and business travellers". You didn't list this; I fixed it because the page shouldn't say things the source doesn't.
+- **`jobs/front-desk-agent.html` is a new file.** Only the folder version existed before, so this file is untracked in git.
+- **`tools/jobs_registry.json`:** only `lastmod` changed, from 2026-12-12 to 2026-12-13. The apply link, St. Julian's, Full-Time, On-Site and the 2029-12-30 deadline already matched the careers page.
+
+UPDATED c9883463-1602-46a1-a4aa-fe00c569cb7b front-desk-agent
+
+--- stderr ---

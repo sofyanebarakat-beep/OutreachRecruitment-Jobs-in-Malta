@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-13",
+  "created": [],
+  "reopened": [],
+  "closed": [],
+  "updated": [
+    {
+      "uuid": "c9883463-1602-46a1-a4aa-fe00c569cb7b",
+      "title": "Front Desk Agent",
+      "slug": "front-desk-agent",
+      "city": "St. Julian's",
+      "changes": [
+        "page repaired — missing versioned shared application asset /assets/job-eligibility-gate.css",
+        "page repaired — missing versioned shared application asset /assets/job-alert-launcher.css",
+        "page repaired — missing versioned shared application asset /assets/job-alert-focus.css",
+        "page repaired — missing versioned shared application asset /assets/job-alert-after-apply.js",
+        "page repaired — missing versioned shared application asset /assets/job-eligibility-gate.js",
+        "page repaired — no salary on the careers page, but the page does not say 'Competitive salary'"
+      ],
+      "owner_salary": "",
+      "audit": true,
+      "url": "https://outreachrecruitment.net/jobs/front-desk-agent/"
+    }
+  ],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 131,
+  "site_open_before": 131,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 130,
+    "ok": 126,
+    "to_fix": 1,
+    "fixing_today": 1,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 131,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 131,
+  "salary_coverage": {
+    "open": 131,
+    "with_salary": 40
+  }
+}
