@@ -21,7 +21,7 @@ Tick the boxes as you go. Check progress against [04-kpis.md](04-kpis.md) every 
       (St. Julian's, Valletta, Sliema…), and drop "Malta, Malta".
 
 **Fix the jobs cluster duplicates**
-- [ ] (Claude) Add a self-canonical with trailing slash to every sector hub. Make `/hospitality-jobs-in-malta` (the .html copy)
+- [x] (Claude, 14 Dec, `tools/fix_hub_canonicals.py`, runs daily) Add a self-canonical with trailing slash to every sector hub. Make `/hospitality-jobs-in-malta` (the .html copy)
       identical to the folder version or a redirect stub. Point sitemaps and internal links at the slash version
       (same approach as `tools/fix_jobs_hub_trailing_slash.py`).
 - [ ] (Claude) Engineering: make `engineering-jobs-in-malta/` the hub. Turn `engineering-and-maintenance-jobs-in-malta/` into a guide
