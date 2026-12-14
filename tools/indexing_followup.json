@@ -440,7 +440,7 @@
     "status": "ok"
   },
   "sales-executive-paola": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "published": "2026-12-01",
     "indexed": false,
     "job_posting": false,
@@ -448,28 +448,28 @@
     "status": "pending"
   },
   "sous-chef-st-julian-s-2": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "published": "2026-12-02",
-    "indexed": false,
-    "job_posting": false,
-    "coverage": "URL is unknown to Google",
-    "status": "pending"
+    "indexed": true,
+    "job_posting": true,
+    "coverage": "Submitted and indexed",
+    "status": "ok"
   },
   "restaurant-manager-st-julian-s-2": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "published": "2026-12-02",
-    "indexed": false,
-    "job_posting": false,
-    "coverage": "URL is unknown to Google",
-    "status": "pending"
+    "indexed": true,
+    "job_posting": true,
+    "coverage": "Submitted and indexed",
+    "status": "ok"
   },
   "general-manager-private-members-club": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "published": "2026-12-02",
-    "indexed": false,
-    "job_posting": false,
-    "coverage": "URL is unknown to Google",
-    "status": "pending"
+    "indexed": true,
+    "job_posting": true,
+    "coverage": "Submitted and indexed",
+    "status": "ok"
   },
   "bartenders-st-julian-s": {
     "checked": "2026-12-09",
