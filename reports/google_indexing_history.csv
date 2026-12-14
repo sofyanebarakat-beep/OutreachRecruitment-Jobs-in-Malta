@@ -6972,3 +6972,33 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-13T15:40:36,Front Desk Agent,front-desk-agent,https://outreachrecruitment.net/jobs/front-desk-agent/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/front-desk-agent/""
+  }
+}
+"
+2026-12-13T15:51:05,Sous Chef,sous-chef-st-julian-s-2,https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2/""
+  }
+}
+"
+2026-12-13T15:51:05,Restaurant Manager,restaurant-manager-st-julian-s-2,https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2/""
+  }
+}
+"
+2026-12-13T15:51:05,General Manager – Private Members Club,general-manager-private-members-club,https://outreachrecruitment.net/jobs/general-manager-private-members-club/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/general-manager-private-members-club/""
+  }
+}
+"
+2026-12-13T15:51:05,Sales Executive,sales-executive-paola,https://outreachrecruitment.net/jobs/sales-executive-paola/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-executive-paola/""
+  }
+}
+"
