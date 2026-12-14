@@ -1177,6 +1177,38 @@
   from = "/study-in-malta-from-philippines/"
   to = "/blog/study-in-malta-from-philippines.html"
   status = 200
+[[redirects]]
+  from = "/study-in-malta-from-ghana"
+  to = "/study-in-malta-from-ghana/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/study-in-malta-from-ghana.html"
+  to = "/study-in-malta-from-ghana/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/study-in-malta-from-ghana/"
+  to = "/blog/study-in-malta-from-ghana.html"
+  status = 200
+[[redirects]]
+  from = "/working-in-malta-eu-citizen"
+  to = "/working-in-malta-eu-citizen/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/working-in-malta-eu-citizen.html"
+  to = "/working-in-malta-eu-citizen/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/working-in-malta-eu-citizen/"
+  to = "/blog/working-in-malta-eu-citizen.html"
+  status = 200
 # ── Study in Malta Complete Guide — canonical trailing-slash URL ───────────
 [[redirects]]
   from = "/study-in-malta-complete-guide"
