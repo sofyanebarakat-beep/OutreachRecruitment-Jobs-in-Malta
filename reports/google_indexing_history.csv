@@ -7002,3 +7002,9 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-14T07:30:52,Sales Executive,sales-executive-paola,https://outreachrecruitment.net/jobs/sales-executive-paola/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-executive-paola/""
+  }
+}
+"

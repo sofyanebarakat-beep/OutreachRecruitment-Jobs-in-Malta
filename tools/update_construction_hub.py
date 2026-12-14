@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "tools" / "jobs_registry.json"
 HUB = ROOT / "construction-jobs-in-malta.html"
 BASE = "https://outreachrecruitment.net"
-HUB_URL = f"{BASE}/construction-jobs-in-malta"
+HUB_URL = f"{BASE}/construction-jobs-in-malta/"
 OG_IMAGE = f"{BASE}/assets/jobs-malta-construction.png"
 
 # Shown on top in highlighted boxes, in this order (only while open).

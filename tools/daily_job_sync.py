@@ -1138,6 +1138,12 @@ def main(args: list[str]) -> int:
         res = sync_job_listings.run()
         TOUCHED.update(res.pop("touched"))
         r["listings"] = res
+    if not dry:  # sector hubs: one URL each, /<hub>/ with a self-canonical (copies <hub>.html to <hub>/index.html)
+        try:
+            import fix_hub_canonicals
+            TOUCHED.update(fix_hub_canonicals.run())
+        except Exception as exc:  # never block the job sync
+            r["notes"].append(f"Sector hub canonicals not updated: {exc}")
     r["site_open_after"] = len([j for j in load_registry() if is_open(j)])
     # Salary coverage from the FINAL open list (after closes / new jobs), so it matches "Website now".
     final_open = [j for j in load_registry() if is_open(j)]
