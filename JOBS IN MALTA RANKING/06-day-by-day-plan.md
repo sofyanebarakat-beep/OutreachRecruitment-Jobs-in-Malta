@@ -40,6 +40,12 @@ On-page = changes on our site · Off-page = links, mentions and profiles on othe
 | **Thu 17** | Manufacturing hub vs `factory-jobs-malta-foreigners/` (guide); clean the town filter (label "Town", merge duplicates in the registry) | LinkedIn company page: same name / description / website as GBP; add a "Jobs" button → `/jobs/` (15 min) |
 | **Fri 18** | IndexNow ping added to the daily sync (Bing, Seznam, Yandex learn about new and closed jobs within minutes) | Facebook + Instagram profiles: link in bio → `/jobs/` (5 min). Write down the list of employer clients you can ask for a link (for Week 4) |
 
+**Week 1 notes (done 14 Dec, ahead of schedule)**
+- Hubs: all 12 sector hubs now have one self-canonical `/<hub>/` (`tools/fix_hub_canonicals.py`, daily).
+- Engineering / manufacturing: the guides were renamed "Engineering and Maintenance Careers in Malta" and "Factory Work in Malta for Foreigners: A Practical Guide", each with a "Looking for open roles?" link to its hub (anchor "engineering jobs in Malta" / "factory and manufacturing jobs in Malta"); each hub links back to its guide.
+- Town filter: label is "Town", no duplicate spellings left in the registry. Fixed 3 marine jobs shown as "Biot, Malta" (the job text says France): now "Biot, France", schema country FR. The careers page (ATS) still has country = Malta for them: correct it there.
+- **Checkpoint (Search Console, 28 days to 12 Dec):** "jobs in malta" → homepage 149 impressions, position 5.1; /jobs/ 6 impressions, position 20.8, 1 click. /jobs/ shows only on scattered days (2, 3, 8, 9, 10, 12 Dec, positions 16–25): it has started to appear, but Google still prefers the homepage.
+
 ## Week 2 (Mon 21 – Thu 24 Dec): /jobs/ content, part 1 (Christmas week, light)
 
 | Day | On-page (C) | Off-page / Google (Y) |

@@ -17,16 +17,16 @@ Tick the boxes as you go. Check progress against [04-kpis.md](04-kpis.md) every 
 - [ ] (Claude) /jobs/ schema: replace `EmploymentAgency` as the main entity with `CollectionPage` (about: "Jobs in Malta")
       + `ItemList` of job URLs + `BreadcrumbList`. Keep the organisation only as `publisher` with an `@id` reference to the homepage org.
 - [ ] (Claude) Subtitle "Find your next job in Malta and Europe" → "Find your next job in Malta".
-- [ ] (Claude) Clean the location filter: rename the label "Country" to "Town". Normalise towns in `jobs_registry.json`
+- [x] (Claude, 9 + 14 Dec) Clean the location filter: rename the label "Country" to "Town". Normalise towns in `jobs_registry.json`
       (St. Julian's, Valletta, Sliema…), and drop "Malta, Malta".
 
 **Fix the jobs cluster duplicates**
 - [x] (Claude, 14 Dec, `tools/fix_hub_canonicals.py`, runs daily) Add a self-canonical with trailing slash to every sector hub. Make `/hospitality-jobs-in-malta` (the .html copy)
       identical to the folder version or a redirect stub. Point sitemaps and internal links at the slash version
       (same approach as `tools/fix_jobs_hub_trailing_slash.py`).
-- [ ] (Claude) Engineering: make `engineering-jobs-in-malta/` the hub. Turn `engineering-and-maintenance-jobs-in-malta/` into a guide
+- [x] (Claude, 14 Dec) Engineering: make `engineering-jobs-in-malta/` the hub. Turn `engineering-and-maintenance-jobs-in-malta/` into a guide
       that links to it ("engineering jobs in Malta"), or merge it with a canonical.
-- [ ] (Claude) Manufacturing: same for `manufacturing-jobs-in-malta/` (hub) vs `factory-jobs-malta-foreigners/` (guide for foreigners).
+- [x] (Claude, 14 Dec) Manufacturing: same for `manufacturing-jobs-in-malta/` (hub) vs `factory-jobs-malta-foreigners/` (guide for foreigners).
 - [ ] (Claude) Fix `llms.txt`: `/jobs` → `/jobs/`, and add one line describing the live jobs page (see GEO plan).
 
 **Google**
