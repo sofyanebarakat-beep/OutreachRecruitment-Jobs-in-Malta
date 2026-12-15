@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-15",
+  "created": [
+    {
+      "uuid": "e0710199-3ef2-40d3-9d6c-213069eeab26",
+      "title": "Volvo Penta Mechanic",
+      "city": "Marsa",
+      "slug": "volvo-penta-mechanic-marsa",
+      "salary_label": "€25,000–€30,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/e0710199-3ef2-40d3-9d6c-213069eeab26",
+      "url": "https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa/"
+    },
+    {
+      "uuid": "8cbd66fc-98a9-494d-b441-c6b50ade2d92",
+      "title": "Boat Maintenance",
+      "city": "Marsa",
+      "slug": "boat-maintenance-marsa",
+      "salary_label": "Competitive salary",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/8cbd66fc-98a9-494d-b441-c6b50ade2d92",
+      "url": "https://outreachrecruitment.net/jobs/boat-maintenance-marsa/"
+    },
+    {
+      "uuid": "2d828d55-c5eb-42f3-97bd-c2127067f26e",
+      "title": "Sales Consultant",
+      "city": "Marsa",
+      "slug": "sales-consultant-marsa",
+      "salary_label": "Competitive salary",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/2d828d55-c5eb-42f3-97bd-c2127067f26e",
+      "url": "https://outreachrecruitment.net/jobs/sales-consultant-marsa/"
+    }
+  ],
+  "reopened": [],
+  "closed": [],
+  "updated": [
+    {
+      "uuid": "0ac3ab67-cc73-49dc-beec-5c8847af4091",
+      "title": "Tank Cleaner",
+      "slug": "tank-cleaner",
+      "city": "Biot",
+      "changes": [
+        "page repaired — a JSON-LD block does not parse",
+        "page repaired — expected 1 JobPosting schema, found 0",
+        "page repaired — JobPosting missing title, description, datePosted, validThrough, employmentType, hiringOrganization, jobLocation",
+        "page repaired — tank-cleaner.html: a JSON-LD block does not parse",
+        "page repaired — tank-cleaner.html: expected 1 JobPosting schema, found 0",
+        "page repaired — tank-cleaner.html: JobPosting missing title, description, datePosted, validThrough, employmentType, hiringOrganization, jobLocation"
+      ],
+      "owner_salary": "",
+      "audit": true,
+      "url": "https://outreachrecruitment.net/jobs/tank-cleaner/"
+    },
+    {
+      "uuid": "befdff78-f9b6-4e4b-aef5-cab8bfb3e45f",
+      "title": "Marine Carpenter",
+      "slug": "marine-carpenter",
+      "city": "Biot",
+      "changes": [
+        "page repaired — a JSON-LD block does not parse",
+        "page repaired — expected 1 JobPosting schema, found 0",
+        "page repaired — JobPosting missing title, description, datePosted, validThrough, employmentType, hiringOrganization, jobLocation",
+        "page repaired — marine-carpenter.html: a JSON-LD block does not parse",
+        "page repaired — marine-carpenter.html: expected 1 JobPosting schema, found 0",
+        "page repaired — marine-carpenter.html: JobPosting missing title, description, datePosted, validThrough, employmentType, hiringOrganization, jobLocation"
+      ],
+      "owner_salary": "",
+      "audit": true,
+      "url": "https://outreachrecruitment.net/jobs/marine-carpenter/"
+    },
+    {
+      "uuid": "2a680e82-b5a1-4a83-9d76-6dd62e9ba429",
+      "title": "Electronic Technician",
+      "slug": "electronic-technician",
+      "city": "Biot",
+      "changes": [
+        "page repaired — a JSON-LD block does not parse",
+        "page repaired — expected 1 JobPosting schema, found 0",
+        "page repaired — JobPosting missing title, description, datePosted, validThrough, employmentType, hiringOrganization, jobLocation",
+        "page repaired — electronic-technician.html: a JSON-LD block does not parse",
+        "page repaired — electronic-technician.html: expected 1 JobPosting schema, found 0",
+        "page repaired — electronic-technician.html: JobPosting missing title, description, datePosted, validThrough, employmentType, hiringOrganization, jobLocation"
+      ],
+      "owner_salary": "",
+      "audit": true,
+      "url": "https://outreachrecruitment.net/jobs/electronic-technician/"
+    }
+  ],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [
+    "Boat Maintenance: no salary given on the careers page — page says 'Competitive salary'.",
+    "Sales Consultant: no salary given on the careers page — page says 'Competitive salary'."
+  ],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 134,
+  "site_open_before": 131,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 131,
+    "ok": 125,
+    "to_fix": 3,
+    "fixing_today": 3,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 134,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 134,
+  "salary_coverage": {
+    "open": 134,
+    "with_salary": 41
+  }
+}
