@@ -1,0 +1,10 @@
+.jobs-facts{max-width:760px;margin:1.5rem auto 0;padding:1.35rem 1.5rem;text-align:left;background:#fff;border:1px solid rgba(68,45,250,.16);border-radius:18px;box-shadow:0 12px 30px rgba(32,25,90,.06)}
+.jobs-facts h2,.jobs-browse h2{margin:0 0 .75rem;font-size:1.25rem;line-height:1.25}
+.jobs-facts ul{display:grid;gap:.55rem;margin:0;padding-left:1.2rem;line-height:1.55}
+.jobs-card-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+.jobs-card-badge{display:inline-flex;padding:.28rem .65rem;border-radius:999px;font-size:.72rem;font-weight:700;line-height:1.2}
+.jobs-card-badge--new{background:#442dfa;color:#fff}.jobs-card-badge--salary{background:#e8f7ef;color:#176b42}
+.jobs-sort{display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:600}.jobs-sort select{padding:.55rem 2rem .55rem .75rem;border:1px solid rgba(44,45,45,.22);border-radius:10px;background:#fff;font:inherit;color:#2c2d2d}
+.jobs-browse{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:2.5rem 0 1rem;padding:1.5rem;background:#f7f7fb;border-radius:18px}
+.jobs-browse nav{display:flex;flex-wrap:wrap;gap:.55rem}.jobs-browse a{display:inline-flex;gap:.25rem;padding:.48rem .7rem;border-radius:999px;background:#fff;border:1px solid rgba(68,45,250,.16);color:#2c2d2d;text-decoration:none;font-size:.86rem}.jobs-browse a:hover{border-color:#442dfa;color:#442dfa}.jobs-browse a span{color:#696a72}
+@media(max-width:767px){.jobs-browse{grid-template-columns:1fr}.jobs-sort{width:100%;justify-content:space-between}.opening-results-bar{flex-wrap:wrap;gap:.8rem}.jobs-facts{padding:1.1rem}}
