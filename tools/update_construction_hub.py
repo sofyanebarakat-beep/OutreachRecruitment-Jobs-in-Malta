@@ -308,7 +308,7 @@ def main_html(jobs: list[dict], today_d: date) -> str:
 <div class="ch-locations">{loc_html}</div>
 <h3>Guides for construction job seekers</h3>
 <ul>{guides}</ul>
-<p>Looking for related work? Browse <a href="/engineering-jobs-in-malta">engineering jobs in Malta</a>, <a href="/manufacturing-jobs-in-malta">manufacturing and industrial jobs</a> or <a href="/subcontracting-jobs-in-malta">subcontracting jobs in Malta</a>.</p>
+<p>Looking for related work? Browse <a href="/engineering-jobs-in-malta/">engineering jobs in Malta</a>, <a href="/manufacturing-jobs-in-malta/">manufacturing and industrial jobs</a> or <a href="/subcontracting-jobs-in-malta/">subcontracting jobs in Malta</a>.</p>
 </div></div></div></section>"""
 
     faq = (f'<section class="section padding-top-large" id="faq"><div class="w-layout-blockcontainer container w-container"><div class="w-layout-vflex section-content">'
