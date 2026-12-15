@@ -46,7 +46,7 @@
    "q": "How do I apply?",
    "a": "Open the job you are interested in, read the full description and use the apply button on the job page. You can also browse all 131+ open positions on our jobs page.",
    "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 88
+   "pages": 94
   },
   {
    "q": "Is a salary stated for this role?",
@@ -73,22 +73,22 @@
    "pages": 23
   },
   {
-   "q": "What experience is required?",
-   "a": "Previous experience in external sales, business development or a similar commercial role, with a proven ability to generate new business. Existing contacts in the hospitality, construction or commercial sectors are a strong advantage.",
-   "url": "/jobs/",
-   "pages": 20
-  },
-  {
    "q": "Where can I find current opportunities in Malta?",
    "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
    "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 18
+   "pages": 20
   },
   {
    "q": "Should I confirm legal or permit details?",
    "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
    "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 18
+   "pages": 20
+  },
+  {
+   "q": "What experience is required?",
+   "a": "Previous experience in external sales, business development or a similar commercial role, with a proven ability to generate new business. Existing contacts in the hospitality, construction or commercial sectors are a strong advantage.",
+   "url": "/jobs/",
+   "pages": 20
   },
   {
    "q": "Is this role remote or on-site?",
@@ -115,6 +115,12 @@
    "pages": 13
   },
   {
+   "q": "Can I apply from abroad?",
+   "a": "It depends on the job. Each listing includes a Target Location that tells you who can apply. If the job is marked Worldwide, you can apply directly from abroad. For all other Target Locations check the specific requirements before applying.",
+   "url": "/faqs",
+   "pages": 12
+  },
+  {
    "q": "Is training provided?",
    "a": "Yes. Professional training and development opportunities are part of the offer.",
    "url": "/jobs/",
@@ -133,12 +139,6 @@
    "pages": 11
   },
   {
-   "q": "Can I apply from abroad?",
-   "a": "It depends on the job. Each listing includes a Target Location that tells you who can apply. If the job is marked Worldwide, you can apply directly from abroad. For all other Target Locations check the specific requirements before applying.",
-   "url": "/faqs",
-   "pages": 10
-  },
-  {
    "q": "Which languages are required?",
    "a": "Fluency in both Maltese and English, written and spoken, is required.",
    "url": "/jobs/",
@@ -149,6 +149,12 @@
    "a": "A 25% company discount, spa vouchers, day-by-the-pool vouchers, a birthday voucher, health insurance after one year of service and additional company benefits.",
    "url": "/jobs/",
    "pages": 10
+  },
+  {
+   "q": "Need more information?",
+   "a": "Our team is happy to help. Reach out to us directly:Email: hr@outreachrecruitment.net",
+   "url": "/customer-service-jobs-in-malta",
+   "pages": 9
   },
   {
    "q": "What qualifications do I need?",
@@ -163,16 +169,52 @@
    "pages": 9
   },
   {
+   "q": "What documents do I need to work in Malta?",
+   "a": "EU citizens need a valid ID or passport. Non-EU candidates typically need a valid passport, a signed job offer, and must apply for a work permit before starting. Our team will guide you through the exact requirements for your situation.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 8
+  },
+  {
    "q": "What qualifications are required?",
    "a": "A diploma in Accounting, a degree in Economics or a related qualification.",
    "url": "/jobs/",
    "pages": 8
   },
   {
-   "q": "Need more information?",
-   "a": "Our team is happy to help. Reach out to us directly:Email: hr@outreachrecruitment.net",
-   "url": "/customer-service-jobs-in-malta",
-   "pages": 7
+   "q": "How do I know if I qualify for a role?",
+   "a": "Each hospitality listing outlines the required experience, language skills, and any certifications needed. If you have hands-on experience in a hotel, restaurant, or bar setting, you likely qualify for more roles than you think. Apply and our team will let you know.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 6
+  },
+  {
+   "q": "How do I apply for a job in Malta?",
+   "a": "Browse the hospitality positions on this page and click the role that fits your profile. Apply directly through the listing. Our team reviews every application and will contact you within a few working days to discuss next steps.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 6
+  },
+  {
+   "q": "Can I apply if I don't speak Maltese?",
+   "a": "Yes. Most employers in Malta work in English, which is an official language of the country. Maltese is not required for the majority of roles we recruit for.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 6
+  },
+  {
+   "q": "How long does the hiring process take?",
+   "a": "It varies by role and employer, but most placements happen within 2 to 4 weeks. We keep you updated at every step so you always know where your application stands.",
+   "url": "/employers",
+   "pages": 6
+  },
+  {
+   "q": "What does “Target Location” mean in the job description?",
+   "a": "Each job listing includes a Target Location that tells you who is eligible to apply: Only residents in Malta — You must already be living in Malta to apply. Residents in Malta & Europeans — You can apply if you are already in Malta or hold a European passport. Maltese only — This role is open to Maltese nationals only. Only for Europeans — Open to European citizens only, regardless of where you currently live. Worldwide — Anyone from anywhere in the world is welcome to apply.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 6
+  },
+  {
+   "q": "What happens after I get placed in a job?",
+   "a": "We stay in contact after placement to make sure everything is going well. If any issues arise with your employer or contract, our team is available to help you resolve them quickly.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 6
   },
   {
    "q": "Is this role on-site?",
@@ -226,12 +268,6 @@
    "q": "Do I need a visa to study in Malta?",
    "a": "EU, EEA, and Swiss nationals do not need a visa to study in Malta. Non-EU nationals require a Type D Long-Stay Visa and must apply for a Residence Permit within 30 days of arrival. Outreach Recruitment guides you through the full visa documentation process from start to finish.",
    "url": "/study-in-malta-complete-guide",
-   "pages": 5
-  },
-  {
-   "q": "What documents do I need to work in Malta?",
-   "a": "EU citizens need a valid ID or passport. Non-EU candidates typically need a valid passport, a signed job offer, and must apply for a work permit before starting. Our team will guide you through the exact requirements for your situation.",
-   "url": "/hospitality-jobs-in-malta",
    "pages": 5
   },
   {
@@ -295,45 +331,15 @@
    "pages": 4
   },
   {
-   "q": "How do I apply to study in Malta through Outreach Recruitment?",
-   "a": "Simply contact us through the Study in Malta page or email hr@outreachrecruitment.net. We confirm your eligibility, help you choose the right programme, prepare your visa documentation, coordinate your enrolment with the school, and support you all the way through to your arrival in Malta.",
+   "q": "Can I work part‑time while studying in Malta?",
+   "a": "Work rights depend on the visa type. Long‑term student visas may allow part‑time work up to 20 hours per week, whereas short‑term study visas usually do not permit paid employment. Always confirm with Identità.",
    "url": "/study-in-malta-complete-guide",
    "pages": 4
   },
   {
-   "q": "How do I know if I qualify for a role?",
-   "a": "Each hospitality listing outlines the required experience, language skills, and any certifications needed. If you have hands-on experience in a hotel, restaurant, or bar setting, you likely qualify for more roles than you think. Apply and our team will let you know.",
-   "url": "/hospitality-jobs-in-malta",
-   "pages": 4
-  },
-  {
-   "q": "How do I apply for a job in Malta?",
-   "a": "Browse the hospitality positions on this page and click the role that fits your profile. Apply directly through the listing. Our team reviews every application and will contact you within a few working days to discuss next steps.",
-   "url": "/hospitality-jobs-in-malta",
-   "pages": 4
-  },
-  {
-   "q": "Can I apply if I don't speak Maltese?",
-   "a": "Yes. Most employers in Malta work in English, which is an official language of the country. Maltese is not required for the majority of roles we recruit for.",
-   "url": "/hospitality-jobs-in-malta",
-   "pages": 4
-  },
-  {
-   "q": "How long does the hiring process take?",
-   "a": "It varies by role and employer, but most placements happen within 2 to 4 weeks. We keep you updated at every step so you always know where your application stands.",
-   "url": "/employers",
-   "pages": 4
-  },
-  {
-   "q": "What does “Target Location” mean in the job description?",
-   "a": "Each job listing includes a Target Location that tells you who is eligible to apply: Only residents in Malta — You must already be living in Malta to apply. Residents in Malta & Europeans — You can apply if you are already in Malta or hold a European passport. Maltese only — This role is open to Maltese nationals only. Only for Europeans — Open to European citizens only, regardless of where you currently live. Worldwide — Anyone from anywhere in the world is welcome to apply.",
-   "url": "/hospitality-jobs-in-malta",
-   "pages": 4
-  },
-  {
-   "q": "What happens after I get placed in a job?",
-   "a": "We stay in contact after placement to make sure everything is going well. If any issues arise with your employer or contract, our team is available to help you resolve them quickly.",
-   "url": "/hospitality-jobs-in-malta",
+   "q": "How do I apply to study in Malta through Outreach Recruitment?",
+   "a": "Simply contact us through the Study in Malta page or email hr@outreachrecruitment.net. We confirm your eligibility, help you choose the right programme, prepare your visa documentation, coordinate your enrolment with the school, and support you all the way through to your arrival in Malta.",
+   "url": "/study-in-malta-complete-guide",
    "pages": 4
   },
   {
@@ -381,6 +387,12 @@
   {
    "q": "Who can apply for this job?",
    "a": "Candidates must be residing in Malta or be EU citizens.",
+   "url": "/jobs/",
+   "pages": 4
+  },
+  {
+   "q": "What experience do I need for this job?",
+   "a": "The careers page does not state a minimum level of experience. Commercial, product, sales or marketing experience is an advantage, together with good English and strong organisational skills.",
    "url": "/jobs/",
    "pages": 4
   },
@@ -1651,14 +1663,20 @@
    "pages": 2
   },
   {
-   "q": "Can I work part‑time while studying in Malta?",
-   "a": "Work rights depend on the visa type. Long‑term student visas may allow part‑time work up to 20 hours per week, whereas short‑term study visas usually do not permit paid employment. Always confirm with Identità.",
+   "q": "How long does the student visa application take?",
+   "a": "Processing times can range from 4 to 12 weeks depending on the embassy, the completeness of your application and the time of year.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
   {
-   "q": "How long does the student visa application take?",
-   "a": "Processing times can range from 4 to 12 weeks depending on the embassy, the completeness of your application and the time of year.",
+   "q": "What is the typical tuition fee for a bachelor’s degree in Malta?",
+   "a": "Tuition fees generally range from €7,000 to €15,000 per academic year, depending on the institution and programme.",
+   "url": "/blog/study-in-malta-from-ghana",
+   "pages": 2
+  },
+  {
+   "q": "How long does it take to obtain a student visa?",
+   "a": "The processing time varies but usually takes between 4 and 8 weeks after submitting all required documents.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
@@ -1891,6 +1909,12 @@
    "pages": 2
   },
   {
+   "q": "What is the first step with working in malta as an eu citizen?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/blog/working-in-malta-eu-citizen",
+   "pages": 2
+  },
+  {
    "q": "Why is Outreach Recruitment helping students?",
    "a": "We already connect talent with employers in Malta. Helping students find the right programme is a natural next step, and we can support them with part-time job searches during their studies too.",
    "url": "/study-in-malta-complete-guide",
@@ -1948,6 +1972,54 @@
    "q": "Is hospitality recruitment in Malta seasonal?",
    "a": "Hospitality hiring in Malta can be influenced by tourism demand, operational needs, and employer staffing plans. Candidates should check current vacancies regularly, and employers should start recruitment early when they expect peak staffing pressure.",
    "url": "/blog/your-trusted-hospitality-recruitment-agency-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "How much do construction workers earn in Malta?",
+   "a": "Pay depends on the trade, experience and overtime. Salaries published in our current construction vacancies include: Installation Technician - Glass, Aluminium & Architectural Products €30,000 per year; Restoration/Construction Worker €1,700 per month; Gypsum Installers €1,500 – €1,800 / month; Estimator €1,500 – €2,500 / month; Senior Quantity Estimator (M&E) Negotiable – €65,000 / year. Roles without a published figure are negotiable, and our team shares the range during screening.",
+   "url": "/construction-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "Can non-EU citizens apply for construction jobs in Malta?",
+   "a": "Yes, for many roles. Candidates from outside the EU need an employer-sponsored single permit processed through Identità, which takes longer than hiring an EU citizen. Each job lists a Target Location — for example \"Residents in Malta & Europeans\" or \"EU & Latin America nationals\" — so check it before applying.",
+   "url": "/construction-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "What certificates do I need to work in construction in Malta?",
+   "a": "For most trades, proven hands-on experience is the main requirement. Some roles also need specific licences — for example plant and heavy machine operators or drivers — and Malta's Building and Construction Authority (BCA) runs a skills card scheme for construction workers. Every job description lists exactly what the employer asks for.",
+   "url": "/construction-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "Is accommodation provided with construction jobs in Malta?",
+   "a": "It depends on the employer. Where accommodation or transport is included, it is stated in the job description; otherwise our team can confirm it for you during screening.",
+   "url": "/construction-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "What are the working hours on Maltese construction sites?",
+   "a": "A standard full-time week is 40 hours, usually with early morning starts. Average weekly hours including overtime are capped at 48 unless you individually agree to work more. In summer, expect earlier starts and regular breaks to manage the heat.",
+   "url": "/construction-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "Do I need to speak Maltese to work in construction?",
+   "a": "No. English is widely used on construction sites in Malta, and most listings ask for basic or good English for communication and safety instructions.",
+   "url": "/construction-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "How long does it take to get hired?",
+   "a": "Our team aims to respond to every application within 3–5 business days. Candidates already living in Malta or holding EU citizenship can often start within a few weeks; non-EU hires take longer because the work permit must be approved first.",
+   "url": "/employers",
+   "pages": 2
+  },
+  {
+   "q": "How do I apply for a construction job through Outreach Recruitment?",
+   "a": "Choose a job on this page, open it and click Apply Now. Complete the short online form with your experience and CV, and our recruitment team will contact you if your profile matches.",
+   "url": "/construction-jobs-in-malta",
    "pages": 2
   },
   {
@@ -2323,6 +2395,36 @@
    "pages": 2
   },
   {
+   "q": "What does the Boat Maintenance job in Marsa pay?",
+   "a": "The Boat Maintenance role is offered with a competitive salary, commensurate with experience. The careers page does not list an amount; an annual performance review can lead to a discretionary salary review and performance bonus.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Do I need experience in boat maintenance?",
+   "a": "Previous experience in boat maintenance and detailing is a plus but not essential. A strong work ethic, willingness to learn and attention to detail are key.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What tasks does the Boat Maintenance role involve?",
+   "a": "Cleaning and polishing boat exteriors and interiors, applying wax and protective coatings, preparing hull surfaces by sanding and removing old coatings or rust, cleaning and detailing, and general maintenance.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Are there any physical requirements?",
+   "a": "The role requires physical fitness and the ability to work in various weather conditions.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is this Boat Maintenance role full-time and on-site?",
+   "a": "Yes. It is a full-time, on-site position at our client's Marsa location in Malta.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "What does the Business Development Manager HoReCa job pay?",
    "a": "The role pays €30,000–€35,000 per year plus performance-related bonuses, a company car, fuel allowance, company mobile phone and health insurance.",
    "url": "/jobs/",
@@ -2647,12 +2749,6 @@
    "pages": 2
   },
   {
-   "q": "What experience do I need for this job?",
-   "a": "The careers page does not state a minimum level of experience. Commercial, product, sales or marketing experience is an advantage, together with good English and strong organisational skills.",
-   "url": "/jobs/",
-   "pages": 2
-  },
-  {
    "q": "What does a Product Executive do?",
    "a": "A Product Executive typically supports a product range: tracking sales and stock, keeping product information accurate, and working with sales and marketing on launches and promotions. Full duties for this vacancy are shared with shortlisted candidates.",
    "url": "/jobs/",
@@ -2793,6 +2889,30 @@
   {
    "q": "Can candidates from outside Malta apply?",
    "a": "This vacancy is for candidates residing in Malta.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does this Sales Consultant job pay?",
+   "a": "The Sales Consultant position in Marsa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Where is the Sales Consultant job located?",
+   "a": "The job is based in Marsa, Malta, and is an on-site role. Marsa is at the inner end of the Grand Harbour, just south of Valletta.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is this Sales Consultant role full-time?",
+   "a": "Yes. This is a full-time, on-site position.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does a Sales Consultant do?",
+   "a": "A Sales Consultant typically advises customers on products, prepares quotations, follows up on leads and closes sales. Full duties for this vacancy are shared with shortlisted candidates.",
    "url": "/jobs/",
    "pages": 2
   },
@@ -2989,6 +3109,36 @@
    "pages": 2
   },
   {
+   "q": "What is the salary for the Volvo Penta Mechanic job in Marsa?",
+   "a": "The Volvo Penta Mechanic position pays €25,000–€30,000 per year, together with comprehensive tools and support and growth opportunities.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Do I need experience with Volvo Penta engines?",
+   "a": "Knowledge of Volvo Penta engines is highly desirable and previous maritime industry experience is a plus. You need proven experience or training in marine or mechanical maintenance.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Are marine mechanic certifications required?",
+   "a": "Technical certifications or relevant training in marine mechanics are preferred, but they are not listed as mandatory.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does the Volvo Penta Mechanic do day to day?",
+   "a": "Maintenance, preventive maintenance and repairs on Volvo Penta engines and equipment, troubleshooting engine issues, heavy equipment maintenance and keeping accurate service records in line with industry regulations.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is this Volvo Penta Mechanic role full-time and on-site?",
+   "a": "Yes. It is a full-time, on-site role based in Marsa, Malta.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "What experience do I need for this Waiters job in St. Julian's?",
    "a": "You need previous and substantial experience as a Waiter or Waitress, preferably in a high-end restaurant or premium hospitality environment. Experience in a similar high-end setting is essential for this role.",
    "url": "/jobs/",
@@ -3058,6 +3208,18 @@
    "q": "Do I need previous supervisory experience?",
    "a": "It is an advantage but not required. The role is ideal for a senior automotive technician who wants to move into a leadership role.",
    "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What are the requirements to apply for manufacturing and industrial jobs in Malta?",
+   "a": "Requirements vary by role. Skilled trades such as carpentry, wood finishing, or fabrication typically ask for hands-on experience or a relevant certification, while roles like general labourer or storekeeper may only require a good work ethic and willingness to learn. Always read the full job description before applying.",
+   "url": "/manufacturing-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "What are the requirements to apply for retail jobs in Malta?",
+   "a": "Requirements vary by role. A store or shift supervisor position typically requires previous retail management experience, while a cashier or shop assistant role may only ask for customer service experience and a good attitude. Always read the full job description before applying.",
+   "url": "/retail-jobs-in-malta",
    "pages": 2
   },
   {
@@ -3142,6 +3304,36 @@
    "q": "Can Moroccan students work while studying in Malta?",
    "a": "International students may be able to work part time after meeting Malta's student employment requirements. Students should verify current rules before relying on work income.",
    "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
+   "q": "What does “subcontracting” mean for a job in Malta?",
+   "a": "A subcontracting role means Outreach Recruitment places you to work on-site for a client business, with your contract and placement arranged through the agency rather than direct employment with that business. Your recruiter will confirm the exact arrangement for each specific role before you accept it.",
+   "url": "/subcontracting-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "What industries offer subcontracting jobs in Malta?",
+   "a": "Subcontracting roles on this page span hospitality, cleaning, construction, logistics, and retail. New roles are added as client businesses request staff, so it's worth checking back regularly.",
+   "url": "/subcontracting-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "Do I need previous experience to apply for a subcontracting role?",
+   "a": "Requirements vary by role. Some positions, such as kitchen porter or cleaner roles, welcome candidates with little or no experience, while others may ask for relevant background. Always check the specific listing for details.",
+   "url": "/subcontracting-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "How do I apply for a subcontracting job in Malta?",
+   "a": "Browse the subcontracting positions on this page and click the role that fits your profile. Apply directly through the listing, and our team will review your application and contact you to discuss next steps.",
+   "url": "/subcontracting-jobs-in-malta",
+   "pages": 2
+  },
+  {
+   "q": "Can I apply for more than one subcontracting role at once?",
+   "a": "Yes. You can apply to any subcontracting roles that match your experience and availability. Our team will get in touch about the opportunities most suited to your profile.",
+   "url": "/subcontracting-jobs-in-malta",
    "pages": 2
   }
  ],
@@ -3619,6 +3811,36 @@
    "a": "Construction and engineering services — the company provides drilling, laboratory testing, surveying and engineering consultancy in Malta.",
    "slug": "billing-administrator",
    "title": "Billing Administrator"
+  },
+  {
+   "q": "What does the Boat Maintenance job in Marsa pay?",
+   "a": "The Boat Maintenance role is offered with a competitive salary, commensurate with experience. The careers page does not list an amount; an annual performance review can lead to a discretionary salary review and performance bonus.",
+   "slug": "boat-maintenance-marsa",
+   "title": "Boat Maintenance"
+  },
+  {
+   "q": "Do I need experience in boat maintenance?",
+   "a": "Previous experience in boat maintenance and detailing is a plus but not essential. A strong work ethic, willingness to learn and attention to detail are key.",
+   "slug": "boat-maintenance-marsa",
+   "title": "Boat Maintenance"
+  },
+  {
+   "q": "What tasks does the Boat Maintenance role involve?",
+   "a": "Cleaning and polishing boat exteriors and interiors, applying wax and protective coatings, preparing hull surfaces by sanding and removing old coatings or rust, cleaning and detailing, and general maintenance.",
+   "slug": "boat-maintenance-marsa",
+   "title": "Boat Maintenance"
+  },
+  {
+   "q": "Are there any physical requirements?",
+   "a": "The role requires physical fitness and the ability to work in various weather conditions.",
+   "slug": "boat-maintenance-marsa",
+   "title": "Boat Maintenance"
+  },
+  {
+   "q": "Is this Boat Maintenance role full-time and on-site?",
+   "a": "Yes. It is a full-time, on-site position at our client's Marsa location in Malta.",
+   "slug": "boat-maintenance-marsa",
+   "title": "Boat Maintenance"
   },
   {
    "q": "What does the Chef de Partie (Breakfast) job pay?",
@@ -4353,6 +4575,36 @@
    "title": "Sales Associate"
   },
   {
+   "q": "What does this Sales Consultant job pay?",
+   "a": "The Sales Consultant position in Marsa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "slug": "sales-consultant-marsa",
+   "title": "Sales Consultant"
+  },
+  {
+   "q": "Where is the Sales Consultant job located?",
+   "a": "The job is based in Marsa, Malta, and is an on-site role. Marsa is at the inner end of the Grand Harbour, just south of Valletta.",
+   "slug": "sales-consultant-marsa",
+   "title": "Sales Consultant"
+  },
+  {
+   "q": "Is this Sales Consultant role full-time?",
+   "a": "Yes. This is a full-time, on-site position.",
+   "slug": "sales-consultant-marsa",
+   "title": "Sales Consultant"
+  },
+  {
+   "q": "What experience do I need for this job?",
+   "a": "The careers page does not state a minimum level of experience. Sales or customer-facing experience is an advantage, together with good English and a confident, organised approach.",
+   "slug": "sales-consultant-marsa",
+   "title": "Sales Consultant"
+  },
+  {
+   "q": "What does a Sales Consultant do?",
+   "a": "A Sales Consultant typically advises customers on products, prepares quotations, follows up on leads and closes sales. Full duties for this vacancy are shared with shortlisted candidates.",
+   "slug": "sales-consultant-marsa",
+   "title": "Sales Consultant"
+  },
+  {
    "q": "What does the Sales Director do in this role?",
    "a": "You lead the group's sales performance across several wellness brands: setting targets and strategy, building and coaching remote and on-site sales teams, improving conversion and the customer journey, and reporting forecasts and KPIs to management.",
    "slug": "sales-director",
@@ -4615,6 +4867,36 @@
    "a": "Yes, this is a full-time, on-site role based in Marsa, Malta.",
    "slug": "truck-trailer-driver",
    "title": "Truck / Trailer Driver"
+  },
+  {
+   "q": "What is the salary for the Volvo Penta Mechanic job in Marsa?",
+   "a": "The Volvo Penta Mechanic position pays €25,000–€30,000 per year, together with comprehensive tools and support and growth opportunities.",
+   "slug": "volvo-penta-mechanic-marsa",
+   "title": "Volvo Penta Mechanic"
+  },
+  {
+   "q": "Do I need experience with Volvo Penta engines?",
+   "a": "Knowledge of Volvo Penta engines is highly desirable and previous maritime industry experience is a plus. You need proven experience or training in marine or mechanical maintenance.",
+   "slug": "volvo-penta-mechanic-marsa",
+   "title": "Volvo Penta Mechanic"
+  },
+  {
+   "q": "Are marine mechanic certifications required?",
+   "a": "Technical certifications or relevant training in marine mechanics are preferred, but they are not listed as mandatory.",
+   "slug": "volvo-penta-mechanic-marsa",
+   "title": "Volvo Penta Mechanic"
+  },
+  {
+   "q": "What does the Volvo Penta Mechanic do day to day?",
+   "a": "Maintenance, preventive maintenance and repairs on Volvo Penta engines and equipment, troubleshooting engine issues, heavy equipment maintenance and keeping accurate service records in line with industry regulations.",
+   "slug": "volvo-penta-mechanic-marsa",
+   "title": "Volvo Penta Mechanic"
+  },
+  {
+   "q": "Is this Volvo Penta Mechanic role full-time and on-site?",
+   "a": "Yes. It is a full-time, on-site role based in Marsa, Malta.",
+   "slug": "volvo-penta-mechanic-marsa",
+   "title": "Volvo Penta Mechanic"
   },
   {
    "q": "What experience do I need for this Waiters job in St. Julian's?",

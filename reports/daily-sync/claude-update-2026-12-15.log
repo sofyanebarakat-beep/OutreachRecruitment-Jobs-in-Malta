@@ -1,0 +1,15 @@
+All three pages now pass `tools/verify_job_page.py`. The cause was one bad character in each page's job schema data (JSON-LD), not a change to the jobs themselves. The Biot relocation commit (3b2cc4a54) wrote the region as `"Provence-Alpes-Côte d\'Azur"`. `\'` isn't allowed in JSON, so the whole block failed to parse and search engines saw no job posting on these pages.
+
+- **Fix:** I removed the stray backslash in `jobs/<slug>/index.html` and `jobs/<slug>.html` for all three jobs, a one-line change per file. Each page's job schema, breadcrumb schema and FAQ schema now parse.
+- **Electronic Technician copies:** its two files differed by a trailing space and a final newline, so I made `jobs/electronic-technician.html` an exact copy of `index.html`.
+- **Fact sheets:** nothing changed. All three are still Biot, Full-time, On-site, no salary, and each page shows "Competitive salary", has no baseSalary, and has only its own apply link.
+- **Registry:** the three `tools/jobs_registry.json` entries already match (Biot, France; validThrough 2029-12-30; correct apply links), so I didn't change them.
+- **Location:** the fact sheets give the country as "Malta" next to the city Biot. That looks like a default the scraper fills in, so I kept the deliberate Biot, France location rather than switching it.
+
+Nothing was committed or pushed, and no other jobs were touched.
+
+UPDATED 0ac3ab67-cc73-49dc-beec-5c8847af4091 tank-cleaner
+UPDATED befdff78-f9b6-4e4b-aef5-cab8bfb3e45f marine-carpenter
+UPDATED 2a680e82-b5a1-4a83-9d76-6dd62e9ba429 electronic-technician
+
+--- stderr ---

@@ -1,0 +1,18 @@
+I built all three job pages. Each one passes `tools/verify_job_page.py`, including the headless Chrome render. Nothing is committed or pushed, and I didn't change any other job.
+
+**How they were built:** I used the repo's `tools/build_job_page.py`, which clones `jobs/hotel-general-manager/index.html`. That page has been closed since it became the template, so I re-opened a copy in memory before cloning; the file on disk is unchanged. Each job has two identical files (`jobs/<slug>/index.html` and `jobs/<slug>.html`), a new entry at the top of `tools/jobs_registry.json` with no status and `valid_through` 2029-12-30, a spec in `tools/job_specs/<slug>.json`, and its SEO package in `reports/job-seo-<slug>-2026-12-15.md`.
+
+- **Volvo Penta Mechanic** (Marine & Shipping): shows €25,000–€30,000 per year in the header, sidebar, offer list, FAQ and meta description, and has the same figures in the schema's `baseSalary`. The meta title is "…| Outreach" because the full name would go over 60 characters.
+- **Boat Maintenance** (Marine & Shipping): "Competitive salary" and no salary in the schema. Benefits come only from the fact sheet.
+- **Sales Consultant** (Sales): the fact sheet has **no description and no posting date**. I built it the same way as Product Executive on 2026-12-05: the page says openly that the careers page lists no detailed duties, and it describes what the role typically involves, with no claims about the employer. I used today as the posting date. I did not reuse the old closed `jobs/sales-consultant` page because it belongs to a different job on the careers page. This page should be rewritten once the client posts a full description.
+
+**Other things to know:**
+- Older closed pages `volvo-penta-mechanic`, `boat-maintenance` and `sales-consultant` still exist under different careers-page IDs. I didn't touch them.
+- The shared application assets use `?v=20261107`, not the `?v=20261106` the brief asked for. 20261107 is newer and is what the template and about 155 other job pages use.
+- The Similar Jobs cards only link to open jobs, and the two marine pages link to each other.
+
+CREATED e0710199-3ef2-40d3-9d6c-213069eeab26 volvo-penta-mechanic-marsa
+CREATED 8cbd66fc-98a9-494d-b441-c6b50ade2d92 boat-maintenance-marsa
+CREATED 2d828d55-c5eb-42f3-97bd-c2127067f26e sales-consultant-marsa
+
+--- stderr ---

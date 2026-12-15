@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-15",
+  "created": [],
+  "reopened": [],
+  "closed": [],
+  "updated": [],
+  "failed": [],
+  "held": [
+    {
+      "uuid": "e0710199-3ef2-40d3-9d6c-213069eeab26",
+      "title": "Volvo Penta Mechanic",
+      "city": "Marsa",
+      "slug": "volvo-penta-mechanic-marsa",
+      "salary_label": "€25,000–€30,000 per year",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/e0710199-3ef2-40d3-9d6c-213069eeab26",
+      "reason": "new job — not created (report-only run)"
+    },
+    {
+      "uuid": "8cbd66fc-98a9-494d-b441-c6b50ade2d92",
+      "title": "Boat Maintenance",
+      "city": "Marsa",
+      "slug": "boat-maintenance-marsa",
+      "salary_label": "Competitive salary",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/8cbd66fc-98a9-494d-b441-c6b50ade2d92",
+      "reason": "new job — not created (report-only run)"
+    },
+    {
+      "uuid": "2d828d55-c5eb-42f3-97bd-c2127067f26e",
+      "title": "Sales Consultant",
+      "city": "Marsa",
+      "slug": "sales-consultant-marsa",
+      "salary_label": "Competitive salary",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/2d828d55-c5eb-42f3-97bd-c2127067f26e",
+      "reason": "new job — not created (report-only run)"
+    }
+  ],
+  "notes": [
+    "Did not change anything: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com."
+  ],
+  "salary_notes": [
+    "Boat Maintenance: no salary given on the careers page — page says 'Competitive salary'.",
+    "Sales Consultant: no salary given on the careers page — page says 'Competitive salary'."
+  ],
+  "git": "no changes",
+  "dry_run": true,
+  "ats_advertised": 134,
+  "site_open_before": 131,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 131,
+    "ok": 125,
+    "to_fix": 3,
+    "fixing_today": 0,
+    "queued": 3
+  },
+  "site_open_after": 134,
+  "salary_coverage": {
+    "open": 131,
+    "with_salary": 40
+  }
+}
