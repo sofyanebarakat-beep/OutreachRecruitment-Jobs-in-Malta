@@ -7008,3 +7008,45 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-15T10:25:03,Volvo Penta Mechanic,volvo-penta-mechanic-marsa,https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa/,URL_UPDATED,daily_sync_created,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa/""
+  }
+}
+"
+2026-12-15T10:25:03,Boat Maintenance,boat-maintenance-marsa,https://outreachrecruitment.net/jobs/boat-maintenance-marsa/,URL_UPDATED,daily_sync_created,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/boat-maintenance-marsa/""
+  }
+}
+"
+2026-12-15T10:25:03,Sales Consultant,sales-consultant-marsa,https://outreachrecruitment.net/jobs/sales-consultant-marsa/,URL_UPDATED,daily_sync_created,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-consultant-marsa/""
+  }
+}
+"
+2026-12-15T10:25:03,Tank Cleaner,tank-cleaner,https://outreachrecruitment.net/jobs/tank-cleaner/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/tank-cleaner/""
+  }
+}
+"
+2026-12-15T10:25:03,Marine Carpenter,marine-carpenter,https://outreachrecruitment.net/jobs/marine-carpenter/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/marine-carpenter/""
+  }
+}
+"
+2026-12-15T10:25:03,Electronic Technician,electronic-technician,https://outreachrecruitment.net/jobs/electronic-technician/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/electronic-technician/""
+  }
+}
+"
+2026-12-15T10:35:17,Sales Executive,sales-executive-paola,https://outreachrecruitment.net/jobs/sales-executive-paola/,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-executive-paola/""
+  }
+}
+"
