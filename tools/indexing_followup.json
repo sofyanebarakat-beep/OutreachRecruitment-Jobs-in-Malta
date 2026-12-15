@@ -440,12 +440,12 @@
     "status": "ok"
   },
   "sales-executive-paola": {
-    "checked": "2026-12-14",
+    "checked": "2026-12-15",
     "published": "2026-12-01",
     "indexed": false,
     "job_posting": false,
     "coverage": "URL is unknown to Google",
-    "status": "pending"
+    "status": "gave_up"
   },
   "sous-chef-st-julian-s-2": {
     "checked": "2026-12-14",
