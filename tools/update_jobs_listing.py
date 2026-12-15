@@ -23,9 +23,11 @@ from __future__ import annotations
 import json
 import unicodedata
 import re
+from collections import Counter
 from html import escape
 from pathlib import Path
 from datetime import date, timedelta
+from urllib.parse import quote
 
 ROOT     = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "tools" / "jobs_registry.json"
@@ -98,7 +100,7 @@ def homepage_row(job: dict, num: int) -> str:
     )
 
 
-def jobs_page_card(job: dict) -> str:
+def jobs_page_card(job: dict, today: date) -> str:
     cat   = job["category"]
     title = escape(job["title"])
     search_data = escape(
@@ -106,6 +108,14 @@ def jobs_page_card(job: dict) -> str:
         quote=True
     )
     closed = is_closed(job)
+    posted = date.fromisoformat(job["date"])
+    is_new = 0 <= (today - posted).days <= 7
+    badges = []
+    if is_new:
+        badges.append('<span class="jobs-card-badge jobs-card-badge--new">New</span>')
+    if job.get("salary"):
+        badges.append('<span class="jobs-card-badge jobs-card-badge--salary">Salary shown</span>')
+    badge_html = f'<div class="jobs-card-badges">{"".join(badges)}</div>' if badges else ''
 
     if closed:
         inner = (
@@ -124,7 +134,7 @@ def jobs_page_card(job: dict) -> str:
     else:
         inner = (
             f'<a class="opening-job-link" href="/jobs/{job["slug"]}/">'
-            '<div class="opening-card-day">New</div>'
+            f'{badge_html}'
             '<img class="opening-job-logo" src="/assets/job-card-logo.jpg" '
             'alt="Outreach Recruitment job logo"/>'
             f'<h3 class="heading-h5">{title}</h3>'
@@ -140,7 +150,8 @@ def jobs_page_card(job: dict) -> str:
         f'<article class="opening-job-card" data-opening-job '
         f'data-job-slug="{escape(job["slug"], quote=True)}" '
         f'data-featured="{"true" if job.get("featured") else "false"}" '
-        f'data-latest="true" '
+        f'data-latest="{"true" if is_new else "false"}" '
+        f'data-has-salary="{"true" if job.get("salary") else "false"}" '
         f'data-title="{search_data}" '
         f'data-category="{escape(cat, quote=True)}" '
         f'data-location="{escape(job["location_slug"], quote=True)}" '
@@ -211,7 +222,7 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
 
     # Job cards (newest first)
     jobs_sorted = sorted(all_jobs, key=lambda j: j["date"], reverse=True)
-    cards_html = "".join(jobs_page_card(j) for j in jobs_sorted)
+    cards_html = "".join(jobs_page_card(j, latest_update) for j in jobs_sorted)
 
     # Replace grid contents using div-depth matching (regex fails — first </div>
     # is inside a card, not the grid's own closing tag)
@@ -256,6 +267,12 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         html,
     )
     html = upsert_jobs_answer(html, all_jobs, open_n, latest_update)
+    html = upsert_jobs_facts(html, all_jobs, latest_update)
+    html = upsert_jobs_browse_links(html, all_jobs)
+    html = upsert_jobs_sort(html)
+    html = upsert_jobs_sort_script(html)
+    if '/assets/jobs-week-2.css' not in html:
+        html = html.replace('</head>', '<link href="/assets/jobs-week-2.css" rel="stylesheet" type="text/css"/></head>', 1)
     if '/assets/featured-jobs.css' not in html:
         html = html.replace(
             '</head>',
@@ -291,8 +308,9 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
     # Tab counts
     html = re.sub(r'(data-opening-tab="featured"[^>]*>Featured <span>)\d+(</span>)',
                   rf'\g<1>{featured_display}\2', html, count=1)
+    latest_count = sum(1 for j in all_jobs if 0 <= (latest_update - date.fromisoformat(j["date"])).days <= 7)
     html = re.sub(r'(data-opening-tab="latest"[^>]*>Latest <span>)\d+(</span>)',
-                  rf'\g<1>{n}\2', html, count=1)
+                  rf'\g<1>{latest_count}\2', html, count=1)
     html = re.sub(r'(data-opening-tab="all"[^>]*>Open positions <span>)\d+(</span>)',
                   rf'\g<1>{open_n}\2', html, count=1)
 
@@ -332,6 +350,9 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
 
 ANSWER_RE = re.compile(r'<p class="jobs-answer"[^>]*>.*?</p>', re.S)
 SUBTITLE = 'Find your next job in Malta</p>'
+FACTS_RE = re.compile(r'<!-- jobs-facts:start -->.*?<!-- jobs-facts:end -->', re.S)
+BROWSE_RE = re.compile(r'<!-- jobs-browse:start -->.*?<!-- jobs-browse:end -->', re.S)
+SORT_RE = re.compile(r'<!-- jobs-sort:start -->.*?<!-- jobs-sort:end -->', re.S)
 
 
 def _sector(name: str) -> str:
@@ -359,6 +380,102 @@ def upsert_jobs_answer(html: str, open_jobs: list[dict], open_n: int, day: date)
         print("  WARNING: /jobs/ subtitle not found — answer block not added")
         return html
     return html.replace(SUBTITLE, SUBTITLE + block, 1)
+
+
+def _annual_salary_bounds(salary: str) -> tuple[int, int] | None:
+    """Return comparable annual bounds for yearly/monthly published salaries."""
+    values = [float(v.replace(",", "")) for v in re.findall(r'€\s*([\d,.]+)', salary)]
+    if not values or "per hour" in salary.lower():
+        return None
+    multiplier = 12 if "per month" in salary.lower() else 1
+    values = [round(v * multiplier) for v in values]
+    return min(values), max(values)
+
+
+def _malta_town(job: dict) -> str | None:
+    parts = [p.strip() for p in job.get("location", "").split(",")]
+    if len(parts) < 2 or parts[-1].lower() != "malta":
+        return None
+    if len(parts) >= 3 and parts[-2].lower() == "gozo":
+        return "Gozo"
+    return parts[0]
+
+
+def upsert_jobs_facts(html: str, jobs: list[dict], day: date) -> str:
+    sectors = Counter(j["category"] for j in jobs).most_common(5)
+    towns = Counter(t for j in jobs if (t := _malta_town(j))).most_common(3)
+    salaries = [j["salary"] for j in jobs if j.get("salary")]
+    bounds = [b for s in salaries if (b := _annual_salary_bounds(s))]
+    week_ago = day - timedelta(days=7)
+    new_count = sum(1 for j in jobs if week_ago <= date.fromisoformat(j["date"]) <= day)
+    sector_text = " · ".join(f"{escape(name)} ({count})" for name, count in sectors)
+    town_text = ", ".join(escape(name) for name, _ in towns) or "Malta"
+    range_text = (f" · range <strong>€{min(b[0] for b in bounds):,}–€{max(b[1] for b in bounds):,}</strong> a year "
+                  "(gross, annualised where monthly pay is published)") if bounds else ""
+    block = ('<!-- jobs-facts:start --><section class="jobs-facts" aria-labelledby="jobs-facts-title">'
+             '<h2 id="jobs-facts-title">Jobs in Malta at a glance</h2><ul>'
+             f'<li>Open vacancies: <strong>{len(jobs)}</strong> · New in the last 7 days: <strong>{new_count}</strong></li>'
+             f'<li>Top sectors: {sector_text}</li>'
+             f'<li>Salary shown: <strong>{len(salaries)}</strong> jobs{range_text}</li>'
+             f'<li>Top towns: {town_text}</li>'
+             f'<li>Last updated: {day.day} {day.strftime("%B %Y")}. Source: Outreach Recruitment live listings</li>'
+             '</ul></section><!-- jobs-facts:end -->')
+    if FACTS_RE.search(html):
+        return FACTS_RE.sub(lambda _: block, html, count=1)
+    answer = ANSWER_RE.search(html)
+    return html[:answer.end()] + block + html[answer.end():] if answer else html
+
+
+SECTOR_HUBS = {
+    "Hospitality": "/hospitality-jobs-in-malta/", "Engineering & Maintenance": "/engineering-jobs-in-malta/",
+    "Sales": "/sales-jobs-in-malta/", "Customer Service": "/customer-service-jobs-in-malta/",
+    "Finance & Accounting": "/finance-jobs-in-malta/", "IT & Technology": "/it-jobs-in-malta/",
+    "Construction": "/construction-jobs-in-malta/", "Manufacturing": "/manufacturing-jobs-in-malta/",
+    "Marine & Shipping": "/marine-jobs-in-malta/", "Healthcare": "/healthcare-jobs-in-malta/",
+    "Logistics": "/jobs/?category=Logistics", "Retail": "/jobs/?category=Retail",
+}
+
+
+def upsert_jobs_browse_links(html: str, jobs: list[dict]) -> str:
+    sectors = Counter(j["category"] for j in jobs)
+    sector_links = "".join(f'<a href="{href}">{escape(name)} <span>({sectors[name]})</span></a>'
+                           for name, href in SECTOR_HUBS.items() if sectors[name])
+    towns = Counter(t for j in jobs if (t := _malta_town(j)))
+    town_links = "".join(f'<a href="/jobs/?location={quote(name.lower())}">{escape(name)} <span>({count})</span></a>'
+                         for name, count in sorted(towns.items(), key=lambda item: (-item[1], item[0])) if count >= 3)
+    block = ('<!-- jobs-browse:start --><section class="jobs-browse" aria-label="Browse jobs by sector or town">'
+             f'<div><h2>Browse jobs in Malta by sector</h2><nav>{sector_links}</nav></div>'
+             f'<div><h2>Browse jobs in Malta by town</h2><nav>{town_links}</nav></div>'
+             '</section><!-- jobs-browse:end -->')
+    if BROWSE_RE.search(html):
+        return BROWSE_RE.sub(lambda _: block, html, count=1)
+    marker = '<div class="opening-load-more-wrap" id="opening-pagination"'
+    pos = html.find(marker)
+    return html[:pos] + block + html[pos:] if pos >= 0 else html
+
+
+def upsert_jobs_sort(html: str) -> str:
+    block = ('<!-- jobs-sort:start --><label class="jobs-sort" for="opening-sort"><span>Sort jobs</span>'
+             '<select id="opening-sort"><option value="newest">Newest first</option>'
+             '<option value="oldest">Oldest first</option><option value="title">Job title A–Z</option>'
+             '</select></label><!-- jobs-sort:end -->')
+    if SORT_RE.search(html):
+        return SORT_RE.sub(lambda _: block, html, count=1)
+    marker = '<div class="opening-board-count">'
+    pos = html.find(marker)
+    return html[:pos] + block + html[pos:] if pos >= 0 else html
+
+
+def upsert_jobs_sort_script(html: str) -> str:
+    script = ('<script id="jobs-week-2-sort">(function(){var select=document.getElementById("opening-sort");'
+              'var grid=document.getElementById("opening-jobs-grid");if(!select||!grid)return;'
+              'select.addEventListener("change",function(){var cards=Array.prototype.slice.call(grid.querySelectorAll("[data-opening-job]"));'
+              'cards.sort(function(a,b){if(select.value==="title")return a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent);'
+              'var diff=(a.getAttribute("data-date")||"").localeCompare(b.getAttribute("data-date")||"");return select.value==="oldest"?diff:-diff;});'
+              'cards.forEach(function(card){grid.appendChild(card);});var category=document.getElementById("opening-category");'
+              'if(category)category.dispatchEvent(new Event("change"));});})();</script>')
+    html = re.sub(r'<script id="jobs-week-2-sort">.*?</script>', '', html, flags=re.S)
+    return html.replace('</body>', script + '</body>', 1)
 
 
 def update_jobs_page_meta(html: str, open_n: int, open_jobs: list[dict] | None = None) -> str:
