@@ -849,7 +849,8 @@ def submit_google_indexing(changes: list[dict], dry_run: bool = False) -> list[d
         return results
 
     try:
-        from google_indexing_api import load_access_token, publish
+        from google_indexing_api import canonical_job_url, load_access_token, publish
+        changes = [dict(c, url=canonical_job_url(c["url"])) for c in changes]
     except Exception as exc:
         message = f"Could not import google_indexing_api helper: {exc}"
         for change in changes:

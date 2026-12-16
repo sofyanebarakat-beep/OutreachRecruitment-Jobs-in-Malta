@@ -31,9 +31,8 @@ MAX_CHECKS_PER_RUN = 40  # URL Inspection quota is 2,000/day; stay far below it
 
 
 def live_url(slug: str) -> str:
-    # GitHub Pages 301-redirects /jobs/<slug> to /jobs/<slug>/, so Google indexes the slash form;
-    # inspecting the no-slash URL only ever answers "Page with redirect".
-    return f"{SITE}/jobs/{slug}/"
+    from google_indexing_api import job_page_url  # with or without the final slash, see there
+    return job_page_url(slug)
 
 
 def load_state() -> dict:
