@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-16",
+  "ats": 134,
+  "site_before": 134,
+  "site_after": 134,
+  "in_sync": true,
+  "opened": 0,
+  "closed": 0,
+  "updated": 0,
+  "attention": 0,
+  "live_ok": true
+ },
+ {
   "date": "2026-12-15",
   "ats": 134,
   "site_before": 131,

@@ -8,7 +8,7 @@
   "held": [],
   "notes": [],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 134,
   "site_open_before": 134,
@@ -37,5 +37,42 @@
   "salary_coverage": {
     "open": 134,
     "with_salary": 41
+  },
+  "google": {
+    "sent": 0,
+    "ok": 0
+  },
+  "live": {
+    "count": 134,
+    "expected": 134,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 2,
+    "ok": [
+      {
+        "title": "Boat Maintenance",
+        "slug": "boat-maintenance-marsa",
+        "url": "https://outreachrecruitment.net/jobs/boat-maintenance-marsa",
+        "age_days": 2,
+        "indexed": true,
+        "job_posting": true,
+        "coverage": "Submitted and indexed"
+      }
+    ],
+    "flagged": [
+      {
+        "title": "Volvo Penta Mechanic",
+        "slug": "volvo-penta-mechanic-marsa",
+        "url": "https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa",
+        "age_days": 2,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      }
+    ],
+    "error": ""
   }
 }
