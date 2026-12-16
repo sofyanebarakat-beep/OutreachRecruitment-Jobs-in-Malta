@@ -89,6 +89,20 @@ def load_access_token() -> str:
     return credentials.token
 
 
+def job_page_url(slug: str) -> str:
+    """The address Google should index. GitHub Pages serves jobs/<slug>.html at /jobs/<slug> (200, the
+    page's canonical); a job with only jobs/<slug>/index.html is redirected (301) to /jobs/<slug>/."""
+    slash = "" if (ROOT / "jobs" / f"{slug}.html").exists() else "/"
+    return f"{BASE_URL}/jobs/{slug}{slash}"
+
+
+def canonical_job_url(url: str) -> str:
+    """Same job page, in the form Google should index. Any other URL comes back unchanged."""
+    prefix = f"{BASE_URL}/jobs/"
+    slug = url[len(prefix):].strip("/") if url.startswith(prefix) else ""
+    return job_page_url(slug) if slug and not any(c in slug for c in "/?#.") else url
+
+
 def active(job: dict, today: str) -> bool:
     return (
         job.get("status", "active").lower() != "expired"
@@ -140,13 +154,13 @@ def main() -> None:
 
     if args.dry_run:
         for job in jobs:
-            print(json.dumps({"url": f"{BASE_URL}/jobs/{job['slug']}", "type": notification_type}))
+            print(json.dumps({"url": job_page_url(job["slug"]), "type": notification_type}))
         return
 
     token = load_access_token()
     failures = 0
     for job in jobs:
-        url = f"{BASE_URL}/jobs/{job['slug']}"
+        url = job_page_url(job["slug"])
         status, response = publish(token, url, notification_type)
         ok = 200 <= status < 300
         failures += 0 if ok else 1
