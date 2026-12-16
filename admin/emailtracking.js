@@ -24,12 +24,25 @@
     return r;
   }
 
+  // A dropped connection (Wi-Fi change, Mac waking up) gives "TypeError: Failed to fetch": try again
+  // after 1, 2 and 4 seconds before giving up. Reads only.
+  const OFFLINE = /failed to fetch|load failed|networkerror|network request failed/i;
+  async function net(build) {
+    for (let i = 0; ; i++) {
+      let r;
+      try { r = await build(); } catch (e) { r = { data: null, error: { message: String(e?.message || e) } }; }
+      if (!r.error || !OFFLINE.test(r.error.message) || i === 3) return r;
+      await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i));
+    }
+  }
+  const OFFLINE_TEXT = "No connection to the database right now. Trying again automatically…";
+
   // Supabase returns at most 1,000 rows per request whatever .limit() says: read page by page.
   // `build` makes the query again for each page; the id tie-break keeps the pages from overlapping.
   async function pages(build) {
     const data = [];
     for (;;) {
-      const r = await build().order("id").range(data.length, data.length + 999);
+      const r = await net(() => build().order("id").range(data.length, data.length + 999));
       if (r.error) return r;
       data.push(...(r.data || []));
       if ((r.data || []).length < 1000) return { data, error: null };
@@ -48,7 +61,7 @@
     const HIDE_KEY = "email-tracking:removed";
     let showRemoved = false;
     async function removedIds() {
-      const { data, error } = await store.sb.from("seo_settings").select("value").eq("key", HIDE_KEY).maybeSingle();
+      const { data, error } = await net(() => store.sb.from("seo_settings").select("value").eq("key", HIDE_KEY).maybeSingle());
       if (error) throw new Error(error.message);
       return data?.value?.ids || [];
     }
@@ -61,9 +74,9 @@
 
     async function load() {
       const [c, s, gone] = await Promise.all([
-        store.sb.from("email_campaigns").select("id,template,subject,audience,test_email,status,gap_seconds,daily_cap,total,created_by,created_at,started_at,finished_at").order("created_at", { ascending: false }).limit(100),
+        net(() => store.sb.from("email_campaigns").select("id,template,subject,audience,test_email,status,gap_seconds,daily_cap,total,created_by,created_at,started_at,finished_at").order("created_at", { ascending: false }).limit(100)),
         sel((c) => pages(() => store.sb.from("email_sends").select(c)), "campaign_id,status,clicks,unsubscribed_at,sent_at,opens,apply_clicks,applied_at", "campaign_id,status,clicks,unsubscribed_at,sent_at"),
-        removedIds().catch(() => []),
+        removedIds().catch((e) => { if (OFFLINE.test(e.message)) throw e; return []; }),
       ]);
       if (c.error || s.error) throw new Error((c.error || s.error).message);
       return { every: c.data || [], sends: s.data || [], gone: new Set(gone) };
@@ -79,9 +92,19 @@
     }
     const bar = (st) => `<div class="trk-bar" title="${st.sent} of ${st.total} sent"><span style="width:${st.total ? (st.sent / st.total) * 100 : 0}%"></span></div>`;
 
+    // Still offline after the retries: keep what is on screen, say so, and try again in 10 seconds.
+    let drawn = false;
+    function offline(hash, again) {
+      clearInterval(timer);
+      if (!drawn) host().innerHTML = `<p class="msg error" role="status">${OFFLINE_TEXT}</p>`;
+      else if (!host().querySelector("#trk-offline")) host().insertAdjacentHTML("afterbegin", `<p class="msg error" id="trk-offline" role="status">${OFFLINE_TEXT} The numbers below are from the last update.</p>`);
+      timer = setInterval(() => { clearInterval(timer); if (location.hash === hash) again(); }, 10000);
+    }
+
     async function list() {
       let data;
-      try { data = await load(); } catch (e) { host().innerHTML = /email_campaigns/.test(e.message) ? `<h2>One-time setup</h2><p>Run <code>supabase/migrations/20261201120000_email_campaigns.sql</code> in Supabase → SQL Editor, then reload.</p>` : `<p class="msg error">${esc(e.message)}</p>`; return; }
+      try { data = await load(); } catch (e) { if (!host()) return; if (OFFLINE.test(e.message)) return offline("#/email-tracking", () => { list(); bounceList().then(unsubList); }); host().innerHTML = /email_campaigns/.test(e.message) ? `<h2>One-time setup</h2><p>Run <code>supabase/migrations/20261201120000_email_campaigns.sql</code> in Supabase → SQL Editor, then reload.</p>` : `<p class="msg error">${esc(e.message)}</p>`; return; }
+      if (!host()) return; // left the page while loading
       const { every, sends, gone } = data;
       const isGone = (c) => gone.has(c.id) && finished(c); // a campaign that is sending is always shown
       const camps = every.filter((c) => !isGone(c)), removed = every.filter(isGone);
@@ -106,6 +129,7 @@
           <td class="trk-actions">${actions(c)}${!finished(c) ? "" : isGone(c) ? `<button class="btn small" data-act="restore" data-id="${c.id}">Restore</button>` : `<button class="btn small" data-act="remove" data-id="${c.id}">Remove</button>`}</td></tr>`; }).join("")}</tbody></table></div>` : `<div class="empty">No campaigns yet. Create one in <a href="#/email-templates">Email Templates</a>.</div>`}
           ${removed.length ? `<p style="margin:10px 0 0"><button class="btn link" data-act="toggle-removed">${showRemoved ? "Hide" : "Show"} removed campaigns (${removed.length})</button></p>` : ""}
           <p class="muted small" style="margin-top:10px"><b>Remove</b> takes a sent or cancelled campaign off this page and out of the totals above; to remove one that is still sending, cancel it first. <b>Opened</b> is approximate: some apps block images (not counted) and Apple Mail pre-loads every email (counted as opened). <b>Clicked</b> = clicked a link. <b>Clicked Apply</b> = came from the email and pressed Apply on a job page. <b>Applied</b> = submitted the application form on our job page after coming from the email.</p></section></section>`;
+      drawn = true; clearInterval(timer);
       if (active) timer = setInterval(() => { if (location.hash === "#/email-tracking") list(); else clearInterval(timer); }, 30000);
     }
     const actions = (c) => c.status === "sending" || c.status === "queued" ? `<button class="btn small" data-act="paused" data-id="${c.id}">Pause</button> <button class="btn small" data-act="cancelled" data-id="${c.id}">Cancel</button>`
@@ -113,12 +137,15 @@
 
     async function detail(id) {
       const [c, s, k] = await Promise.all([
-        store.sb.from("email_campaigns").select("*").eq("id", id).maybeSingle(),
+        net(() => store.sb.from("email_campaigns").select("*").eq("id", id).maybeSingle()),
         sel((c) => pages(() => store.sb.from("email_sends").select(c).eq("campaign_id", id).order("sent_at", { ascending: false, nullsFirst: false })),
           "email,full_name,status,error,sent_at,clicks,first_click_at,last_click_at,unsubscribed_at,opens,first_open_at,last_open_at,apply_clicks,first_apply_at,applied_at,applied_jobs,meta,created_at",
           "email,full_name,status,error,sent_at,clicks,first_click_at,last_click_at,unsubscribed_at"),
         sel((c) => pages(() => store.sb.from("email_clicks").select(c).eq("campaign_id", id)), "url,clicked_at,kind", "url,clicked_at"),
       ]);
+      if (!host()) return;
+      const lost = [c, s, k].find((r) => r.error && OFFLINE.test(r.error.message));
+      if (lost) return offline(`#/email-tracking/${id}`, () => detail(id));
       if (c.error || !c.data) { host().innerHTML = `<p class="msg error">${esc(c.error?.message || "Campaign not found.")}</p><a href="#/email-tracking">← All campaigns</a>`; return; }
       const camp = c.data, rows = s.data || [], st = stats(rows.map((r) => ({ ...r, campaign_id: id })));
       const setupNote = s.basic ? `<p class="msg" style="margin:12px 0">Opened / Clicked Apply / Applied appear after running <code>supabase/migrations/20261204150000_email_tracking_opens_applies.sql</code> in Supabase → SQL Editor.</p>` : "";
@@ -146,6 +173,7 @@
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = `email-tracking-${id.slice(0, 8)}.csv`; a.click(); URL.revokeObjectURL(a.href);
       });
       draw();
+      drawn = true; clearInterval(timer);
       if (camp.status === "sending" || camp.status === "queued") timer = setInterval(() => { if (location.hash === `#/email-tracking/${id}`) detail(id); else clearInterval(timer); }, 30000);
     }
 
@@ -176,9 +204,9 @@
       const box = view.querySelector("#trk-bounce"); if (!box) return;
       const [s, c] = await Promise.all([
         pages(() => store.sb.from("email_sends").select("email,full_name,error,sent_at,created_at,campaign_id").eq("status", "failed").order("sent_at", { ascending: false, nullsFirst: false })),
-        store.sb.from("email_campaigns").select("id,subject,audience").limit(1000),
+        net(() => store.sb.from("email_campaigns").select("id,subject,audience").limit(1000)),
       ]);
-      if (s.error) { box.innerHTML = `<p class="msg error">${esc(s.error.message)}</p>`; return; }
+      if (s.error) { box.innerHTML = `<p class="msg error">${esc(OFFLINE.test(s.error.message) ? OFFLINE_TEXT : s.error.message)}</p>`; return; }
       const camps = new Map((c.data || []).map((x) => [x.id, x]));
       const people = new Map();
       (s.data || []).forEach((r) => { const k = r.email.toLowerCase(); if (camps.get(r.campaign_id)?.audience === "test") return; const p = people.get(k) || { ...r, n: 0 }; p.n += 1; people.set(k, p); });
@@ -207,7 +235,7 @@
     async function unsubList() {
       const box = view.querySelector("#trk-unsub"); if (!box) return;
       const { data: all, error } = await pages(() => store.sb.from("job_alert_subscribers").select("full_name,email,updated_at").eq("status", "unsubscribed").order("updated_at", { ascending: false }));
-      if (error) { box.innerHTML = `<p class="msg error">${esc(error.message)}</p>`; return; }
+      if (error) { box.innerHTML = `<p class="msg error">${esc(OFFLINE.test(error.message) ? OFFLINE_TEXT : error.message)}</p>`; return; }
       const data = all.filter((r) => !bounced.has(String(r.email).toLowerCase()));
       box.innerHTML = `<h2 style="margin-top:0">Unsubscribe list <span class="muted small">(${data.length})</span></h2>
         <p class="muted small">People on this list never receive Email Marketing campaigns. Someone who asks by email or phone to stop receiving emails: add their address here. People are added automatically when they click the unsubscribe link in the email, press Gmail's Unsubscribe button, or reply asking to stop (inbox checked every 5 minutes).</p>
