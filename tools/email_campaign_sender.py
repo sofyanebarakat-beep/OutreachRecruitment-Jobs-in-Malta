@@ -74,6 +74,16 @@ def api(method: str, path: str, body=None, prefer: str = "return=minimal"):
         return json.loads(raw) if raw else None
 
 
+def api_all(path: str) -> list:
+    """Every row of a GET. Supabase returns at most 1,000 rows per request whatever `limit` says."""
+    rows: list = []
+    while True:
+        page = api("GET", f"{path}&order=id&limit=1000&offset={len(rows)}") or []
+        rows += page
+        if len(page) < 1000:
+            return rows
+
+
 def now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -209,7 +219,7 @@ def import_sheet_leads(camp: dict) -> None:
                               "campaign_name": r.get("campaign_name", "")}})
     if rows:
         api("POST", "email_sends?on_conflict=campaign_id,email", rows, prefer="resolution=ignore-duplicates,return=minimal")
-    total = api("GET", f"email_sends?select=id&campaign_id=eq.{camp['id']}&limit=100000") or []
+    total = api_all(f"email_sends?select=id&campaign_id=eq.{camp['id']}")
     if len(total) != camp.get("total"):
         new = len(total) - (camp.get("total") or 0)
         api("PATCH", f"email_campaigns?id=eq.{camp['id']}", {"total": len(total)})
@@ -280,9 +290,9 @@ def to_text(body: str) -> str:
 def unsubscribed_emails() -> set[str]:
     """Every address we must not email: unsubscribed (subscriber row or any campaign's unsubscribe
     link) or failed / bounced before (Admin › Email Tracking › Failed & bounced emails)."""
-    rows = api("GET", "job_alert_subscribers?select=email&status=neq.active&limit=100000") or []
-    rows += api("GET", "email_sends?select=email&unsubscribed_at=not.is.null&limit=100000") or []
-    rows += api("GET", "email_sends?select=email&status=eq.failed&limit=100000") or []
+    rows = api_all("job_alert_subscribers?select=email&status=neq.active")
+    rows += api_all("email_sends?select=email&unsubscribed_at=not.is.null")
+    rows += api_all("email_sends?select=email&status=eq.failed")
     return {r["email"].strip().lower() for r in rows if r.get("email")}
 
 
@@ -304,7 +314,7 @@ def materialise(camp: dict) -> None:
         if str(camp.get("template") or "").startswith("sheet-leads"):  # sample lead details for the test email
             rows[0]["meta"] = {"form_name": "Outreach Recruitment – Hospitality Malta", "platform": "fb"}
     else:
-        subs = api("GET", "job_alert_subscribers?select=id,email,full_name,country_code,sources&status=eq.active") or []
+        subs = api_all("job_alert_subscribers?select=id,email,full_name,country_code,sources&status=eq.active")
         blocked = unsubscribed_emails()
         rows = [{"campaign_id": camp["id"], "subscriber_id": s["id"], "email": s["email"].lower(), "full_name": s["full_name"]}
                 for s in subs if eligibility(s) == camp["audience"] and s["email"].lower() not in blocked]
@@ -523,7 +533,7 @@ def process_bounces(box, state: dict) -> int:
         if mid in seen:
             continue
         if ours is None:
-            ours = {r["email"].lower() for r in api("GET", "email_sends?select=email&status=in.(sent,failed)&limit=100000") or []}
+            ours = {r["email"].lower() for r in api_all("email_sends?select=email&status=in.(sent,failed)")}
         hits = {a for a in addrs & ours if not a.endswith("@outreachrecruitment.net")}
         if len(hits) > 3:  # a notice quoting many addresses is not about one recipient
             hits = set()
@@ -557,6 +567,21 @@ def main() -> int:
         return 0
     # Test emails jump the queue.
     camps.sort(key=lambda c: ({"test": 0, "leads": 1}.get(c["audience"], 2), c["created_at"]))
+    # One automatic campaign per Google Sheet: a second one on the same sheet would email every lead twice.
+    sheets, single = set(), []
+    for c in camps:
+        if c["audience"] == "leads":
+            try:
+                key = sheet_csv_url(c.get("source_url"))
+            except ValueError:
+                key = c["id"]
+            if key in sheets:
+                if datetime.now().minute == 0:
+                    print(f"{datetime.now():%Y-%m-%d %H:%M} email sender: campaign {c['id']} ignored (same Google Sheet as another active campaign)")
+                continue
+            sheets.add(key)
+        single.append(c)
+    camps = single
     for c in camps:
         if c["status"] == "queued":
             materialise(c)

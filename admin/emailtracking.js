@@ -24,6 +24,18 @@
     return r;
   }
 
+  // Supabase returns at most 1,000 rows per request whatever .limit() says: read page by page.
+  // `build` makes the query again for each page; the id tie-break keeps the pages from overlapping.
+  async function pages(build) {
+    const data = [];
+    for (;;) {
+      const r = await build().order("id").range(data.length, data.length + 999);
+      if (r.error) return r;
+      data.push(...(r.data || []));
+      if ((r.data || []).length < 1000) return { data, error: null };
+    }
+  }
+
   window.renderEmailTracking = async function (view, campaignId) {
     clearInterval(timer);
     const store = window.AdminStore;
@@ -34,7 +46,7 @@
     async function load() {
       const [c, s] = await Promise.all([
         store.sb.from("email_campaigns").select("id,template,subject,audience,test_email,status,gap_seconds,daily_cap,total,created_by,created_at,started_at,finished_at").order("created_at", { ascending: false }).limit(100),
-        sel((c) => store.sb.from("email_sends").select(c).limit(50000), "campaign_id,status,clicks,unsubscribed_at,sent_at,opens,apply_clicks,applied_at", "campaign_id,status,clicks,unsubscribed_at,sent_at"),
+        sel((c) => pages(() => store.sb.from("email_sends").select(c)), "campaign_id,status,clicks,unsubscribed_at,sent_at,opens,apply_clicks,applied_at", "campaign_id,status,clicks,unsubscribed_at,sent_at"),
       ]);
       if (c.error || s.error) throw new Error((c.error || s.error).message);
       return { camps: c.data || [], sends: s.data || [] };
@@ -81,10 +93,10 @@
     async function detail(id) {
       const [c, s, k] = await Promise.all([
         store.sb.from("email_campaigns").select("*").eq("id", id).maybeSingle(),
-        sel((c) => store.sb.from("email_sends").select(c).eq("campaign_id", id).order("sent_at", { ascending: false, nullsFirst: false }).limit(10000),
+        sel((c) => pages(() => store.sb.from("email_sends").select(c).eq("campaign_id", id).order("sent_at", { ascending: false, nullsFirst: false })),
           "email,full_name,status,error,sent_at,clicks,first_click_at,last_click_at,unsubscribed_at,opens,first_open_at,last_open_at,apply_clicks,first_apply_at,applied_at,applied_jobs,meta,created_at",
           "email,full_name,status,error,sent_at,clicks,first_click_at,last_click_at,unsubscribed_at"),
-        sel((c) => store.sb.from("email_clicks").select(c).eq("campaign_id", id).limit(20000), "url,clicked_at,kind", "url,clicked_at"),
+        sel((c) => pages(() => store.sb.from("email_clicks").select(c).eq("campaign_id", id)), "url,clicked_at,kind", "url,clicked_at"),
       ]);
       if (c.error || !c.data) { host().innerHTML = `<p class="msg error">${esc(c.error?.message || "Campaign not found.")}</p><a href="#/email-tracking">← All campaigns</a>`; return; }
       const camp = c.data, rows = s.data || [], st = stats(rows.map((r) => ({ ...r, campaign_id: id })));
@@ -134,7 +146,7 @@
     async function bounceList() {
       const box = view.querySelector("#trk-bounce"); if (!box) return;
       const [s, c] = await Promise.all([
-        store.sb.from("email_sends").select("email,full_name,error,sent_at,created_at,campaign_id").eq("status", "failed").order("sent_at", { ascending: false, nullsFirst: false }).limit(10000),
+        pages(() => store.sb.from("email_sends").select("email,full_name,error,sent_at,created_at,campaign_id").eq("status", "failed").order("sent_at", { ascending: false, nullsFirst: false })),
         store.sb.from("email_campaigns").select("id,subject,audience").limit(1000),
       ]);
       if (s.error) { box.innerHTML = `<p class="msg error">${esc(s.error.message)}</p>`; return; }
@@ -165,7 +177,7 @@
     // Unsubscribe list: everyone here gets no campaign emails (checked again before every send).
     async function unsubList() {
       const box = view.querySelector("#trk-unsub"); if (!box) return;
-      const { data: all, error } = await store.sb.from("job_alert_subscribers").select("full_name,email,updated_at").eq("status", "unsubscribed").order("updated_at", { ascending: false }).limit(5000);
+      const { data: all, error } = await pages(() => store.sb.from("job_alert_subscribers").select("full_name,email,updated_at").eq("status", "unsubscribed").order("updated_at", { ascending: false }));
       if (error) { box.innerHTML = `<p class="msg error">${esc(error.message)}</p>`; return; }
       const data = all.filter((r) => !bounced.has(String(r.email).toLowerCase()));
       box.innerHTML = `<h2 style="margin-top:0">Unsubscribe list <span class="muted small">(${data.length})</span></h2>
