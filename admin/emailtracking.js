@@ -43,13 +43,30 @@
     const host = () => view.querySelector("#trk");
     if (!store || store.mode !== "supabase" || !store.sb) { host().innerHTML = `<p class="msg error">Sign in to the online database to see email tracking.</p>`; return; }
 
+    // "Remove" only hides a finished campaign from this page (ids kept in seo_settings). Its rows stay in
+    // the database: they are what stops bounced / unsubscribed people and earlier leads being emailed again.
+    const HIDE_KEY = "email-tracking:removed";
+    let showRemoved = false;
+    async function removedIds() {
+      const { data, error } = await store.sb.from("seo_settings").select("value").eq("key", HIDE_KEY).maybeSingle();
+      if (error) throw new Error(error.message);
+      return data?.value?.ids || [];
+    }
+    async function setRemoved(id, on) {
+      const ids = new Set(await removedIds()); on ? ids.add(id) : ids.delete(id);
+      const { error } = await store.sb.from("seo_settings").upsert({ key: HIDE_KEY, value: { ids: [...ids] }, updated_at: new Date().toISOString() });
+      if (error) throw new Error(error.message);
+    }
+    const finished = (c) => c.status === "sent" || c.status === "cancelled";
+
     async function load() {
-      const [c, s] = await Promise.all([
+      const [c, s, gone] = await Promise.all([
         store.sb.from("email_campaigns").select("id,template,subject,audience,test_email,status,gap_seconds,daily_cap,total,created_by,created_at,started_at,finished_at").order("created_at", { ascending: false }).limit(100),
         sel((c) => pages(() => store.sb.from("email_sends").select(c)), "campaign_id,status,clicks,unsubscribed_at,sent_at,opens,apply_clicks,applied_at", "campaign_id,status,clicks,unsubscribed_at,sent_at"),
+        removedIds().catch(() => []),
       ]);
       if (c.error || s.error) throw new Error((c.error || s.error).message);
-      return { camps: c.data || [], sends: s.data || [] };
+      return { every: c.data || [], sends: s.data || [], gone: new Set(gone) };
     }
     function stats(sends) {
       const sent = sends.filter((x) => x.status === "sent");
@@ -65,8 +82,11 @@
     async function list() {
       let data;
       try { data = await load(); } catch (e) { host().innerHTML = /email_campaigns/.test(e.message) ? `<h2>One-time setup</h2><p>Run <code>supabase/migrations/20261201120000_email_campaigns.sql</code> in Supabase → SQL Editor, then reload.</p>` : `<p class="msg error">${esc(e.message)}</p>`; return; }
-      const { camps, sends } = data;
-      const by = new Map(camps.map((c) => [c.id, []])); sends.forEach((x) => by.get(x.campaign_id)?.push(x));
+      const { every, sends, gone } = data;
+      const isGone = (c) => gone.has(c.id) && finished(c); // a campaign that is sending is always shown
+      const camps = every.filter((c) => !isGone(c)), removed = every.filter(isGone);
+      const shown = showRemoved ? [...camps, ...removed] : camps;
+      const by = new Map(every.map((c) => [c.id, []])); sends.forEach((x) => by.get(x.campaign_id)?.push(x));
       const real = camps.filter((c) => c.audience !== "test"), all = stats(sends.filter((x) => real.some((c) => c.id === x.campaign_id)));
       const active = camps.some((c) => c.status === "sending" || c.status === "queued");
       const lastAny = sends.filter((x) => x.sent_at).map((x) => x.sent_at).sort().pop();
@@ -74,7 +94,7 @@
       host().outerHTML = `<section id="trk">
         <section class="subscriber-stats"><div class="card"><span>Campaigns</span><strong>${real.length}</strong></div><div class="card"><span>Emails sent</span><strong>${all.sent}</strong></div><div class="card"><span>Opened</span><strong>${all.opened}</strong><small class="muted">${pct(all.opened, all.sent)} open rate</small></div><div class="card"><span>Clicked</span><strong>${all.clicked}</strong><small class="muted">${pct(all.clicked, all.sent)} click rate</small></div><div class="card"><span>Clicked Apply</span><strong>${all.apply}</strong></div><div class="card"><span>Applied</span><strong>${all.applied}</strong><small class="muted">${pct(all.applied, all.sent)}</small></div><div class="card"><span>Unsubscribed</span><strong>${all.unsub}</strong><small class="muted">${pct(all.unsub, all.sent)}</small></div><div class="card"><span>Failed</span><strong>${all.failed}</strong></div></section>
         ${stale ? `<p class="msg error" style="margin:12px 0">Emails are waiting but nothing was sent in the last 5 minutes. Is the Outreach Mac on and awake? (launch agent <code>net.outreachrecruitment.email-sender</code>)</p>` : ""}
-        <section class="card" style="margin-top:12px">${camps.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Audience</th><th>Status</th><th>Progress</th><th>Opened</th><th>Clicked</th><th>Applied</th><th>Unsub.</th><th>Failed</th><th></th></tr></thead><tbody>${camps.map((c) => { const st = stats(by.get(c.id)); return `<tr>
+        <section class="card" style="margin-top:12px">${shown.length ? `<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Audience</th><th>Status</th><th>Progress</th><th>Opened</th><th>Clicked</th><th>Applied</th><th>Unsub.</th><th>Failed</th><th></th></tr></thead><tbody>${shown.map((c) => { const st = stats(by.get(c.id)); return `<tr${isGone(c) ? ' style="opacity:.55"' : ""}>
           <td><a href="#/email-tracking/${c.id}"><strong>${esc(subj(c.subject))}</strong></a><br><span class="muted small">${when(c.created_at)} · ${esc(c.created_by || "")}</span></td>
           <td class="small">${esc(c.audience === "test" ? `Test → ${c.test_email}` : AUD[c.audience])}</td>
           <td><span class="trk-status ${c.status}">${STATUS[c.status]}</span></td>
@@ -83,8 +103,9 @@
           <td><strong>${st.clicked}</strong> <span class="muted small">${pct(st.clicked, st.sent)}</span></td>
           <td><strong>${st.applied}</strong>${st.apply ? ` <span class="muted small">${st.apply} clicked Apply</span>` : ""}</td>
           <td>${st.unsub}</td><td>${st.failed}</td>
-          <td class="trk-actions">${actions(c)}</td></tr>`; }).join("")}</tbody></table></div>` : `<div class="empty">No campaigns yet. Create one in <a href="#/email-templates">Email Templates</a>.</div>`}
-          <p class="muted small" style="margin-top:10px"><b>Opened</b> is approximate: some apps block images (not counted) and Apple Mail pre-loads every email (counted as opened). <b>Clicked</b> = clicked a link. <b>Clicked Apply</b> = came from the email and pressed Apply on a job page. <b>Applied</b> = submitted the application form on our job page after coming from the email.</p></section></section>`;
+          <td class="trk-actions">${actions(c)}${!finished(c) ? "" : isGone(c) ? `<button class="btn small" data-act="restore" data-id="${c.id}">Restore</button>` : `<button class="btn small" data-act="remove" data-id="${c.id}">Remove</button>`}</td></tr>`; }).join("")}</tbody></table></div>` : `<div class="empty">No campaigns yet. Create one in <a href="#/email-templates">Email Templates</a>.</div>`}
+          ${removed.length ? `<p style="margin:10px 0 0"><button class="btn link" data-act="toggle-removed">${showRemoved ? "Hide" : "Show"} removed campaigns (${removed.length})</button></p>` : ""}
+          <p class="muted small" style="margin-top:10px"><b>Remove</b> takes a sent or cancelled campaign off this page and out of the totals above; to remove one that is still sending, cancel it first. <b>Opened</b> is approximate: some apps block images (not counted) and Apple Mail pre-loads every email (counted as opened). <b>Clicked</b> = clicked a link. <b>Clicked Apply</b> = came from the email and pressed Apply on a job page. <b>Applied</b> = submitted the application form on our job page after coming from the email.</p></section></section>`;
       if (active) timer = setInterval(() => { if (location.hash === "#/email-tracking") list(); else clearInterval(timer); }, 30000);
     }
     const actions = (c) => c.status === "sending" || c.status === "queued" ? `<button class="btn small" data-act="paused" data-id="${c.id}">Pause</button> <button class="btn small" data-act="cancelled" data-id="${c.id}">Cancel</button>`
@@ -130,6 +151,14 @@
 
     view.onclick = async (e) => {
       const b = e.target.closest("#trk [data-act]"); if (!b) return;
+      const act = b.dataset.act;
+      if (act === "toggle-removed") { showRemoved = !showRemoved; return list(); }
+      if (act === "remove" || act === "restore") {
+        if (act === "remove" && !confirm("Remove this campaign from the list? You can bring it back with “Show removed campaigns”.")) return;
+        b.disabled = true;
+        try { await setRemoved(b.dataset.id, act === "remove"); } catch (err) { alert(err.message); b.disabled = false; return; }
+        clearInterval(timer); return list();
+      }
       if (b.dataset.act === "cancelled" && !confirm("Cancel this campaign? Emails not sent yet will not be sent.")) return;
       b.disabled = true;
       const { error } = await store.sb.from("email_campaigns").update({ status: b.dataset.act }).eq("id", b.dataset.id);
