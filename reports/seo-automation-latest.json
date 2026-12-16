@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-15T10:55:55.205569+01:00",
+  "generated_at": "2026-12-16T10:01:23.092654+01:00",
   "checks": {
     "gsc": {
       "ok": true,
-      "through": "2026-12-13",
+      "through": "2026-12-14",
       "days": 150,
       "queries": 1000,
-      "pages": 469
+      "pages": 468
     },
     "ga4": {
       "ok": true,
@@ -23,23 +23,23 @@
     },
     "opportunities": {
       "ok": true,
-      "rows": 139
+      "rows": 137
     },
     "experiments": {
-      "new": 0
+      "new": 2
     },
     "supabase": {
       "ok": true,
-      "alerts": 22
+      "alerts": 23
     }
   },
   "warnings": [],
   "kpi_latest_28d": {
-    "start": "2026-11-16",
-    "end": "2026-12-13",
-    "clicks28": 1741,
-    "impressions28": 29030,
-    "ctr": 6.0,
+    "start": "2026-11-17",
+    "end": "2026-12-14",
+    "clicks28": 1743,
+    "impressions28": 29107,
+    "ctr": 5.99,
     "position": 11.0
   },
   "baseline": {
