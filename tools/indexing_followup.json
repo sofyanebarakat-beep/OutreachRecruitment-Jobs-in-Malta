@@ -494,5 +494,21 @@
     "job_posting": true,
     "coverage": "Submitted and indexed",
     "status": "ok"
+  },
+  "volvo-penta-mechanic-marsa": {
+    "checked": "2026-12-16",
+    "published": "2026-12-14",
+    "indexed": false,
+    "job_posting": false,
+    "coverage": "URL is unknown to Google",
+    "status": "pending"
+  },
+  "boat-maintenance-marsa": {
+    "checked": "2026-12-16",
+    "published": "2026-12-14",
+    "indexed": true,
+    "job_posting": true,
+    "coverage": "Submitted and indexed",
+    "status": "ok"
   }
 }
