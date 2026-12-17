@@ -75,14 +75,14 @@
   {
    "q": "Where can I find current opportunities in Malta?",
    "a": "See the current vacancies on the Outreach Recruitment jobs page and check each description for its requirements.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 20
+   "url": "/blog/english-courses-malta-colombians",
+   "pages": 22
   },
   {
    "q": "Should I confirm legal or permit details?",
    "a": "Yes. Rules can change and depend on your situation, so confirm work-permit, visa and legal questions with the official authority.",
-   "url": "/blog/factory-jobs-malta-foreigners",
-   "pages": 20
+   "url": "/blog/english-courses-malta-colombians",
+   "pages": 22
   },
   {
    "q": "What experience is required?",
@@ -811,6 +811,12 @@
    "pages": 2
   },
   {
+   "q": "What is the first step with english courses in malta for colombians?",
+   "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
+   "url": "/study-in-malta-complete-guide",
+   "pages": 2
+  },
+  {
    "q": "What is the first step with factory jobs in malta for foreigners?",
    "a": "Start with the official requirements and a clear plan, then compare your options before you apply or decide.",
    "url": "/blog/factory-jobs-malta-foreigners",
@@ -946,6 +952,24 @@
    "q": "How can employers start with Outreach Recruitment?",
    "a": "Employers can start by visiting the Outreach Recruitment Employers page and sharing the role or manpower need. A clear vacancy brief helps the team understand the hospitality business, urgency, working conditions, and candidate profile required.",
    "url": "/employers",
+   "pages": 2
+  },
+  {
+   "q": "1. Do I need a work permit if I’m an EU citizen?",
+   "a": "No. EU, EEA and Swiss citizens can register with Identità and work in Malta without a separate permit.",
+   "url": "/blog/hotel-jobs-malta",
+   "pages": 2
+  },
+  {
+   "q": "2. What languages are most important in hotel jobs?",
+   "a": "English is mandatory; proficiency in Italian, French or German is highly valued, especially in front‑office and F&B roles.",
+   "url": "/blog/hotel-jobs-malta",
+   "pages": 2
+  },
+  {
+   "q": "3. Are there opportunities for career progression in hotels?",
+   "a": "Yes. Many hotels promote internally from entry‑level positions to supervisory and managerial roles, especially if you demonstrate strong customer‑service skills and teamwork.",
+   "url": "/blog/hotel-jobs-malta",
    "pages": 2
   },
   {
@@ -4267,36 +4291,6 @@
    "a": "On-site in Mellieħa, Malta.",
    "slug": "maintenance-manager-mellieha",
    "title": "Maintenance Manager"
-  },
-  {
-   "q": "What does the Maintenance Person job pay?",
-   "a": "The salary is competitive and is discussed with shortlisted candidates. Benefits include reduced summer hours, health insurance, staff discounts and sponsorship for professional qualifications.",
-   "slug": "maintenance-person",
-   "title": "Maintenance Person"
-  },
-  {
-   "q": "Do I need maintenance experience?",
-   "a": "Previous experience in maintenance, repairs or a similar role is an advantage but not essential. Training and an induction period are provided before you work independently.",
-   "slug": "maintenance-person",
-   "title": "Maintenance Person"
-  },
-  {
-   "q": "What are the main requirements?",
-   "a": "A valid driving licence, good spoken Maltese and English and a clean police conduct certificate.",
-   "slug": "maintenance-person",
-   "title": "Maintenance Person"
-  },
-  {
-   "q": "What kind of work is involved?",
-   "a": "General maintenance and minor repairs, assisting with basic electrical and plumbing works, routine inspections and responding to maintenance requests.",
-   "slug": "maintenance-person",
-   "title": "Maintenance Person"
-  },
-  {
-   "q": "Is this role remote or on-site?",
-   "a": "The role is full-time and on-site in Ta' Xbiex, Malta.",
-   "slug": "maintenance-person",
-   "title": "Maintenance Person"
   },
   {
    "q": "What does the Marine Mechanical Engineer job pay?",
