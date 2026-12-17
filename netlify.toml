@@ -1209,6 +1209,38 @@
   from = "/working-in-malta-eu-citizen/"
   to = "/blog/working-in-malta-eu-citizen.html"
   status = 200
+[[redirects]]
+  from = "/english-courses-malta-colombians"
+  to = "/english-courses-malta-colombians/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/english-courses-malta-colombians.html"
+  to = "/english-courses-malta-colombians/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/english-courses-malta-colombians/"
+  to = "/blog/english-courses-malta-colombians.html"
+  status = 200
+[[redirects]]
+  from = "/hotel-jobs-malta"
+  to = "/hotel-jobs-malta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hotel-jobs-malta.html"
+  to = "/hotel-jobs-malta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hotel-jobs-malta/"
+  to = "/blog/hotel-jobs-malta.html"
+  status = 200
 # ── Study in Malta Complete Guide — canonical trailing-slash URL ───────────
 [[redirects]]
   from = "/study-in-malta-complete-guide"
