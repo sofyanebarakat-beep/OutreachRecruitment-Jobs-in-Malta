@@ -15,7 +15,7 @@
   "held": [],
   "notes": [],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 133,
   "site_open_before": 134,
@@ -44,5 +44,44 @@
   "salary_coverage": {
     "open": 133,
     "with_salary": 41
+  },
+  "google": {
+    "sent": 1,
+    "ok": 1,
+    "error": "",
+    "sitemap": "submitted"
+  },
+  "live": {
+    "count": 133,
+    "expected": 133,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 2,
+    "ok": [],
+    "flagged": [
+      {
+        "title": "Volvo Penta Mechanic",
+        "slug": "volvo-penta-mechanic-marsa",
+        "url": "https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa",
+        "age_days": 3,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "URL is unknown to Google",
+        "reason": "not indexed yet (URL is unknown to Google)"
+      },
+      {
+        "title": "Sales Consultant",
+        "slug": "sales-consultant-marsa",
+        "url": "https://outreachrecruitment.net/jobs/sales-consultant-marsa",
+        "age_days": 2,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "Discovered - currently not indexed",
+        "reason": "not indexed yet (Discovered - currently not indexed)"
+      }
+    ],
+    "error": ""
   }
 }
