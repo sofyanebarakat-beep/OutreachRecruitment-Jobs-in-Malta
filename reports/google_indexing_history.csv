@@ -7056,3 +7056,21 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-17T11:18:51,Maintenance Person,maintenance-person,https://outreachrecruitment.net/jobs/maintenance-person,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/maintenance-person""
+  }
+}
+"
+2026-12-17T11:29:13,Volvo Penta Mechanic,volvo-penta-mechanic-marsa,https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa""
+  }
+}
+"
+2026-12-17T11:29:13,Sales Consultant,sales-consultant-marsa,https://outreachrecruitment.net/jobs/sales-consultant-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-consultant-marsa""
+  }
+}
+"
