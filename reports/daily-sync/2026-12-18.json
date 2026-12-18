@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-18",
+  "created": [],
+  "reopened": [
+    {
+      "title": "Sales Agent",
+      "slug": "sales-agent",
+      "uuid": "1185f0ff-56a6-4140-b1d7-4e7a6cd57626",
+      "url": "https://outreachrecruitment.net/jobs/sales-agent/",
+      "city": "Luqa, Malta"
+    }
+  ],
+  "closed": [
+    {
+      "title": "Architect / Draughtsperson",
+      "slug": "architect-draughtsperson",
+      "url": "https://outreachrecruitment.net/jobs/architect-draughtsperson/",
+      "city": "Mellieħa, Malta"
+    },
+    {
+      "title": "Customer Care Agent",
+      "slug": "customer-care-agent",
+      "url": "https://outreachrecruitment.net/jobs/customer-care-agent/",
+      "city": "Luqa, Malta"
+    }
+  ],
+  "updated": [],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 132,
+  "site_open_before": 133,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 131,
+    "ok": 128,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 9,
+    "itemlist_items": 132,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 2,
+    "pages_reopened": 1
+  },
+  "site_open_after": 132,
+  "salary_coverage": {
+    "open": 132,
+    "with_salary": 41
+  }
+}
