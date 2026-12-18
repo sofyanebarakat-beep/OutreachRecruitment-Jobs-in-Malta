@@ -496,7 +496,7 @@
     "status": "ok"
   },
   "volvo-penta-mechanic-marsa": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "published": "2026-12-14",
     "indexed": false,
     "job_posting": false,
@@ -512,11 +512,11 @@
     "status": "ok"
   },
   "sales-consultant-marsa": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "published": "2026-12-15",
     "indexed": false,
     "job_posting": false,
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "status": "pending"
   }
 }
