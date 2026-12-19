@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-19",
+  "created": [],
+  "reopened": [],
+  "closed": [],
+  "updated": [],
+  "failed": [],
+  "held": [
+    {
+      "uuid": "6ee20377-0b3c-4d99-b4a5-fa7c181ec4a4",
+      "title": "Pharmacist",
+      "city": "Birkirkara",
+      "slug": "pharmacist",
+      "salary_label": "Competitive salary",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/6ee20377-0b3c-4d99-b4a5-fa7c181ec4a4",
+      "reason": "new job — not created (report-only run)"
+    }
+  ],
+  "notes": [
+    "Did not change anything: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com."
+  ],
+  "salary_notes": [
+    "Pharmacist: no salary given on the careers page — page says 'Competitive salary'."
+  ],
+  "git": "no changes",
+  "dry_run": true,
+  "ats_advertised": 133,
+  "site_open_before": 132,
+  "salary_synced": [
+    "Sales Agent: none → €18,000–€19,000 per year"
+  ],
+  "page_check": {
+    "open_checked": 132,
+    "ok": 128,
+    "to_fix": 1,
+    "fixing_today": 0,
+    "queued": 1
+  },
+  "site_open_after": 133,
+  "salary_coverage": {
+    "open": 132,
+    "with_salary": 41
+  }
+}

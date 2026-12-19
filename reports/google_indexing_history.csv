@@ -7074,3 +7074,33 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-18T08:56:31,Sales Agent,sales-agent,https://outreachrecruitment.net/jobs/sales-agent/,URL_UPDATED,daily_sync_reopened,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-agent/""
+  }
+}
+"
+2026-12-18T08:56:31,Architect / Draughtsperson,architect-draughtsperson,https://outreachrecruitment.net/jobs/architect-draughtsperson,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/architect-draughtsperson""
+  }
+}
+"
+2026-12-18T08:56:31,Customer Care Agent,customer-care-agent,https://outreachrecruitment.net/jobs/customer-care-agent/,URL_UPDATED,daily_sync_closed,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/customer-care-agent/""
+  }
+}
+"
+2026-12-18T09:06:49,Volvo Penta Mechanic,volvo-penta-mechanic-marsa,https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa""
+  }
+}
+"
+2026-12-18T09:06:49,Sales Consultant,sales-consultant-marsa,https://outreachrecruitment.net/jobs/sales-consultant-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-consultant-marsa""
+  }
+}
+"

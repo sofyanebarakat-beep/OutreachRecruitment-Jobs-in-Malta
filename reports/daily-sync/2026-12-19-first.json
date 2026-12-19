@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-19",
+  "created": [
+    {
+      "uuid": "6ee20377-0b3c-4d99-b4a5-fa7c181ec4a4",
+      "title": "Pharmacist",
+      "city": "Birkirkara",
+      "slug": "pharmacist",
+      "salary_label": "Competitive salary",
+      "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/6ee20377-0b3c-4d99-b4a5-fa7c181ec4a4",
+      "url": "https://outreachrecruitment.net/jobs/pharmacist/"
+    }
+  ],
+  "reopened": [],
+  "closed": [],
+  "updated": [
+    {
+      "uuid": "1185f0ff-56a6-4140-b1d7-4e7a6cd57626",
+      "title": "Sales Agent",
+      "slug": "sales-agent",
+      "city": "Luqa",
+      "changes": [
+        "page repaired — missing versioned shared application asset /assets/job-eligibility-gate.css",
+        "page repaired — missing versioned shared application asset /assets/job-alert-launcher.css",
+        "page repaired — missing versioned shared application asset /assets/job-alert-focus.css",
+        "page repaired — missing versioned shared application asset /assets/job-alert-after-apply.js",
+        "page repaired — missing versioned shared application asset /assets/job-eligibility-gate.js",
+        "page repaired — schema baseSalary (None, None) does not match the careers page (18000–19000)"
+      ],
+      "owner_salary": "",
+      "audit": true,
+      "url": "https://outreachrecruitment.net/jobs/sales-agent/"
+    }
+  ],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [
+    "Pharmacist: no salary given on the careers page — page says 'Competitive salary'."
+  ],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 133,
+  "site_open_before": 132,
+  "salary_synced": [
+    "Sales Agent: none → €18,000–€19,000 per year"
+  ],
+  "page_check": {
+    "open_checked": 132,
+    "ok": 128,
+    "to_fix": 1,
+    "fixing_today": 1,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 133,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 133,
+  "salary_coverage": {
+    "open": 133,
+    "with_salary": 41
+  }
+}

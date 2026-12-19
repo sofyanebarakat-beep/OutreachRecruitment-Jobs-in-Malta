@@ -1,5 +1,20 @@
 [
   {
+    "slug": "pharmacist",
+    "title": "Pharmacist",
+    "category": "Healthcare",
+    "location": "Birkirkara, Malta",
+    "location_slug": "birkirkara, malta",
+    "employment_type": "Full-Time",
+    "work_mode": "On-Site",
+    "date": "2026-12-18",
+    "valid_through": "2029-12-30",
+    "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/6ee20377-0b3c-4d99-b4a5-fa7c181ec4a4/apply",
+    "keywords": "pharmacist community pharmacy pharmacist warrant poyc dispensing healthcare birkirkara malta",
+    "featured": true,
+    "lastmod": "2026-12-19"
+  },
+  {
     "slug": "volvo-penta-mechanic-marsa",
     "title": "Volvo Penta Mechanic",
     "category": "Marine & Shipping",
@@ -5361,7 +5376,8 @@
     "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/1185f0ff-56a6-4140-b1d7-4e7a6cd57626/apply",
     "keywords": "sales agent transport luqa malta",
     "featured": false,
-    "lastmod": "2026-12-18"
+    "lastmod": "2026-12-19",
+    "salary": "€18,000–€19,000 per year"
   },
   {
     "slug": "night-hospitality-agent",

@@ -1,0 +1,20 @@
+I built and published the Pharmacist page, and `tools/verify_job_page.py pharmacist` passes. Nothing is committed or pushed, and no other job was touched.
+
+**What was done**
+- **Page:** `jobs/pharmacist/index.html` and `jobs/pharmacist.html` (identical). I used `tools/build_job_page.py`, everything comes from the fact sheet, and the spec is saved in `tools/job_specs/pharmacist.json`.
+- **Details on the page:** Healthcare, Birkirkara (Malta), full-time, on-site, Direct Job, posted 2026-12-18. Salary shows "Competitive salary" and there is no `baseSalary` in the schema. The 6 FAQ questions start closed and match the FAQPage schema.
+- **Private fields:** the reference OR-PHBI-2026-001 is only in an HTML comment, and the 2029-12-30 deadline is only in the schema and registry.
+- **Apply link:** the page links only to this job's apply URL, and the application frame loads it only when someone opens it.
+- **Registry:** `tools/jobs_registry.json` has a new Healthcare entry with no status, `valid_through` 2029-12-30, no salary, and the fact sheet's apply URL.
+- **Package:** saved to `reports/job-seo-pharmacist-2026-12-19.md`.
+
+**Things that differ from the brief**
+- **Template:** `jobs/hotel-general-manager` is now a closed job, so building from it failed because its apply form is switched off. I built from a reopened copy in memory using `job_page_state.open_html()`. The template file on disk is unchanged, and the new page has no "closed" markup.
+- **Cache-busting version:** the shared application files use `?v=20261107`, not the `?v=20261106` in the brief. 159 live job pages and the template use 20261107; the brief's version looks out of date.
+- **Healthcare hub:** `/healthcare-jobs-in-malta/` doesn't exist yet, so the breadcrumb and internal links point to `/jobs/?category=Healthcare`.
+- **Similar jobs:** only one other Healthcare job is open (health-claims-associate). The other three cards are open Hospitality jobs, so I renamed the carousel heading to "More Open Jobs in Malta".
+- **Image:** the page uses the generic `jobs-malta-others.png`, because the site has no healthcare image.
+
+CREATED 6ee20377-0b3c-4d99-b4a5-fa7c181ec4a4 pharmacist
+
+--- stderr ---
