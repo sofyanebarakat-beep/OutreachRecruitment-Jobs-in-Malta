@@ -7104,3 +7104,27 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-19T15:23:45,Pharmacist,pharmacist,https://outreachrecruitment.net/jobs/pharmacist,URL_UPDATED,daily_sync_created,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/pharmacist""
+  }
+}
+"
+2026-12-19T15:23:45,Sales Agent,sales-agent,https://outreachrecruitment.net/jobs/sales-agent,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-agent""
+  }
+}
+"
+2026-12-19T15:34:02,Volvo Penta Mechanic,volvo-penta-mechanic-marsa,https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa""
+  }
+}
+"
+2026-12-19T15:34:02,Sales Consultant,sales-consultant-marsa,https://outreachrecruitment.net/jobs/sales-consultant-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-consultant-marsa""
+  }
+}
+"
