@@ -6,7 +6,7 @@ build_help_center.py — the /help-center pages (template layout, placeholder te
   /help-center/<category>/              category: header + question cards   (jobs-in-malta, hire, study-in-malta)
   /help-center/question/<slug>/         question: hero + article card
 
-Uses about.html as the shell (site header + footer), adds the support bubble (assets/help-widget.js).
+Uses site-shell.html as the shell (site header + footer), adds the support bubble (assets/help-widget.js).
 Edit CATEGORIES / QUESTIONS below and re-run:  python3 tools/build_help_center.py
 Pages are noindex while READY is False (placeholder text).
 """
@@ -282,7 +282,7 @@ def by(q: dict | None = None) -> str:
 
 
 def page(title: str, desc: str, url: str, content: str, crumbs: list[tuple[str, str]]) -> str:
-    s = (ROOT / "about.html").read_text(encoding="utf-8")
+    s = (ROOT / "site-shell.html").read_text(encoding="utf-8")
     full = f"{title} | Help Center | Outreach Recruitment"
     s = re.sub(r"<title>.*?</title>", f"<title>{E(full)}</title>", s, count=1, flags=re.S)
     for attr, name, value in [("name", "description", desc), ("property", "og:description", desc), ("name", "twitter:description", desc),

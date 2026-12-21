@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """build_fraud_notice.py — /fraud-notice/: public notice about fraudsters using the Outreach Recruitment name.
-Built from the about.html shell (site header/footer). Re-run after editing the text below."""
+Built from the site-shell.html shell (site header/footer). Re-run after editing the text below."""
 from __future__ import annotations
 
 import html
@@ -70,7 +70,7 @@ REPORT_JS = ('<script>document.addEventListener("click",function(e){var a=e.targ
 
 
 def main() -> None:
-    s = (ROOT / "about.html").read_text(encoding="utf-8")
+    s = (ROOT / "site-shell.html").read_text(encoding="utf-8")
     s = re.sub(r"<title>.*?</title>", f"<title>{E(TITLE)}</title>", s, count=1, flags=re.S)
     for attr, name, value in [("name", "description", DESC), ("property", "og:description", DESC), ("name", "twitter:description", DESC),
                               ("property", "og:title", TITLE), ("name", "twitter:title", TITLE), ("property", "og:url", URL)]:

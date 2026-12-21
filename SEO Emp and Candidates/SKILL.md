@@ -58,7 +58,7 @@ Use links naturally in the body copy where relevant. Do not force every link int
 | People Connector | `https://outreachrecruitment.net/jobs/people-connector.html` | Candidate registration or general application intent |
 | Study in Malta guide | `https://outreachrecruitment.net/study-in-malta` | Study in Malta pillar content |
 | Study in Malta apply | `https://consultation.outreachstudy.eu/` | Study in Malta pillar CTAs |
-| About page | `https://outreachrecruitment.net/about.html` | Brand pillar content |
+| About page | `https://outreachrecruitment.net/our-team` | Brand pillar content |
 | Hospitality jobs hub | `https://outreachrecruitment.net/hospitality-jobs-in-malta.html` | Jobs in Malta pillar content |
 | IT jobs hub | `https://outreachrecruitment.net/it-jobs-in-malta.html` | Jobs in Malta pillar content |
 | Finance jobs hub | `https://outreachrecruitment.net/finance-jobs-in-malta.html` | Jobs in Malta pillar content |
@@ -139,7 +139,7 @@ Focus on:
 - Why employers and candidates trust Outreach Recruitment
 - Explaining the agency's approach to matching candidates and employers in Malta
 
-Link to `about.html`, `employers.html`, `careers.html`, or `contact-us.html` depending on the angle.
+Link to `/our-team`, `employers.html`, `careers.html`, or `contact-us.html` depending on the angle.
 
 Do not invent client names, hiring statistics, testimonials, awards, or years-in-business claims. Keep claims limited to what is already stated on the live site or provided by the user.
 

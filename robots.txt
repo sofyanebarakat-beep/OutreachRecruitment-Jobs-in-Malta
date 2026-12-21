@@ -6,6 +6,7 @@ Allow: /
 
 # Block Webflow template pages not relevant to public
 Disallow: /style-guide
+Disallow: /site-shell
 Disallow: /home-b
 Disallow: /home-c
 Disallow: /home-test
