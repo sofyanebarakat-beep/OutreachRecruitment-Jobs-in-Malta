@@ -48,12 +48,6 @@ PAGE_META = {
         "h1": "Contact Outreach Recruitment",
         "focus": "contact",
     },
-    "contact-b.html": {
-        "title": "Send Your CV for Jobs in Malta",
-        "description": "Send your CV to Outreach Recruitment for jobs in Malta and Europe. Candidate support for EU job seekers ready to apply.",
-        "h1": "Send Your CV for Jobs in Malta",
-        "focus": "contact",
-    },
     "contact-c.html": {
         "title": "Recruitment Support for EU Candidates",
         "description": "Speak with Outreach Recruitment about EU candidate jobs, Malta vacancies, and job opportunities across Europe.",
@@ -71,18 +65,6 @@ PAGE_META = {
         "description": "Career advice for EU candidates looking for jobs in Malta and jobs in Europe, from CV preparation to interview support.",
         "h1": "Career Advice for Jobs in Malta and Europe",
         "focus": "blog",
-    },
-    "clients-a.html": {
-        "title": "Hiring in Malta and Europe | Employers",
-        "description": "See how Outreach Recruitment supports employers hiring in Malta and Europe with reliable EU candidates and recruitment services.",
-        "h1": "Hiring in Malta and Europe",
-        "focus": "employers",
-    },
-    "clients-c.html": {
-        "title": "Recruitment Results in Malta and Europe",
-        "description": "Outreach Recruitment helps employers connect with EU candidates for Malta jobs, Europe jobs, and long-term hiring needs.",
-        "h1": "Recruitment Results in Malta and Europe",
-        "focus": "employers",
     },
     "401.html": {
         "title": "Access Restricted | Outreach Recruitment",
