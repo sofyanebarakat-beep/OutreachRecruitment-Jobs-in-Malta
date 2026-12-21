@@ -30,29 +30,11 @@ PAGE_META = {
         "h1": "Jobs in Malta for EU Candidates",
         "focus": "home",
     },
-    "home-b.html": {
-        "title": "Jobs in Europe for EU Candidates | Outreach Recruitment",
-        "description": "Explore jobs in Europe with recruitment support for EU candidates seeking reliable employers, career options, and relocation-friendly roles.",
-        "h1": "Jobs in Europe for EU Candidates",
-        "focus": "home",
-    },
-    "home-c.html": {
-        "title": "Work in Malta and Europe | Outreach Recruitment",
-        "description": "Apply for job opportunities in Malta and across Europe. Outreach Recruitment connects EU candidates with trusted employers.",
-        "h1": "Work in Malta and Europe",
-        "focus": "home",
-    },
     "careers.html": {
         "title": "Jobs in Malta and Europe | Apply Now",
         "description": "Browse current jobs in Malta and jobs in Europe. Register your CV with Outreach Recruitment and apply for EU candidate vacancies.",
         "h1": "Jobs in Malta and Jobs in Europe",
         "focus": "jobs",
-    },
-    "about.html": {
-        "title": "About Outreach Recruitment | Jobs in Malta",
-        "description": "Learn how Outreach Recruitment supports EU candidates and employers with jobs in Malta, jobs in Europe, and trusted hiring advice.",
-        "h1": "About Outreach Recruitment",
-        "focus": "about",
     },
     "service.html": {
         "title": "Recruitment Agency Malta | EU Talent Hiring",
@@ -94,12 +76,6 @@ PAGE_META = {
         "title": "Hiring in Malta and Europe | Employers",
         "description": "See how Outreach Recruitment supports employers hiring in Malta and Europe with reliable EU candidates and recruitment services.",
         "h1": "Hiring in Malta and Europe",
-        "focus": "employers",
-    },
-    "clients-b.html": {
-        "title": "EU Candidate Recruitment for Employers",
-        "description": "Recruit EU candidates for jobs in Malta and Europe with Outreach Recruitment's practical sourcing and employer support.",
-        "h1": "EU Candidate Recruitment for Employers",
         "focus": "employers",
     },
     "clients-c.html": {
@@ -147,11 +123,8 @@ PAGE_META = {
 }
 
 JOB_META = {
-    "jobs/product-designer.html": ("Product Designer", "Warsaw, Poland", "Design"),
     "jobs/project-manager.html": ("Project Manager", "Berlin, Germany", "Project Management"),
-    "jobs/people-connector.html": ("People Connector", "Szczecin, Poland", "Recruitment"),
     "jobs/barista.html": ("Barista", "Stargard, Poland", "Hospitality"),
-    "jobs/ai-research-scientist.html": ("AI Research Scientist", "Warsaw, Poland", "Technology"),
 }
 
 BLOG_TITLES = {
@@ -163,12 +136,6 @@ BLOG_TITLES = {
 }
 
 CLIENT_TITLES = {
-    "clients/modulabs.html": "Recruitment Case Study for Malta Hiring",
-    "clients/nothing.html": "European Hiring Case Study",
-    "clients/evermind.html": "EU Candidate Hiring Case Study",
-    "clients/hollow.html": "Scaling Hiring in Malta and Europe",
-    "clients/nerdstack.html": "Technology Recruitment in Europe",
-    "clients/haldenmiller.html": "Employer Recruitment Support in Europe",
 }
 
 FOCUS_COPY = {
@@ -180,7 +147,7 @@ FOCUS_COPY = {
     "jobs": {
         "heading": "Apply for current vacancies in Malta and across Europe",
         "body": "Search job opportunities in Malta and Europe, including roles suitable for EU candidates. Register your CV so Outreach Recruitment can match your experience with reliable employers.",
-        "links": [("/jobs/product-designer", "View a job detail page"), ("/book-a-call", "Send your CV"), ("/contact-a", "Ask about Malta jobs")],
+        "links": [("/jobs/", "See current jobs in Malta"), ("/book-a-call", "Send your CV"), ("/contact-a", "Ask about Malta jobs")],
     },
     "job": {
         "heading": "Apply for this role with Outreach Recruitment",
@@ -200,12 +167,12 @@ FOCUS_COPY = {
     "register": {
         "heading": "Register your CV for Malta and Europe jobs",
         "body": "EU candidates can register with Outreach Recruitment to hear about suitable vacancies, receive application guidance, and apply for jobs in Malta and across Europe.",
-        "links": [("/careers", "Explore jobs"), ("/contact-a", "Contact recruitment support"), ("/about", "About Outreach Recruitment")],
+        "links": [("/careers", "Explore jobs"), ("/contact-a", "Contact recruitment support"), ("/our-team", "About Outreach Recruitment")],
     },
     "employers": {
         "heading": "Hire EU candidates for jobs in Malta and Europe",
         "body": "Outreach Recruitment helps employers source, assess, and connect with reliable EU candidates for vacancies in Malta and across Europe.",
-        "links": [("/careers", "Candidate job board"), ("/about", "About our agency"), ("/contact-a", "Discuss hiring")],
+        "links": [("/careers", "Candidate job board"), ("/our-team", "About our agency"), ("/contact-a", "Discuss hiring")],
     },
     "blog": {
         "heading": "Career guidance for EU candidates",
@@ -435,7 +402,7 @@ def apply_visible_copy(text: str, meta: dict[str, str], rel: str) -> str:
 
 
 def main() -> None:
-    html_files = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("jobs/*.html")) + sorted(ROOT.glob("blog/*.html")) + sorted(ROOT.glob("clients/*.html"))
+    html_files = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("jobs/*.html")) + sorted(ROOT.glob("blog/*.html"))
     urls = []
     for path in html_files:
         rel = path.relative_to(ROOT).as_posix()

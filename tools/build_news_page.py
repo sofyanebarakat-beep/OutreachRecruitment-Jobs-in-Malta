@@ -3,7 +3,7 @@
 build_news_page.py — build /news-updates ("News & Updates") from the site's articles.
 
 Layout follows the "featured articles / trending / latest + sidebar / newsletter / popular by category"
-magazine idea, inside the site's own header and footer (about.html is the shell).
+magazine idea, inside the site's own header and footer (site-shell.html is the shell).
 
 Articles come from blog/*.html (English only) plus the Study in Malta guide pages listed in STUDY_PAGES.
 Each article gets one or more of the three main categories: Study in Malta, Employers, Candidates.
@@ -584,7 +584,7 @@ def build(settings: dict, all_arts: list[dict], cat: str | None) -> None:
     JOBS_BANNERS["nu-ad-wide"] = jobs_banner("wide", jobs)
     JOBS_BANNERS["nu-ad-box"] = jobs_banner("box", jobs, reverse=True)
 
-    s = (ROOT / "about.html").read_text(encoding="utf-8")
+    s = (ROOT / "site-shell.html").read_text(encoding="utf-8")
     title = cp["title"] if cp else "News & Updates: Jobs, Hiring & Study in Malta | Outreach Recruitment"
     desc = cp["desc"] if cp else ("Malta news and guides from Outreach Recruitment: job-search tips for candidates, hiring advice for employers "
                                   "and Study in Malta updates.")

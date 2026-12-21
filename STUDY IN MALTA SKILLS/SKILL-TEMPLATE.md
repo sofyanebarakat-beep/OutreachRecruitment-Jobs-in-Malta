@@ -1017,75 +1017,11 @@ Every article must link the author name to the Outreach Recruitment team page an
 
 ## STUDENT TESTIMONIALS / SOCIAL PROOF
 
-Include a testimonials block in every article. Student quotes strengthen E-E-A-T, increase dwell time, improve conversion, and can trigger `Review` rich results in SERP.
+Do not add testimonials, star ratings, `Review` or `AggregateRating` schema by default.
 
-### Placement
-Insert after the first major content section (after the first H2 body section) and again near the Conclusion.
-
-### Testimonial Block HTML
-
-```html
-<div class="testimonials" style="margin:40px 0;" aria-label="Student testimonials">
-  <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">What Students Say About Studying in Malta</h3>
-
-  <div style="display:grid;gap:20px;">
-
-    <blockquote style="background:#f9fafb;border-left:4px solid #1a56db;padding:20px;border-radius:0 8px 8px 0;margin:0;"
-                itemscope itemtype="https://schema.org/Review">
-      <div itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-        <meta itemprop="ratingValue" content="5" />
-        <meta itemprop="bestRating" content="5" />
-        <span style="color:#f59e0b;font-size:16px;" aria-label="5 out of 5 stars">★★★★★</span>
-      </div>
-      <p style="font-style:italic;color:#374151;margin:8px 0 12px;" itemprop="reviewBody">"[Student quote — 2–3 sentences. Specific, authentic, topic-relevant.]"</p>
-      <footer style="font-size:13px;color:#6b7280;">
-        — <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-             <span itemprop="name">[Student Name]</span>
-           </span>,
-        <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/EducationalOrganization">
-          <span itemprop="name">[University/Program name]</span>
-        </span>, [Year]
-      </footer>
-    </blockquote>
-
-    <blockquote style="background:#f9fafb;border-left:4px solid #16a34a;padding:20px;border-radius:0 8px 8px 0;margin:0;"
-                itemscope itemtype="https://schema.org/Review">
-      <div itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-        <meta itemprop="ratingValue" content="5" />
-        <meta itemprop="bestRating" content="5" />
-        <span style="color:#f59e0b;font-size:16px;" aria-label="5 out of 5 stars">★★★★★</span>
-      </div>
-      <p style="font-style:italic;color:#374151;margin:8px 0 12px;" itemprop="reviewBody">"[Second student quote — different country of origin, different program if possible.]"</p>
-      <footer style="font-size:13px;color:#6b7280;">
-        — <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-             <span itemprop="name">[Student Name]</span>
-           </span>, [Country], [Year]
-      </footer>
-    </blockquote>
-
-  </div>
-</div>
-```
-
-### Rules for testimonial content
-
-- Minimum 2 testimonials per article, maximum 4
-- Each testimonial must be specific to the article topic (visa article → visa experience quotes; accommodation article → housing quotes)
-- Include student name, country of origin, program/university, and year
-- If real testimonials are not available, write representative quotes that reflect common student experiences — do not fabricate specific identities
-- Vary countries of origin across testimonials to reflect international diversity
-
-### `AggregateRating` schema (add to Article schema when testimonials are present)
-
-```json
-"aggregateRating": {
-  "@type": "AggregateRating",
-  "ratingValue": "4.9",
-  "reviewCount": "47",
-  "bestRating": "5",
-  "worstRating": "1"
-}
-```
+- Never write, invent or "represent" a student quote, name, rating or review count.
+- Use a testimonial only when the user supplies a real one and confirms the student gave permission.
+- If none is supplied, leave the section out.
 
 ---
 
@@ -1840,7 +1776,6 @@ Generate a per-article feature targeting table:
 | **Video carousel** | VideoObject JSON-LD schema | Video embed / placeholder section |
 | **Image pack** | Optimised `<img>` with alt text | Hero image + inline article images |
 | **Sitelinks / Breadcrumb** | BreadcrumbList schema | Breadcrumb nav + schema |
-| **Review stars** | AggregateRating schema | Testimonials section + AggregateRating schema |
 | **Knowledge Panel** | Entity SEO + Organization schema | Entity coverage + Organization/LocalBusiness schema |
 
 ### Feature domination map (output per article)
@@ -1860,7 +1795,6 @@ HowTo rich result        | ✅ / N/A  | [Step section name] + HowTo JSON-LD
 Video carousel           | ✅        | Video placeholder + VideoObject schema
 Image pack               | ✅        | [Image file name] — alt: "[alt text]"
 Breadcrumb rich result   | ✅        | BreadcrumbList schema — 3 levels
-Review stars             | ✅        | Testimonials + AggregateRating schema
 Knowledge Panel          | ✅        | Entity list + Organization schema
 ```
 
@@ -1902,7 +1836,7 @@ Provide the final output in this exact order:
     - ToC with `#id` anchor links
     - All passage-optimised H2/H3 sections (self-contained summaries)
     - All 5 mandatory CTAs at correct positions
-    - Testimonials block (2× — after first section + near conclusion)
+    - Testimonials only if the user supplied real ones with permission
     - Multilingual blocks (Arabic + French)
     - Video placeholder section
     - FAQ Accordion (CSS-only, minimum 5 questions)
@@ -1916,7 +1850,7 @@ Provide the final output in this exact order:
 13. Voice Search Questions
 14. FAQ Section (matches FAQ Accordion in article)
 15. Entity Map
-16. Schema Markup (JSON-LD) — Article, FAQPage, HowTo (if applicable), VideoObject stub, BreadcrumbList, AggregateRating, Organization
+16. Schema Markup (JSON-LD) — Article, FAQPage, HowTo (if applicable), VideoObject stub, BreadcrumbList, Organization
 
 **LINKING & AUTHORITY**
 17. Internal Link Silo Map — up/across/down links + click depth
@@ -2751,7 +2685,7 @@ Working drafts may be saved to `STUDY IN MALTA SKILLS/generated/` before being m
 - [ ] Article byline shows author + published date + reading time
 - [ ] Article spacing rules applied: title-to-body, heading-to-text, section spacing, and final paragraph spacing
 - [ ] EU vs non-EU CSS-only tabs included when the topic differs by audience
-- [ ] Testimonials block included (2× — after first section + near conclusion)
+- [ ] No invented testimonials or ratings
 - [ ] Multilingual blocks included — Arabic (`dir="rtl"`) + French
 - [ ] FAQ Accordion (CSS-only `<details>`/`<summary>`) — minimum 5 questions
 - [ ] Content Upgrade CTA included — topically matched resource
@@ -2812,7 +2746,6 @@ Working drafts may be saved to `STUDY IN MALTA SKILLS/generated/` before being m
 - [ ] HowTo schema generated (if step-by-step process present)
 - [ ] VideoObject schema stub included
 - [ ] BreadcrumbList: 3 levels — Home → Malta Study Guide → Article
-- [ ] AggregateRating schema (when testimonials included)
 - [ ] Organization / LocalBusiness schema
 - [ ] All JSON-LD parses as valid JSON
 - [ ] Schema.org validator checked
@@ -3364,7 +3297,7 @@ Primary cause: [A / B / C / D / E / F]
 | B — Competitor updated | Identify what they added. Add the same + go deeper. Update `dateModified`. |
 | C — Intent shift | Rewrite H1 + intro to match new intent. May need new structure. |
 | D — Outdated data | Update all stale statistics, fees, dates. Add "What's new" banner. |
-| E — E-E-A-T issue | Add more author signals, testimonials, data sources, citations. Run Entity Building Skill. |
+| E — E-E-A-T issue | Add more author signals, data sources, citations. Run Entity Building Skill. |
 | F — Technical | Fix CWV, mobile issues, schema errors. Resubmit to GSC. |
 
 ### Step 2 — Competitor gap re-analysis
@@ -4045,7 +3978,6 @@ AIO Inclusion Pattern Log
 | Numbered step list in body | ✅ / ❌ | ✅ / ❌ |
 | Cited by a .edu or .gov page | ✅ / ❌ | ✅ / ❌ |
 | Article updated within 6 months | ✅ / ❌ | ✅ / ❌ |
-| AggregateRating schema | ✅ / ❌ | ✅ / ❌ |
 | Organization schema with sameAs | ✅ / ❌ | ✅ / ❌ |
 ```
 

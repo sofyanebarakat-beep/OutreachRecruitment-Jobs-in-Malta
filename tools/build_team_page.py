@@ -2,7 +2,7 @@
 """
 build_team_page.py — build /our-team ("Meet Our Team") from tools/team_data.json.
 
-Uses about.html as the shell (same header, footer, menus, scripts and site styles) and replaces
+Uses site-shell.html as the shell (same header, footer, menus, scripts and site styles) and replaces
 the page content with: hero heading, a featured CEO card, a grid of team cards (photo, name, role;
 on hover the photo darkens and social icons slide up — like the reference "team-1" section),
 and a profile dialog opened by clicking any card (photo, name, role, bio, email, socials).
@@ -228,7 +228,7 @@ def main() -> None:
     d = json.loads(DATA.read_text(encoding="utf-8"))
     ceo, members = d["ceo"], d["members"]
     people = [ceo] + members
-    s = (ROOT / "about.html").read_text(encoding="utf-8")
+    s = (ROOT / "site-shell.html").read_text(encoding="utf-8")
 
     title = "Meet Our Team | Outreach Recruitment Agency Malta"
     desc = ("Meet the Outreach Recruitment team in Malta — the recruitment specialists who connect employers with "
@@ -247,7 +247,7 @@ def main() -> None:
     # Structured data: breadcrumb always; team members only once the real details are in.
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-        {"@type": "ListItem", "position": 2, "name": "About Us", "item": f"{SITE}/about"},
+        {"@type": "ListItem", "position": 2, "name": "About Us", "item": f"{SITE}/service"},
         {"@type": "ListItem", "position": 3, "name": "Our Team", "item": URL}]}]
     if d.get("ready"):
         ld.append({"@context": "https://schema.org", "@type": "AboutPage", "url": URL, "name": title,

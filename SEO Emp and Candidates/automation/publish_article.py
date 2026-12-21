@@ -116,7 +116,7 @@ CTA_MAP = {
          "Contact Outreach Recruitment", "/contact-us.html", False),
         ("Learn more about us",
          "See how Outreach Recruitment supports employers and candidates across Malta.",
-         "About Outreach Recruitment", "/about.html", False),
+         "About Outreach Recruitment", "/our-team", False),
     ],
 }
 
