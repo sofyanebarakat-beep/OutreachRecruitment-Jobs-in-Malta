@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from google_indexing_api import job_page_path, job_page_url  # noqa: E402  (final slash only where the page has one)
 REGISTRY_PATH = ROOT / "tools" / "jobs_registry.json"
 SITE = "https://outreachrecruitment.net"
 
@@ -61,7 +62,7 @@ def hub_card(old: str, job: dict) -> str:
         f'<article class="{cls}" data-opening-job="" data-featured="{str(bool(job.get("featured"))).lower()}" '
         f'data-latest="true" data-title="{esc((job["title"] + " " + job.get("location", "")).lower())}" '
         f'data-category="{esc(job.get("category", ""))}" data-location="{esc(job.get("location", "").lower())}" '
-        f'data-date="{esc(job.get("date", ""))}"><a class="opening-job-link" href="/jobs/{job["slug"]}">'
+        f'data-date="{esc(job.get("date", ""))}"><a class="opening-job-link" href="{job_page_path(job["slug"])}">'
         f'<div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" '
         f'alt="Outreach Recruitment job logo"><h3 class="heading-h5">{esc(job["title"])}</h3>'
         f'<div class="opening-job-company">{esc(job.get("location", ""))}</div><div class="opening-job-meta">'
@@ -147,7 +148,7 @@ def rebuild_flag_pages(jobs: dict[str, dict], dry: bool) -> tuple[dict[str, int]
                 if isinstance(node, dict):
                     if node.get("@type") == "ItemList":
                         node["numberOfItems"] = len(flagged)
-                        node["itemListElement"] = [{"@type": "ListItem", "position": i, "url": f"{SITE}/jobs/{j['slug']}", "name": j["title"]}
+                        node["itemListElement"] = [{"@type": "ListItem", "position": i, "url": job_page_url(j["slug"]), "name": j["title"]}
                                                    for i, j in enumerate(flagged, 1)]
                     for v in node.values():
                         walk(v)
@@ -167,7 +168,7 @@ def rebuild_flag_pages(jobs: dict[str, dict], dry: bool) -> tuple[dict[str, int]
 
 def fill_card(card: str, job: dict) -> str:
     slug, title = job["slug"], job["title"]
-    card = JOB_HREF_RE.sub(f'href="/jobs/{slug}"', card)
+    card = JOB_HREF_RE.sub(f'href="{job_page_path(slug)}"', card)
     card = re.sub(r'aria-label="[^"]*"', f'aria-label="View {esc(title)} job details"', card, count=1)
     card = re.sub(r'(<span class="similar-job-title">)[^<]*(</span>)', rf"\g<1>{esc(title)}\g<2>", card)
     card = re.sub(r'(<span class="similar-job-tag">)[^<]*(</span>)',
@@ -230,7 +231,7 @@ def rebuild_itemlist(jobs: dict[str, dict], dry: bool) -> tuple[int, set[str]]:
             if isinstance(item, dict) and item.get("@type") == "ItemList":
                 item["numberOfItems"] = len(open_jobs)
                 item["itemListElement"] = [
-                    {"@type": "ListItem", "position": i, "url": f"{SITE}/jobs/{j['slug']}", "name": j["title"]}
+                    {"@type": "ListItem", "position": i, "url": job_page_url(j["slug"]), "name": j["title"]}
                     for i, j in enumerate(open_jobs, 1)]
         new_block = m.group(1) + "\n" + json.dumps(data, indent=2, ensure_ascii=False) + "\n" + m.group(3)
         new = text[:m.start()] + new_block + text[m.end():]

@@ -1144,6 +1144,11 @@ def main(args: list[str]) -> int:
             TOUCHED.update(fix_hub_canonicals.run())
         except Exception as exc:  # never block the job sync
             r["notes"].append(f"Sector hub canonicals not updated: {exc}")
+        try:  # after the hub copies: canonical, og:url, JSON-LD and job links use the address the page is served at
+            import fix_job_urls
+            TOUCHED.update(fix_job_urls.run())
+        except Exception as exc:
+            r["notes"].append(f"Job page addresses not updated: {exc}")
     r["site_open_after"] = len([j for j in load_registry() if is_open(j)])
     # Salary coverage from the FINAL open list (after closes / new jobs), so it matches "Website now".
     final_open = [j for j in load_registry() if is_open(j)]

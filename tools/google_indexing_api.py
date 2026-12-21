@@ -96,6 +96,11 @@ def job_page_url(slug: str) -> str:
     return f"{BASE_URL}/jobs/{slug}{slash}"
 
 
+def job_page_path(slug: str) -> str:
+    """job_page_url() as a site path, for links: /jobs/<slug> or /jobs/<slug>/."""
+    return job_page_url(slug)[len(BASE_URL):]
+
+
 def canonical_job_url(url: str) -> str:
     """Same job page, in the form Google should index. Any other URL comes back unchanged."""
     prefix = f"{BASE_URL}/jobs/"

@@ -28,6 +28,9 @@ URL = f"{SITE}/news-updates"
 OUT = ROOT / "news-updates.html"
 SETTINGS = ROOT / "tools" / "news_page.json"
 CATS = ["Jobs in Malta", "Study in Malta", "Employers", "Candidates"]
+# Shown to visitors. "Jobs in Malta" as a link text belongs to /jobs/, not to this news category.
+CAT_LABEL = {"Jobs in Malta": "Malta job market"}
+label = lambda c: CAT_LABEL.get(c, c)
 CAT_SLUG = {"Jobs in Malta": "jobs-in-malta", "Study in Malta": "study-in-malta", "Employers": "employers", "Candidates": "candidates"}
 
 # Categories that also get their own indexable landing page at /news-updates/<slug>/ (SEO).
@@ -626,10 +629,10 @@ def build(settings: dict, all_arts: list[dict], cat: str | None) -> None:
                      for n, (u, p) in ICONS.items())
     def chip(c):
         if c in CAT_PAGES:
-            return f'<li><a class="nu-chip{" is-active" if c == cat else ""}" href="/news-updates/{CAT_SLUG[c]}/">{E(c)}</a></li>'
+            return f'<li><a class="nu-chip{" is-active" if c == cat else ""}" href="/news-updates/{CAT_SLUG[c]}/">{E(label(c))}</a></li>'
         if cat:
-            return f'<li><a class="nu-chip" href="/news-updates?category={CAT_SLUG[c]}">{E(c)}</a></li>'
-        return f'<li><button class="nu-chip" type="button" data-filter="{CAT_SLUG[c]}" data-scroll>{E(c)}</button></li>'
+            return f'<li><a class="nu-chip" href="/news-updates?category={CAT_SLUG[c]}">{E(label(c))}</a></li>'
+        return f'<li><button class="nu-chip" type="button" data-filter="{CAT_SLUG[c]}" data-scroll>{E(label(c))}</button></li>'
     chips = ('<li><a class="nu-chip" href="/news-updates">All articles</a></li>' if cat else
              '<li><button class="nu-chip" type="button" data-filter="all" data-scroll>All articles</button></li>') + "".join(chip(c) for c in CATS)
     if cp:
@@ -641,14 +644,14 @@ def build(settings: dict, all_arts: list[dict], cat: str | None) -> None:
       <a href="/employers">employers recruiting in Malta</a>, and everything you need to
       <a href="/study-in-malta-complete-guide">study in Malta</a> as an international student.</p>"""
     tabs = "".join(f'<button class="nu-chip nu-tab{" is-active" if i == 0 else ""}" type="button" role="tab" aria-selected="{str(i == 0).lower()}" '
-                   f'aria-controls="nu-panel-{CAT_SLUG[c]}" data-cat="{CAT_SLUG[c]}">{E(c)}</button>' for i, c in enumerate(CATS))
+                   f'aria-controls="nu-panel-{CAT_SLUG[c]}" data-cat="{CAT_SLUG[c]}">{E(label(c))}</button>' for i, c in enumerate(CATS))
     panels = "".join(f'<div class="nu-panel" id="nu-panel-{CAT_SLUG[c]}" role="tabpanel"{"" if i == 0 else " hidden"}>'
                      + "".join(card(a) for a in [x for x in all_arts if c in x["cats"]][:3]) + "</div>" for i, c in enumerate(CATS))
 
     content = f"""
 <div class="nu">
   <div class="nu-wrap">
-    {'<nav class="nu-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/news-updates">News &amp; Updates</a><span>/</span><b>' + E(cat) + '</b></nav>' if cat else ''}
+    {'<nav class="nu-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/news-updates">News &amp; Updates</a><span>/</span><b>' + E(label(cat)) + '</b></nav>' if cat else ''}
     <div class="nu-head"><h1>{E(cp["h1"]) if cp else "News &amp; Updates"}</h1>
       <div class="nu-head-btns"><a class="nu-btn accent" href="#newsletter">Subscribe{ARROW}</a><a class="nu-btn light" href="#latest" data-filter="all" data-scroll>Browse all articles{ARROW}</a></div></div>
     {intro}
@@ -672,7 +675,7 @@ def build(settings: dict, all_arts: list[dict], cat: str | None) -> None:
         <div class="nu-side-ad">{ad(ads.get("sidebar", {}), "300 x 300 px", "nu-ad-box")}</div>
       </div></aside>
       <section class="nu-latest" id="latest" aria-labelledby="nu-latest-title" style="scroll-margin-top:120px">
-        <div class="nu-latest-head"><h2 id="nu-latest-title">{"Latest " + E(cat) + " articles" if cat else "Latest articles"}</h2>
+        <div class="nu-latest-head"><h2 id="nu-latest-title">{"Latest " + E(label(cat)) + " articles" if cat else "Latest articles"}</h2>
           <a class="nu-btn light" href="#latest" data-filter="all">Browse all articles{ARROW}</a></div>
         <div class="nu-grid" id="nu-grid">{"".join(card(a) for a in arts)}</div>
         <p class="nu-empty" id="nu-empty" hidden>No articles match your search yet — try another word or category.</p>

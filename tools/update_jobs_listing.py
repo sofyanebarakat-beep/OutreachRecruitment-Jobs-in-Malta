@@ -28,8 +28,11 @@ from html import escape
 from pathlib import Path
 from datetime import date, timedelta
 from urllib.parse import quote
+import sys
 
 ROOT     = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from google_indexing_api import job_page_path, job_page_url  # noqa: E402  (final slash only where the page has one)
 REGISTRY = ROOT / "tools" / "jobs_registry.json"
 SITEMAP_JOBS = ROOT / "sitemaps" / "sitemap-jobs.xml"
 SITEMAP_INDEX = ROOT / "sitemap_index.xml"
@@ -89,7 +92,7 @@ BUTTON_CIRCLE = (
 def homepage_row(job: dict, num: int) -> str:
     return (
         '<div class="w-dyn-item" role="listitem">'
-        f'<a class="job-offer w-inline-block" href="/jobs/{job["slug"]}">'
+        f'<a class="job-offer w-inline-block" href="{job_page_path(job["slug"])}">'
         '<div class="w-layout-hflex row gap-04">'
         f'<span class="or-num">{str(num).zfill(2)}</span>'
         f'<div class="text-large strong">{job["category_html"]}</div>'
@@ -133,7 +136,7 @@ def jobs_page_card(job: dict, today: date) -> str:
         )
     else:
         inner = (
-            f'<a class="opening-job-link" href="/jobs/{job["slug"]}/">'
+            f'<a class="opening-job-link" href="{job_page_path(job["slug"])}">'
             f'{badge_html}'
             '<img class="opening-job-logo" src="/assets/job-card-logo.jpg" '
             'alt="Outreach Recruitment job logo"/>'
@@ -341,6 +344,7 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         rf'\g<1>{loc_opts}\2', html, count=1, flags=re.S,
     )
 
+    html = update_jobs_guide_counts(html, all_jobs)
     html = update_jobs_page_meta(html, open_n, all_jobs)
 
     path.write_text(html, encoding="utf-8")
@@ -424,6 +428,30 @@ def upsert_jobs_facts(html: str, jobs: list[dict], day: date) -> str:
         return FACTS_RE.sub(lambda _: block, html, count=1)
     answer = ANSWER_RE.search(html)
     return html[:answer.end()] + block + html[answer.end():] if answer else html
+
+
+GUIDE_SALARY_RE = re.compile(r'(id="malta-job-salaries">.*?</h3>)<p>.*?</p>', re.S)
+GUIDE_SECTORS_RE = re.compile(r'(id="sectors-hiring">.*?</h3>)<p>.*?</p>', re.S)
+
+
+def update_jobs_guide_counts(html: str, jobs: list[dict]) -> str:
+    """Live numbers inside the candidate guide (cards 4 and 5): open roles, salaries shown, largest sectors."""
+    salaries = [j["salary"] for j in jobs if j.get("salary")]
+    bounds = [b for s in salaries if (b := _annual_salary_bounds(s))]
+    pay = f"<p>Among the <strong>{len(jobs)} open roles</strong> currently listed, <strong>{len(salaries)} publish pay</strong>."
+    if bounds:
+        pay += (f" The annualised advertised range runs from approximately <strong>€{min(b[0] for b in bounds):,} to "
+                f"€{max(b[1] for b in bounds):,} gross per year</strong>; some roles quote hourly or monthly pay instead.")
+    pay += "</p>"
+    top = [f"<strong>{escape(_sector(name).replace(' & ', ' and '))} ({count})</strong>"
+           for name, count in Counter(j["category"] for j in jobs).most_common(5)]
+    listed = ", ".join(top[:-1]) + f", and {top[-1]}" if len(top) > 1 else "".join(top)
+    sectors = f"<p>The largest groups in today’s live listings are {listed}.</p>"
+    for pattern, text in ((GUIDE_SALARY_RE, pay), (GUIDE_SECTORS_RE, sectors)):
+        html, n = pattern.subn(lambda m, t=text: m.group(1) + t, html, count=1)
+        if not n:
+            print(f"  WARNING: /jobs/ guide text not found: {pattern.pattern[:35]}")
+    return html
 
 
 SECTOR_HUBS = {
@@ -533,7 +561,7 @@ def update_jobs_sitemap(all_jobs: list[dict], today: str) -> None:
     for job in jobs_sorted:
         entries.append(
             '  <url>\n'
-            f'    <loc>{BASE_URL}/jobs/{job["slug"]}</loc>\n'
+            f'    <loc>{job_page_url(job["slug"])}</loc>\n'
             f'    <lastmod>{job.get("lastmod", job["date"])}</lastmod>\n'
             '    <changefreq>weekly</changefreq>\n'
             '    <priority>0.8</priority>\n'
