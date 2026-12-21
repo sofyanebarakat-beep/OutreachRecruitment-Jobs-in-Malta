@@ -1,0 +1,514 @@
+=== Job Sync Agent ===
+Started: Sat Dec 19 14:01:20 CET 2026
+=== Daily Job Sync (open/close) ===
+=== Daily job sync 2026-12-19 14:01  ===
+  PREFLIGHT: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com — running report-only
+
+[1] Scraping careers page …
+  pass 1: 133 / 133 advertised
+  careers page: 133 collected / 133 advertised · website open: 132
+
+[2] 0 website job(s) not in the careers-page listing — checking each …
+
+[3] Reading 133 job pages for fact sheets …
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/bb1fa863-fa5d-41a0-8536-fdeed1972396)
+    retry 2/5 in 20s (https://outreach-recruitment-agency.careers-page.com/jobs/bb1fa863-fa5d-41a0-8536-fdeed1972396)
+    retry 3/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/bb1fa863-fa5d-41a0-8536-fdeed1972396)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/e7c32420-3f49-4b7d-8523-6bd9f53bc431)
+  20/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/f046a446-d5aa-4bf2-aaa2-ae9c184f40fb)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/c9d68a7c-031e-43de-9abb-1ace8fb4fe24)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/062d3675-f1d8-4878-86ae-807415377203)
+  40/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/33484fe4-61b6-4e82-b5e7-dd16455ed6fc)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/9129aa96-e1be-4978-9043-4825fb59c8e5)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/c9883463-1602-46a1-a4aa-fe00c569cb7b)
+  60/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/784f9a92-69a7-498d-9146-09ea5c669c93)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/befdff78-f9b6-4e4b-aef5-cab8bfb3e45f)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/3abd2a84-9fa8-4b46-a244-1e8fca21bf9d)
+  80/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/95c3506b-7365-4f88-9f22-4262c68ffefd)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/caa0d081-7dd5-4987-80fb-ea1e470f8976)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/0649fcde-432a-4455-a63a-7d23af1799c3)
+  100/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/762c9fd6-b31a-4da3-ae27-3fb4244c1bcc)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/ef783bfa-54fd-4c09-a28a-f09430347318)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/d071e3f7-0e29-472e-bbb7-298393069639)
+  120/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/1e90bf54-eb62-4d84-ad59-3c5ccbc6f5bc)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/66b69bef-df65-448d-90bd-527eb88a4ebd)
+  133 fact sheets read
+  new: Pharmacist (Birkirkara) → pharmacist · Competitive salary
+  1 new, 0 to reopen, 0 changed
+  page check: 128 ok, 1 to fix (0 today)
+
+# Daily Job Sync — 2026-12-19
+
+**✅ In sync (report only — nothing was changed; lists show what WOULD happen)** — careers page 133, website 132 → 133
+
+## New jobs published (0)
+- none
+
+## Reopened (0)
+- none
+
+## Closed (0)
+- none
+
+## Updated (0)
+- none
+
+## Failed (0)
+- none
+
+## Held back (1)
+- Pharmacist — https://outreach-recruitment-agency.careers-page.com/jobs/6ee20377-0b3c-4d99-b4a5-fa7c181ec4a4 (new job — not created (report-only run))
+
+## Notes
+- Did not change anything: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com.
+- Pharmacist: no salary given on the careers page — page says 'Competitive salary'.
+
+## Site housekeeping
+- Daily page check: 128 of 132 open job pages pass every check, 1 queued for the next days
+- Salary shown on 41 of 132 open jobs (31%) — all salaries come from the careers page
+- Salary updated from the careers page: Sales Agent: none → €18,000–€19,000 per year
+
+Git: no changes
+
+  email sent to sbarakat@outreachrecruitment.net
+
+=== SEO / GSC analysis (job_sync_agent.py, no email) ===
+============================================================
+  Outreach Recruitment — Job Sync Agent
+  2026-12-19 14:23:15
+============================================================
+
+  State loaded — tracking 3 job(s) for auto-close
+
+[1/5] Scraping careers page …
+  [Careers] page 1 — https://outreach-recruitment-agency.careers-page.com/
+  [Careers] page 2 — https://outreach-recruitment-agency.careers-page.com/?page=2
+  [Careers] page 3 — https://outreach-recruitment-agency.careers-page.com/?page=3
+  [Careers] page 4 — https://outreach-recruitment-agency.careers-page.com/?page=4
+  [Careers] page 5 — https://outreach-recruitment-agency.careers-page.com/?page=5
+  [Careers] page 6 — https://outreach-recruitment-agency.careers-page.com/?page=6
+  [Careers] page 7 — https://outreach-recruitment-agency.careers-page.com/?page=7
+  [Careers] page 8 — https://outreach-recruitment-agency.careers-page.com/?page=8
+  [Careers] page 9 — https://outreach-recruitment-agency.careers-page.com/?page=9
+  [Careers] page 10 — https://outreach-recruitment-agency.careers-page.com/?page=10
+  [Careers] page 11 — https://outreach-recruitment-agency.careers-page.com/?page=11
+  [Careers] page 12 — https://outreach-recruitment-agency.careers-page.com/?page=12
+  [Careers] page 13 — https://outreach-recruitment-agency.careers-page.com/?page=13
+  [Careers] page 14 — https://outreach-recruitment-agency.careers-page.com/?page=14
+  [Careers] page 15 — https://outreach-recruitment-agency.careers-page.com/?page=15
+  Collected 133 jobs (advertised: 133)
+
+[2/5] Scraping public website …
+  [Website] Fetching https://outreachrecruitment.net/jobs/
+  Found 132 job cards
+
+[SEO] Checking 132 job pages …
+  [1/132] sales-consultant-marsa … OK
+  [2/132] volvo-penta-mechanic-marsa … OK
+  [3/132] boat-maintenance-marsa … OK
+  [4/132] product-executive … OK
+  [5/132] bartenders-st-julian-s … OK
+  [6/132] waiters-st-julian-s … OK
+  [7/132] sous-chef-st-julian-s-2 … OK
+  [8/132] restaurant-manager-st-julian-s-2 … OK
+  [9/132] general-manager-private-members-club … OK
+  [10/132] sales-executive-paola … OK
+  [11/132] sales-associate … OK
+  [12/132] accommodations-coordinator … OK
+  [13/132] all-round-beauty-therapist … OK
+  [14/132] installation-technician-glass-aluminium-and-architectural-products … OK
+  [15/132] accounts-clerk-luqa … OK
+  [16/132] external-sales-executive … OK
+  [17/132] showroom-sales-and-administration-assistant … OK
+  [18/132] restoration-worker … OK
+  [19/132] accountant … OK
+  [20/132] billing-administrator … OK
+  [21/132] sales-director … OK
+  [22/132] workshop-manager … OK
+  [23/132] chef-de-partie-breakfast … OK
+  [24/132] workshop-team-leader … OK
+  [25/132] aftersales-administrator … OK
+  [26/132] senior-technician … OK
+  [27/132] accounts-clerk … OK
+  [28/132] sales-manager-gzira … OK
+  [29/132] senior-corporate-administrator … OK
+  [30/132] workshop-assistant-manager … OK
+  [31/132] aftersales-receptionist … OK
+  [32/132] warranty-administrator … OK
+  [33/132] back-office-administrator … OK
+  [34/132] leasing-administration-officer … OK
+  [35/132] customer-experience-assistant … OK
+  [36/132] pdi-leading-hand … OK
+  [37/132] facilities-maintenance-and-health-and-safety-manager … OK
+  [38/132] accounting-officer … OK
+  [39/132] cleaner-marsa … OK
+  [40/132] truck-trailer-driver … OK
+  [41/132] hotel-maintenance-assistant … OK
+  [42/132] housekeeper-rabat … OK
+  [43/132] beauty-specialist-nail-technician … OK
+  [44/132] marine-mechanical-engineer … OK
+  [45/132] maintenance-manager-mellieha … OK
+  [46/132] restaurant-manager-italian-speaking … OK
+  [47/132] gypsum-installers … OK
+  [48/132] mini-bus-driver-licence-d … OK
+  [49/132] proposal-engineer-energy-solutions … OK
+  [50/132] storekeeper-zebbug … OK
+  [51/132] driver-license-b … OK
+  [52/132] forklift-operator … OK
+  [53/132] front-office-agent … OK
+  [54/132] banqueting-fb-supervisor … OK
+  [55/132] assistance-operations-coordinator … OK
+  [56/132] procurement-officer … OK
+  [57/132] heavy-equipment-mechanic-2 … OK
+  [58/132] learning-development-executive-hybrid … OK
+  [59/132] auto-electrician-heavy-vehicles … OK
+  [60/132] heavy-equipment-mechanic … OK
+  [61/132] head-chef-steakhouse … OK
+  [62/132] senior-waiter-sommelier … OK
+  [63/132] front-desk-agent … OK
+  [64/132] sales-agent … OK
+  [65/132] deli-counter-assistant-salumeria-specialist … OK
+  [66/132] chef-de-partie-4 … OK
+  [67/132] ship-chandler … OK
+  [68/132] fleet-mechanical-superintendent … OK
+  [69/132] hvac-technician … OK
+  [70/132] delivery-man … OK
+  [71/132] head-of-hvac-technicians … OK
+  [72/132] tank-cleaner … OK
+  [73/132] welder-burner-pipe-fitter … OK
+  [74/132] shipyard-sprayer-painter … OK
+  [75/132] marine-carpenter … OK
+  [76/132] electronic-technician … OK
+  [77/132] commercial-divers … OK
+  [78/132] marine-mechanical-foreman … OK
+  [79/132] marine-turner-malta … OK
+  [80/132] plate-shop-foreman-malta … OK
+  [81/132] quality-engineer-marine-malta … OK
+  [82/132] client-accountant-2 … OK
+  [83/132] application-developer-drupal … OK
+  [84/132] fleet-tools-facility-manager … OK
+  [85/132] sales-office-coordinator … OK
+  [86/132] customer-contact-agent … OK
+  [87/132] hr-administration-officer … OK
+  [88/132] project-manager … OK
+  [89/132] estimator … OK
+  [90/132] hsse-coordinator … OK
+  [91/132] housekeeper … OK
+  [92/132] driver-runner-washer … OK
+  [93/132] supervisor … OK
+  [94/132] structural-engineer … OK
+  [95/132] senior-quantity-estimator-me … OK
+  [96/132] sales-representative-in-renewables … OK
+  [97/132] hvac-project-manager … OK
+  [98/132] hvac-sales-representative … OK
+  [99/132] maintenance-technician-electrical-licence-a-or-b … OK
+  [100/132] general-maintenance-technician … OK
+  [101/132] counter-assistant … OK
+  [102/132] kitchen-assistant … OK
+  [103/132] heavy-machine-operator … OK
+  [104/132] client-accountant … OK
+  [105/132] housekeeping-attendant … OK
+  [106/132] tax-manager … OK
+  [107/132] automotive-service-advisor … OK
+  [108/132] high-voltage-motor-vehicle-technician … OK
+  [109/132] audit-senior-associate … OK
+  [110/132] customer-contact-centre-representative … OK
+  [111/132] builders-and-shutterers … OK
+  [112/132] draughtsperson … OK
+  [113/132] sales-executive-luxury-retail … OK
+  [114/132] motor-vehicle-mechanictechnician … OK
+  [115/132] automotive-parts-personnel … OK
+  [116/132] corporate-insurance-associate … OK
+  [117/132] wood-painting-finishing-specialist … OK
+  [118/132] delivery-driver-malta-c-license … OK
+  [119/132] health-claims-associate … OK
+  [120/132] delivery-drivers-c1-malta-license … OK
+  [121/132] auditor … OK
+  [122/132] cnc-machine-operator … OK
+  [123/132] room-attendents … OK
+  [124/132] skilled-carpenters … OK
+  [125/132] delivery-person-with-driving-licence-c1 … OK
+  [126/132] commercial-insurance-associate … OK
+  [127/132] aluminum-install-and-fabrication-foreman … OK
+  [128/132] audit-senior … OK
+  [129/132] sign-assembler-installer … OK
+  [130/132] semi-senior-accountant … OK
+  [131/132] it-support-executive-2 … OK
+  [132/132] accounts-senior-2 … OK
+
+[4/5] Checking sitemap …
+  Found 133 job URLs in sitemap
+
+[5/5] Building report …
+
+============================================================
+  SYNC SCORE: 94.7%
+============================================================
+  Careers page: 133 advertised, 133 scraped
+  Website:      132 jobs
+  Missing jobs: 6
+    + Pharmacist
+    + Mini Bus Drivers License D
+    + Deli Counter Assistant / Salumeria Specialis
+    + Chefs de Partie
+    + Application Developer (Drupal) - Hybrid
+    + Heavy equipment mech
+  Extra jobs:   3
+    - Mini Bus Driver – Licence D
+    - Deli Counter Assistant / Salumeria Specialist
+    - Application Developer (Drupal)
+  Title diffs:  3
+  Location diffs: 0
+  Broken links: 0
+  SEO issues:   32
+  Sitemap missing: 0
+============================================================
+
+  Duplicate suspects: 25
+    'Delivery Driver - Malta C License' ≈ 'Delivery Drivers - C1 Malta License' (91%)
+    'Project Manager' ≈ 'HVAC Project Manager' (86%)
+    'Leasing Administration Officer' ≈ 'HR Administration Officer' (84%)
+    'Heavy Machine Operator' ≈ 'CNC Machine Operator' (81%)
+    'Corporate Insurance Associate' ≈ 'Commercial Insurance Associate' (81%)
+
+  [Auto-Close DISABLED] 3 job(s) have been 'extra' for 3+ runs — review and close manually if genuinely filled:
+    - Deli Counter Assistant / Salumeria Specialist
+    - Application Developer (Drupal)
+    - Mini Bus Driver – Licence D
+  State saved — tracking 3 extra job(s)
+
+  Fetching details for 6 missing job(s) …
+    Pharmacist … OK
+    Mini Bus Drivers License D … OK
+    Deli Counter Assistant / Salumeria Specialis … OK
+    Chefs de Partie … OK
+    Application Developer (Drupal) - Hybrid … OK
+    Heavy equipment mech … /Users/sof/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+OK
+
+[GSC] Checking 132 job URL(s) with Search Console …
+  [1/132] sales-consultant-marsa … 1 issue(s)
+  [2/132] volvo-penta-mechanic-marsa … 1 issue(s)
+  [3/132] boat-maintenance-marsa … 1 issue(s)
+  [4/132] product-executive … OK
+  [5/132] bartenders-st-julian-s … 1 issue(s)
+  [6/132] waiters-st-julian-s … 1 issue(s)
+  [7/132] sous-chef-st-julian-s-2 … 1 issue(s)
+  [8/132] restaurant-manager-st-julian-s-2 … 1 issue(s)
+  [9/132] general-manager-private-members-club … 1 issue(s)
+  [10/132] sales-executive-paola … 1 issue(s)
+  [11/132] sales-associate … 1 issue(s)
+  [12/132] accommodations-coordinator … 1 issue(s)
+  [13/132] all-round-beauty-therapist … 1 issue(s)
+  [14/132] installation-technician-glass-aluminium-and-architectural-products … 1 issue(s)
+  [15/132] accounts-clerk-luqa … 1 issue(s)
+  [16/132] external-sales-executive … 3 issue(s)
+  [17/132] showroom-sales-and-administration-assistant … 1 issue(s)
+  [18/132] restoration-worker … 1 issue(s)
+  [19/132] accountant … 1 issue(s)
+  [20/132] billing-administrator … 1 issue(s)
+  [21/132] sales-director … 1 issue(s)
+  [22/132] workshop-manager … 1 issue(s)
+  [23/132] chef-de-partie-breakfast … 1 issue(s)
+  [24/132] workshop-team-leader … 1 issue(s)
+  [25/132] aftersales-administrator … 2 issue(s)
+  [26/132] senior-technician … 1 issue(s)
+  [27/132] accounts-clerk … 1 issue(s)
+  [28/132] sales-manager-gzira … 1 issue(s)
+  [29/132] senior-corporate-administrator … 1 issue(s)
+  [30/132] workshop-assistant-manager … 1 issue(s)
+  [31/132] aftersales-receptionist … 1 issue(s)
+  [32/132] warranty-administrator … 1 issue(s)
+  [33/132] back-office-administrator … 1 issue(s)
+  [34/132] leasing-administration-officer … 1 issue(s)
+  [35/132] customer-experience-assistant … 1 issue(s)
+  [36/132] pdi-leading-hand … 1 issue(s)
+  [37/132] facilities-maintenance-and-health-and-safety-manager … 1 issue(s)
+  [38/132] accounting-officer … 1 issue(s)
+  [39/132] cleaner-marsa … 1 issue(s)
+  [40/132] truck-trailer-driver … 1 issue(s)
+  [41/132] hotel-maintenance-assistant … 1 issue(s)
+  [42/132] housekeeper-rabat … 2 issue(s)
+  [43/132] beauty-specialist-nail-technician … 1 issue(s)
+  [44/132] marine-mechanical-engineer … OK
+  [45/132] maintenance-manager-mellieha … OK
+  [46/132] restaurant-manager-italian-speaking … 1 issue(s)
+  [47/132] gypsum-installers … 1 issue(s)
+  [48/132] mini-bus-driver-licence-d … 1 issue(s)
+  [49/132] proposal-engineer-energy-solutions … 1 issue(s)
+  [50/132] storekeeper-zebbug … OK
+  [51/132] driver-license-b … 1 issue(s)
+  [52/132] forklift-operator … OK
+  [53/132] front-office-agent … OK
+  [54/132] banqueting-fb-supervisor … 1 issue(s)
+  [55/132] assistance-operations-coordinator … 2 issue(s)
+  [56/132] procurement-officer … 1 issue(s)
+  [57/132] heavy-equipment-mechanic-2 … 1 issue(s)
+  [58/132] learning-development-executive-hybrid … 1 issue(s)
+  [59/132] auto-electrician-heavy-vehicles … OK
+  [60/132] heavy-equipment-mechanic … 1 issue(s)
+  [61/132] head-chef-steakhouse … 1 issue(s)
+  [62/132] senior-waiter-sommelier … 1 issue(s)
+  [63/132] front-desk-agent … 1 issue(s)
+  [64/132] sales-agent … 1 issue(s)
+  [65/132] deli-counter-assistant-salumeria-specialist … OK
+  [66/132] chef-de-partie-4 … 1 issue(s)
+  [67/132] ship-chandler … OK
+  [68/132] fleet-mechanical-superintendent … 1 issue(s)
+  [69/132] hvac-technician … 1 issue(s)
+  [70/132] delivery-man … 1 issue(s)
+  [71/132] head-of-hvac-technicians … 1 issue(s)
+  [72/132] tank-cleaner … 1 issue(s)
+  [73/132] welder-burner-pipe-fitter … 1 issue(s)
+  [74/132] shipyard-sprayer-painter … 1 issue(s)
+  [75/132] marine-carpenter … 1 issue(s)
+  [76/132] electronic-technician … 1 issue(s)
+  [77/132] commercial-divers … 1 issue(s)
+  [78/132] marine-mechanical-foreman … 1 issue(s)
+  [79/132] marine-turner-malta … 1 issue(s)
+  [80/132] plate-shop-foreman-malta … 1 issue(s)
+  [81/132] quality-engineer-marine-malta … 1 issue(s)
+  [82/132] client-accountant-2 … 1 issue(s)
+  [83/132] application-developer-drupal … 1 issue(s)
+  [84/132] fleet-tools-facility-manager … 1 issue(s)
+  [85/132] sales-office-coordinator … 1 issue(s)
+  [86/132] customer-contact-agent … 2 issue(s)
+  [87/132] hr-administration-officer … 1 issue(s)
+  [88/132] project-manager … 1 issue(s)
+  [89/132] estimator … 1 issue(s)
+  [90/132] hsse-coordinator … 1 issue(s)
+  [91/132] housekeeper … 1 issue(s)
+  [92/132] driver-runner-washer … 1 issue(s)
+  [93/132] supervisor … 1 issue(s)
+  [94/132] structural-engineer … 1 issue(s)
+  [95/132] senior-quantity-estimator-me … 1 issue(s)
+  [96/132] sales-representative-in-renewables … 1 issue(s)
+  [97/132] hvac-project-manager … 1 issue(s)
+  [98/132] hvac-sales-representative … 1 issue(s)
+  [99/132] maintenance-technician-electrical-licence-a-or-b … 1 issue(s)
+  [100/132] general-maintenance-technician … 1 issue(s)
+  [101/132] counter-assistant … 1 issue(s)
+  [102/132] kitchen-assistant … 1 issue(s)
+  [103/132] heavy-machine-operator … 1 issue(s)
+  [104/132] client-accountant … 1 issue(s)
+  [105/132] housekeeping-attendant … OK
+  [106/132] tax-manager … 1 issue(s)
+  [107/132] automotive-service-advisor … OK
+  [108/132] high-voltage-motor-vehicle-technician … 1 issue(s)
+  [109/132] audit-senior-associate … 1 issue(s)
+  [110/132] customer-contact-centre-representative … 1 issue(s)
+  [111/132] builders-and-shutterers … 1 issue(s)
+  [112/132] draughtsperson … 1 issue(s)
+  [113/132] sales-executive-luxury-retail … 1 issue(s)
+  [114/132] motor-vehicle-mechanictechnician … 1 issue(s)
+  [115/132] automotive-parts-personnel … 1 issue(s)
+  [116/132] corporate-insurance-associate … 1 issue(s)
+  [117/132] wood-painting-finishing-specialist … 2 issue(s)
+  [118/132] delivery-driver-malta-c-license … 1 issue(s)
+  [119/132] health-claims-associate … 1 issue(s)
+  [120/132] delivery-drivers-c1-malta-license … 1 issue(s)
+  [121/132] auditor … 1 issue(s)
+  [122/132] cnc-machine-operator … 1 issue(s)
+  [123/132] room-attendents … 1 issue(s)
+  [124/132] skilled-carpenters … 1 issue(s)
+  [125/132] delivery-person-with-driving-licence-c1 … 1 issue(s)
+  [126/132] commercial-insurance-associate … 1 issue(s)
+  [127/132] aluminum-install-and-fabrication-foreman … 1 issue(s)
+  [128/132] audit-senior … 1 issue(s)
+  [129/132] sign-assembler-installer … 1 issue(s)
+  [130/132] semi-senior-accountant … 1 issue(s)
+  [131/132] it-support-executive-2 … 1 issue(s)
+  [132/132] accounts-senior-2 … 1 issue(s)
+
+[Google Indexing] No changed job URLs to submit.
+
+  Markdown report: /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/sync-report-2026-12-19.md
+  JSON report:     /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/sync-report-2026-12-19.json
+  CSVs saved to:   /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/
+  HTML preview:    /Users/sof/Documents/Projects/OutreachRecruitmentwebsite/OutreachRecruitment-Jobs-in-Malta/reports/sync-report-2026-12-19.html
+
+  Email skipped. To send manually, remove --no-email / --dry-run flag.
+
+=== Articles: Sources + By the numbers ===
+ok   blog/study-in-malta-king-mba-story.html
+ok   blog/working-in-malta-eu-citizen.html
+pushed
+
+=== Help Center: open-jobs list + bubble on every page ===
+open-jobs.json: 132 jobs, 26 KB
+help widget: 0 page(s) updated
+
+=== SEO Course Automation ===
+GA4 added to 0 content pages; conversion events added to 0 pages.
+Built 11 service records
+/Users/sof/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+{
+  "generated_at": "2026-12-19T14:44:19.494015+01:00",
+  "checks": {
+    "gsc": {
+      "ok": true,
+      "through": "2026-12-17",
+      "days": 150,
+      "queries": 1000,
+      "pages": 471
+    },
+    "ga4": {
+      "ok": true,
+      "days": 150,
+      "property_id": "350506159"
+    },
+    "audit": {
+      "ok": true,
+      "issues": 2992
+    },
+    "sectors": {
+      "ok": true,
+      "rows": 17
+    },
+    "opportunities": {
+      "ok": true,
+      "rows": 141
+    },
+    "experiments": {
+      "new": 0
+    },
+    "supabase": {
+      "ok": true,
+      "alerts": 22
+    }
+  },
+  "warnings": [],
+  "kpi_latest_28d": {
+    "start": "2026-11-20",
+    "end": "2026-12-17",
+    "clicks28": 1694,
+    "impressions28": 29625,
+    "ctr": 5.72,
+    "position": 11.0
+  },
+  "baseline": {
+    "date": "2026-10-13",
+    "clicks28": 2017,
+    "impressions28": 24004,
+    "ctr": 8.4,
+    "position": 9.4,
+    "verified": true,
+    "auto": true,
+    "note": "Verified automatically from the Search Console API: 2026-09-16 to 2026-10-13 (final data, web search)."
+  }
+}
+
+=== Jobs in Malta KPIs (JOBS IN MALTA RANKING/track_kpis.py) ===
+| /jobs/ words (incl. cards) | 2778 | +1016 vs 7 d ✅ · +1066 vs start ✅ | + 900–1,300 words of guide text |
+| Whole site clicks / impressions | 1741 / 29705 | clicks +64 vs 7 d ✅ · +123 vs start ✅ | — |
+
+pushed
+Finished: Sat Dec 19 14:44:45 CET 2026 | Exit: 0

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>Malta Salary Calculator 2026 — Estimate Your Net Salary</title>
-  <meta name="description" content="Estimate your net salary in Malta for 2026. Enter your gross pay to see income tax, social security, and take-home pay by week, month, and year."/>
-  <meta property="og:title" content="Malta Salary Calculator 2026 — Estimate Your Net Salary"/>
-  <meta property="og:description" content="Estimate your net salary in Malta for 2026. Enter your gross pay to see income tax, social security, and take-home pay by week, month, and year."/>
+  <title>Malta Salary Calculator 2027 — Estimate Your Net Salary</title>
+  <meta name="description" content="Estimate your net salary in Malta for 2027. Enter your gross pay to see provisional 2027 income tax, social security, and take-home pay by week, month, and year."/>
+  <meta property="og:title" content="Malta Salary Calculator 2027 — Estimate Your Net Salary"/>
+  <meta property="og:description" content="Estimate your net salary in Malta for 2027 using the announced tax bands and the latest available social security rates."/>
   <meta property="og:image" content="https://outreachrecruitment.net/images/salary-calculator-malta/salary-calculator-malta-hero.webp"/>
   <meta property="og:image:width" content="640"/>
   <meta property="og:image:height" content="640"/>
@@ -15,8 +15,8 @@
   <meta property="og:url" content="https://outreachrecruitment.net/salary-calculator-malta"/>
   <meta property="og:site_name" content="Outreach Recruitment Agency"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Malta Salary Calculator 2026 — Estimate Your Net Salary"/>
-  <meta name="twitter:description" content="Estimate your net salary in Malta for 2026. Enter your gross pay to see income tax, social security, and take-home pay by week, month, and year."/>
+  <meta name="twitter:title" content="Malta Salary Calculator 2027 — Estimate Your Net Salary"/>
+  <meta name="twitter:description" content="Estimate your net salary in Malta for 2027 using the announced tax bands and the latest available social security rates."/>
   <meta name="twitter:image" content="https://outreachrecruitment.net/images/salary-calculator-malta/salary-calculator-malta-hero.webp"/>
   <link rel="canonical" href="https://outreachrecruitment.net/salary-calculator-malta"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -63,7 +63,11 @@
     @media(max-width:767px){.related-grid{grid-template-columns:1fr}}
   </style>
   <style>
-    .salary-calc-hero{width:100%;margin-top:2.25rem;overflow-x:hidden}
+    .page-header.salary-calculator-header{padding-top:clamp(6.5rem,9vw,8rem);padding-bottom:clamp(3rem,6vw,5rem);min-height:0}
+    .salary-calculator-header .section-content{gap:1.5rem}
+    .salary-calculator-header .text.center{gap:.65rem}
+    .salary-calculator-header .heading-h1{max-width:100%;white-space:normal!important;text-align:center;line-height:1.02}
+    .salary-calc-hero{width:100%;margin-top:.5rem;overflow-x:hidden}
     .salary-calc-app{display:grid;grid-template-columns:minmax(320px,480px) 1fr;gap:2.25rem;align-items:start;max-width:1360px;margin:0 auto}
     @media(max-width:960px){.salary-calc-app{grid-template-columns:1fr}}
     .salary-calc-app-col{background:#fff;border:1px solid rgba(44,45,45,.14);border-radius:16px;padding:2.25rem;min-width:0}
@@ -102,17 +106,20 @@
     #salary-calc-table th strong{color:inherit}
     .salary-calc-bonus-note{font-size:.9rem;color:#4b5563;margin:1.25rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(44,45,45,.1)}
     .salary-calc-live-note{font-size:.78rem;color:#6b7280;margin:.5rem 0 0;font-style:italic}
-    .salary-calc-jobs{width:100%;max-width:1360px;margin:3rem auto 0}
-    .salary-calc-jobs-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
-    .salary-calc-jobs-head h2{margin:0}
-    .salary-calc-jobs-viewall{color:#442dfa;font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap}
-    .salary-calc-jobs-viewall:hover{text-decoration:underline}
-    @media(min-width:768px) and (max-width:900px){
-      .salary-calc-jobs .opening-jobs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
+    .salary-calc-jobs{width:100%;max-width:1360px;margin:2.25rem auto 0}
+    .nu-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:.9rem;height:56px;padding:0 8px 0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+    .nu-arrow{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:16px;background:#442dfa;color:#fff;overflow:hidden}.nu-arrow svg{width:18px;height:18px}
+    .nu-jobs{position:relative;display:grid;align-items:center;gap:1.5rem 2rem;overflow:hidden;isolation:isolate;color:#fff!important;background:linear-gradient(120deg,#241879,#442dfa 58%,#6958ff);text-decoration:none}
+    .nu-jobs::before{content:"";position:absolute;inset:-40% -10%;z-index:-1;opacity:.35;background:radial-gradient(circle at 75% 30%,#fff 0,transparent 35%)}
+    .nu-jobs-wide{grid-template-columns:auto minmax(0,1fr) auto;min-height:152px;padding:1.5rem 2rem;border-radius:24px}
+    .nu-jobs-text{display:flex;flex-direction:column;gap:.35rem}.nu-jobs strong,.nu-jobs-count,.nu-jobs-count b{color:#fff!important}.nu-jobs-count{font-size:.8rem;font-weight:600;letter-spacing:1.25px;text-transform:uppercase;opacity:.9}.nu-jobs-count b{font-size:1.05rem;font-variant-numeric:tabular-nums}.nu-jobs strong{font-family:var(--_typography---font-family--heading);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.05}
+    .nu-jobs-ticker{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.nu-jobs-track{display:flex;gap:.6rem;width:max-content;animation:nu-ticker 38s linear infinite}.nu-jobs:hover .nu-jobs-track{animation-play-state:paused}.nu-jobs-track span{padding:.5rem .9rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:.9rem;font-weight:500;white-space:nowrap}
+    .nu-jobs-btn.nu-btn{background:#fff;color:#442dfa!important}.nu-jobs-btn .nu-arrow{background:#442dfa;color:#fff}@keyframes nu-ticker{to{transform:translateX(-50%)}}@keyframes nu-arrow{0%{transform:none}45%{transform:translateX(150%)}46%{transform:translateX(-150%)}100%{transform:none}}.nu-jobs:hover .nu-jobs-btn .nu-arrow svg{animation:nu-arrow .5s ease}
     @media(max-width:900px){
       .salary-calc-app-col{padding:1.5rem}
-      .salary-calc-jobs{margin-top:2rem}
+      .page-header.salary-calculator-header{padding-top:5.25rem}.salary-calculator-header .heading-h1{font-size:clamp(2.45rem,12vw,3.2rem)}
+      .salary-calc-jobs{margin-top:1.5rem}
+      .nu-jobs-wide{grid-template-columns:minmax(0,1fr);min-height:0;padding:1.5rem}.nu-jobs-wide .nu-jobs-btn{justify-self:start}.nu-jobs-ticker{order:3;width:100%}
       .salary-calc-table-wrap{overflow-x:visible}
       #salary-calc-table{min-width:0}
       #salary-calc-table thead{display:none}
@@ -126,7 +133,7 @@
     }
   </style>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://outreachrecruitment.net/#organization", "name": "Outreach Recruitment Ltd", "url": "https://outreachrecruitment.net/", "logo": {"@type": "ImageObject", "url": "https://outreachrecruitment.net/assets/outreach-recruitment-logo.svg"}}, {"@type": "WebPage", "@id": "https://outreachrecruitment.net/salary-calculator-malta#webpage", "url": "https://outreachrecruitment.net/salary-calculator-malta", "name": "Malta Salary Calculator 2026 — Estimate Your Net Salary", "description": "Estimate your net salary in Malta for 2026. Enter your gross pay to see income tax, social security, and take-home pay by week, month, and year.", "isPartOf": {"@id": "https://outreachrecruitment.net/#organization"}, "dateModified": "2026-07-20T00:00:00Z"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://outreachrecruitment.net/"}, {"@type": "ListItem", "position": 2, "name": "Malta Salary Calculator", "item": "https://outreachrecruitment.net/salary-calculator-malta"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is this salary calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It gives a close estimate based on Malta's standard 2026 tax bands and social security rates for a typical employee. It doesn't account for every personal circumstance, so treat the result as a guide rather than an exact payslip figure."}}, {"@type": "Question", "name": "What's the difference between Single, Married, and Parent tax status?", "acceptedAnswer": {"@type": "Answer", "text": "These are Malta's three tax computation methods. Married and Parent rates have a wider 0% tax band than Single rates, and the band widens further if you have one or two-or-more qualifying children. Your actual eligibility depends on your personal circumstances -- check with the Commissioner for Revenue if you're unsure which applies to you."}}, {"@type": "Question", "name": "Is the statutory bonus included in my net salary?", "acceptedAnswer": {"@type": "Answer", "text": "No. The statutory government bonus is paid and taxed separately from your regular salary, four times a year. The calculator shows it as a separate reference figure rather than folding it into the net salary total."}}, {"@type": "Question", "name": "How is social security (SSC) calculated in Malta?", "acceptedAnswer": {"@type": "Answer", "text": "For most adult employees, it's 10% of gross weekly wage, with a minimum weekly contribution for lower earners and a maximum weekly cap for higher earners (a lower cap applies if you were born on or before 31 December 1961). Under-18s pay a fixed weekly amount, and students on the student-worker scheme pay a lower capped rate. The calculator's checkboxes let you match your own circumstances."}}, {"@type": "Question", "name": "Where can I find jobs in Malta that match my target salary?", "acceptedAnswer": {"@type": "Answer", "text": "Browse current vacancies on Outreach Recruitment's jobs board, or register your interest through our People Connector to get matched with suitable roles."}}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://outreachrecruitment.net/#organization","name":"Outreach Recruitment Ltd","url":"https://outreachrecruitment.net/","logo":{"@type":"ImageObject","url":"https://outreachrecruitment.net/assets/outreach-recruitment-logo.svg"}},{"@type":"WebPage","@id":"https://outreachrecruitment.net/salary-calculator-malta#webpage","url":"https://outreachrecruitment.net/salary-calculator-malta","name":"Malta Salary Calculator 2027 — Estimate Your Net Salary","description":"Estimate your net salary in Malta using the announced 2027 income-tax bands and the latest available social security rates.","isPartOf":{"@id":"https://outreachrecruitment.net/#organization"},"dateModified":"2026-12-16T00:00:00Z"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://outreachrecruitment.net/"},{"@type":"ListItem","position":2,"name":"Malta Salary Calculator","item":"https://outreachrecruitment.net/salary-calculator-malta"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is this salary calculator?","acceptedAnswer":{"@type":"Answer","text":"It gives a provisional 2027 estimate using the announced income-tax bands and the latest available 2026 social security and statutory bonus figures. Treat the result as a guide rather than an exact payslip."}},{"@type":"Question","name":"What's the difference between Single, Married, and Parent tax status?","acceptedAnswer":{"@type":"Answer","text":"These are Malta's tax computation methods. Family rates provide wider tax-free bands for eligible families with qualifying children. Check your FS4 status or ask payroll if you are unsure."}},{"@type":"Question","name":"Is the statutory bonus included in my net salary?","acceptedAnswer":{"@type":"Answer","text":"No. The statutory bonus is shown separately because it is paid outside regular salary. The 2027 amount is not yet published, so the calculator displays the latest available 2026 total."}},{"@type":"Question","name":"How is social security calculated for 2027?","acceptedAnswer":{"@type":"Answer","text":"The 2027 Class 1 rates are not yet published, so the estimate uses the latest available 2026 categories, thresholds and caps."}},{"@type":"Question","name":"Where can I find jobs in Malta that match my target salary?","acceptedAnswer":{"@type":"Answer","text":"Browse current vacancies on Outreach Recruitment's jobs board."}}]}]}
   </script>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-FK09PDN6TK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FK09PDN6TK');</script><link href="/assets/footer-job-alerts.css?v=20261107c" rel="stylesheet" type="text/css"/>
 <script defer src="/assets/job-alert-subscribe.js?v=20261107c"></script>
@@ -162,14 +169,12 @@
 </svg></div></span><span class="pause-state" hidden=""><div class="icon small w-embed"><svg fill="none" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 <path d="M4.16797 4.16667C4.16788 3.87342 4.24517 3.58533 4.39204 3.3315C4.5389 3.07767 4.75014 2.86708 5.00443 2.721C5.25871 2.57492 5.54704 2.49853 5.84029 2.49952C6.13355 2.50052 6.42135 2.57887 6.67464 2.72667L16.6721 8.55834C16.9244 8.70474 17.1339 8.91479 17.2796 9.16751C17.4253 9.42022 17.5021 9.70675 17.5023 9.99845C17.5026 10.2902 17.4263 10.5768 17.281 10.8298C17.1358 11.0828 16.9267 11.2932 16.6746 11.44L6.67464 17.2733C6.42135 17.4211 6.13355 17.4995 5.84029 17.5005C5.54704 17.5015 5.25871 17.4251 5.00443 17.279C4.75014 17.1329 4.5389 16.9223 4.39204 16.6685C4.24517 16.4147 4.16788 16.1266 4.16797 15.8333L4.16797 4.16667Z" fill="currentColor"></path>
 </svg></div></span></button></div></div><div class="promo-overlay"></div></div><div class="promo-content dropdown"><div class="w-layout-hflex promo-bottom"><div class="heading-h5">Make it yours</div><a class="button-secondary w-variant-99b8bfb9-5755-d34a-f573-cb67a83f3440 w-inline-block" data-wf--button-secondary--variant="small" href="https://108.supply"><div class="button-label" data-figma-id="12018:4671">Learn more</div></a></div></div></div><div class="navigation-footer"><div class="text-small faint">Design by <span class="small-link">Outreach Marketing</span></div></div></nav><div class="navigation-right" id="w-node-a06a40ad-d853-40d9-7f6f-fa0455950616-5595057d"><a class="job-mobile-header-cta" href="/jobs/">View Jobs</a><a class="button-primary animated w-inline-block" href="/contact-us"><div class="button-label">Contact us</div><div class="button-rail"><div class="button-circle small accent"><div class="icon small w-embed"><svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--_⚡️-icons---icon-stroke)"></path></svg></div></div></div><div class="icon-button"><div class="icon small w-embed"><svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--_⚡️-icons---icon-stroke)"></path></svg></div></div></a></div></div></div><div class="navigation-overlay"></div></div><main class="main">
-    <section class="section page-header">
+    <section class="section page-header salary-calculator-header">
       <div class="w-layout-blockcontainer container w-container">
         <div class="w-layout-vflex section-content">
           <div class="w-layout-vflex text center" data-gsap-scroll="text">
-            <a href="/" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.85rem;color:#442DFA;text-decoration:none;margin-bottom:0.9rem;font-weight:600;">&larr; Back to Home</a>
             <div class="tag darker">Career Tools</div>
             <h1 class="heading-h1">Malta Salary Calculator</h1>
-            <div class="caption blue-caption">Updated July 20, 2026</div>
           </div>
           <div class="salary-calc-hero">
             <form id="salary-calc-form" class="salary-calc-app">
@@ -223,7 +228,7 @@
             <p class="salary-calc-live-note">Results update automatically as you change any field.</p>
           </div>
           <div class="salary-calc-app-col salary-calc-app-results" id="salary-calc-results" aria-live="polite">
-            <h2>Your estimated salary</h2>
+            <h2>Your estimated salary for 2027</h2>
             <div class="salary-calc-table-wrap">
               <table class="check-table" id="salary-calc-table">
                 <thead><tr><th>&nbsp;</th><th>Weekly</th><th>Monthly</th><th>Yearly</th></tr></thead>
@@ -240,22 +245,12 @@
             </form>
           </div>
 
-              <div class="salary-calc-jobs">
-                <div class="salary-calc-jobs-head">
-                  <h2 class="heading-h3">Currently open jobs in Malta</h2>
-                  <a href="/jobs/" class="salary-calc-jobs-viewall">View all open jobs &rarr;</a>
-                </div>
-                <div class="opening-jobs-grid">
-                  <article class="opening-job-card" data-opening-job="" data-featured="false" data-latest="true" data-title="hotel maintenance assistant st. paul&#x27;s bay, malta" data-category="Hospitality" data-location="st. paul&#x27;s bay, malta" data-date="2026-10-12"><a class="opening-job-link" href="/jobs/hotel-maintenance-assistant"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"><h3 class="heading-h5">Hotel Maintenance Assistant</h3><div class="opening-job-company">St. Paul&#x27;s Bay, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>Hospitality</span></div></a></article>
-                  <article class="opening-job-card" data-opening-job="" data-featured="false" data-latest="true" data-title="housekeeper rabat, malta" data-category="Hospitality" data-location="rabat, malta" data-date="2026-10-12"><a class="opening-job-link" href="/jobs/housekeeper-rabat"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"><h3 class="heading-h5">Housekeeper</h3><div class="opening-job-company">Rabat, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>Hospitality</span><span>Salary Range: €1,400 per month</span></div></a></article>
-                  <article class="opening-job-card"><a class="opening-job-link" href="/jobs/ship-chandler/"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"/><h3 class="heading-h5">Ship Chandler</h3><div class="opening-job-company">Marsaxlokk, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>Marine</span></div></a></article>
-                  <article class="opening-job-card"><a class="opening-job-link" href="/jobs/fleet-mechanical-superintendent/"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"/><h3 class="heading-h5">Fleet Mechanical Superintendent</h3><div class="opening-job-company">Marsaxlokk, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>Marine</span></div></a></article>
-                  <article class="opening-job-card" data-opening-job="" data-featured="true" data-latest="true" data-title="chef de partie (breakfast) st. julian&#x27;s, malta" data-category="Hospitality" data-location="st. julian&#x27;s, malta" data-date="2026-11-09"><a class="opening-job-link" href="/jobs/chef-de-partie-breakfast"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"><h3 class="heading-h5">Chef de Partie (Breakfast)</h3><div class="opening-job-company">St. Julian&#x27;s, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>Hospitality</span><span>Salary Range: €19,000–€21,000 per year</span></div></a></article>
-                  <article class="opening-job-card" data-opening-job="" data-featured="true" data-latest="true" data-title="bartenders st. julian&#x27;s, malta" data-category="Hospitality" data-location="st. julian&#x27;s, malta" data-date="2026-12-04"><a class="opening-job-link" href="/jobs/bartenders-st-julian-s"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"><h3 class="heading-h5">Bartenders</h3><div class="opening-job-company">St. Julian&#x27;s, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>Hospitality</span><span>Salary Range: €16,800–€19,200 per year</span></div></a></article>
-                  <article class="opening-job-card"><a class="opening-job-link" href="/jobs/customer-care-agent/"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"/><h3 class="heading-h5">Customer Care Agent</h3><div class="opening-job-company">Luqa, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>Transport</span></div></a></article>
-                  <article class="opening-job-card" data-opening-job="" data-featured="false" data-latest="true" data-title="learning &amp; development executive - hybrid ta&#x27; xbiex, malta" data-category="HR &amp; Recruitment" data-location="ta&#x27; xbiex, malta" data-date="2026-08-20"><a class="opening-job-link" href="/jobs/learning-development-executive-hybrid"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"><h3 class="heading-h5">Learning &amp; Development Executive - Hybrid</h3><div class="opening-job-company">Ta&#x27; Xbiex, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>HR &amp; Recruitment</span></div></a></article>
-                  <article class="opening-job-card" data-opening-job="" data-featured="true" data-latest="true" data-title="application developer (drupal) valletta, malta" data-category="IT &amp; Technology" data-location="valletta, malta" data-date="2026-06-19"><a class="opening-job-link" href="/jobs/application-developer-drupal"><div class="opening-card-day">New</div><img class="opening-job-logo" src="/assets/job-card-logo.jpg" alt="Outreach Recruitment job logo"><h3 class="heading-h5">Application Developer (Drupal)</h3><div class="opening-job-company">Valletta, Malta</div><div class="opening-job-meta"><span>Full-Time</span><span>IT &amp; Technology</span></div></a></article>
-                </div>
+              <div class="salary-calc-jobs" id="salary-jobs">
+                <a class="nu-jobs nu-jobs-wide" href="/jobs/" aria-label="View 131 open jobs in Malta">
+                  <div class="nu-jobs-text"><span class="nu-jobs-count"><b data-count="131">131</b> open jobs</span><strong>Find your next job in Malta</strong></div>
+                  <div class="nu-jobs-ticker" aria-hidden="true"><div class="nu-jobs-track"><span>Product Executive</span><span>Bartenders</span><span>Waiters</span><span>Sous Chef</span><span>Restaurant Manager</span><span>General Manager – Private Members Club</span><span>Sales Executive</span><span>Sales Associate</span><span>Accommodations Coordinator</span><span>All-Round Beauty Therapist</span><span>Installation Technician - Glass, Aluminium &amp; Architectural Products</span><span>Accounts Clerk</span><span>External Sales Executive</span><span>Showroom Sales &amp; Administration Assistant</span><span>Product Executive</span><span>Bartenders</span><span>Waiters</span><span>Sous Chef</span><span>Restaurant Manager</span><span>General Manager – Private Members Club</span><span>Sales Executive</span><span>Sales Associate</span><span>Accommodations Coordinator</span><span>All-Round Beauty Therapist</span><span>Installation Technician - Glass, Aluminium &amp; Architectural Products</span><span>Accounts Clerk</span><span>External Sales Executive</span><span>Showroom Sales &amp; Administration Assistant</span></div></div>
+                  <span class="nu-btn accent nu-jobs-btn">View jobs<span class="nu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                </a>
               </div>
 
         </div>
@@ -267,29 +262,29 @@
           <div class="w-richtext">
             <section>
               <div class="answer-box"><strong>Quick answer:</strong> To estimate your net salary in Malta, enter your gross salary and select your tax status above. The calculator applies Malta's progressive income tax bands and standard Class 1 social security contributions to show your estimated weekly, monthly, and yearly take-home pay.</div>
-              <div class="note-box"><strong>Estimate only:</strong> This calculator uses Malta's published 2026 tax bands and standard social security rates for general guidance. It does not cover every personal circumstance (student status, reduced hours, multiple employers, benefits in kind, or tax rebates) and is not tax, legal, or financial advice. Always confirm your exact figures with your employer's payroll department, an accountant, or the <a href="https://cfr.gov.mt" target="_blank" rel="noopener">Commissioner for Revenue</a>.</div>
+              <div class="note-box"><strong>2027 provisional estimate:</strong> This calculator uses the 2027 income-tax bands announced in Malta's budget. Because 2027 Class 1 social security rates and statutory bonuses have not yet been published, it uses the latest available 2026 figures for those two items. It does not cover every personal circumstance and is not tax, legal, or financial advice. Confirm exact figures with payroll, an accountant, or the <a href="https://mtca.gov.mt" target="_blank" rel="noopener">Malta Tax and Customs Administration</a>.</div>
             </section>
 
             <section>
               <h2>How This Calculator Works</h2>
-              <p>The calculator applies Malta's three tax computation methods — Single, Married, and Parent — each with its own progressive bands, plus a widened 0% band if you have one or two-or-more qualifying children. It then applies standard Class 1 social security contributions (10% of gross wage, with a floor and a weekly cap) to estimate your net pay.</p>
-              <h3>Malta Income Tax Bands (2026)</h3>
+              <p>The calculator applies Malta's three tax computation methods — Single, Married, and Parent — each with its own progressive bands, plus a widened 0% band if you have one or two-or-more qualifying children. It then applies the relevant Class 1 social security percentage or weekly cap to estimate your net pay.</p>
+              <h3>Malta Income Tax Bands (2027, provisional)</h3>
               <div class="article-table-wrap">
                 <table class="check-table">
                   <thead><tr><th>Status</th><th>0% up to</th><th>15% band</th><th>25% band</th><th>35% above</th></tr></thead>
                   <tbody>
-                    <tr><td>Single</td><td>€9,100</td><td>€9,101–€14,500</td><td>€14,501–€60,000</td><td>€60,000</td></tr>
-                    <tr><td>Married</td><td>€12,700</td><td>€12,701–€21,200</td><td>€21,201–€60,000</td><td>€60,000</td></tr>
-                    <tr><td>Parent</td><td>€10,500</td><td>€10,501–€15,800</td><td>€15,801–€60,000</td><td>€60,000</td></tr>
-                    <tr><td>Married, 1 child</td><td>€17,500</td><td>€17,501–€26,500</td><td>€26,501–€60,000</td><td>€60,000</td></tr>
-                    <tr><td>Married, 2+ children</td><td>€22,500</td><td>€22,501–€32,000</td><td>€32,001–€60,000</td><td>€60,000</td></tr>
-                    <tr><td>Parent, 1 child</td><td>€14,500</td><td>€14,501–€21,000</td><td>€21,001–€60,000</td><td>€60,000</td></tr>
-                    <tr><td>Parent, 2+ children</td><td>€18,500</td><td>€18,501–€25,500</td><td>€25,501–€60,000</td><td>€60,000</td></tr>
+                    <tr><td>Single</td><td>€12,000</td><td>€12,001–€16,000</td><td>€16,001–€60,000</td><td>€60,000</td></tr>
+                    <tr><td>Married</td><td>€15,000</td><td>€15,001–€23,000</td><td>€23,001–€60,000</td><td>€60,000</td></tr>
+                    <tr><td>Parent</td><td>€13,000</td><td>€13,001–€17,500</td><td>€17,501–€60,000</td><td>€60,000</td></tr>
+                    <tr><td>Married, 1 child</td><td>€20,000</td><td>€20,001–€30,000</td><td>€30,001–€60,000</td><td>€60,000</td></tr>
+                    <tr><td>Married, 2+ children</td><td>€30,000</td><td>€30,001–€41,000</td><td>€41,001–€60,000</td><td>€60,000</td></tr>
+                    <tr><td>Parent, 1 child</td><td>€16,000</td><td>€16,001–€24,500</td><td>€24,501–€60,000</td><td>€60,000</td></tr>
+                    <tr><td>Parent, 2+ children</td><td>€24,000</td><td>€24,001–€33,500</td><td>€33,501–€60,000</td><td>€60,000</td></tr>
                   </tbody>
                 </table>
               </div>
               <h3>Social Security Contributions (SSC)</h3>
-              <p>Class 1 social security depends on age, student status, and birth year, not just income. Standard adult employees pay 10% of gross weekly wage, with a floor of €22.94 for lower earners and a cap of €54.43 for higher earners; the cap is €45.19 for employees born on or before 31 December 1961. Under-18 employees pay a fixed €6.62 a week. Employees on the student-worker scheme pay 10% of wage capped at €4.38 (under 18) or €7.94 (18 and over) a week. Use the checkboxes above the calculator to match your own circumstances.</p>
+              <p>The 2027 Class 1 rates are not yet published, so this estimate uses the 2026 categories. Standard adult employees pay 10% of gross weekly wage up to a weekly cap of €55.93; the cap is €49.04 for employees born on or before 31 December 1961. Adults earning up to €229.44 a week are estimated at the lower, pro-rata 10% option. Under-18 employees pay €6.62 a week, while the student-worker caps are €4.38 (under 18) and €7.94 (18 and over).</p>
             </section>
 
             <div class="cta-box"><h2>Comparing a job offer in Malta?</h2><p>See current vacancies and salary-relevant details across Malta's job market.</p><a href="/jobs/">Browse jobs in Malta</a></div>
@@ -299,7 +294,7 @@
               <div class="faq-list" data-gsap-scroll="stagger">
               <div class="faq-item">
                 <div class="faq-item-top"><h3 class="text-large strong">How accurate is this salary calculator?</h3><div class="faq-button"><div class="button-circle small"><div class="plus"><svg fill="none" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M6 2V10M2 6H10" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></div><div class="minus"><svg fill="none" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 6H10" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></div></div></div></div>
-                <div class="faq-item-bottom"><div class="faq-item-text-wrapper"><p class="text-medium">It gives a close estimate based on Malta's standard 2026 tax bands and social security rates for a typical employee. It doesn't account for every personal circumstance, so treat the result as a guide rather than an exact payslip figure.</p></div></div>
+                <div class="faq-item-bottom"><div class="faq-item-text-wrapper"><p class="text-medium">It gives a provisional 2027 estimate using the announced income-tax bands and the latest available 2026 social security and statutory bonus figures. It does not account for every personal circumstance, so treat the result as a guide rather than an exact payslip.</p></div></div>
               </div>
               <div class="faq-item">
                 <div class="faq-item-top"><h3 class="text-large strong">What's the difference between Single, Married, and Parent tax status?</h3><div class="faq-button"><div class="button-circle small"><div class="plus"><svg fill="none" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M6 2V10M2 6H10" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></div><div class="minus"><svg fill="none" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 6H10" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></div></div></div></div>
@@ -323,7 +318,8 @@
             <section>
               <h2>Data Sources</h2>
               <div class="source-list"><ul>
-                <li>Malta Tax and Customs Administration — <a href="https://mtca.gov.mt" target="_blank" rel="noopener">official 2026 income tax rates</a></li>
+                <li><a href="https://maltasalary.com/tax-ni-rates" target="_blank" rel="noopener">MaltaSalary.com tax and NI tables</a> — 2027 announced tax bands and provisional-year methodology</li>
+                <li>Malta Tax and Customs Administration — <a href="https://mtca.gov.mt" target="_blank" rel="noopener">official tax information</a></li>
                 <li>Malta Tax and Customs Administration — <a href="https://mtca.gov.mt/personal-tax/fss/social-security-contribution-rates/class-1---social-security-contribution-rates" target="_blank" rel="noopener">Class 1 social security contribution rates</a></li>
                 <li><a href="https://dier.gov.mt/en/services/employment-conditions/wages/national-minimum-wage/" target="_blank" rel="noopener">Department of Industrial and Employment Relations</a> — national minimum wage and statutory bonus</li>
               </ul></div>
@@ -353,15 +349,15 @@
   </script>
 <script defer src="/assets/cookie-consent.js" type="text/javascript"></script>  <script>
   (function () {
-    // Malta 2026 income tax bands: [from, to, rate]. Source: see Data Sources section on this page.
+    // Malta 2027 announced income tax bands: [from, to, rate].
     var TAX_BANDS = {
-      "single-0": [[0, 9100, 0], [9100, 14500, 0.15], [14500, 60000, 0.25], [60000, Infinity, 0.35]],
-      "married-0": [[0, 12700, 0], [12700, 21200, 0.15], [21200, 60000, 0.25], [60000, Infinity, 0.35]],
-      "parent-0": [[0, 10500, 0], [10500, 15800, 0.15], [15800, 60000, 0.25], [60000, Infinity, 0.35]],
-      "married-1": [[0, 17500, 0], [17500, 26500, 0.15], [26500, 60000, 0.25], [60000, Infinity, 0.35]],
-      "married-2": [[0, 22500, 0], [22500, 32000, 0.15], [32000, 60000, 0.25], [60000, Infinity, 0.35]],
-      "parent-1": [[0, 14500, 0], [14500, 21000, 0.15], [21000, 60000, 0.25], [60000, Infinity, 0.35]],
-      "parent-2": [[0, 18500, 0], [18500, 25500, 0.15], [25500, 60000, 0.25], [60000, Infinity, 0.35]]
+      "single-0": [[0, 12000, 0], [12000, 16000, 0.15], [16000, 60000, 0.25], [60000, Infinity, 0.35]],
+      "married-0": [[0, 15000, 0], [15000, 23000, 0.15], [23000, 60000, 0.25], [60000, Infinity, 0.35]],
+      "parent-0": [[0, 13000, 0], [13000, 17500, 0.15], [17500, 60000, 0.25], [60000, Infinity, 0.35]],
+      "married-1": [[0, 20000, 0], [20000, 30000, 0.15], [30000, 60000, 0.25], [60000, Infinity, 0.35]],
+      "married-2": [[0, 30000, 0], [30000, 41000, 0.15], [41000, 60000, 0.25], [60000, Infinity, 0.35]],
+      "parent-1": [[0, 16000, 0], [16000, 24500, 0.15], [24500, 60000, 0.25], [60000, Infinity, 0.35]],
+      "parent-2": [[0, 24000, 0], [24000, 33500, 0.15], [33500, 60000, 0.25], [60000, Infinity, 0.35]]
     };
 
     var STATUTORY_BONUS_ANNUAL = 121.16 + 135.10 + 121.16 + 135.10;
@@ -379,8 +375,7 @@
       return tax;
     }
 
-    // Class 1 SSC weekly contribution (employee share), 2026 categories A-F.
-    // Source: see Data Sources section on this page.
+    // 2027 SSC is not published yet; use the latest available 2026 Class 1 categories A-F.
     function calcWeeklySSC(grossWeekly, opts) {
       if (opts.student) {
         // Category E (under 18) / F (18+): 10% of wage, capped low for student-worker scheme.
@@ -392,16 +387,16 @@
         return 6.62;
       }
       if (grossWeekly <= 229.44) {
-        // Category B: fixed weekly rate at/under national minimum wage.
-        return 22.94;
+        // MaltaSalary uses the lower, pro-rata 10% option for Category B estimates.
+        return Math.min(grossWeekly * 0.10, 22.94);
       }
       if (opts.senior) {
         // Born on/before 31 Dec 1961: Category C1 (percentage band) / D1 (capped).
-        var upperC1 = 490.38, capD1 = 45.19;
+        var upperC1 = 490.38, capD1 = 49.04;
         return grossWeekly <= upperC1 ? grossWeekly * 0.10 : capD1;
       }
       // Born on/after 1 Jan 1962 (standard case): Category C2 (percentage band) / D2 (capped).
-      var upperC2 = 559.30, capD2 = 54.43;
+      var upperC2 = 559.30, capD2 = 55.93;
       return grossWeekly <= upperC2 ? grossWeekly * 0.10 : capD2;
     }
 

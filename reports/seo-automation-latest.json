@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-16T10:01:23.092654+01:00",
+  "generated_at": "2026-12-21T10:52:07.596186+01:00",
   "checks": {
     "gsc": {
       "ok": true,
-      "through": "2026-12-14",
+      "through": "2026-12-19",
       "days": 150,
       "queries": 1000,
       "pages": 468
@@ -15,7 +15,7 @@
     },
     "audit": {
       "ok": true,
-      "issues": 2981
+      "issues": 2946
     },
     "sectors": {
       "ok": true,
@@ -23,23 +23,23 @@
     },
     "opportunities": {
       "ok": true,
-      "rows": 137
+      "rows": 134
     },
     "experiments": {
-      "new": 2
+      "new": 292
     },
     "supabase": {
       "ok": true,
-      "alerts": 23
+      "alerts": 20
     }
   },
   "warnings": [],
   "kpi_latest_28d": {
-    "start": "2026-11-17",
-    "end": "2026-12-14",
-    "clicks28": 1743,
-    "impressions28": 29107,
-    "ctr": 5.99,
+    "start": "2026-11-22",
+    "end": "2026-12-19",
+    "clicks28": 1638,
+    "impressions28": 29218,
+    "ctr": 5.61,
     "position": 11.0
   },
   "baseline": {
