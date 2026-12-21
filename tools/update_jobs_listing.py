@@ -520,7 +520,7 @@ def update_jobs_page_meta(html: str, open_n: int, open_jobs: list[dict] | None =
     open_jobs = open_jobs or []
     today_mt = datetime.now(ZoneInfo("Europe/Malta")).date()
     week_ago = (today_mt - timedelta(days=7)).isoformat()
-    new_7d = sum(1 for j in open_jobs if (j.get("date") or "") > week_ago)
+    new_7d = sum(1 for j in open_jobs if (j.get("date") or "") >= week_ago)  # same 7 days as "at a glance" and the New badge
     with_salary = sum(1 for j in open_jobs if j.get("salary"))
     new_part = f" ({new_7d} new this week)" if new_7d else ""
     desc = (f"Browse {open_n} jobs in Malta{new_part}. Hospitality, engineering, sales, finance and more. "
