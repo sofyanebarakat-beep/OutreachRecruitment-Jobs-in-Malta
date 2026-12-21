@@ -280,7 +280,15 @@ Every article must include at least 3 verifiable statistics with year, source na
 - Minimum 3 statistics per article
 - Every statistic must include: year, figure, source name, and primary link
 - No statistic may be older than 3 years unless you add a freshness note explaining why it remains useful
-- Prefer official sources: Maltese government, Identity Malta, NSO Malta, Eurostat, EU institutions, universities, official school pages
+- Prefer official sources: Maltese government, Identità, NSO Malta, Eurostat, EU institutions, universities, official school pages
+- **Verified facts (checked 21 December 2026; re-check on the official page before each article):**
+  - Work: Students from outside the EU on a recognised higher-education course (MQF Level 5 or above) can work up to 20 hours per week once they have their residence permit and a work permit. On other courses longer than 90 days, such as most English courses, work is allowed only after the first three months of study, subject to Jobsplus conditions. EU students can work without these restrictions. Never write "full-time during holidays": no official source says it.
+  - Visa: courses over 90 days need a national long-stay visa (Type D), then a residence permit before the visa expires (first three months for MQF Level 5+). Fee €100, or €150 extended rate. Schengen short-stay fee €90 for adults.
+  - Do not give a processing time for the long-stay visa or residence permit: none is published. Schengen: 15 days, up to 45.
+  - Living costs: €900–€1,400 per month (European Commission). Minimum wage: €229.44 per week in 2026; check the new rate every January.
+  - After study: residence permit of at least nine months to look for work. There is no "12-month post-study work permit".
+  - Recognition: say "aligned with the European Qualifications Framework", never "recognised in all 27 EU countries" or "valid for professional licensing".
+  - Sources: identita.gov.mt student visa and fee pages, EU Immigration Portal (Malta, student), European Commission Study in Europe (Malta), University of Malta visa page.
 - Do not cite a secondary blog for a stat when the primary report exists
 
 ### Data Sources section template
