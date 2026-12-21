@@ -18,6 +18,9 @@ Usage:
   python3 tools/article_sources_facts.py --facts    # refresh only the numbers (weekly)
   python3 tools/article_sources_facts.py --missing  # only articles without a Sources list yet (daily)
   add --commit to commit and push exactly the files it changed (used by tools/run_sync_agent.sh)
+
+PAUSED since 2026-12-21: automatic article edits need the owner's approval first. A --commit run without
+--approved (the daily sync) changes nothing and only reports. After approval, run it with --commit --approved.
 """
 from __future__ import annotations
 
@@ -233,6 +236,10 @@ def process(path: Path, st: dict, facts_only: bool) -> bool:
 
 def main(argv: list[str]) -> None:
     facts_only = "--facts" in argv
+    if "--commit" in argv and "--approved" not in argv:
+        waiting = sum("data-or-sources" not in p.read_text(encoding="utf-8") for p in BLOG.glob("*.html") if p.name != "index.html")
+        print(f"article edits are paused until approved: nothing changed ({waiting} article(s) without a Sources list)")
+        return
     st = job_stats()
     files = [p for p in sorted(BLOG.glob("*.html")) if p.name != "index.html"]
     # Some slugs are also served from a root-level <slug>.html copy; keep those in step.
