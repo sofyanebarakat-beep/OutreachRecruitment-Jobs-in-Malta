@@ -115,12 +115,6 @@
    "pages": 13
   },
   {
-   "q": "Can I apply from abroad?",
-   "a": "It depends on the job. Each listing includes a Target Location that tells you who can apply. If the job is marked Worldwide, you can apply directly from abroad. For all other Target Locations check the specific requirements before applying.",
-   "url": "/faqs",
-   "pages": 12
-  },
-  {
    "q": "Is training provided?",
    "a": "Yes. Professional training and development opportunities are part of the offer.",
    "url": "/jobs/",
@@ -139,6 +133,12 @@
    "pages": 11
   },
   {
+   "q": "Can I apply from abroad?",
+   "a": "It depends on the job. Each listing includes a Target Location that tells you who can apply. If the job is marked Worldwide, you can apply directly from abroad. For all other Target Locations check the specific requirements before applying.",
+   "url": "/faqs",
+   "pages": 10
+  },
+  {
    "q": "Which languages are required?",
    "a": "Fluency in both Maltese and English, written and spoken, is required.",
    "url": "/jobs/",
@@ -149,12 +149,6 @@
    "a": "A 25% company discount, spa vouchers, day-by-the-pool vouchers, a birthday voucher, health insurance after one year of service and additional company benefits.",
    "url": "/jobs/",
    "pages": 10
-  },
-  {
-   "q": "Need more information?",
-   "a": "Our team is happy to help. Reach out to us directly:Email: hr@outreachrecruitment.net",
-   "url": "/customer-service-jobs-in-malta",
-   "pages": 9
   },
   {
    "q": "What qualifications do I need?",
@@ -169,51 +163,21 @@
    "pages": 9
   },
   {
-   "q": "What documents do I need to work in Malta?",
-   "a": "EU citizens need a valid ID or passport. Non-EU candidates typically need a valid passport, a signed job offer, and must apply for a work permit before starting. Our team will guide you through the exact requirements for your situation.",
-   "url": "/hospitality-jobs-in-malta/",
-   "pages": 8
-  },
-  {
    "q": "What qualifications are required?",
    "a": "A diploma in Accounting, a degree in Economics or a related qualification.",
    "url": "/jobs/",
    "pages": 8
   },
   {
-   "q": "How do I know if I qualify for a role?",
-   "a": "Each hospitality listing outlines the required experience, language skills, and any certifications needed. If you have hands-on experience in a hotel, restaurant, or bar setting, you likely qualify for more roles than you think. Apply and our team will let you know.",
-   "url": "/hospitality-jobs-in-malta/",
-   "pages": 6
+   "q": "Need more information?",
+   "a": "Our team is happy to help. Reach out to us directly:Email: hr@outreachrecruitment.net",
+   "url": "/customer-service-jobs-in-malta",
+   "pages": 7
   },
   {
-   "q": "How do I apply for a job in Malta?",
-   "a": "Browse the hospitality positions on this page and click the role that fits your profile. Apply directly through the listing. Our team reviews every application and will contact you within a few working days to discuss next steps.",
-   "url": "/hospitality-jobs-in-malta/",
-   "pages": 6
-  },
-  {
-   "q": "Can I apply if I don't speak Maltese?",
-   "a": "Yes. Most employers in Malta work in English, which is an official language of the country. Maltese is not required for the majority of roles we recruit for.",
-   "url": "/hospitality-jobs-in-malta/",
-   "pages": 6
-  },
-  {
-   "q": "How long does the hiring process take?",
-   "a": "It varies by role and employer, but most placements happen within 2 to 4 weeks. We keep you updated at every step so you always know where your application stands.",
-   "url": "/employers",
-   "pages": 6
-  },
-  {
-   "q": "What does “Target Location” mean in the job description?",
-   "a": "Each job listing includes a Target Location that tells you who is eligible to apply: Only residents in Malta — You must already be living in Malta to apply. Residents in Malta & Europeans — You can apply if you are already in Malta or hold a European passport. Maltese only — This role is open to Maltese nationals only. Only for Europeans — Open to European citizens only, regardless of where you currently live. Worldwide — Anyone from anywhere in the world is welcome to apply.",
-   "url": "/hospitality-jobs-in-malta/",
-   "pages": 6
-  },
-  {
-   "q": "What happens after I get placed in a job?",
-   "a": "We stay in contact after placement to make sure everything is going well. If any issues arise with your employer or contract, our team is available to help you resolve them quickly.",
-   "url": "/hospitality-jobs-in-malta/",
+   "q": "What documents do I need to work in Malta?",
+   "a": "EU citizens need a valid ID or passport. Non-EU candidates typically need a valid passport, a signed job offer, and must apply for a work permit before starting. Our team will guide you through the exact requirements for your situation.",
+   "url": "/hospitality-jobs-in-malta",
    "pages": 6
   },
   {
@@ -260,13 +224,13 @@
   },
   {
    "q": "Are degrees from Malta recognised internationally?",
-   "a": "Yes. Degrees from MFHEA-accredited Maltese institutions are fully recognised within the European Qualifications Framework and accepted across all 27 EU member states for employment, professional licensing, and further study.",
+   "a": "Yes. Degrees from MFHEA-accredited Maltese institutions are aligned with the European Qualifications Framework (EQF), so universities and employers across Europe can compare them. Regulated professions have their own recognition process in each country.",
    "url": "/blog/why-malta-is-becoming-europes-top-destination-for-international-students",
    "pages": 5
   },
   {
    "q": "Do I need a visa to study in Malta?",
-   "a": "EU, EEA, and Swiss nationals do not need a visa to study in Malta. Non-EU nationals require a Type D Long-Stay Visa and must apply for a Residence Permit within 30 days of arrival. Outreach Recruitment guides you through the full visa documentation process from start to finish.",
+   "a": "EU, EEA, and Swiss nationals do not need a visa to study in Malta. For courses longer than 90 days, non-EU nationals require a Type D Long-Stay Visa and must apply for a Residence Permit before the visa expires (within the first three months for degree courses). Short courses of up to 90 days need only a short-stay visa, or no visa for visa-exempt nationals. Outreach Recruitment guides you through the full visa documentation process from start to finish.",
    "url": "/study-in-malta-complete-guide",
    "pages": 5
   },
@@ -332,7 +296,7 @@
   },
   {
    "q": "Can I work part‑time while studying in Malta?",
-   "a": "Work rights depend on the visa type. Long‑term student visas may allow part‑time work up to 20 hours per week, whereas short‑term study visas usually do not permit paid employment. Always confirm with Identità.",
+   "a": "Students from outside the EU on a recognised higher-education course (MQF Level 5 or above) can work up to 20 hours per week once they have their residence permit and a work permit. On other courses longer than 90 days, such as most English courses, work is allowed only after the first three months of study, subject to Jobsplus conditions.",
    "url": "/study-in-malta-complete-guide",
    "pages": 4
   },
@@ -340,6 +304,42 @@
    "q": "How do I apply to study in Malta through Outreach Recruitment?",
    "a": "Simply contact us through the Study in Malta page or email hr@outreachrecruitment.net. We confirm your eligibility, help you choose the right programme, prepare your visa documentation, coordinate your enrolment with the school, and support you all the way through to your arrival in Malta.",
    "url": "/study-in-malta-complete-guide",
+   "pages": 4
+  },
+  {
+   "q": "How do I know if I qualify for a role?",
+   "a": "Each hospitality listing outlines the required experience, language skills, and any certifications needed. If you have hands-on experience in a hotel, restaurant, or bar setting, you likely qualify for more roles than you think. Apply and our team will let you know.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 4
+  },
+  {
+   "q": "How do I apply for a job in Malta?",
+   "a": "Browse the hospitality positions on this page and click the role that fits your profile. Apply directly through the listing. Our team reviews every application and will contact you within a few working days to discuss next steps.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 4
+  },
+  {
+   "q": "Can I apply if I don't speak Maltese?",
+   "a": "Yes. Most employers in Malta work in English, which is an official language of the country. Maltese is not required for the majority of roles we recruit for.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 4
+  },
+  {
+   "q": "How long does the hiring process take?",
+   "a": "It varies by role and employer, but most placements happen within 2 to 4 weeks. We keep you updated at every step so you always know where your application stands.",
+   "url": "/employers",
+   "pages": 4
+  },
+  {
+   "q": "What does “Target Location” mean in the job description?",
+   "a": "Each job listing includes a Target Location that tells you who is eligible to apply: Only residents in Malta — You must already be living in Malta to apply. Residents in Malta & Europeans — You can apply if you are already in Malta or hold a European passport. Maltese only — This role is open to Maltese nationals only. Only for Europeans — Open to European citizens only, regardless of where you currently live. Worldwide — Anyone from anywhere in the world is welcome to apply.",
+   "url": "/hospitality-jobs-in-malta",
+   "pages": 4
+  },
+  {
+   "q": "What happens after I get placed in a job?",
+   "a": "We stay in contact after placement to make sure everything is going well. If any issues arise with your employer or contract, our team is available to help you resolve them quickly.",
+   "url": "/hospitality-jobs-in-malta",
    "pages": 4
   },
   {
@@ -404,7 +404,7 @@
   },
   {
    "q": "Can international students study in Malta?",
-   "a": "Yes. Malta welcomes international students from EU and non-EU countries. Non-EU students need a Type D student visa and a residence permit from Identita. All accredited programmes are taught in English and degrees are recognised across all 27 EU member states.",
+   "a": "Yes. Malta welcomes international students from EU and non-EU countries. Non-EU students need a Type D student visa and a residence permit from Identita. Accredited programmes are taught in English and are aligned with the European Qualifications Framework (EQF), so universities and employers across Europe can compare them. Regulated professions have their own recognition process in each country.",
    "url": "/study-in-malta-complete-guide",
    "pages": 4
   },
@@ -416,13 +416,13 @@
   },
   {
    "q": "How much does it cost to study in Malta?",
-   "a": "Tuition fees in Malta range from €5,000 to €12,000 per academic year for a Bachelor’s degree, and €6,000 to €15,000 for a Master’s. Living costs average €600–€900 per month, covering accommodation, food, and transport.",
+   "a": "Tuition fees in Malta range from €5,000 to €12,000 per academic year for a Bachelor’s degree, and €6,000 to €15,000 for a Master’s. Living costs are about €900–€1,400 per month (European Commission estimate), covering accommodation, food, and transport.",
    "url": "/study-in-malta-complete-guide",
    "pages": 3
   },
   {
    "q": "How long does it take to get a student visa for Malta?",
-   "a": "The student residence permit application takes approximately 4–6 weeks to process from submission to Identity Malta. Allow 8–12 weeks total from initial application to arrival in Malta.",
+   "a": "Processing times vary by country and season, so ask the visa centre where you apply. Allow at least three months from initial application to arrival in Malta.",
    "url": "/study-in-malta-complete-guide",
    "pages": 3
   },
@@ -1382,13 +1382,13 @@
   },
   {
    "q": "How long does it take to receive a residence certificate?",
-   "a": "Processing times vary; typically 2–4 weeks after submission of all required documents.",
+   "a": "Processing times vary. Check the current waiting time with Identità when you apply.",
    "url": "/blog/mba-in-malta-programmes-and-admission-for-european-students",
    "pages": 2
   },
   {
    "q": "Can I work full‑time while studying an MBA?",
-   "a": "Full‑time work generally requires a separate work permit. Part‑time work (up to 20 hours per week) is usually allowed for EU/EEA students with a temporary residence permit.",
+   "a": "Yes. EU/EEA students can work in Malta without a work permit or a limit on weekly hours. The 20-hour weekly limit applies to students from outside the EU.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
@@ -1688,7 +1688,7 @@
   },
   {
    "q": "How long does the student visa application take?",
-   "a": "Processing times can range from 4 to 12 weeks depending on the embassy, the completeness of your application and the time of year.",
+   "a": "Processing times vary with the visa centre, the completeness of your application and the time of year. Apply as early as you can.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
@@ -1700,7 +1700,7 @@
   },
   {
    "q": "How long does it take to obtain a student visa?",
-   "a": "The processing time varies but usually takes between 4 and 8 weeks after submitting all required documents.",
+   "a": "Processing times vary by country and season, so apply as early as you can and ask the visa centre where you apply.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
@@ -1999,54 +1999,6 @@
    "pages": 2
   },
   {
-   "q": "How much do construction workers earn in Malta?",
-   "a": "Pay depends on the trade, experience and overtime. Salaries published in our current construction vacancies include: Installation Technician - Glass, Aluminium & Architectural Products €30,000 per year; Restoration/Construction Worker €1,700 per month; Gypsum Installers €1,500 – €1,800 / month; Estimator €1,500 – €2,500 / month; Senior Quantity Estimator (M&E) Negotiable – €65,000 / year. Roles without a published figure are negotiable, and our team shares the range during screening.",
-   "url": "/construction-jobs-in-malta/",
-   "pages": 2
-  },
-  {
-   "q": "Can non-EU citizens apply for construction jobs in Malta?",
-   "a": "Yes, for many roles. Candidates from outside the EU need an employer-sponsored single permit processed through Identità, which takes longer than hiring an EU citizen. Each job lists a Target Location — for example \"Residents in Malta & Europeans\" or \"EU & Latin America nationals\" — so check it before applying.",
-   "url": "/construction-jobs-in-malta/",
-   "pages": 2
-  },
-  {
-   "q": "What certificates do I need to work in construction in Malta?",
-   "a": "For most trades, proven hands-on experience is the main requirement. Some roles also need specific licences — for example plant and heavy machine operators or drivers — and Malta's Building and Construction Authority (BCA) runs a skills card scheme for construction workers. Every job description lists exactly what the employer asks for.",
-   "url": "/construction-jobs-in-malta/",
-   "pages": 2
-  },
-  {
-   "q": "Is accommodation provided with construction jobs in Malta?",
-   "a": "It depends on the employer. Where accommodation or transport is included, it is stated in the job description; otherwise our team can confirm it for you during screening.",
-   "url": "/construction-jobs-in-malta/",
-   "pages": 2
-  },
-  {
-   "q": "What are the working hours on Maltese construction sites?",
-   "a": "A standard full-time week is 40 hours, usually with early morning starts. Average weekly hours including overtime are capped at 48 unless you individually agree to work more. In summer, expect earlier starts and regular breaks to manage the heat.",
-   "url": "/construction-jobs-in-malta/",
-   "pages": 2
-  },
-  {
-   "q": "Do I need to speak Maltese to work in construction?",
-   "a": "No. English is widely used on construction sites in Malta, and most listings ask for basic or good English for communication and safety instructions.",
-   "url": "/construction-jobs-in-malta/",
-   "pages": 2
-  },
-  {
-   "q": "How long does it take to get hired?",
-   "a": "Our team aims to respond to every application within 3–5 business days. Candidates already living in Malta or holding EU citizenship can often start within a few weeks; non-EU hires take longer because the work permit must be approved first.",
-   "url": "/employers",
-   "pages": 2
-  },
-  {
-   "q": "How do I apply for a construction job through Outreach Recruitment?",
-   "a": "Choose a job on this page, open it and click Apply Now. Complete the short online form with your experience and CV, and our recruitment team will contact you if your profile matches.",
-   "url": "/construction-jobs-in-malta/",
-   "pages": 2
-  },
-  {
    "q": "What is a call center service client job in Malta?",
    "a": "A call center service client job (customer service in a call centre) means helping customers by phone, email and chat — answering questions, opening and following up cases, and solving problems. In Malta these roles are common in insurance and assistance companies serving customers across Europe. Our current openings in Floriana are for candidates with good English plus Italian, French or Arabic.",
    "url": "/customer-service-jobs-in-malta",
@@ -2122,12 +2074,6 @@
    "q": "Does Outreach Recruitment Agency work with employers in Malta?",
    "a": "Yes. Outreach Recruitment Agency provides recruitment in Malta for employers, including candidate sourcing, screening, and people operations support for growing teams.",
    "url": "/employers",
-   "pages": 2
-  },
-  {
-   "q": "What are the requirements to apply for hospitality jobs in Malta?",
-   "a": "Requirements vary by role. A head chef position typically requires formal culinary training and several years of kitchen experience, while a server or bartender role may only ask for customer service experience and a good attitude. Always read the full job description before applying.",
-   "url": "/hospitality-jobs-in-malta/",
    "pages": 2
   },
   {
@@ -3265,12 +3211,6 @@
    "pages": 2
   },
   {
-   "q": "What are the requirements to apply for manufacturing and industrial jobs in Malta?",
-   "a": "Requirements vary by role. Skilled trades such as carpentry, wood finishing, or fabrication typically ask for hands-on experience or a relevant certification, while roles like general labourer or storekeeper may only require a good work ethic and willingness to learn. Always read the full job description before applying.",
-   "url": "/manufacturing-jobs-in-malta/",
-   "pages": 2
-  },
-  {
    "q": "What are the requirements to apply for retail jobs in Malta?",
    "a": "Requirements vary by role. A store or shift supervisor position typically requires previous retail management experience, while a cashier or shop assistant role may only ask for customer service experience and a good attitude. Always read the full job description before applying.",
    "url": "/retail-jobs-in-malta",
@@ -3278,13 +3218,13 @@
   },
   {
    "q": "How much does it cost to study in Malta in 2026?",
-   "a": "Tuition fees range from EUR 3,000 to EUR 7,500/year at the University of Malta. Private colleges charge EUR 4,000 to EUR 10,000/year. Monthly living costs average EUR 750 to EUR 1,100.",
+   "a": "Tuition fees range from EUR 3,000 to EUR 7,500/year at the University of Malta. Private colleges charge EUR 4,000 to EUR 10,000/year. Monthly living costs are about €900 to €1,400 (European Commission estimate).",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
   {
    "q": "What documents are needed for the Malta student visa?",
-   "a": "You need: valid passport, letter of acceptance from an MFHEA-licensed institution, proof of financial means (EUR 7,000+/year), proof of accommodation, comprehensive health insurance, a clean criminal record certificate (apostilled), and academic transcripts. Processing takes 4 to 8 weeks.",
+   "a": "You need: valid passport, letter of acceptance from an MFHEA-licensed institution, proof of financial means, proof of accommodation, comprehensive health insurance, a clean criminal record certificate (apostilled), and academic transcripts. Processing times vary.",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
@@ -3302,7 +3242,7 @@
   },
   {
    "q": "How much does it cost to study in Malta as an international student?",
-   "a": "Tuition fees range from €5,000/year (diploma MQF 5) to €7,500/year (bachelor MQF 6) and €6,950–€10,000/year (master MQF 7). English language courses cost €140–€295/week. Living costs average €700–€1,100/month.",
+   "a": "Tuition fees range from €5,000/year (diploma MQF 5) to €7,500/year (bachelor MQF 6) and €6,950–€10,000/year (master MQF 7). English language courses cost €140–€295/week. Living costs are about €900–€1,400/month (European Commission estimate).",
    "url": "/study-in-malta-complete-guide",
    "pages": 2
   },
