@@ -1207,12 +1207,13 @@ def local_job_html(slug: str) -> str:
 def category_link_sources(slug: str) -> list[str]:
     sources: list[str] = []
     needles = [f"/jobs/{slug}", f"https://outreachrecruitment.net/jobs/{slug}"]
-    for path in sorted(ROOT.glob("*jobs-in-malta.html")):
+    folder_hubs = [p for p in ROOT.glob("*jobs-in-malta/index.html") if not (ROOT / f"{p.parent.name}.html").exists()]
+    for path in sorted(ROOT.glob("*jobs-in-malta.html")) + sorted(folder_hubs):
         if path.name == "jobs-in-malta-top-15-opening-jobs.html":
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         if any(needle in text for needle in needles):
-            sources.append(path.name)
+            sources.append(path.parent.name + "/" if path.name == "index.html" else path.name)
     return sources
 
 

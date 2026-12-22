@@ -75,15 +75,19 @@ def clean_hubs(jobs: dict[str, dict], dry: bool) -> tuple[dict[str, dict], list[
     changed: dict[str, dict] = {}
     emptied: list[str] = []
     touched: set[str] = set()
-    for path in sorted(ROOT.glob("*.html")):
-        if path.name in SKIP_ROOT_PAGES or path.name in FLAG_PAGES:
+    # Sector hubs served only from <hub>/index.html (see fix_hub_canonicals.FOLDER_ONLY) are cleaned there.
+    folder_hubs = [ROOT / s / "index.html" for s in ("hospitality-jobs-in-malta", "manufacturing-jobs-in-malta",
+                                                     "construction-jobs-in-malta") if not (ROOT / f"{s}.html").exists()]
+    for path in sorted(ROOT.glob("*.html")) + [p for p in folder_hubs if p.exists()]:
+        name = path.relative_to(ROOT).as_posix()
+        if name in SKIP_ROOT_PAGES or name in FLAG_PAGES:
             continue
         text = path.read_text(encoding="utf-8")
         cards = ARTICLE_RE.findall(text)
         if not cards:
             continue
         on_page = {m.group(1) for c in cards for m in [JOB_HREF_RE.search(c)] if m}
-        general = path.name in GENERAL_PAGES
+        general = name in GENERAL_PAGES
         stats = {"replaced": 0, "removed": 0}
 
         def swap(m: re.Match) -> str:
@@ -112,10 +116,10 @@ def clean_hubs(jobs: dict[str, dict], dry: bool) -> tuple[dict[str, dict], list[
             on_page = {m.group(1) for c in cards for m in [JOB_HREF_RE.search(c)] if m}
             new = ARTICLE_RE.sub(swap, text)
         if new != text:
-            changed[path.name] = stats
+            changed[name] = stats
             if not ARTICLE_RE.findall(new):
-                emptied.append(path.name)
-            touched.add(path.name)
+                emptied.append(name)
+            touched.add(name)
             if not dry:
                 path.write_text(new, encoding="utf-8")
     return changed, emptied, touched

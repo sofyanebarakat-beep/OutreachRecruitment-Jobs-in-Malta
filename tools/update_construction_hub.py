@@ -20,7 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "tools" / "jobs_registry.json"
+# Served only from the folder page (/construction-jobs-in-malta/); the flat file is used only if it exists.
 HUB = ROOT / "construction-jobs-in-malta.html"
+if not HUB.exists():
+    HUB = ROOT / "construction-jobs-in-malta" / "index.html"
 BASE = "https://outreachrecruitment.net"
 HUB_URL = f"{BASE}/construction-jobs-in-malta/"
 OG_IMAGE = f"{BASE}/assets/jobs-malta-construction.png"
@@ -409,7 +412,7 @@ def main() -> None:
     s = s.replace("</body>", FAQ_SCRIPT + "</body>", 1)
     HUB.write_text(s, encoding="utf-8")
     paid = sum(1 for j in jobs if j.get("salary"))
-    print(f"  construction-jobs-in-malta.html — {len(jobs)} construction job(s), {paid} with published salary")
+    print(f"  {HUB.relative_to(ROOT)} — {len(jobs)} construction job(s), {paid} with published salary")
 
 
 if __name__ == "__main__":
