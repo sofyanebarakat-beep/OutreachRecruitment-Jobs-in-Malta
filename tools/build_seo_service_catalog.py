@@ -40,6 +40,8 @@ def title(source: str) -> str:
 services = []
 for filename, fallback_name, keyword, priority, location in PAGES:
     path = ROOT / filename
+    if not path.exists():  # sector hubs served only from the folder page
+        path = ROOT / filename.removesuffix(".html") / "index.html"
     if not path.exists():
         continue
     source = path.read_text(encoding="utf-8", errors="ignore")

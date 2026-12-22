@@ -3,7 +3,7 @@ right after "Hospitality Jobs". Idempotent: safe to re-run."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOSP = '<a class="nav-item" href="/hospitality-jobs-in-malta">Hospitality Jobs</a>'
+HOSP = '<a class="nav-item" href="/hospitality-jobs-in-malta/">Hospitality Jobs</a>'
 CS = '<a class="nav-item" href="/customer-service-jobs-in-malta">Customer Service Jobs</a>'
 
 changed = 0

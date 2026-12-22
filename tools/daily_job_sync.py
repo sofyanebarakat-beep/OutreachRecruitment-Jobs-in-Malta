@@ -489,7 +489,7 @@ def git_preflight() -> str | None:
 
 
 LISTING_FILES = ["tools/jobs_registry.json", "jobs/index.html", "index.html", "sitemaps/sitemap-jobs.xml",
-                 "sitemap_index.xml", "sitemap.xml", "construction-jobs-in-malta.html", "tools/ats_snapshots",
+                 "sitemap_index.xml", "sitemap.xml", "construction-jobs-in-malta.html", "construction-jobs-in-malta/index.html", "tools/ats_snapshots",
                  "reports/google_indexing_history.csv", "tools/page_audit.json", "tools/rich_results.json", "admin/faq-posts.json",
                  "tools/job_redirects.json"]
 

@@ -17,7 +17,7 @@
  "contract": null,
  "work_hours": "Full-time, on-site",
  "category": "Construction",
- "hub_url": "/construction-jobs-in-malta",
+ "hub_url": "/construction-jobs-in-malta/",
  "hub_name": "Construction Jobs in Malta",
  "image": "jobs-malta-construction.png",
  "ref": "OR-ARDR-2026-001",
@@ -111,7 +111,7 @@
  "keywords": "architect draughtsperson draughtsman architectural technician autocad revit sketchup technical drawings planning permits construction mellieha malta",
  "extra_links": [
   [
-   "/construction-jobs-in-malta",
+   "/construction-jobs-in-malta/",
    "Construction Jobs in Malta"
   ],
   [

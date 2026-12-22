@@ -26,6 +26,11 @@ SITE = "https://outreachrecruitment.net"
 HUBS = ["construction", "customer-service", "engineering", "finance", "hospitality", "insurance", "it",
         "manufacturing", "marine", "retail", "sales", "subcontracting"]
 SLUGS = [f"{h}-jobs-in-malta" for h in HUBS]
+# Hubs served ONLY from <hub>/index.html: no <hub>.html file, so GitHub Pages answers /<hub> with one 301 to
+# /<hub>/ (query string kept) instead of a second 200 copy. If an automation writes <hub>.html again, its
+# content becomes the folder page and the flat file is removed. (Day 3 technical SEO, 2026-12-22)
+FOLDER_ONLY = {"hospitality-jobs-in-malta", "manufacturing-jobs-in-malta", "construction-jobs-in-malta"}
+HTML_LINK_PAT = re.compile(r'(?<=["\'>(])((?:https://outreachrecruitment\.net)?/(?:' + "|".join(map(re.escape, sorted(FOLDER_ONLY))) + r'))\.html(?=["\'<#?)\s])')
 SKIP = {"node_modules", ".git", "reports", "admin", "src", "supabase", "tools", "JOBS IN MALTA RANKING"}
 LINK_PAT = re.compile(r'(?<=["\'>(])((?:https://outreachrecruitment\.net)?/(?:' + "|".join(map(re.escape, SLUGS)) + r'))(?=["\'<#?)\s])')
 CANON_RE = re.compile(r'<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*>\s*', re.I)
@@ -70,6 +75,16 @@ def run_once(dry: bool = False) -> set[str]:
     for slug in SLUGS:
         flat, folder = ROOT / f"{slug}.html", ROOT / slug / "index.html"
         flat_text = flat.read_text(encoding="utf-8", errors="surrogateescape") if flat.exists() else ""
+        if slug in FOLDER_ONLY:
+            src = flat_text if flat_text and not is_stub(flat_text) else (
+                folder.read_text(encoding="utf-8", errors="surrogateescape") if folder.exists() else "")
+            if src:
+                write(folder, fix_page(src, slug), changed, dry)
+            if flat.exists():
+                changed.add(str(flat.relative_to(ROOT)))
+                if not dry:
+                    flat.unlink()
+            continue
         if flat_text and not is_stub(flat_text):
             page = fix_page(flat_text, slug)
             write(flat, page, changed, dry)
@@ -87,7 +102,7 @@ def run_once(dry: bool = False) -> set[str]:
         if SKIP & set(rel.parts) or str(rel) in hub_files:
             continue
         text = p.read_text(encoding="utf-8", errors="surrogateescape")
-        new = LINK_PAT.sub(r"\1/", text)
+        new = LINK_PAT.sub(r"\1/", HTML_LINK_PAT.sub(r"\1/", text))
         if new != text:
             write(p, new, changed, dry)
     return changed

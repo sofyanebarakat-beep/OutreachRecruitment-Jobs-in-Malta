@@ -455,7 +455,7 @@ def generate_job_page(job: dict, other_jobs: list[dict] | None = None) -> str:
     crumbs = [("Home", "/"), ("Jobs in Malta", "/jobs/")]
     if hub:
         hub_slug, hub_name = hub
-        crumbs.append((hub_name, f"/{hub_slug}"))
+        crumbs.append((hub_name, f"/{hub_slug}/"))
     crumbs.append((title, f"/jobs/{slug}"))
 
     # Visible breadcrumb — match the current template's <nav class="job-breadcrumb">

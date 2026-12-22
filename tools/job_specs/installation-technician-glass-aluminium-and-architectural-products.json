@@ -16,7 +16,7 @@
  "contract": null,
  "work_hours": "Full-time, on-site",
  "category": "Construction",
- "hub_url": "/construction-jobs-in-malta",
+ "hub_url": "/construction-jobs-in-malta/",
  "hub_name": "Construction Jobs in Malta",
  "image": "jobs-malta-construction.png",
  "ref": "OR-ITGA-2026-001",
@@ -94,7 +94,7 @@
  ],
  "keywords": "installation technician glass installer aluminium installer pergola installer balustrade railing installer door installer shower cubicle architectural products construction luqa malta",
  "extra_links": [
-  ["/construction-jobs-in-malta", "Construction Jobs in Malta"],
+  ["/construction-jobs-in-malta/", "Construction Jobs in Malta"],
   ["/salary-calculator-malta", "Malta salary calculator"],
   ["/jobs/", "All jobs in Malta"]
  ],

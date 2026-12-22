@@ -3,8 +3,8 @@ right after "Manufacturing Jobs". Idempotent: safe to re-run."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MFG = '<a class="nav-item" href="https://outreachrecruitment.net/manufacturing-jobs-in-malta">Manufacturing Jobs</a>'
-CON = '<a class="nav-item" href="https://outreachrecruitment.net/construction-jobs-in-malta">Construction Jobs</a>'
+MFG = '<a class="nav-item" href="https://outreachrecruitment.net/manufacturing-jobs-in-malta/">Manufacturing Jobs</a>'
+CON = '<a class="nav-item" href="https://outreachrecruitment.net/construction-jobs-in-malta/">Construction Jobs</a>'
 
 changed = 0
 for p in ROOT.rglob("*.html"):

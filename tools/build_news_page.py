@@ -43,8 +43,8 @@ CAT_PAGES = {
         "intro": 'Weekly vacancy round-ups, salary guides and job-market news from the Outreach Recruitment team. '
                  'Find out which roles are hiring in Malta right now, what they pay and how to apply — then browse all '
                  '<a href="/jobs/">open jobs in Malta</a>.',
-        "links": [("All jobs in Malta", "/jobs/"), ("Hospitality jobs", "/hospitality-jobs-in-malta"),
-                  ("Customer service jobs", "/customer-service-jobs-in-malta"), ("Construction jobs", "/construction-jobs-in-malta"),
+        "links": [("All jobs in Malta", "/jobs/"), ("Hospitality jobs", "/hospitality-jobs-in-malta/"),
+                  ("Customer service jobs", "/customer-service-jobs-in-malta"), ("Construction jobs", "/construction-jobs-in-malta/"),
                   ("Finance jobs", "/finance-jobs-in-malta"), ("IT jobs", "/it-jobs-in-malta"),
                   ("Engineering jobs", "/engineering-jobs-in-malta"), ("Retail jobs", "/retail-jobs-in-malta")],
     },

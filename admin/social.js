@@ -122,9 +122,9 @@
     { q: "How long should a job interview process take?", o: ["1 week", "2 weeks", "3–4 weeks", "It depends"] },
   ];
   const HUBS = {
-    "Construction": "/construction-jobs-in-malta", "Hospitality": "/hospitality-jobs-in-malta",
+    "Construction": "/construction-jobs-in-malta/", "Hospitality": "/hospitality-jobs-in-malta/",
     "Engineering & Maintenance": "/engineering-jobs-in-malta", "Finance & Accounting": "/finance-jobs-in-malta",
-    "Insurance": "/insurance-jobs-in-malta", "IT & Technology": "/it-jobs-in-malta", "Manufacturing": "/manufacturing-jobs-in-malta",
+    "Insurance": "/insurance-jobs-in-malta", "IT & Technology": "/it-jobs-in-malta", "Manufacturing": "/manufacturing-jobs-in-malta/",
     "Marine & Shipping": "/marine-jobs-in-malta", "Retail": "/retail-jobs-in-malta", "Sales": "/sales-jobs-in-malta",
     "Customer Service": "/customer-service-jobs-in-malta",
   };
