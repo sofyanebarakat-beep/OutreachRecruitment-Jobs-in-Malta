@@ -1,10 +1,60 @@
 # 02. Keyword-to-URL map and cannibalisation
 
-**Date:** 21 December 2026. Positions and impressions are from Google Search Console, 20 September to 18 December 2026, all countries. Search volumes are not given because no volume tool was available.
+**Updated 22 December 2026** with the keyword research in `08-KEYWORD-RESEARCH.csv` (91 keywords) and `09-CONTENT-CLUSTERS.md` (clusters A to J).
 
-**Rule:** one main page per topic. No URL is deleted or changed. "Study in Malta" belongs to `/study-in-malta`.
+**Data rules.** Positions, impressions and clicks come only from Google Search Console. Search volume and keyword difficulty are **not verified**: no keyword tool was available, so none are given. Demand for keywords with no Search Console data is shown only by Google Suggest (seen or not seen, by market). The estimates in `study-in-malta-long-tail-keywords.csv` are unverified and are not used as facts.
 
-## Who appears for "study in malta" today
+## Top 20 keyword opportunities
+
+Ranked by business relevance, Search Console evidence and how likely the searcher is to become a student. "90d" = 20 Sep to 19 Dec 2026. Small numbers only show a direction.
+
+| # | Keyword (cluster) | Main URL | Evidence (90d) | Why it matters | Action |
+|---|---|---|---|---|---|
+| 1 | study in malta (A) | `/study-in-malta` | 29 impressions, 1 click; 5 other pages shown, landing page never; 235 in 16 months; Suggest in all 8 markets | The main keyword and the conversion page | Optimise existing page + Improve internal linking |
+| 2 | english courses in malta (D) | `/english-language-courses-in-malta` | 1,011 impressions at 20.0, 0 clicks (UK, USA, Malta, France) | Biggest study demand on the site; page 2 to page 1 is within reach | Expand existing article |
+| 3 | student accommodation in malta (F) | `/student-accommodation-in-malta` | 546 impressions split over 3 URLs (15.7 / 21.0 / 20.3) | Strong demand, held back by three competing pages | Investigate overlapping content |
+| 4 | is malta good for international students (A) | `/is-malta-good-for-international-students` | 579 impressions at 10.2 (Malta, Nepal, India) | Best study page; source of links to the landing page | Improve internal linking |
+| 5 | study in malta for international students (A) | `/study-in-malta` | 54 at 8.0, but shown with the "is Malta good" page | Commercial version of the main keyword | Optimise existing page |
+| 6 | business bachelor in malta (D) | `/business-administration-programs` | 116 at 18.6 (UK, Malta) | Matches a partner course directly | Optimise existing page |
+| 7 | malta student visa (B) | `/malta-student-visa-complete-guide` | 93 at 28–36, 0 clicks; requirements page shown more than the guide | Every non-EU student needs it | Investigate overlapping content |
+| 8 | malta student working hours (G) | `/working-while-studying-in-malta` | 88 at 5.8 (Nepal, Malta) | Close to the top; key question for Asian students | Expand existing article (official rules) |
+| 9 | study and work in malta (G) | `/working-while-studying-in-malta` | 59 at 6.2 on the `/malta-study-guide/` copy | Strong student intent | Investigate overlapping content |
+| 10 | malta health insurance for international students (E) | `/malta-study-guide/healthcare-for-students-in-malta` | 121 at 8.8 (India, Malta, UK) | Already page 1; visa document | Improve internal linking |
+| 11 | study in malta requirements (I) | `/study-in-malta-for-international-students` | 46 at 17.1 over 7 URLs; old `/blog/` URL still collects impressions | Searched just before applying | Investigate overlapping content |
+| 12 | english school malta prices (D) | `/english-language-programs` | 47 at 15.1 | Ready-to-buy searchers | Optimise existing page |
+| 13 | study in malta 2027 (A) | `/study-in-malta` | "2026" version: 27 at 15.6 (Pakistan, India) | Next intake year; guides still say 2026 | Optimise existing page |
+| 14 | health and social care courses in malta (D) | `/health-social-care-programs` | 38 at 11.6 (Nepal, India) | Partner course | Optimise existing page |
+| 15 | study in malta without ielts (I) | `/study-in-malta-for-international-students` | 21 at 8.7 (shown with the English page); Suggest in all markets | Very common question from Asia | Expand existing article (real partner rules only) |
+| 16 | cost of studying in malta (E) | `/cost-of-living-in-malta-as-a-student` | 30 at 43.2 over 5 URLs; Suggest in all markets | Students decide on cost; page lacks tuition | Expand existing article (partner fees only) |
+| 17 | study in malta from india (H) | `/study-in-malta-from-india` | 23 at 60.1 | India is a top study market in the data | Optimise existing page |
+| 18 | mba in malta (D) | MBA pages | 15 at 19.4 | Partner course; high value | Optimise existing page |
+| 19 | courses in malta for international students (D) | `/study-in-malta` | 6 at 35.2 for the landing page; Suggest | Commercial "what can I study" search | Optimise existing page (no course list, owner will redesign) |
+| 20 | universities in malta for international students (C) | section in `/study-in-malta-complete-guide` | Almost no Search Console data; Suggest in all markets | Common first search; not covered | Expand existing article; new page only if approved |
+
+**Watch list, not in the top 20:** Nepal, Pakistan, Bangladesh and Nigeria country pages (Suggest demand; Nepal sends 192 study impressions in 90 days; no pages exist; only if Outreach recruits there, after approval). French searches from Morocco and France ("étudier à malte", "séjour linguistique malte"): no French page; a business decision. Scholarships: low relevance; at most an FAQ.
+
+**Excluded:** "pre-departure course malta" (job seekers, not students) and work-visa queries (job pages).
+
+## One main page per topic (summary)
+
+| Topic | Main page | Pages that must support it, not compete |
+|---|---|---|
+| study in malta | `/study-in-malta` | complete guide, `/malta-study-guide`, `/study-in-malta-for-international-students`, India page |
+| is Malta good | `/is-malta-good-for-international-students` | `/is-malta-a-good-country…/`, `/malta-study-guide/is-malta-good-to-study` |
+| student visa | `/malta-student-visa-complete-guide` | requirements (checklist), process (timing), how-it-works (steps) |
+| English courses | `/english-language-courses-in-malta` | `/english-language-programs` (prices) |
+| accommodation | `/student-accommodation-in-malta` (pair decision pending) | `/student-accommodation-options-in-malta` (types and prices) |
+| work while studying | `/working-while-studying-in-malta` (pair decision pending) | `…-whats-allowed` (permits) |
+| costs | `/cost-of-living-in-malta-as-a-student` (pair decision pending) | healthcare page for insurance |
+| requirements | `/study-in-malta-for-international-students` | how-to-apply (steps), EU/non-EU page |
+
+---
+
+## Day 1 map (21 December 2026)
+
+Positions here are page-level figures from 20 September to 18 December 2026. Rule: one main page per topic; no URL is deleted or changed.
+
+### Who appears for "study in malta" today
 
 | URL | Average position | Impressions |
 |---|---|---|
@@ -17,12 +67,12 @@
 
 These counts are very small, so the positions are only an indication. The pattern is clear: Google tries five other pages and never the intended one.
 
-## Map
+### Map
 
 | Existing URL | Primary keyword | Secondary keywords | Intent | Current SEO issue | Recommended action | Internal linking opportunity |
 |---|---|---|---|---|---|---|
 | `/study-in-malta` | study in malta | study in malta for international students, courses in malta, study programmes in malta | Commercial: compare and apply | No impressions for its keyword; few links; no course list | Make it the main page | Receives a link from the menu, homepage and every study page |
-| `/study-in-malta-complete-guide` | how studying in malta works | study in malta 2026, malta education system, scholarships | Informational | Competes for the main keyword (16.5); two URL versions, Google ignores the chosen one | Retitle as a planning guide; fix canonical | "Study in Malta" near the top → landing |
+| `/study-in-malta-complete-guide` | how studying in malta works | malta education system, universities in malta (new section), scholarships FAQ. "study in malta 2027" belongs to the landing page | Informational | Competes for the main keyword (16.5); two URL versions, Google ignores the chosen one | Retitle as a planning guide; fix canonical | "Study in Malta" near the top → landing |
 | `/study-in-malta-for-international-students` | requirements for international students in malta | study in malta requirements, EU vs non-EU students | Informational | Same browser title as `/why-malta-is-becoming…`; repeats the complete guide | Refocus on entry requirements; new title | → landing, visa guide |
 | `/malta-study-guide` | malta study guide | student guides malta | Navigation hub | Two different versions (`.html` and folder) with the same canonical | Keep as the index of guides | → landing first, then guides |
 | `/is-malta-good-for-international-students` | is malta good for international students | life in malta for international students, benefits of studying in malta | Informational | **Best performer** (7.5; 42 clicks), but not in the sitemap and no link to the landing page | Improve and protect; do not change its topic | → landing (highest-value link available) |
@@ -51,7 +101,7 @@ These counts are very small, so the positions are only an indication. The patter
 | `/pre-departure-course-certificate-malta/` (and the old `/blog/` URL) | pre departure course malta | – | Work, not study | Top page by impressions (3,719). Google still indexes the `/blog/` URL. | Keep for job seekers | Low priority for study |
 | *(no page)* | universities in malta | mfhea licensed institutions | Informational | Not covered; 0 impressions | Add a section to the complete guide first. A new page only if approved later. | → landing |
 
-## Cannibalisation, ranked
+### Cannibalisation, ranked
 
 1. **Between the company's own sites** (C2). Needs an owner decision.
 2. **14 identical pairs** in the root and `/malta-study-guide/`. Suggested rule: use the version Google already chose. That is the root version for cost of living, accommodation, English courses, working while studying and the visa guide, and the `/malta-study-guide/` version for visa requirements and healthcare. For the other seven pairs, only two were checked (`/business-administration-programs` and `/english-language-programs`: root version indexed), so check the rest before choosing.
@@ -59,7 +109,7 @@ These counts are very small, so the positions are only an indication. The patter
 3. **Three broad guides** against the landing page (H5).
 4. **Is Malta good?** (four pages), **work** (three URLs), **accommodation** (three URLs), **visa** (five topics).
 
-## Internal links by source
+### Internal links by source
 
 | Source | Today | Recommended |
 |---|---|---|
