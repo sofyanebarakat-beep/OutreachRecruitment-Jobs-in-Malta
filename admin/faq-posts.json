@@ -46,7 +46,13 @@
    "q": "How do I apply?",
    "a": "Open the job you are interested in, read the full description and use the apply button on the job page. You can also browse all 131+ open positions on our jobs page.",
    "url": "/blog/jobs-in-malta-this-week-16-november-2026",
-   "pages": 96
+   "pages": 98
+  },
+  {
+   "q": "How much experience do I need?",
+   "a": "A minimum of 2–3 years of experience in accounting or a similar role, with a solid understanding of accounting principles and tax regulations.",
+   "url": "/jobs/",
+   "pages": 29
   },
   {
    "q": "Is a salary stated for this role?",
@@ -59,12 +65,6 @@
    "a": "The role is full-time and on-site at a beauty and skin clinic in Victoria, Gozo.",
    "url": "/jobs/",
    "pages": 26
-  },
-  {
-   "q": "How much experience do I need?",
-   "a": "A minimum of 2–3 years of experience in accounting or a similar role, with a solid understanding of accounting principles and tax regulations.",
-   "url": "/jobs/",
-   "pages": 25
   },
   {
    "q": "What are the working hours?",
@@ -94,7 +94,7 @@
    "q": "Is this role remote or on-site?",
    "a": "It is a full-time, on-site role in the Finance Department in Gżira, Malta.",
    "url": "/jobs/",
-   "pages": 16
+   "pages": 18
   },
   {
    "q": "Do I need to speak Maltese?",
@@ -189,36 +189,6 @@
   {
    "q": "Do I need previous experience?",
    "a": "Previous experience in a similar administrative role is an asset but not essential. You need an O-Level standard of education and good Microsoft Office skills.",
-   "url": "/jobs/",
-   "pages": 6
-  },
-  {
-   "q": "What does the Hotel General Manager job pay?",
-   "a": "A gross annual salary of €52,000–€55,000 depending on experience and suitability, plus a performance-related bonus of up to 10–15% of gross annual basic salary and a company-paid mobile phone.",
-   "url": "/jobs/",
-   "pages": 6
-  },
-  {
-   "q": "When does the hotel open?",
-   "a": "The hotel is expected to open in June 2027, subject to project readiness. The successful candidate will join sufficiently in advance to lead the pre-opening; the joining date is agreed with the applicant.",
-   "url": "/jobs/",
-   "pages": 6
-  },
-  {
-   "q": "How big is the hotel?",
-   "a": "It will have approximately 60 guest rooms and operate in the 3-star hotel segment in St Julian's.",
-   "url": "/jobs/",
-   "pages": 6
-  },
-  {
-   "q": "Who does the General Manager report to?",
-   "a": "The role reports directly to the Directors, with regular performance updates on challenges and opportunities.",
-   "url": "/jobs/",
-   "pages": 6
-  },
-  {
-   "q": "Do I need pre-opening experience?",
-   "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
    "url": "/jobs/",
    "pages": 6
   },
@@ -2233,6 +2203,18 @@
    "pages": 2
   },
   {
+   "q": "What does the Application Developer (Drupal) job pay?",
+   "a": "The salary is competitive and is discussed with shortlisted candidates.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Is SharePoint experience required?",
+   "a": "Yes. The role includes migrating data from SharePoint Online and SharePoint 2019 to Drupal.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "What does the Architect / Draughtsperson do?",
    "a": "You prepare architectural plans, elevations, sections and construction drawings, translate concepts and sketches into technical drawings, help with planning and permit documentation, and coordinate with architects, engineers and contractors.",
    "url": "/jobs/",
@@ -2443,6 +2425,18 @@
    "pages": 2
   },
   {
+   "q": "What does the Customer Experience Assistant job pay?",
+   "a": "The salary is competitive and is discussed with shortlisted candidates. Benefits include health insurance, a loyalty card and training and development opportunities.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does a typical day involve?",
+   "a": "Calling customers after their appointments for feedback, following up enquiries and complaints with the relevant departments, logging cases in the CRM system and helping the Customer Experience Manager reach satisfaction targets.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
    "q": "What does the Driver License B role pay?",
    "a": "The salary for this role is not publicly disclosed. Apply and our recruitment team will share full compensation details with matching candidates.",
    "url": "/jobs/",
@@ -2577,6 +2571,36 @@
   {
    "q": "Where is the Host / Receptionist job based?",
    "a": "The job is based at a rooftop restaurant in St Julian's (San Ġiljan), Malta.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "What does the Hotel General Manager job pay?",
+   "a": "A gross annual salary of €52,000–€55,000 depending on experience and suitability, plus a performance-related bonus of up to 10–15% of gross annual basic salary and a company-paid mobile phone.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "When does the hotel open?",
+   "a": "The hotel is expected to open in June 2027, subject to project readiness. The successful candidate will join sufficiently in advance to lead the pre-opening; the joining date is agreed with the applicant.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "How big is the hotel?",
+   "a": "It will have approximately 60 guest rooms and operate in the 3-star hotel segment in St Julian's.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Who does the General Manager report to?",
+   "a": "The role reports directly to the Directors, with regular performance updates on challenges and opportunities.",
+   "url": "/jobs/",
+   "pages": 2
+  },
+  {
+   "q": "Do I need pre-opening experience?",
+   "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
    "url": "/jobs/",
    "pages": 2
   },
@@ -2732,7 +2756,7 @@
   },
   {
    "q": "What does this Product Executive job pay?",
-   "a": "The Product Executive position in Luqa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "a": "The Product Executive position in Luqa pays €27,000 per year, as listed on the careers page. Further pay details are discussed with shortlisted candidates.",
    "url": "/jobs/",
    "pages": 2
   },
@@ -2894,7 +2918,7 @@
   },
   {
    "q": "What does this Sales Consultant job pay?",
-   "a": "The Sales Consultant position in Marsa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "a": "The Sales Consultant position in Marsa pays €23,000–€30,000 per year, as listed on the careers page. Further pay details are discussed with shortlisted candidates.",
    "url": "/jobs/",
    "pages": 2
   },
@@ -3537,38 +3561,20 @@
    "title": "All-Round Beauty Therapist"
   },
   {
-   "q": "What does the Hotel General Manager job pay?",
-   "a": "A gross annual salary of €52,000–€55,000 depending on experience and suitability, plus a performance-related bonus of up to 10–15% of gross annual basic salary and a company-paid mobile phone.",
+   "q": "What does the Application Developer (Drupal) job pay?",
+   "a": "The salary is competitive and is discussed with shortlisted candidates.",
    "slug": "application-developer-drupal",
    "title": "Application Developer (Drupal)"
   },
   {
-   "q": "When does the hotel open?",
-   "a": "The hotel is expected to open in June 2027, subject to project readiness. The successful candidate will join sufficiently in advance to lead the pre-opening; the joining date is agreed with the applicant.",
-   "slug": "application-developer-drupal",
-   "title": "Application Developer (Drupal)"
-  },
-  {
-   "q": "How big is the hotel?",
-   "a": "It will have approximately 60 guest rooms and operate in the 3-star hotel segment in St Julian's.",
-   "slug": "application-developer-drupal",
-   "title": "Application Developer (Drupal)"
-  },
-  {
-   "q": "Who does the General Manager report to?",
-   "a": "The role reports directly to the Directors, with regular performance updates on challenges and opportunities.",
-   "slug": "application-developer-drupal",
-   "title": "Application Developer (Drupal)"
-  },
-  {
-   "q": "Do I need pre-opening experience?",
-   "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
+   "q": "Is SharePoint experience required?",
+   "a": "Yes. The role includes migrating data from SharePoint Online and SharePoint 2019 to Drupal.",
    "slug": "application-developer-drupal",
    "title": "Application Developer (Drupal)"
   },
   {
    "q": "Do I need to speak Maltese?",
-   "a": "No. Fluent spoken and written English is required; knowledge of Maltese or other languages is an advantage.",
+   "a": "No. An excellent command of English is required.",
    "slug": "application-developer-drupal",
    "title": "Application Developer (Drupal)"
   },
@@ -3867,38 +3873,26 @@
    "title": "Cleaner"
   },
   {
-   "q": "What does the Hotel General Manager job pay?",
-   "a": "A gross annual salary of €52,000–€55,000 depending on experience and suitability, plus a performance-related bonus of up to 10–15% of gross annual basic salary and a company-paid mobile phone.",
-   "slug": "customer-experience-assistant",
-   "title": "Customer Experience Assistant"
-  },
-  {
-   "q": "When does the hotel open?",
-   "a": "The hotel is expected to open in June 2027, subject to project readiness. The successful candidate will join sufficiently in advance to lead the pre-opening; the joining date is agreed with the applicant.",
-   "slug": "customer-experience-assistant",
-   "title": "Customer Experience Assistant"
-  },
-  {
-   "q": "How big is the hotel?",
-   "a": "It will have approximately 60 guest rooms and operate in the 3-star hotel segment in St Julian's.",
-   "slug": "customer-experience-assistant",
-   "title": "Customer Experience Assistant"
-  },
-  {
-   "q": "Who does the General Manager report to?",
-   "a": "The role reports directly to the Directors, with regular performance updates on challenges and opportunities.",
-   "slug": "customer-experience-assistant",
-   "title": "Customer Experience Assistant"
-  },
-  {
-   "q": "Do I need pre-opening experience?",
-   "a": "It is not required, but previous hotel pre-opening experience is considered a strong advantage. Senior hotel management experience is required.",
+   "q": "What does the Customer Experience Assistant job pay?",
+   "a": "The salary is competitive and is discussed with shortlisted candidates. Benefits include health insurance, a loyalty card and training and development opportunities.",
    "slug": "customer-experience-assistant",
    "title": "Customer Experience Assistant"
   },
   {
    "q": "Do I need to speak Maltese?",
-   "a": "No. Fluent spoken and written English is required; knowledge of Maltese or other languages is an advantage.",
+   "a": "Yes. Excellent written and verbal communication skills in both English and Maltese are required.",
+   "slug": "customer-experience-assistant",
+   "title": "Customer Experience Assistant"
+  },
+  {
+   "q": "What does a typical day involve?",
+   "a": "Calling customers after their appointments for feedback, following up enquiries and complaints with the relevant departments, logging cases in the CRM system and helping the Customer Experience Manager reach satisfaction targets.",
+   "slug": "customer-experience-assistant",
+   "title": "Customer Experience Assistant"
+  },
+  {
+   "q": "Is this role remote or on-site?",
+   "a": "The role is full-time and on-site in Gżira, Malta.",
    "slug": "customer-experience-assistant",
    "title": "Customer Experience Assistant"
   },
@@ -4384,7 +4378,7 @@
   },
   {
    "q": "What does this Product Executive job pay?",
-   "a": "The Product Executive position in Luqa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "a": "The Product Executive position in Luqa pays €27,000 per year, as listed on the careers page. Further pay details are discussed with shortlisted candidates.",
    "slug": "product-executive",
    "title": "Product Executive"
   },
@@ -4546,7 +4540,7 @@
   },
   {
    "q": "What does this Sales Consultant job pay?",
-   "a": "The Sales Consultant position in Marsa is offered with a competitive salary. The careers page does not list an amount; pay details are discussed with shortlisted candidates.",
+   "a": "The Sales Consultant position in Marsa pays €23,000–€30,000 per year, as listed on the careers page. Further pay details are discussed with shortlisted candidates.",
    "slug": "sales-consultant-marsa",
    "title": "Sales Consultant"
   },

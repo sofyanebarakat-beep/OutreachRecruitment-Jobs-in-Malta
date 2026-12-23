@@ -6,8 +6,15 @@
   "country": "Malta",
   "employment_type": "Full-time",
   "date_posted": "",
-  "salary": null,
-  "salary_note": "No salary given on the careers page — page must say 'Competitive salary'.",
+  "salary": {
+    "min": 23000.0,
+    "max": 30000.0,
+    "currency": "EUR",
+    "unit": "YEAR",
+    "text": "23,000-30,000 EUR / Year",
+    "source": "ats_header"
+  },
+  "salary_note": "",
   "work_mode": "On-site",
   "languages": [],
   "experience": "",
@@ -16,5 +23,5 @@
   "description_hash": "e3b0c44298fc1c14",
   "ats_url": "https://outreach-recruitment-agency.careers-page.com/jobs/2d828d55-c5eb-42f3-97bd-c2127067f26e",
   "apply_url": "https://outreach-recruitment-agency.careers-page.com/jobs/2d828d55-c5eb-42f3-97bd-c2127067f26e/apply",
-  "fetched_at": "2026-12-15T10:03:20"
+  "fetched_at": "2026-12-23T11:01:53"
 }
