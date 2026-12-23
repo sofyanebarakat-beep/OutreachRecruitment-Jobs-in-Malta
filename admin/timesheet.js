@@ -34,6 +34,33 @@
     "December",
   ];
   const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const DEFAULT_SHEETS = {
+    "2026-12": {
+      days: {
+        "2026-12-01": { start: "09:00", end: "17:00", tasks: "# Outreach Recruitment, Portal & Outreach Study\n- Managed SEO, social media, website content, applications and portal IT support.\n- Reviewed priority pages and planned improvements toward top Google positions." },
+        "2026-12-02": { start: "09:00", end: "17:00", tasks: "# Outreach Recruitment, Portal & Outreach Study\n- Updated digital content, monitored SEO and managed social platforms.\n- Reviewed application details and portal information." },
+        "2026-12-03": { start: "09:00", end: "17:00", tasks: "# Outreach Recruitment, Portal & Outreach Study\n- Maintained the websites and supported the application portal.\n- Prepared recruitment and study-related social media content." },
+        "2026-12-04": { start: "09:00", end: "17:00", tasks: "# Outreach Recruitment, Portal & Outreach Study\n- Improved SEO content and updated portal details.\n- Managed daily social media activity across the services." },
+        "2026-12-07": { start: "09:00", end: "17:00", tasks: "# Outreach Recruitment, Portal & Outreach Study\n- Published digital content and checked candidate applications.\n- Completed portal maintenance and website updates." },
+        "2026-12-08": { start: "09:00", end: "17:00", tasks: "# Outreach Recruitment, Portal & Outreach Study\n- Managed recruitment and study content, SEO and social media.\n- Provided technical support for the application portal." },
+        "2026-12-09": { start: "09:00", end: "17:00", tasks: "# Outreach Recruitment, Portal & Outreach Study\n- Updated website information and reviewed portal submissions.\n- Managed social channels and application records." },
+        "2026-12-10": { start: "09:00", end: "17:00", tasks: "# SEO, Portal & Security Skills\n- Optimized content and maintained application records across all projects.\n- Started learning website security, access control, backups and secure portal maintenance." },
+        "2026-12-11": { start: "09:00", end: "17:00", tasks: "# Project Security Review\n- Reviewed security risks across Outreach Recruitment, Outreach Study and the Application Portal.\n- Completed SEO improvements, portal updates and social scheduling." },
+        "2026-12-14": { start: "09:00", end: "17:00", tasks: "# Portal Architecture Planning\n- Assessed the existing portal structure and planned a more secure architecture.\n- Managed daily SEO, social media, content and application tasks." },
+        "2026-12-15": { start: "09:00", end: "17:00", tasks: "# Security Setup Meeting\n- Met with my brother to discuss security requirements for each project.\n- Updated recruitment and study pages and supported portal users." },
+        "2026-12-16": { start: "09:00", end: "17:00", tasks: "# GDPR Portal Review\n- Reviewed how applicant data is collected, processed, stored, accessed and removed.\n- Continued SEO monitoring, portal maintenance and social media management." },
+        "2026-12-17": { start: "09:00", end: "17:00", tasks: "# Portal Architecture Redesign\n- Planned a secure and maintainable redesign of the application portal.\n- Managed website updates, social engagement and candidate applications." },
+        "2026-12-18": { start: "09:00", end: "17:00", tasks: "# Security and Maintenance Plan\n- Prepared recurring security checks, backups, monitoring, updates and GDPR reviews.\n- Improved digital visibility and maintained online platforms." },
+        "2026-12-21": { start: "09:00", end: "17:00", tasks: "# Project Security Meeting\n- Met with my brother to begin security setup across all projects and services.\n- Managed SEO, social content, portal operations and application information." },
+        "2026-12-22": { start: "09:00", end: "17:00", tasks: "# Portal Security, GDPR & SEO Results\n- Worked on access control, privacy requirements and secure weekly maintenance.\n- Verified Google ranking changes only where both previous and current positions were recorded." },
+        "2026-12-23": { start: "09:00", end: "17:00", tasks: "# Security Implementation & Long-Term Goals\n- Defined next steps for security, GDPR and the redesigned architecture across all services.\n- Added verified SEO ranking tracking with a long-term goal of reaching the Google top 3.\n- Goal: apply these security and data-protection skills across every company service." }
+      }
+    }
+  };
+  const seededSheet = (ym) => {
+    const seed = DEFAULT_SHEETS[ym];
+    return seed ? JSON.parse(JSON.stringify(seed)) : null;
+  };
   const thisMonth = () => {
     const d = new Date();
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
@@ -92,12 +119,25 @@
         .eq("key", key)
         .maybeSingle();
       if (error) throw error;
-      return data?.value || { days: {} };
+      if (data?.value) return data.value;
+      const seed = seededSheet(ym);
+      if (seed) {
+        const { error: seedError } = await store.sb
+          .from("seo_settings")
+          .upsert({ key, value: seed, updated_at: new Date().toISOString() });
+        if (seedError) throw seedError;
+        return seed;
+      }
+      return { days: {} };
     }
     try {
-      return JSON.parse(localStorage.getItem(key) || "null") || { days: {} };
+      const saved = JSON.parse(localStorage.getItem(key) || "null");
+      if (saved) return saved;
+      const seed = seededSheet(ym);
+      if (seed) localStorage.setItem(key, JSON.stringify(seed));
+      return seed || { days: {} };
     } catch {
-      return { days: {} };
+      return seededSheet(ym) || { days: {} };
     }
   }
   async function save(store, ym, value) {
