@@ -172,6 +172,46 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+HEADER_SALARY_RE = re.compile(
+    r">\s*([\d][\d,.]*)\s*(?:-|–)?\s*([\d][\d,.]*)?\s*(?:EUR|€)\s*/\s*(Hour|Day|Week|Month|Year)\b", re.I)
+
+
+def salary_from_header(page_html: str) -> dict | None:
+    """The salary chip in the careers page's job header ("8-11 EUR / Hour"). Some jobs publish
+    no JSON-LD at all, but the employer's figure is still shown here."""
+    m = HEADER_SALARY_RE.search(page_html)
+    if not m:
+        return None
+    try:
+        lo = float(m.group(1).replace(",", ""))
+        hi = float((m.group(2) or m.group(1)).replace(",", ""))
+    except ValueError:
+        return None
+    if not 0 < lo <= hi:
+        return None
+    return {"min": lo, "max": hi, "currency": "EUR", "unit": m.group(3).upper(),
+            "text": re.sub(r"\s+", " ", m.group(0).lstrip(">")).strip(), "source": "ats_header"}
+
+
+HEADER_LOCATION_RE = re.compile(r'M12 22C16 18[^"]*".*?</svg>\s*([^<\n]+?)\s*</li>', re.S)
+HEADER_TITLE_RE = re.compile(r"<title>\s*(.*?)\s*\|\s*Outreach Recruitment Agency\s*</title>", re.S | re.I)
+
+
+def header_facts(page_html: str) -> dict:
+    """Title and "City, Country" from the visible job header — used only when the careers page
+    publishes no JSON-LD (some jobs have none; the parser used to default those to Malta)."""
+    out = {}
+    m = HEADER_LOCATION_RE.search(page_html)
+    if m:
+        parts = [p.strip() for p in htmllib.unescape(m.group(1)).split(",") if p.strip()]
+        if len(parts) >= 2:
+            out["city"], out["country"] = parts[0], parts[-1]
+    t = HEADER_TITLE_RE.search(page_html)
+    if t:
+        out["title"] = htmllib.unescape(t.group(1)).strip()
+    return out
+
+
 def parse_job_page(uuid: str, page_html: str) -> dict:
     posting: dict = {}
     for block in JSONLD_RE.findall(page_html):
@@ -187,15 +227,17 @@ def parse_job_page(uuid: str, page_html: str) -> dict:
     address = (posting.get("jobLocation") or {}).get("address", {}) if isinstance(
         posting.get("jobLocation"), dict) else {}
     title = htmllib.unescape(posting.get("title", "")).strip()
-    salary = plausible_unit(salary_from_schema(posting) or salary_from_text(text))
+    salary = plausible_unit(salary_from_schema(posting) or salary_from_header(page_html)
+                            or salary_from_text(text))
     etype = posting.get("employmentType", "")
     etype = etype[0] if isinstance(etype, list) and etype else etype
+    head = {} if (title and address) else header_facts(page_html)
     return {
         "uuid": uuid,
-        "title": title,
-        "city": htmllib.unescape(address.get("addressLocality", "")).strip(),
+        "title": title or head.get("title", ""),
+        "city": htmllib.unescape(address.get("addressLocality", "")).strip() or head.get("city", ""),
         "region": address.get("addressRegion", ""),
-        "country": address.get("addressCountry", "Malta") or "Malta",
+        "country": address.get("addressCountry") or head.get("country") or "Malta",
         "employment_type": {"FULL_TIME": "Full-time", "PART_TIME": "Part-time", "CONTRACTOR": "Contract",
                             "TEMPORARY": "Temporary", "INTERN": "Internship"}.get(str(etype), "Full-time"),
         "date_posted": str(posting.get("datePosted", ""))[:10],

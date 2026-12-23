@@ -153,9 +153,7 @@ def fix_jsonld(content):
         if obj.get('@type') != 'JobPosting':
             return m.group(0)
         changed = False
-        if not obj.get('validThrough'):
-            obj['validThrough'] = '2026-12-31'
-            changed = True
+        # validThrough is NOT defaulted: omit it when the expiry is unknown (Google guidance).
         if not obj.get('employmentType'):
             obj['employmentType'] = 'FULL_TIME'
             changed = True

@@ -6,8 +6,15 @@
   "country": "Malta",
   "employment_type": "Full-time",
   "date_posted": "",
-  "salary": null,
-  "salary_note": "No salary given on the careers page — page must say 'Competitive salary'.",
+  "salary": {
+    "min": 8.0,
+    "max": 11.0,
+    "currency": "EUR",
+    "unit": "HOUR",
+    "text": "8-11 EUR / Hour",
+    "source": "ats_header"
+  },
+  "salary_note": "",
   "work_mode": "On-site",
   "languages": [],
   "experience": "",

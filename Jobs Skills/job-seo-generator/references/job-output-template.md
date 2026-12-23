@@ -133,7 +133,7 @@ Include:
 - Visa Sponsorship and Relocation Assistance — include only when explicitly stated
 - Reporting To — include only when the reporting line is stated or can be inferred
 - Contract Duration — include for temporary or fixed-term roles
-- Application Deadline — visible date matching validThrough
+- Application Deadline — only for a real employer deadline (matching validThrough); otherwise omit
 - Neighbourhood or Location Description — one sentence describing the area, for example "Located in St Julian's, near Spinola Bay and the Paceville entertainment district" — include when the city is known
 - Response Timeline — always include: "We aim to respond to all applications within 3–5 business days"
 - Why Join This Company
@@ -163,7 +163,7 @@ Include values for:
 - `title`
 - `description`
 - `datePosted`
-- `validThrough`
+- `validThrough` (only for a real employer deadline — otherwise omit)
 - `employmentType`
 - `workHours`
 - `occupationalCategory`
@@ -182,7 +182,7 @@ Include values for:
 - `incentiveCompensation` — only when bonus, commission, or tips apply
 - `skills`
 - `jobBenefits`
-- `directApply`
+- `directApply` (false: residence check before the form)
 
 Also include:
 
@@ -412,7 +412,7 @@ Confirm all of the following before finalizing:
 - Location is consistent across visible content and schema fields
 - Salary appears only if visible on the page
 - baseSalary paired with salaryCurrency: EUR
-- validThrough is present in schema and visible on the page
+- validThrough only when the employer gave a real deadline (never an invented date)
 - employmentType is present and matches visible content
 - experienceRequirements is present and visible on the page
 - educationRequirements is present and visible on the page
@@ -430,7 +430,7 @@ Confirm all of the following before finalizing:
 - Similar Jobs section is present
 - Latest Jobs section is present
 - People Also Viewed section is present
-- Application deadline is visible on the page
+- Application deadline shown only when the employer gave one
 - Page word count is at least 300 words
 - About the Company paragraph is present
 - Job detail metadata grid includes Category, Employment Type, Work Mode, Job Type, and Target Location

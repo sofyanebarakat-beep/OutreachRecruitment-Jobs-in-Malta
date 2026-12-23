@@ -6,7 +6,11 @@ Run this every ~3 months to keep listings fresh in Google Jobs.
 
 Usage: python3 refresh_valid_through.py
 """
-import os, re
+import os, re, sys
+
+# RETIRED 2026-12-23: pushing validThrough forward invents an expiry date Google says to omit
+# when unknown. Open jobs carry no validThrough; closed jobs get a past one (job_page_state.py).
+sys.exit("refresh_valid_through.py is retired — see tools/job_page_state.py (open_jobposting).")
 from datetime import date, timedelta
 
 BASE = os.path.dirname(os.path.abspath(__file__))

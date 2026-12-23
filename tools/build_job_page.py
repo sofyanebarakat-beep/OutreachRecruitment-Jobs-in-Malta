@@ -85,9 +85,11 @@ def build(spec: dict) -> str:
         d = json.loads(m.group(2))
         t = d.get("@type")
         if t == "JobPosting":
+            d.pop("validThrough", None)  # no invented expiry; a verified deadline goes in the spec
+            if sp.get("application_deadline"):
+                d["validThrough"] = f"{sp['application_deadline']}T23:59:59"
             d.update({
-                "title": title, "description": desc_html, "datePosted": sp["date_posted"], "dateModified": today,
-                "validThrough": "2029-12-30", "url": url,
+                "title": title, "description": desc_html, "datePosted": sp["date_posted"], "dateModified": today, "url": url,
                 "employmentType": sp["employment_types"][0] if len(sp["employment_types"]) == 1 else sp["employment_types"],
                 "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress",
                                 "addressLocality": city, "addressRegion": "Malta", "addressCountry": "MT"}},
@@ -253,9 +255,11 @@ def publish(sp: dict) -> None:
     entry = {"slug": sp["slug"], "title": sp["title"], "category": sp["category"],
              "location": sp.get("registry_location", sp["city_full"]), "location_slug": sp.get("registry_location", sp["city_full"]).lower(),
              "employment_type": "Full-Time" if "FULL_TIME" in sp["employment_types"] else "Part-Time", "work_mode": "On-Site",
-             "date": sp["date_posted"], "valid_through": "2029-12-30",
+             "date": sp["date_posted"],
              "apply_url": f"{ATS}/jobs/{sp['uuid']}/apply", "keywords": sp.get("keywords", ""), "featured": True,
              "lastmod": date.today().isoformat()}
+    if sp.get("application_deadline"):
+        entry["application_deadline"] = sp["application_deadline"]
     if sp.get("salary"):
         entry["salary"] = sp["salary"]["label"]
     if sp["job_type"] == "Subcontracting":

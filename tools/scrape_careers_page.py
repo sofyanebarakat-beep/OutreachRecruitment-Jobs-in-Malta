@@ -458,7 +458,7 @@ def jobs_to_csv(jobs: list[dict], path: Path) -> None:
                 "closing":         j["closing"],
                 "keywords":        "",
                 "date":            "2026-06-09",
-                "valid_through":   "2026-12-31",
+                "valid_through":   "",  # no invented expiry
                 "featured":        "true",
             })
     print(f"  CSV written → {path}")

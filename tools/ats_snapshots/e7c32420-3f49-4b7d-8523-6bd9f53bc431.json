@@ -6,8 +6,15 @@
   "country": "Malta",
   "employment_type": "Full-time",
   "date_posted": "",
-  "salary": null,
-  "salary_note": "No salary given on the careers page — page must say 'Competitive salary'.",
+  "salary": {
+    "min": 2000.0,
+    "max": 2000.0,
+    "currency": "EUR",
+    "unit": "MONTH",
+    "text": "2,000 EUR / Month",
+    "source": "ats_header"
+  },
+  "salary_note": "",
   "work_mode": "On-site",
   "languages": [],
   "experience": "",

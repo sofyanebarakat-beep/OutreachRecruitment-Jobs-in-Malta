@@ -24,7 +24,8 @@ TODAY = date.today().isoformat()
 EMPLOYMENT = {"FULL_TIME", "PART_TIME", "CONTRACTOR", "TEMPORARY", "INTERN", "VOLUNTEER", "PER_DIEM", "OTHER"}
 UNITS = {"HOUR", "DAY", "WEEK", "MONTH", "YEAR"}
 REQUIRED = ["title", "description", "datePosted", "hiringOrganization"]
-RECOMMENDED = ["validThrough", "employmentType", "identifier", "baseSalary", "directApply"]
+# validThrough is not counted: open jobs without a verified employer deadline must omit it.
+RECOMMENDED = ["employmentType", "identifier", "baseSalary", "directApply"]
 TITLE_JUNK = re.compile(r"apply|urgent|hiring|immediate|€|\beur\b|salary|\bper (hour|month|year)\b|[!*|]|"
                         r"\b(in|–|-) ?malta\b|job in|jobs in|position closed", re.I)
 COUNTRY = {"Malta": "MT", "France": "FR", "Italy": "IT", "United Kingdom": "GB", "Germany": "DE",
@@ -116,6 +117,8 @@ def audit_job(job: dict) -> dict:
         r["errors"].append(f"open job but validThrough in the past ({vt})")
     if status != "active" and (not vt or vt >= TODAY):
         r["errors"].append(f"closed job still eligible (validThrough {vt or 'missing'})")
+    if status == "active" and vt and vt != str(job.get("application_deadline", ""))[:10]:
+        r["errors"].append(f"open job has an unverified validThrough ({vt})")
     if vt:
         r["validThrough"] = vt
     # employment type

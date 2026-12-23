@@ -27,6 +27,8 @@ It also fixes small baseSalary / address shape problems:
   * hiringOrganization "Outreach Recruitment" becomes {"name": "confidential"}:
     Outreach recruits on behalf of undisclosed clients, and Google asks staffing
     agencies hiring for an anonymous employer to use the value "confidential".
+  * directApply becomes false on pages with the residence check (job-eligibility-gate):
+    Google's direct apply means no intermediate steps and no information given twice.
 
 baseSalary is never added when the source gives no salary.
 
@@ -202,7 +204,15 @@ def fix_hiring_org(posting: dict) -> None:
         posting["hiringOrganization"] = {"@type": "Organization", "name": "confidential"}
 
 
-def normalize_posting(p: dict) -> dict:
+def fix_direct_apply(posting: dict, gated: bool) -> None:
+    """Pages with the residence check (job-eligibility-gate.js) are not "direct apply" in Google's
+    sense: the visitor gives their country, confirms, continues, then fills the form — information
+    is provided more than once with an intermediate step. So directApply is false there."""
+    if gated and posting.get("directApply") is not False:
+        posting["directApply"] = False
+
+
+def normalize_posting(p: dict, gated: bool = False) -> dict:
     if "experienceRequirements" in p:
         v = experience_value(p["experienceRequirements"])
         if v is None:
@@ -218,25 +228,28 @@ def normalize_posting(p: dict) -> dict:
     fix_salary(p)
     fix_address(p)
     fix_hiring_org(p)
+    fix_direct_apply(p, gated)
     return p
 
 
-def _walk(node) -> None:
+def _walk(node, gated: bool = False) -> None:
     if isinstance(node, list):
         for x in node:
-            _walk(x)
+            _walk(x, gated)
     elif isinstance(node, dict):
         if node.get("@type") == "JobPosting":
-            normalize_posting(node)
+            normalize_posting(node, gated)
         for k in ("@graph", "itemListElement", "item", "mainEntity"):
             if k in node:
-                _walk(node[k])
+                _walk(node[k], gated)
 
 
 LD_RE = re.compile(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
 
 
 def normalize_html(html: str) -> str:
+    gated = "job-eligibility-gate" in html  # residence check before the application form
+
     def repl(m):
         body = m.group(2)
         if "JobPosting" not in body:
@@ -246,7 +259,7 @@ def normalize_html(html: str) -> str:
         except json.JSONDecodeError:
             return m.group(0)
         before = json.dumps(data, sort_keys=True)
-        _walk(data)
+        _walk(data, gated)
         if json.dumps(data, sort_keys=True) == before:
             return m.group(0)
         lead = body[: len(body) - len(body.lstrip())]

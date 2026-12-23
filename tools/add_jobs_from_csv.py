@@ -37,7 +37,8 @@ offer            Pipe-separated list items  (leave blank for generic defaults)
 closing          Closing "How to Apply" sentence  (leave blank for generic)
 keywords         Extra search keywords (space-separated; title/location auto-added)
 date             Date posted  YYYY-MM-DD  (default: today)
-valid_through    Expiry date  YYYY-MM-DD  (default: one year from today)
+valid_through    Employer application deadline YYYY-MM-DD — only a REAL one. Leave blank
+                 when unknown: the page then has no validThrough (Google: omit when unknown).
 featured         true | false  (default: true)
 """
 from __future__ import annotations
@@ -409,7 +410,8 @@ def generate_job_page(job: dict, other_jobs: list[dict] | None = None) -> str:
     # ── 15. JobPosting JSON-LD schema ─────────────────────────────────────────
     html = re.sub(r'"title":\s*"[^"]*"', f'"title": "{title}"', html, count=1)
     html = re.sub(r'"datePosted":\s*"[^"]*"', f'"datePosted": "{date_posted}"', html, count=1)
-    html = re.sub(r'"validThrough":\s*"[^"]*"', f'"validThrough": "{valid_thru}"', html, count=1)
+    if valid_thru:
+        html = re.sub(r'"validThrough":\s*"[^"]*"', f'"validThrough": "{valid_thru}"', html, count=1)
     html = re.sub(r'"streetAddress":\s*"[^"]*"', f'"streetAddress": "{city}, Malta"', html, count=1)
     html = re.sub(r'"addressLocality":\s*"[^"]*"', f'"addressLocality": "{city}"', html, count=1)
     html = re.sub(r'"employmentType":\s*"[^"]*"', f'"employmentType": "{emp_type_schema(emp_type)}"', html, count=1)
@@ -684,7 +686,7 @@ def parse_csv(csv_path: Path) -> list[dict]:
                 "closing":         row.get("closing", ""),
                 "keywords":        row.get("keywords", ""),
                 "date":            row.get("date", today).strip() or today,
-                "valid_through":   row.get("valid_through", one_year).strip() or one_year,
+                "valid_through":   (row.get("valid_through") or "").strip(),  # never invented
                 "featured":        row.get("featured", "true").strip().lower() != "false",
             }
             job["keywords"] = auto_keywords(job)
@@ -726,6 +728,8 @@ def main(csv_path: str) -> None:
             html = generate_job_page(job, other_jobs=registry)
             # Google-valid enums for experience/educationRequirements (GSC warnings)
             html = normalize_html(html)
+            from job_page_state import open_jobposting
+            html = open_jobposting(html, job["valid_through"] or None)  # template date never survives
         except Exception as e:
             print(f"  ERROR generating {slug}: {e}")
             continue
@@ -744,6 +748,10 @@ def main(csv_path: str) -> None:
             ["slug","title","category","location","location_slug",
              "employment_type","work_mode","date","valid_through",
              "apply_url","keywords","featured"]}
+        if not registry_entry["valid_through"]:
+            registry_entry.pop("valid_through")  # open with no known expiry
+        else:
+            registry_entry["application_deadline"] = registry_entry["valid_through"]
         registry.append(registry_entry)
         existing.add(slug)
         added.append(slug)

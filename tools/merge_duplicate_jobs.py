@@ -31,7 +31,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 REGISTRY_PATH = ROOT / "tools" / "jobs_registry.json"
 REDIRECTS_PATH = ROOT / "tools" / "job_redirects.json"
 SITE = "https://outreachrecruitment.net"
-OPEN_VALID_THROUGH = "2029-12-30"
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 SKIP_DIRS = {".git", "node_modules", "reports", "admin", "components", "images", "assets"}
 
@@ -132,7 +131,7 @@ def run(dry: bool = False) -> dict:
                                      if d.get("category") not in (None, "", "General")), keep.get("category"))
         if m["open"]:
             keep.pop("status", None)
-            keep["valid_through"] = OPEN_VALID_THROUGH
+            keep.pop("valid_through", None)  # open: no invented expiry
         for d in m["drop"]:
             registry.remove(d)
             if d["slug"] == keep["slug"]:
@@ -155,14 +154,9 @@ def run(dry: bool = False) -> dict:
     REDIRECTS_PATH.write_text(json.dumps(dict(sorted(redirects.items())), indent=2) + "\n", encoding="utf-8")
     out["touched"] += rewrite_links(old_to_new, stub_files)
     for m in merges:  # page shows open/closed to match the merged entry
-        out["touched"] += job_page_state.set_state(m["keep"]["slug"], not m["open"])
-        if m["open"]:
-            for f in job_page_state.pages(m["keep"]["slug"]):
-                text = f.read_text(encoding="utf-8")
-                new = re.sub(r'("validThrough"\s*:\s*)"[^"]*"', rf'\1"{OPEN_VALID_THROUGH}"', text)
-                if new != text:
-                    f.write_text(new, encoding="utf-8")
-                    out["touched"].append(str(f.relative_to(ROOT)))
+        # open: validThrough removed (or the verified deadline); closed: a past validThrough
+        out["touched"] += job_page_state.set_state(m["keep"]["slug"], not m["open"],
+                                                   m["keep"].get("application_deadline"))
     out["touched"] = sorted(set(out["touched"]))
     return out
 

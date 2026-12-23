@@ -206,6 +206,9 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
     path = ROOT / "jobs" / "index.html"
     html = path.read_text(encoding="utf-8")
     n        = len(all_jobs)
+    # "in Malta" claims count Malta/Gozo jobs only; the grid and neutral counters list every job.
+    malta_jobs = [j for j in all_jobs if is_malta_job(j)]
+    malta_n    = len(malta_jobs)
     featured = sum(1 for j in all_jobs if j.get("featured"))
     featured_display = min(featured, FEATURED_DISPLAY_LIMIT)
     updated_dates = [
@@ -257,7 +260,7 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
     html, headline_count = re.subn(
         r'(<h2\b[^>]*>)Browse\s+\d+\+?\s+current job vacancies in Malta'
         r'(?:\s*[—-]\s*updated\s+[^<]*)?(</h2>)',
-        rf'\g<1>Browse {open_n} current job vacancies in Malta{headline_update}\g<2>',
+        rf'\g<1>Browse {malta_n} current job vacancies in Malta{headline_update}\g<2>',
         html,
         count=1,
         flags=re.I,
@@ -266,12 +269,12 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         raise RuntimeError("Jobs freshness headline not found; refusing to publish stale count/date")
     html = re.sub(
         r'\d+\+ current job vacancies in Malta',
-        f'{open_n} current job vacancies in Malta',
+        f'{malta_n} current job vacancies in Malta',
         html,
     )
-    html = upsert_jobs_answer(html, all_jobs, open_n, latest_update)
-    html = upsert_jobs_facts(html, all_jobs, latest_update)
-    html = upsert_jobs_browse_links(html, all_jobs)
+    html = upsert_jobs_answer(html, malta_jobs, malta_n, latest_update, international_note(all_jobs))
+    html = upsert_jobs_facts(html, malta_jobs, latest_update, international_note(all_jobs))
+    html = upsert_jobs_browse_links(html, malta_jobs)
     html = upsert_jobs_sort(html)
     html = upsert_jobs_sort_script(html)
     if '/assets/jobs-week-2.css' not in html:
@@ -344,8 +347,9 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
         rf'\g<1>{loc_opts}\2', html, count=1, flags=re.S,
     )
 
-    html = update_jobs_guide_counts(html, all_jobs)
-    html = update_jobs_page_meta(html, open_n, all_jobs)
+    html = update_jobs_guide_counts(html, malta_jobs)
+    html = update_jobs_page_meta(html, malta_n, malta_jobs)
+    html = update_jobs_itemlist_description(html, all_jobs)
 
     path.write_text(html, encoding="utf-8")
     print(f"  jobs/index.html — {n} job(s), {featured} featured, {len(cats)} categories")
@@ -364,7 +368,7 @@ def _sector(name: str) -> str:
     return " ".join(w if (w.isupper() and len(w) > 1) else w.lower() for w in name.split())
 
 
-def upsert_jobs_answer(html: str, open_jobs: list[dict], open_n: int, day: date) -> str:
+def upsert_jobs_answer(html: str, open_jobs: list[dict], open_n: int, day: date, abroad: str = "") -> str:
     """Answer block right under the /jobs/ H1 + subtitle (40–60 words), rebuilt from the registry on every run."""
     counts: dict[str, int] = {}
     for j in open_jobs:
@@ -375,7 +379,8 @@ def upsert_jobs_answer(html: str, open_jobs: list[dict], open_n: int, day: date)
     text = (f"{open_n} open jobs in Malta today, updated {day.day} {day.strftime('%B %Y')}. "
             + (f"Most roles are in {sectors}; " if sectors else "")
             + f"{with_salary} publish a salary. EU/EEA citizens can apply directly. Non-EU candidates need a work permit "
-              "(Single Permit) arranged with the employer. Every role is checked by our recruitment team before it goes live.")
+              "(Single Permit) arranged with the employer. Every role is checked by our recruitment team before it goes live."
+            + (f" Also listed: {abroad}." if abroad else ""))
     block = ('<p class="jobs-answer" id="jobs-answer" style="max-width:680px;margin:.9rem auto 0;font-size:1.05rem;'
              f'line-height:1.6;">{escape(text, quote=False)}</p>')
     if ANSWER_RE.search(html):
@@ -396,6 +401,22 @@ def _annual_salary_bounds(salary: str) -> tuple[int, int] | None:
     return min(values), max(values)
 
 
+def is_malta_job(job: dict) -> bool:
+    """Located in Malta or Gozo (registry location ends in "Malta"). Every "in Malta" count on
+    /jobs/ uses only these; roles abroad (e.g. Biot, France) stay listed but are counted apart."""
+    return job.get("location", "").split(",")[-1].strip().lower() in ("malta", "gozo")
+
+
+def international_note(jobs: list[dict]) -> str:
+    """'3 international roles in France' — empty when every open job is in Malta."""
+    abroad = [j for j in jobs if not is_malta_job(j)]
+    if not abroad:
+        return ""
+    countries = sorted({j.get("location", "").split(",")[-1].strip() or "abroad" for j in abroad})
+    where = ", ".join(countries[:-1]) + " and " + countries[-1] if len(countries) > 1 else countries[0]
+    return f"{len(abroad)} international {'role' if len(abroad) == 1 else 'roles'} in {where}"
+
+
 def _malta_town(job: dict) -> str | None:
     parts = [p.strip() for p in job.get("location", "").split(",")]
     if len(parts) < 2 or parts[-1].lower() != "malta":
@@ -405,7 +426,7 @@ def _malta_town(job: dict) -> str | None:
     return parts[0]
 
 
-def upsert_jobs_facts(html: str, jobs: list[dict], day: date) -> str:
+def upsert_jobs_facts(html: str, jobs: list[dict], day: date, abroad: str = "") -> str:
     sectors = Counter(j["category"] for j in jobs).most_common(5)
     towns = Counter(t for j in jobs if (t := _malta_town(j))).most_common(3)
     salaries = [j["salary"] for j in jobs if j.get("salary")]
@@ -418,11 +439,12 @@ def upsert_jobs_facts(html: str, jobs: list[dict], day: date) -> str:
                   "(gross, annualised where monthly pay is published)") if bounds else ""
     block = ('<!-- jobs-facts:start --><section class="jobs-facts" aria-labelledby="jobs-facts-title">'
              '<h2 id="jobs-facts-title">Jobs in Malta at a glance</h2><ul>'
-             f'<li>Open vacancies: <strong>{len(jobs)}</strong> · New in the last 7 days: <strong>{new_count}</strong></li>'
+             f'<li>Open vacancies in Malta: <strong>{len(jobs)}</strong> · New in the last 7 days: <strong>{new_count}</strong></li>'
              f'<li>Top sectors: {sector_text}</li>'
              f'<li>Salary shown: <strong>{len(salaries)}</strong> jobs{range_text}</li>'
              f'<li>Top towns: {town_text}</li>'
-             f'<li>Last updated: {day.day} {day.strftime("%B %Y")}. Source: Outreach Recruitment live listings</li>'
+             + (f'<li>Also listed below: {escape(abroad)} (not included in the Malta figures)</li>' if abroad else '')
+             + f'<li>Last updated: {day.day} {day.strftime("%B %Y")}. Source: Outreach Recruitment live listings</li>'
              '</ul></section><!-- jobs-facts:end -->')
     if FACTS_RE.search(html):
         return FACTS_RE.sub(lambda _: block, html, count=1)
@@ -438,7 +460,7 @@ def update_jobs_guide_counts(html: str, jobs: list[dict]) -> str:
     """Live numbers inside the candidate guide (cards 4 and 5): open roles, salaries shown, largest sectors."""
     salaries = [j["salary"] for j in jobs if j.get("salary")]
     bounds = [b for s in salaries if (b := _annual_salary_bounds(s))]
-    pay = f"<p>Among the <strong>{len(jobs)} open roles</strong> currently listed, <strong>{len(salaries)} publish pay</strong>."
+    pay = f"<p>Among the <strong>{len(jobs)} open roles in Malta</strong> currently listed, <strong>{len(salaries)} publish pay</strong>."
     if bounds:
         pay += (f" The annualised advertised range runs from approximately <strong>€{min(b[0] for b in bounds):,} to "
                 f"€{max(b[1] for b in bounds):,} gross per year</strong>; some roles quote hourly or monthly pay instead.")
@@ -446,7 +468,7 @@ def update_jobs_guide_counts(html: str, jobs: list[dict]) -> str:
     top = [f"<strong>{escape(_sector(name).replace(' & ', ' and '))} ({count})</strong>"
            for name, count in Counter(j["category"] for j in jobs).most_common(5)]
     listed = ", ".join(top[:-1]) + f", and {top[-1]}" if len(top) > 1 else "".join(top)
-    sectors = f"<p>The largest groups in today’s live listings are {listed}.</p>"
+    sectors = f"<p>The largest groups in today’s live Malta listings are {listed}.</p>"
     for pattern, text in ((GUIDE_SALARY_RE, pay), (GUIDE_SECTORS_RE, sectors)):
         html, n = pattern.subn(lambda m, t=text: m.group(1) + t, html, count=1)
         if not n:
@@ -546,6 +568,20 @@ def update_jobs_page_meta(html: str, open_n: int, open_jobs: list[dict] | None =
         if not k:
             print(f"  WARNING: /jobs/ meta tag not found: {pat[:40]}")
     return html
+
+ITEMLIST_DESC_RE = re.compile(r'("@type": "ItemList",\s*(?:"@id": "[^"]*",\s*)?"name": "[^"]*",\s*"description": ")[^"]*(")')
+
+
+def update_jobs_itemlist_description(html: str, all_jobs: list[dict]) -> str:
+    """The ItemList lists every open job (numberOfItems = all cards); say so when some are abroad."""
+    abroad = international_note(all_jobs)
+    desc = ("Browse current job vacancies in Malta through Outreach Recruitment Agency"
+            + (f", plus {abroad}." if abroad else "."))
+    html, k = ITEMLIST_DESC_RE.subn(lambda m: m.group(1) + desc + m.group(2), html, count=1)
+    if not k:
+        print("  WARNING: /jobs/ ItemList description not found")
+    return html
+
 
 def update_jobs_sitemap(all_jobs: list[dict], today: str) -> None:
     jobs_sorted = sorted(all_jobs, key=lambda j: (j["date"], j["slug"]), reverse=True)
