@@ -211,9 +211,9 @@ Required schema fields:
 - `title`: clean job title only, no salary, no location, no promotional text
 - `description`: full HTML-safe job description visible on the page
 - `datePosted`: ISO date when the job was published
-- `validThrough`: ISO date when the job expires — must also be visible on the page
+- `validThrough`: ONLY when the employer gave a real application deadline (then also visible on the page). Otherwise omit it: Google says "if you do not know when the job will expire, do not include this property". Never invent a date such as 2029-12-30
 - `employmentType`: FULL_TIME, PART_TIME, CONTRACTOR, TEMPORARY, INTERN, VOLUNTEER, PER_DIEM, or OTHER
-- `hiringOrganization`: name, sameAs URL, and logo — use Outreach Recruitment Ltd and its website by default
+- `hiringOrganization`: `{"@type": "Organization", "name": "confidential"}` — Outreach recruits for undisclosed clients (Google's value for anonymous employers); never name Outreach as the employer
 - `jobLocation`: streetAddress, addressLocality (city), addressRegion (Malta), addressCountry (MT)
 - `baseSalary`: include only when salary is visible on the page — must use `unitText` (MONTH or YEAR) and `value` with `minValue`, `maxValue`, and `@type: QuantitativeValue`
 - `salaryCurrency`: must be `EUR` whenever `baseSalary` is included
@@ -227,7 +227,7 @@ Required schema fields:
 - `workHours`: shift pattern or working hours, for example "Monday to Friday, 08:00–17:00" or "40 hours per week"
 - `occupationalCategory`: O*NET or ISCO category when inferable
 - `industry`: the industry sector, for example "Hospitality", "Finance", "Information Technology"
-- `directApply`: `true` only when candidates can apply directly through the Outreach Recruitment platform or a direct employer application link
+- `directApply`: `false` on Outreach job pages — the residence check comes before the application form, which Google does not count as direct apply
 - `identifier`: `@type: PropertyValue`, `name`: reference number label, `value`: actual reference number
 - `jobLocationType`: include `TELECOMMUTE` only for fully remote roles — omit for on-site roles
 - `applicantLocationRequirements`: set based on Candidate Origin field — `Malta` for Malta residents, `European Union` for EU relocating, `Worldwide` for International, standard Malta for Open
@@ -291,7 +291,7 @@ Every full job page must include all of the following visible sections:
 - Visa Sponsorship and Relocation Assistance — include only when explicitly stated
 - Reporting To — include only when the reporting line is stated or inferable
 - Contract Duration — include for temporary or fixed-term roles
-- Application Deadline — visible date matching `validThrough`
+- Application Deadline — only when the employer gave a real deadline (matching `validThrough`); otherwise leave it out
 - Response Timeline — always include: "We aim to respond to all applications within 3–5 business days"
 - How to Apply — clear instructions and application URL
 - Neighbourhood or Location Description — one sentence describing the area, for example "Located in St Julian's, near Spinola Bay and the Paceville entertainment district" — include when the city is known
@@ -323,8 +323,8 @@ Turn the strongest 4-6 questions into the FAQ section. Only answer with details 
 For active job postings:
 
 - Use a clear `datePosted` when available.
-- Use a clear `validThrough` when available.
-- If the expiry date is missing, mark it as `Not specified` and do not invent one.
+- Use `validThrough` only for a real employer deadline.
+- If the expiry date is missing, omit `validThrough` and do not invent one.
 - Do not present expired jobs as active.
 - Recommend reviewing or refreshing active job pages every 14-30 days.
 - Keep expiry dates, salary, location, and application URLs consistent across visible content and schema fields.
@@ -595,7 +595,7 @@ Do not use the Salary field in the details grid. The Job Target field replaces i
 - Place the primary keyword naturally in the SEO title, H1, first paragraph, and meta description when it reads well.
 - Include internal link suggestions for relevant job category, location, and industry pages.
 - Include an FAQ section for full job page outputs unless the user asks for structured data only.
-- Include `directApply` in schema only when candidates can apply directly on the Outreach Recruitment platform or another direct employer/recruiter application page.
+- Set `directApply` to `false` on Outreach job pages (residence check before the form).
 
 ## Quality Checks
 
@@ -607,10 +607,10 @@ Before finalizing, verify:
 - Meta title contains "Malta" for Malta roles.
 - Meta description is between 120 and 155 characters and includes "Apply now" or "Apply today".
 - Location city, region, and country are realistic and consistent.
-- Employer is `Outreach Recruitment Ltd` unless the user provides another authorized hiring organization.
+- Schema `hiringOrganization` is `"confidential"` (Outreach is the recruiter, not the employer) unless the user provides an authorized, publicly disclosed hiring organization.
 - Salary appears only if it will also be visible on the page.
 - `salaryCurrency` is set to `EUR` whenever `baseSalary` is included.
-- `validThrough` is present and visible on the page.
+- `validThrough` is absent unless the employer gave a real deadline (then visible on the page too).
 - `employmentType` is present and matches visible content.
 - `experienceRequirements` is present and visible on the page.
 - `educationRequirements` is present and visible on the page.

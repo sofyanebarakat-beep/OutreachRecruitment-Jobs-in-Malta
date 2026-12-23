@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import sync_job_listings as SJL  # noqa: E402
 from normalize_jobposting_enums import normalize_posting  # noqa: E402
+from job_page_state import open_html  # noqa: E402
 
 SITE = "https://outreachrecruitment.net"
 ATS = "https://outreach-recruitment-agency.careers-page.com"
@@ -55,7 +56,8 @@ def build(spec: dict) -> str:
     assert len(meta_title) <= 60, f"meta title {len(meta_title)} > 60"
     assert 120 <= len(sp["meta_desc"]) <= 155, f"meta description {len(sp['meta_desc'])} not 120–155"
 
-    s = TEMPLATE.read_text(encoding="utf-8")
+    # The template job may itself be closed: always start from its open version.
+    s = open_html(TEMPLATE.read_text(encoding="utf-8"))
     old_uuid = re.search(r"careers-page\.com/jobs/([0-9a-f-]{36})/apply", s).group(1)
 
     # head
@@ -83,12 +85,14 @@ def build(spec: dict) -> str:
         d = json.loads(m.group(2))
         t = d.get("@type")
         if t == "JobPosting":
+            d.pop("validThrough", None)  # no invented expiry; a verified deadline goes in the spec
+            if sp.get("application_deadline"):
+                d["validThrough"] = f"{sp['application_deadline']}T23:59:59"
             d.update({
-                "title": title, "description": desc_html, "datePosted": sp["date_posted"], "dateModified": today,
-                "validThrough": "2029-12-30", "url": url,
+                "title": title, "description": desc_html, "datePosted": sp["date_posted"], "dateModified": today, "url": url,
                 "employmentType": sp["employment_types"][0] if len(sp["employment_types"]) == 1 else sp["employment_types"],
-                "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": city_full,
-                                "addressLocality": city, "addressRegion": "Malta", "postalCode": "0000", "addressCountry": "MT"}},
+                "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress",
+                                "addressLocality": city, "addressRegion": "Malta", "addressCountry": "MT"}},
                 "identifier": {"@type": "PropertyValue", "name": "Outreach Recruitment Ltd", "value": slug},
                 "occupationalCategory": sp["occupational_category"], "industry": sp["industry"],
                 "experienceRequirements": sp["experience"], "qualifications": sp["qualifications"],
@@ -251,9 +255,11 @@ def publish(sp: dict) -> None:
     entry = {"slug": sp["slug"], "title": sp["title"], "category": sp["category"],
              "location": sp.get("registry_location", sp["city_full"]), "location_slug": sp.get("registry_location", sp["city_full"]).lower(),
              "employment_type": "Full-Time" if "FULL_TIME" in sp["employment_types"] else "Part-Time", "work_mode": "On-Site",
-             "date": sp["date_posted"], "valid_through": "2029-12-30",
+             "date": sp["date_posted"],
              "apply_url": f"{ATS}/jobs/{sp['uuid']}/apply", "keywords": sp.get("keywords", ""), "featured": True,
              "lastmod": date.today().isoformat()}
+    if sp.get("application_deadline"):
+        entry["application_deadline"] = sp["application_deadline"]
     if sp.get("salary"):
         entry["salary"] = sp["salary"]["label"]
     if sp["job_type"] == "Subcontracting":

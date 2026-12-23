@@ -9,6 +9,10 @@ A closed job keeps every detail on its page, but:
   - the embedded apply form never loads (iframe data-src is parked)
   - the JobPosting validThrough stays in the past (set by the sync), so Google drops it
 
+An OPEN page has validThrough only when the registry holds a verified employer deadline
+("application_deadline": "YYYY-MM-DD"). Google: "If a job posting never expires, or you do not
+know when the job will expire, do not include this property" — so no invented far-future dates.
+
 Every change is wrapped in "job-closed" markers, so mark_open() restores the page exactly.
 
 Usage:
@@ -105,11 +109,70 @@ def open_html(text: str) -> str:
     return text
 
 
-def set_state(slug: str, closed: bool) -> list[str]:
+def expire_jobposting(text: str) -> str:
+    """A closed page must never stay eligible for Google for Jobs: give its JobPosting a
+    validThrough in the past (added when missing). Dates already in the past are kept."""
+    from datetime import date, timedelta
+    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    value = f"{yesterday}T23:59:59"
+
+    def fix_block(m: re.Match) -> str:
+        body = m.group(2)
+        if '"JobPosting"' not in body:
+            return m.group(0)
+        vt = re.search(r'"validThrough"\s*:\s*"([^"]*)"', body)
+        if vt and vt.group(1)[:10] < date.today().isoformat():
+            return m.group(0)
+        if vt:
+            body = body[:vt.start(1)] + value + body[vt.end(1):]
+        else:
+            body = re.sub(r'("datePosted"\s*:\s*"[^"]*")', rf'\1, "validThrough": "{value}"', body, count=1)
+        return m.group(1) + body + m.group(3)
+
+    return re.sub(r'(<script[^>]*application/ld\+json[^>]*>)(.*?)(</script>)', fix_block, text, flags=re.S)
+
+
+VT_RE = re.compile(r'"validThrough"\s*:\s*"([^"]*)"')
+
+
+def open_jobposting(text: str, deadline: str | None = None) -> str:
+    """An open page: validThrough = the verified employer deadline when there is one (end of that
+    day), otherwise no validThrough at all. Removes invented dates such as 2029-12-30/2030-12-31."""
+    from datetime import date
+    if deadline and str(deadline)[:10] < date.today().isoformat():
+        deadline = None  # a past deadline on an open job is stale data, not a reason to expire it
+    value = f"{str(deadline)[:10]}T23:59:59" if deadline else None
+
+    def fix_block(m: re.Match) -> str:
+        body = m.group(2)
+        if '"JobPosting"' not in body:
+            return m.group(0)
+        vt = VT_RE.search(body)
+        if value:
+            if vt:
+                if vt.group(1)[:10] == value[:10]:
+                    return m.group(0)
+                body = body[:vt.start(1)] + value + body[vt.end(1):]
+            else:
+                body = re.sub(r'("datePosted"\s*:\s*"[^"]*")', rf'\1, "validThrough": "{value}"', body, count=1)
+        elif vt:
+            new = re.sub(r'\s*"validThrough"\s*:\s*"[^"]*"\s*,', "", body, count=1)
+            if new == body:  # last property in the object
+                new = re.sub(r',\s*"validThrough"\s*:\s*"[^"]*"', "", body, count=1)
+            body = new
+        else:
+            return m.group(0)
+        json.loads(body)  # never write broken JSON-LD
+        return m.group(1) + body + m.group(3)
+
+    return re.sub(r'(<script[^>]*application/ld\+json[^>]*>)(.*?)(</script>)', fix_block, text, flags=re.S)
+
+
+def set_state(slug: str, closed: bool, deadline: str | None = None) -> list[str]:
     changed = []
     for f in pages(slug):
         text = f.read_text(encoding="utf-8")
-        new = close_html(text) if closed else open_html(text)
+        new = expire_jobposting(close_html(text)) if closed else open_jobposting(open_html(text), deadline)
         if new != text:
             f.write_text(new, encoding="utf-8")
             changed.append(str(f.relative_to(ROOT)))
@@ -121,13 +184,16 @@ def sync_all() -> dict:
     jobs = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     from verify_job_page import real_slug
     status_by_slug: dict[str, bool] = {}
+    deadline_by_slug: dict[str, str] = {}
     for j in jobs:  # a page is closed only if EVERY job that resolves to it is closed
         closed = j.get("status", "").lower() in ("closed", "expired")
         page = real_slug(j["slug"])
         status_by_slug[page] = status_by_slug.get(page, True) and closed
+        if not closed and j.get("application_deadline"):
+            deadline_by_slug[page] = j["application_deadline"]
     res = {"closed": 0, "opened": 0, "touched": []}
     for slug, closed in status_by_slug.items():
-        t = set_state(slug, closed)
+        t = set_state(slug, closed, deadline_by_slug.get(slug))
         if t:
             res["closed" if closed else "opened"] += 1
             res["touched"] += t

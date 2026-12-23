@@ -458,7 +458,8 @@ CANONICAL_RE = re.compile(
 NOINDEX_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', re.I)
 JSONLD_RE = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
 REQUIRED_SCHEMA_FIELDS = ["title", "description", "datePosted", "hiringOrganization", "jobLocation"]
-RECOMMENDED_SCHEMA_FIELDS = ["validThrough", "employmentType", "identifier"]
+# validThrough is NOT required: open jobs have no known expiry, and Google says to omit it then.
+RECOMMENDED_SCHEMA_FIELDS = ["employmentType", "identifier"]
 
 
 def validate_job_schema(html: str) -> tuple[dict | None, list[str]]:
@@ -937,10 +938,12 @@ def indexing_changes_from_report(report: SyncReport) -> list[dict]:
 
     for job in report.auto_fixed_added_jobs:
         add(job, "URL_UPDATED", "auto_fix_added")
+    # Closed pages stay online (HTTP 200) with an expired validThrough. Google ignores URL_DELETED
+    # unless the page returns 404/410 or is noindex, so ask it to recrawl the page instead.
     for job in report.auto_fixed_removed_jobs:
-        add(job, "URL_DELETED", "auto_fix_removed")
+        add(job, "URL_UPDATED", "auto_fix_removed")
     for job in report.auto_closed_jobs:
-        add(job, "URL_DELETED", "auto_close")
+        add(job, "URL_UPDATED", "auto_close")
 
     return changes
 
@@ -2236,7 +2239,7 @@ def auto_fix(report: SyncReport) -> None:
                 "closing":         "",
                 "keywords":        "",
                 "date":            today,
-                "valid_through":   "2026-12-31",
+                "valid_through":   "",  # no invented expiry (Google: omit when unknown)
                 "featured":        "true",
             })
             print(f"OK ({details['location']}, {details['employment_type']})")
@@ -2951,7 +2954,7 @@ def build_html_email(report: SyncReport) -> str:
 <tr><td>1</td><td><b>Canonical tags</b> — Each job page must have exactly ONE <code>&lt;link rel="canonical"&gt;</code> pointing to its own URL. Duplicate or mismatched canonicals split authority and confuse Google.<br><code style="font-size:11px;color:#555">Fix: run <b>python3 tools/fix_canonical.py</b> then push.</code></td><td style="color:#c62828">🔴 High</td><td>Google ranking, de-duplication</td></tr>
 <tr><td>2</td><td><b>Meta description length</b> — Keep between 120–155 characters. Too short wastes SERP space; too long gets cut. Descriptions should include the job title, city, and a call-to-action keyword like "Apply now".</td><td style="color:#e65100">🟠 Medium</td><td>Click-through rate</td></tr>
 <tr><td>3</td><td><b>Meta title format</b> — Ideal pattern: <em>Job Title in City, Malta | Outreach Recruitment</em> (max 60 chars). Verify every page follows this pattern.</td><td style="color:#e65100">🟠 Medium</td><td>SERP visibility</td></tr>
-<tr><td>4</td><td><b>JSON-LD schema</b> — All pages need <code>validThrough</code>, <code>employmentType</code>, and <code>identifier</code> fields filled. Missing fields reduce Google Jobs eligibility. Run <code>python3 tools/fix_jobposting_schema.py</code> if needed.</td><td style="color:#e65100">🟠 Medium</td><td>Google Jobs listings</td></tr>
+<tr><td>4</td><td><b>JSON-LD schema</b> — All pages need <code>employmentType</code> and <code>identifier</code> filled (open jobs carry no <code>validThrough</code> unless the employer set a real deadline; closed jobs carry a past one). Missing fields reduce Google Jobs eligibility. Run <code>python3 tools/fix_jobposting_schema.py</code> if needed.</td><td style="color:#e65100">🟠 Medium</td><td>Google Jobs listings</td></tr>
 <tr><td>5</td><td><b>Sitemap freshness + Indexing API</b> — Whenever jobs are added, updated, closed, or removed, regenerate <code>sitemaps/sitemap-jobs.xml</code> and submit changed URLs through the connected Search Console bot. This report now records those Google API submissions.</td><td style="color:#2e7d32">🟢 Low</td><td>Indexing speed</td></tr>
 <tr><td>6</td><td><b>Duplicate job titles</b> — {len(report.duplicates)} duplicate suspects found this run (e.g. "Bartender" vs "Bartenders"). Merge or differentiate these pages — two near-identical pages compete against each other in Google.</td><td style="color:#2e7d32">🟢 Low</td><td>Keyword cannibalization</td></tr>
 <tr><td>7</td><td><b>Internal linking</b> — Add links from category hub pages (e.g. hospitality-jobs-in-malta.html) to individual job pages. This distributes PageRank to new job pages faster.</td><td style="color:#2e7d32">🟢 Low</td><td>Crawl budget, authority</td></tr>

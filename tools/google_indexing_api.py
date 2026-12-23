@@ -12,10 +12,19 @@ Setup:
 
 Commands:
   update   Submit active job URLs as URL_UPDATED.
-  delete   Submit expired job URLs as URL_DELETED.
+  delete   Submit URL_DELETED for closed jobs whose page is really gone (404/410) or noindex.
+           Closed pages that still load (the usual case here: an expired validThrough keeps
+           them out of Google for Jobs) are skipped: send them with `update` so Google recrawls.
+
+Quota: 200 publish requests per day per project (URL_UPDATED + URL_DELETED together).
+The run stops at the first 429 so the rest of the day's quota is not wasted.
 
 Optional:
-  --slug plumber --slug welder   Limit to selected job slugs.
+  --slug plumber --slug welder   Limit to selected job slugs. With `update`, slugs named here are
+                                 sent even when the job is closed (its page carries an expired
+                                 validThrough, and Google must recrawl it to drop the listing).
+  --urls reports/.../urls.txt    Send exactly these URLs (one per line, # comments allowed),
+                                 e.g. closed pages that are not in the registry.
   --dry-run                      Print payloads without sending.
 """
 from __future__ import annotations
@@ -110,9 +119,22 @@ def canonical_job_url(url: str) -> str:
 
 def active(job: dict, today: str) -> bool:
     return (
-        job.get("status", "active").lower() != "expired"
+        job.get("status", "active").lower() not in ("expired", "closed")
         and job.get("valid_through", "9999-12-31") >= today
     )
+
+
+def page_is_gone(url: str) -> bool:
+    """True when Google would honour URL_DELETED: the page returns 404/410 or carries noindex."""
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (indexing-check)"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            head = response.read(200_000).decode("utf-8", "ignore").lower()
+            return 'name="robots"' in head and "noindex" in head
+    except urllib.error.HTTPError as exc:
+        return exc.code in (404, 410)
+    except (urllib.error.URLError, OSError):
+        return False
 
 
 def selected_jobs(slugs: set[str], mode: str) -> list[dict]:
@@ -121,7 +143,8 @@ def selected_jobs(slugs: set[str], mode: str) -> list[dict]:
     if slugs:
         jobs = [job for job in jobs if job["slug"] in slugs]
     if mode == "update":
-        return [job for job in jobs if active(job, today)]
+        # explicitly named slugs are sent even when closed: the recrawl is what expires them
+        return jobs if slugs else [job for job in jobs if active(job, today)]
     return [job for job in jobs if not active(job, today)]
 
 
@@ -149,32 +172,47 @@ def main() -> None:
     parser.add_argument("--slug", action="append", default=[])
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--sleep", type=float, default=0.2)
+    parser.add_argument("--urls", help="file with one URL per line (overrides registry selection)")
     args = parser.parse_args()
 
-    jobs = selected_jobs(set(args.slug), args.mode)
+    if args.urls:
+        lines = Path(args.urls).read_text(encoding="utf-8").splitlines()
+        urls = [ln.split("#")[0].strip() for ln in lines if ln.split("#")[0].strip()]
+        bad = [u for u in urls if not u.startswith(f"{BASE_URL}/jobs/")]
+        if bad:
+            sys.exit(f"--urls may only contain job pages on {BASE_URL}: {bad[:3]}")
+    else:
+        urls = [job_page_url(job["slug"]) for job in selected_jobs(set(args.slug), args.mode)]
     notification_type = "URL_UPDATED" if args.mode == "update" else "URL_DELETED"
 
-    print(f"Selected jobs: {len(jobs)}")
+    print(f"Selected URLs: {len(urls)}")
     print(f"Notification type: {notification_type}")
 
     if args.dry_run:
-        for job in jobs:
-            print(json.dumps({"url": job_page_url(job["slug"]), "type": notification_type}))
+        for url in urls:
+            print(json.dumps({"url": url, "type": notification_type}))
         return
 
     token = load_access_token()
-    failures = 0
-    for job in jobs:
-        url = job_page_url(job["slug"])
+    failures = sent = skipped = 0
+    for url in urls:
+        if notification_type == "URL_DELETED" and not page_is_gone(url):
+            skipped += 1
+            print(f"skip {url} (page still loads: use `update` instead)")
+            continue
         status, response = publish(token, url, notification_type)
+        sent += 1
         ok = 200 <= status < 300
         failures += 0 if ok else 1
         print(f"{status} {url}")
         if not ok:
             print(response[:1000], file=sys.stderr)
+        if status == 429:
+            print("Daily Indexing API quota reached: stopping.", file=sys.stderr)
+            break
         time.sleep(args.sleep)
 
-    print(f"Done. Success: {len(jobs) - failures}, failures: {failures}")
+    print(f"Done. Sent: {sent}, success: {sent - failures}, failures: {failures}, skipped: {skipped}")
     if failures:
         raise SystemExit(1)
 

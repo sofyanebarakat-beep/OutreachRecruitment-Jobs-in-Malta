@@ -39,8 +39,9 @@ SITE = "https://outreachrecruitment.net"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 JSONLD_RE = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
-REQUIRED = ["title", "description", "datePosted", "validThrough", "employmentType", "hiringOrganization",
-            "jobLocation"]
+# validThrough is deliberately NOT required: an open job without a verified employer deadline must
+# omit it (Google: "if you do not know when the job will expire, do not include this property").
+REQUIRED = ["title", "description", "datePosted", "employmentType", "hiringOrganization", "jobLocation"]
 # Pages new jobs are cloned from — their names must not survive in a new page.
 TEMPLATE_MARKERS = ["client-accountant", "Client Accountant", "head-chef-in-gozo", "Head Chef in Gozo",
                     "jobs/plumber", "7dac46c7"]
@@ -157,6 +158,25 @@ def check_static(path: Path, job: dict, facts: dict | None) -> list[str]:
         p.append("JobPosting missing " + ", ".join(missing))
     if str(posting.get("validThrough", "9999"))[:10] < date.today().isoformat():
         p.append("JobPosting validThrough is in the past")
+    vt = str(posting.get("validThrough", ""))[:10]
+    if vt and vt != str(job.get("application_deadline", ""))[:10]:
+        p.append(f"JobPosting validThrough {vt} is not a verified deadline (omit it, or set the "
+                 "registry application_deadline from the employer)")
+    org = posting.get("hiringOrganization") or {}
+    if re.match(r"\s*outreach recruitment", str(org.get("name", "") if isinstance(org, dict) else org), re.I):
+        p.append('hiringOrganization names Outreach (use "confidential" for client roles)')
+    locs = posting.get("jobLocation") or []
+    for loc in (locs if isinstance(locs, list) else [locs]):
+        a = (loc or {}).get("address") or {} if isinstance(loc, dict) else {}
+        if str(a.get("postalCode", "")).strip() in ("0000", "00000"):
+            p.append("JobPosting has a placeholder postalCode")
+        if not a.get("addressCountry"):
+            p.append("JobPosting address has no addressCountry")
+    mode = str((facts or {}).get("work_mode", "")).lower()
+    if posting.get("jobLocationType") == "TELECOMMUTE" and mode and not mode.startswith("remote"):
+        p.append(f"JobPosting says fully remote (TELECOMMUTE) but the careers page says {facts['work_mode']}")
+    if re.search(r"apply now|urgent|€|\bsalary\b", str(posting.get("title", "")), re.I):
+        p.append("JobPosting title contains more than the position name")
 
     canon = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*>', page)
     if not canon or f"/jobs/{slug}" not in canon.group(0):

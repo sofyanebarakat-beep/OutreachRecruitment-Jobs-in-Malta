@@ -80,7 +80,8 @@ MAX_UPDATES_PER_RUN = 10
 MAX_AUDIT_FIXES_PER_RUN = 5   # existing pages repaired per day by the daily page check
 AUDIT_MAX_ATTEMPTS = 2        # after this many failed repairs a page is flagged once and left alone
 AUDIT_STATE_PATH = ROOT / "tools" / "page_audit.json"
-OPEN_VALID_THROUGH = "2029-12-30"
+# Open jobs carry NO validThrough unless the employer gave a real deadline (registry
+# "application_deadline"). Google: omit it when the expiry is unknown. Never invent one.
 CLAUDE_TIMEOUT = 75 * 60
 LIVE_FIRST_WAIT = 10 * 60
 LIVE_MAX_WAIT = 25 * 60
@@ -233,6 +234,30 @@ def set_page_valid_through(slug: str, value: str) -> None:
         TOUCHED.add(rel(path))
         text = path.read_text(encoding="utf-8")
         new = re.sub(r'("validThrough"\s*:\s*)"[^"]*"', rf'\1"{value}"', text)
+        if '"validThrough"' not in new:  # a page without the property must still expire
+            new = re.sub(r'("datePosted"\s*:\s*"[^"]*")', rf'\1, "validThrough": "{value}"', new, count=1)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+
+
+def clear_page_valid_through(slug: str, deadline: str | None = None) -> None:
+    """Reopened / still-open page: drop any validThrough (or set the verified deadline)."""
+    from job_page_state import open_jobposting
+    for path in page_files(slug):
+        text = path.read_text(encoding="utf-8")
+        new = open_jobposting(text, deadline)
+        if new != text:
+            TOUCHED.add(rel(path))
+            path.write_text(new, encoding="utf-8")
+
+
+def normalize_job_pages(slug: str) -> None:
+    """Apply the shared JobPosting rules (no placeholder address parts, confidential employer,
+    valid enums) to a page Claude just wrote, before it is verified."""
+    from normalize_jobposting_enums import normalize_html
+    for path in page_files(slug):
+        text = path.read_text(encoding="utf-8")
+        new = normalize_html(text)
         if new != text:
             path.write_text(new, encoding="utf-8")
 
@@ -295,10 +320,15 @@ and rolls the page back if any fails):
   none, write "Competitive salary" and put NO baseSalary in the schema. Never write "gross" unless
   the source says so.
 - Defaults (project memory feedback_job_skill_defaults): On-site unless the fact sheet says
-  Hybrid/Remote, Apply online, English. Reference number and deadline stay PRIVATE: validThrough
-  {OPEN_VALID_THROUGH} in the schema + registry only, never in visible text; the reference only in an
+  Hybrid/Remote, Apply online, English. NO validThrough in the JobPosting and NO valid_through in
+  the registry (the careers page gives no deadline; never invent one). The reference only in an
   HTML comment.
 - FAQ: closed by default; FAQPage schema questions must equal the visible FAQ questions.
+- JobPosting: hiringOrganization is {{"@type": "Organization", "name": "confidential"}} (Outreach
+  recruits for undisclosed clients; never name Outreach as the employer). title = the position name
+  only (no salary, location, "apply now" or "urgent"). jobLocation: addressLocality (the fact sheet's
+  city), addressRegion, addressCountry; NO streetAddress or postalCode unless the fact sheet gives a
+  real one. jobLocationType TELECOMMUTE only if the fact sheet says the job is fully remote.
 - The apply link MUST be the fact sheet's apply_url. No other careers-page job link on the page.
 - Use the shared inline application experience from jobs/hotel-general-manager/index.html: lazy-load the
   job's exact apply_url in job-apply-frame-template; include the inline application panel, all Apply
@@ -346,8 +376,8 @@ For EACH job run the /job-seo-generator skill exactly as specified in
    jobs/client-accountant/index.html — NOT jobs/plumber / add_jobs_from_csv.py) and regenerate every
    job-specific part: head/meta, all JSON-LD blocks, header chips, sidebar, body sections, FAQ,
    similar jobs (open jobs only), share links, apply panel/iframe, JOB_REF.
-3. Add the job to tools/jobs_registry.json (slug as given, no "status" key, valid_through
-   {OPEN_VALID_THROUGH}, apply_url from the fact sheet, salary only if the fact sheet has one,
+3. Add the job to tools/jobs_registry.json (slug as given, no "status" key, no valid_through,
+   apply_url from the fact sheet, salary only if the fact sheet has one,
    and a real "category" — one of: Construction, Customer Service, Engineering & Maintenance,
    Finance & Accounting, Hospitality, Insurance, IT & Technology, Manufacturing, Marine & Shipping,
    Retail, Sales, Logistics, Administration, HR & Recruitment, Healthcare, Wellness. Never "General").
@@ -411,6 +441,7 @@ def create_new_jobs(new_jobs: list[dict], facts: dict[str, dict]) -> tuple[list[
             if page_files(j["slug"]):
                 reject_new_page(j["slug"])
             continue
+        normalize_job_pages(reg["slug"])
         problems = verify(reg, facts.get(j["uuid"]))
         if problems:
             registry.remove(reg)
@@ -443,6 +474,7 @@ def update_jobs(changed: list[dict], facts: dict[str, dict]) -> tuple[list[dict]
     for j in changed:
         idx = next((i for i, x in enumerate(registry) if job_uuid(x) == j["uuid"]), None)
         reg = registry[idx] if idx is not None else json.loads(backup_entries[j["uuid"]])
+        normalize_job_pages(j["slug"])
         problems = verify(dict(reg, owner_salary=j.get("owner_salary", "")), facts.get(j["uuid"]))
         if problems:
             # Roll back: the page keeps yesterday's (still valid) content, and any page file the failed
@@ -982,9 +1014,9 @@ def main(args: list[str]) -> int:
                                   "url": site_url(prev["slug"]), "city": prev.get("location", "")})
             if not dry:
                 prev.pop("status", None)
-                prev["valid_through"] = OPEN_VALID_THROUGH
+                prev.pop("valid_through", None)
                 prev["lastmod"] = today
-                set_page_valid_through(prev["slug"], OPEN_VALID_THROUGH)
+                clear_page_valid_through(prev["slug"], prev.get("application_deadline"))
             continue
         title, city = f.get("title") or ats[u]["title"], f.get("city") or ats[u]["city"]
         slug = choose_slug(title, city, taken)
@@ -1098,8 +1130,9 @@ def main(args: list[str]) -> int:
                 for x in reg_now:
                     if x["slug"] == old["slug"]:
                         x.pop("status", None)
+                        x.pop("valid_through", None)
                         x["lastmod"] = today
-                set_page_valid_through(old["slug"], OPEN_VALID_THROUGH)
+                clear_page_valid_through(old["slug"], old.get("application_deadline"))
                 r["closed"] = [c for c in r["closed"] if c["slug"] != old["slug"]]
                 r["notes"].append(f"'{old['title']}' changed into a different job on the careers page, but the "
                                   f"new page could not be built — the old page stays open for now.")

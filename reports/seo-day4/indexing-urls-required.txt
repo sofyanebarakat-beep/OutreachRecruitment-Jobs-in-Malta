@@ -1,0 +1,53 @@
+# Day 4 / 4.1 — URL_UPDATED, required (send only after deploy + approval)
+# python3 tools/google_indexing_api.py update --urls reports/seo-day4/indexing-urls-required.txt --dry-run
+# closed-registered
+https://outreachrecruitment.net/jobs/account-manager/
+https://outreachrecruitment.net/jobs/assistance-coordinator-contact-centre-agent/
+https://outreachrecruitment.net/jobs/assistant-pizza-chef/
+https://outreachrecruitment.net/jobs/bar-attendand/
+https://outreachrecruitment.net/jobs/bar-attendant/
+https://outreachrecruitment.net/jobs/barista/
+https://outreachrecruitment.net/jobs/barista-2/
+https://outreachrecruitment.net/jobs/bartender/
+https://outreachrecruitment.net/jobs/bartender-front-office-agent/
+https://outreachrecruitment.net/jobs/bartender-full-and-part-time
+https://outreachrecruitment.net/jobs/building-services-maintenance-helper/
+https://outreachrecruitment.net/jobs/cashier-2
+https://outreachrecruitment.net/jobs/cleaner/
+https://outreachrecruitment.net/jobs/commis/
+https://outreachrecruitment.net/jobs/commis-2/
+https://outreachrecruitment.net/jobs/commis-3/
+https://outreachrecruitment.net/jobs/commis-chef/
+https://outreachrecruitment.net/jobs/crew-concierge-malta/
+https://outreachrecruitment.net/jobs/customer-experience-supervisor/
+https://outreachrecruitment.net/jobs/delivery-persons/
+https://outreachrecruitment.net/jobs/demi-chef-de-partie-breakfast-shift/
+https://outreachrecruitment.net/jobs/dishwasher/
+https://outreachrecruitment.net/jobs/guest-service-agent
+https://outreachrecruitment.net/jobs/hospitality-staff-malta/
+https://outreachrecruitment.net/jobs/hotel-maintenance
+https://outreachrecruitment.net/jobs/housekeeper-in-malta/
+https://outreachrecruitment.net/jobs/housekeeping-staff/
+https://outreachrecruitment.net/jobs/housekeeping-supervisor/
+https://outreachrecruitment.net/jobs/italian-media-buyer/
+https://outreachrecruitment.net/jobs/italianswedish-retention-team-leader/
+https://outreachrecruitment.net/jobs/italianswedish-sales-team-leader/
+https://outreachrecruitment.net/jobs/kitchen-porter-2/
+https://outreachrecruitment.net/jobs/kitchen-porter-3/
+https://outreachrecruitment.net/jobs/marketing-assistant/
+https://outreachrecruitment.net/jobs/night-hospitality-agent/
+https://outreachrecruitment.net/jobs/production-chef/
+https://outreachrecruitment.net/jobs/runners/
+https://outreachrecruitment.net/jobs/sales-and-customer-executive/
+https://outreachrecruitment.net/jobs/sales-representative/
+https://outreachrecruitment.net/jobs/sales-shift-manager/
+https://outreachrecruitment.net/jobs/server-spanish-speaker/
+https://outreachrecruitment.net/jobs/storekeeper-2
+https://outreachrecruitment.net/jobs/summer-waiter-mellieha/
+# closed-orphan
+https://outreachrecruitment.net/jobs/housekeeper-4/
+https://outreachrecruitment.net/jobs/storekeeper/
+https://outreachrecruitment.net/jobs/shop-assistant-apply/
+# active-rebuilt
+https://outreachrecruitment.net/jobs/customer-experience-assistant
+https://outreachrecruitment.net/jobs/application-developer-drupal

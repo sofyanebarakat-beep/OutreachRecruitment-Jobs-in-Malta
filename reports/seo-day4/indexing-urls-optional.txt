@@ -1,0 +1,14 @@
+# Day 4.1 — URL_UPDATED, optional (structured data corrected on active pages)
+# active-salary-fixed
+https://outreachrecruitment.net/jobs/client-accountant/
+https://outreachrecruitment.net/jobs/assistance-operations-coordinator
+# active-date-fixed
+https://outreachrecruitment.net/jobs/banqueting-fb-supervisor/
+https://outreachrecruitment.net/jobs/senior-waiter-sommelier/
+https://outreachrecruitment.net/jobs/hotel-maintenance-assistant
+https://outreachrecruitment.net/jobs/housekeeper-rabat
+https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles/
+https://outreachrecruitment.net/jobs/restaurant-manager-italian-speaking/
+https://outreachrecruitment.net/jobs/learning-development-executive-hybrid
+https://outreachrecruitment.net/jobs/front-office-agent/
+https://outreachrecruitment.net/jobs/heavy-equipment-mechanic-2

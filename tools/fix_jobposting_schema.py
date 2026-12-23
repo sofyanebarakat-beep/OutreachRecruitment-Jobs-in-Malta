@@ -9,17 +9,19 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
 REGISTRY = ROOT / "tools" / "jobs_registry.json"
 JOBS = ROOT / "jobs"
 BASE_URL = "https://outreachrecruitment.net"
 TODAY = date.today().isoformat()
-DEFAULT_VALID_THROUGH = "2026-12-31"
-DEFAULT_POSTAL_CODE = "0000"
+# No default validThrough: an open job without a verified employer deadline gets none
+# (Google: "if you do not know when the job will expire, do not include this property").
 
 REQUIRED_FIELDS = [
     "title",
@@ -123,18 +125,18 @@ def city_from_location(location: str) -> str:
 
 
 def hiring_organization(job: dict) -> dict:
-    if str(job.get("confidential_employer", "")).lower() in {"1", "true", "yes"}:
-        return {
-            "@type": "Organization",
-            "name": "confidential",
-        }
-
     name = (
         job.get("employer_name")
         or job.get("hiring_organization")
         or job.get("company_name")
-        or "Outreach Recruitment Ltd"
     )
+    # Outreach recruits for undisclosed clients: unless the employer may be named,
+    # Google's value for an anonymous employer is "confidential".
+    if not name or str(job.get("confidential_employer", "")).lower() in {"1", "true", "yes"}:
+        return {
+            "@type": "Organization",
+            "name": "confidential",
+        }
     organization = {
         "@type": "Organization",
         "name": name,
@@ -152,12 +154,15 @@ def postal_address(job: dict) -> dict:
     locality = job.get("address_locality") or city_from_location(job["location"])
     address = {
         "@type": "PostalAddress",
-        "streetAddress": job.get("street_address") or job.get("location") or locality,
         "addressLocality": locality,
         "addressRegion": job.get("address_region") or "Malta",
-        "postalCode": job.get("postal_code") or DEFAULT_POSTAL_CODE,
         "addressCountry": job.get("address_country") or "MT",
     }
+    # Only real street addresses and postcodes; never placeholders.
+    if job.get("street_address"):
+        address["streetAddress"] = job["street_address"]
+    if job.get("postal_code"):
+        address["postalCode"] = job["postal_code"]
     return address
 
 
@@ -273,7 +278,8 @@ def fallback_job_from_schema(path: Path, html: str, schema: dict) -> dict:
         "employment_type": employment_label,
         "work_mode": "Remote" if schema.get("jobLocationType") == "TELECOMMUTE" else "On-Site",
         "date": schema.get("datePosted") or TODAY,
-        "valid_through": schema.get("validThrough") or DEFAULT_VALID_THROUGH,
+        # an unregistered page keeps only a PAST validThrough (closed); a future one was invented
+        "valid_through": (schema.get("validThrough") or "") if (schema.get("validThrough") or "9999")[:10] < TODAY else "",
         "employer_name": org.get("name") or "Outreach Recruitment Ltd",
         "employer_url": org.get("sameAs") or "",
         "employer_logo": org.get("logo") or "",
@@ -297,7 +303,13 @@ def build_schema(html: str, job: dict) -> dict:
     title = job["title"]
     city = city_from_location(job["location"])
     category = job["category"]
-    valid_through = job.get("valid_through") or DEFAULT_VALID_THROUGH
+    past = (job.get("valid_through") or "9999")[:10] < TODAY
+    if str(job.get("status", "")).lower() in ("closed", "expired") or past:
+        valid_through = job.get("valid_through") or ""   # past date: keeps the closed job out of Google Jobs
+        if not past:  # closed but no past date yet: expire it now
+            valid_through = f"{(date.today() - timedelta(days=1)).isoformat()}T23:59:59"
+    else:
+        valid_through = job.get("application_deadline") or ""  # only a verified employer deadline
 
     schema = {
         "@context": "https://schema.org",
@@ -326,7 +338,7 @@ def build_schema(html: str, job: dict) -> dict:
         "workHours": job["employment_type"],
         "educationRequirements": education_requirements(html, job),
         "experienceRequirements": experience_requirements(html, job),
-        "directApply": True,
+        "directApply": False,  # residence check precedes the form (see normalize_jobposting_enums)
         "applicationContact": {
             "@type": "ContactPoint",
             "email": "hr@outreachrecruitment.net",
@@ -340,7 +352,8 @@ def build_schema(html: str, job: dict) -> dict:
     salary = base_salary(job)
     if salary:
         schema["baseSalary"] = salary
-    return schema
+    from normalize_jobposting_enums import normalize_posting  # placeholders out, confidential employer
+    return normalize_posting(schema)
 
 
 def replace_jobposting_schema(html: str, schema: dict) -> tuple[str, bool]:

@@ -356,7 +356,7 @@ def build_job(slug: str, parsed: dict, reg: dict | None) -> tuple[dict, list[str
         "work_mode": pick("work_mode", "On-Site"),
         "apply_url": pick("apply_url", ""),
         "date": pick("date", today),
-        "valid_through": pick("valid_through", one_year),
+        "valid_through": pick("valid_through", ""),  # never invented
         "keywords": reg.get("keywords", ""),
         "featured": reg.get("featured", True),
         "status": reg.get("status"),
@@ -456,6 +456,9 @@ def main() -> None:
                 f"(+{add}/-{rem}){note}"
             )
         else:
+            import job_page_state  # open: no invented validThrough; closed: a past one
+            html = (job_page_state.expire_jobposting(html) if job.get("status") in ("closed", "expired")
+                    else job_page_state.open_jobposting(html, (reg or {}).get("application_deadline")))
             for f in files:
                 f.write_text(html, encoding="utf-8")
             note = f"  ({'; '.join(notes)})" if notes else ""

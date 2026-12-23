@@ -20,8 +20,15 @@ valid values WITHOUT inventing anything:
 It also fixes small baseSalary / address shape problems:
   * baseSalary value as a text range ("PLN 21,000 - 24,000") -> min/max numbers
   * baseSalary with only minValue -> value (the source's stated figure)
-  * Malta addresses missing streetAddress/postalCode/addressRegion get the
-    sitewide convention ("<Town>, Malta" / "0000" / "Malta")
+  * placeholder address parts are removed, never added: postalCode "0000" and a
+    streetAddress that only repeats the town or country ("Luqa, Malta") are not
+    real addresses (Google: no false location data). Malta addresses without a
+    region get addressRegion "Malta".
+  * hiringOrganization "Outreach Recruitment" becomes {"name": "confidential"}:
+    Outreach recruits on behalf of undisclosed clients, and Google asks staffing
+    agencies hiring for an anonymous employer to use the value "confidential".
+  * directApply becomes false on pages with the residence check (job-eligibility-gate):
+    Google's direct apply means no intermediate steps and no information given twice.
 
 baseSalary is never added when the source gives no salary.
 
@@ -157,21 +164,55 @@ def fix_salary(posting: dict) -> None:
         qv["value"] = qv.pop("minValue")
 
 
+PLACEHOLDER_POSTCODES = {"0000", "00000", "n/a", "na", "-", "tbc"}
+COUNTRY_NAMES = {"MT": "Malta", "FR": "France", "IT": "Italy", "GB": "United Kingdom", "DE": "Germany"}
+
+
+def _plain(s: str) -> str:
+    return re.sub(r"[^a-z]", "", str(s).lower())
+
+
 def fix_address(posting: dict) -> None:
     locs = posting.get("jobLocation")
     for loc in (locs if isinstance(locs, list) else [locs]):
         if not isinstance(loc, dict):
             continue
         a = loc.get("address")
-        if not isinstance(a, dict) or a.get("addressCountry") != "MT":
+        if not isinstance(a, dict):
             continue
-        town = a.get("addressLocality") or "Malta"
-        a.setdefault("streetAddress", f"{town}, Malta" if town != "Malta" else "Malta")
-        a.setdefault("addressRegion", "Malta")
-        a.setdefault("postalCode", "0000")
+        if str(a.get("postalCode", "")).strip().lower() in PLACEHOLDER_POSTCODES:
+            a.pop("postalCode")
+        street = a.get("streetAddress")
+        if street is not None:
+            country = COUNTRY_NAMES.get(a.get("addressCountry"), a.get("addressCountry") or "")
+            parts = [_plain(x) for x in str(street).split(",") if _plain(x)]
+            fake = {_plain(a.get("addressLocality", "")), _plain(a.get("addressRegion", "")),
+                    _plain(country), "malta", "gozo", ""}
+            if all(p in fake for p in parts):
+                a.pop("streetAddress")
+        if a.get("addressCountry") == "MT":
+            a.setdefault("addressRegion", "Malta")
 
 
-def normalize_posting(p: dict) -> dict:
+AGENCY_NAMES = re.compile(r"^\s*outreach recruitment", re.I)
+
+
+def fix_hiring_org(posting: dict) -> None:
+    org = posting.get("hiringOrganization")
+    name = org.get("name", "") if isinstance(org, dict) else str(org or "")
+    if AGENCY_NAMES.search(name):
+        posting["hiringOrganization"] = {"@type": "Organization", "name": "confidential"}
+
+
+def fix_direct_apply(posting: dict, gated: bool) -> None:
+    """Pages with the residence check (job-eligibility-gate.js) are not "direct apply" in Google's
+    sense: the visitor gives their country, confirms, continues, then fills the form — information
+    is provided more than once with an intermediate step. So directApply is false there."""
+    if gated and posting.get("directApply") is not False:
+        posting["directApply"] = False
+
+
+def normalize_posting(p: dict, gated: bool = False) -> dict:
     if "experienceRequirements" in p:
         v = experience_value(p["experienceRequirements"])
         if v is None:
@@ -186,25 +227,29 @@ def normalize_posting(p: dict) -> dict:
             p["educationRequirements"] = v
     fix_salary(p)
     fix_address(p)
+    fix_hiring_org(p)
+    fix_direct_apply(p, gated)
     return p
 
 
-def _walk(node) -> None:
+def _walk(node, gated: bool = False) -> None:
     if isinstance(node, list):
         for x in node:
-            _walk(x)
+            _walk(x, gated)
     elif isinstance(node, dict):
         if node.get("@type") == "JobPosting":
-            normalize_posting(node)
+            normalize_posting(node, gated)
         for k in ("@graph", "itemListElement", "item", "mainEntity"):
             if k in node:
-                _walk(node[k])
+                _walk(node[k], gated)
 
 
 LD_RE = re.compile(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
 
 
 def normalize_html(html: str) -> str:
+    gated = "job-eligibility-gate" in html  # residence check before the application form
+
     def repl(m):
         body = m.group(2)
         if "JobPosting" not in body:
@@ -214,7 +259,7 @@ def normalize_html(html: str) -> str:
         except json.JSONDecodeError:
             return m.group(0)
         before = json.dumps(data, sort_keys=True)
-        _walk(data)
+        _walk(data, gated)
         if json.dumps(data, sort_keys=True) == before:
             return m.group(0)
         lead = body[: len(body) - len(body.lstrip())]
