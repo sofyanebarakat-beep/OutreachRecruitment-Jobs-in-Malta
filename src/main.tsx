@@ -32,6 +32,7 @@ import {
   Wand2,
   PanelRight,
   X,
+  TrendingUp,
 } from "lucide-react";
 import "./styles.css";
 import { openArticlePreview, buildPreviewHtml } from "./articlePreview";
@@ -119,6 +120,12 @@ const sections: Section[] = [
     label: "Analytics",
     icon: BarChart3,
     description: "Search Console and GA4 performance",
+  },
+  {
+    id: "ranking-results",
+    label: "Ranking Results",
+    icon: TrendingUp,
+    description: "Verified Google position changes and long-term SEO goals",
   },
   {
     id: "budget",
@@ -553,6 +560,7 @@ function Admin({ session }: { session: Session }) {
 function Route({ section, sub }: { section: Section; sub: string }) {
   if (section.id === "dashboard") return <Dashboard />;
   if (section.id === "analytics") return <Analytics />;
+  if (section.id === "ranking-results") return <RankingResults />;
   if (section.id === "calendar") return <Calendar />;
   if (section.id === "review") return <Articles review />;
   if (section.id === "articles")
@@ -2753,6 +2761,98 @@ function Analytics() {
             </div>
           </section>
         </>
+      )}
+    </>
+  );
+}
+
+function RankingResults() {
+  const [report, setReport] = useState<Row | null>(null);
+  const [selected, setSelected] = useState<Row | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = () => {
+    setLoading(true);
+    fetch(`/reports/seo-ranking-movements.json?t=${Date.now()}`)
+      .then((r) => {
+        if (!r.ok) throw new Error("Ranking report is not available");
+        return r.json();
+      })
+      .then(setReport)
+      .catch(() => setReport(null))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(load, []);
+  const movements = report?.movements || [];
+  const improvements = movements.filter((r: Row) => r.change_type === "improved");
+
+  return (
+    <>
+      <div className="toolbar">
+        <div>
+          <h2>Verified ranking movement</h2>
+          <p>Click a result to see its recorded positions, evidence and long-term goal.</p>
+        </div>
+        <button onClick={load}><RefreshCw /> Refresh report</button>
+      </div>
+      <div className="integration-ok">
+        <Check /> Only comparisons with a recorded previous and current Google position are shown.
+        <small>{report ? `${date(report.previous_date)} → ${date(report.current_date)}` : "Loading report"}</small>
+      </div>
+      {loading ? <TableLoader /> : !report ? (
+        <Empty text="The ranking movement report could not be loaded." />
+      ) : (
+        <>
+          <div className="metric-grid">
+            <div className="metric"><span>Verified changes</span><strong>{movements.length}</strong><small>Comparable pages</small></div>
+            <div className="metric"><span>Improved</span><strong>{improvements.length}</strong><small>Moved closer to position 1</small></div>
+            <div className="metric"><span>Long-term goal</span><strong>Top 3</strong><small>Priority search results</small></div>
+          </div>
+          <section className="panel ranking-panel">
+            <PanelHead icon={TrendingUp} title="Page movements" sub="Google Search Console average positions" />
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Page</th><th>Previous</th><th>Current</th><th>Movement</th><th>Result</th></tr></thead>
+                <tbody>
+                  {movements.map((r: Row) => (
+                    <tr key={r.slug} className="clickable-row" onClick={() => setSelected(r)} tabIndex={0}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSelected(r); }}>
+                      <td><strong>{r.title}</strong><small>{r.target_keyword}</small></td>
+                      <td>{r.previous_position}</td>
+                      <td><strong>{r.current_position}</strong></td>
+                      <td><span className={`movement ${r.change_type}`}>{r.position_change > 0 ? "+" : ""}{r.position_change}</span></td>
+                      <td><button type="button" onClick={(e) => { e.stopPropagation(); setSelected(r); }}>View result</button></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
+      )}
+      {selected && (
+        <Modal title={`${selected.title} ranking result`} close={() => setSelected(null)}>
+          <div className="ranking-detail">
+            <p className="eyebrow">Verified Search Console movement</p>
+            <div className="position-flow">
+              <div><small>{date(report?.previous_date)}</small><strong>{selected.previous_position}</strong><span>Previous position</span></div>
+              <TrendingUp />
+              <div><small>{date(report?.current_date)}</small><strong>{selected.current_position}</strong><span>Current position</span></div>
+            </div>
+            <div className={`result-callout ${selected.change_type}`}>
+              {selected.change_type === "improved"
+                ? `Improved by ${Math.abs(selected.position_change)} positions toward the top of Google.`
+                : `Moved back by ${Math.abs(selected.position_change)} positions and needs monitoring.`}
+            </div>
+            <dl>
+              <div><dt>Target keyword</dt><dd>{selected.target_keyword}</dd></div>
+              <div><dt>Long-term goal</dt><dd>{selected.goal}</dd></div>
+              <div><dt>Evidence</dt><dd>Google Search Console average position recorded in two consecutive SEO reports.</dd></div>
+            </dl>
+            <a className="button-link" href={selected.url} target="_blank" rel="noopener">Open tracked page</a>
+          </div>
+        </Modal>
       )}
     </>
   );

@@ -3354,12 +3354,70 @@ def save_reports(report: SyncReport, md: str, csvs: dict[str, str]) -> tuple[Pat
         "gsc_action_plan": report.gsc_action_plan,
     }
     json_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    save_ranking_movements(report)
 
     # Save CSVs too
     for filename, content in csvs.items():
         (REPORT_DIR / filename).write_text(content, encoding="utf-8")
 
     return md_path, json_path
+
+
+def save_ranking_movements(report: SyncReport) -> None:
+    """Publish only position changes backed by two consecutive GSC reports."""
+    current_date = report.generated_at[:10]
+    previous_path = next(
+        (path for path in sorted(REPORT_DIR.glob("sync-report-*.json"), reverse=True)
+         if current_date not in path.name),
+        None,
+    )
+    if not previous_path:
+        return
+    try:
+        previous = json.loads(previous_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+
+    def ranked(rows: list[dict]) -> dict[str, dict]:
+        return {
+            row.get("slug", ""): row
+            for row in rows
+            if row.get("slug") and float(row.get("position") or 0) > 0
+        }
+
+    old = ranked(previous.get("gsc_search_performance", []))
+    new = ranked(report.gsc_search_performance)
+    movements = []
+    for slug in sorted(old.keys() & new.keys()):
+        before = round(float(old[slug]["position"]), 1)
+        after = round(float(new[slug]["position"]), 1)
+        if before == after:
+            continue
+        row = new[slug]
+        delta = round(before - after, 1)
+        movements.append({
+            "title": row.get("title", slug),
+            "slug": slug,
+            "url": row.get("url", ""),
+            "target_keyword": row.get("target_keyword", ""),
+            "previous_position": before,
+            "current_position": after,
+            "position_change": delta,
+            "change_type": "improved" if delta > 0 else "declined",
+            "goal": "Reach and maintain a top 3 Google position for the target keyword.",
+        })
+
+    payload = {
+        "generated_at": report.generated_at,
+        "previous_date": previous.get("generated_at", previous_path.stem[-10:])[:10],
+        "current_date": current_date,
+        "source": "Google Search Console",
+        "method": "Only pages with a positive position in both consecutive reports are compared.",
+        "movements": movements,
+    }
+    (REPORT_DIR / "seo-ranking-movements.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
