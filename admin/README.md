@@ -46,6 +46,11 @@ Every Monday–Wednesday, the first admin visit to `/admin/seo/` builds that wee
 
 Private admin at `/admin/` (noindex, not linked from the site). Sidebar sections:
 
+- **My work › Time Sheet** (`#/timesheet`) — records dated work entries and monthly totals. Apply
+  `supabase/migrations/20261223120000_public_timesheet_shares.sql` to enable secure public snapshots at
+  `/timesheet/`: optional password and expiry, copy/open/regenerate/revoke controls, view count, recipient
+  approval, mobile presentation, and print/save-to-PDF. Shared pages expose only the selected snapshot and
+  are marked `noindex`; they never grant access to the admin data tables.
 - **Marketing › Job Sync** (opens first) — the daily careers-page ⇄ website sync report: the headline
   ("✅ In sync — careers page N / website N (+x opened, -y closed, z updated)"), counts, live-site check,
   new / closed / reopened / updated jobs with what changed, items needing attention, notes, the Google
