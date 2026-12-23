@@ -7158,3 +7158,69 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-23T11:25:45,Sales Consultant,sales-consultant-marsa,https://outreachrecruitment.net/jobs/sales-consultant-marsa,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-consultant-marsa""
+  }
+}
+"
+2026-12-23T11:25:45,Product Executive,product-executive,https://outreachrecruitment.net/jobs/product-executive,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/product-executive""
+  }
+}
+"
+2026-12-23T11:25:45,Client Accountant,client-accountant-2,https://outreachrecruitment.net/jobs/client-accountant-2/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/client-accountant-2/""
+  }
+}
+"
+2026-12-23T11:25:45,Sales Office Coordinator,sales-office-coordinator,https://outreachrecruitment.net/jobs/sales-office-coordinator,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/sales-office-coordinator""
+  }
+}
+"
+2026-12-23T11:25:45,HR Administration Officer,hr-administration-officer,https://outreachrecruitment.net/jobs/hr-administration-officer/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/hr-administration-officer/""
+  }
+}
+"
+2026-12-23T11:25:45,Project Manager,project-manager,https://outreachrecruitment.net/jobs/project-manager/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/project-manager/""
+  }
+}
+"
+2026-12-23T11:25:45,Estimator,estimator,https://outreachrecruitment.net/jobs/estimator/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/estimator/""
+  }
+}
+"
+2026-12-23T11:25:45,HSSE Coordinator,hsse-coordinator,https://outreachrecruitment.net/jobs/hsse-coordinator/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/hsse-coordinator/""
+  }
+}
+"
+2026-12-23T11:25:45,Housekeeper,housekeeper,https://outreachrecruitment.net/jobs/housekeeper/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/housekeeper/""
+  }
+}
+"
+2026-12-23T11:25:45,Driver / Runner / Washer,driver-runner-washer,https://outreachrecruitment.net/jobs/driver-runner-washer,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/driver-runner-washer""
+  }
+}
+"
+2026-12-23T11:36:03,Volvo Penta Mechanic,volvo-penta-mechanic-marsa,https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa""
+  }
+}
+"

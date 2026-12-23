@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T10:09:15",
+  "generated_at": "2026-12-23T11:40:01",
   "careers_count_advertised": 133,
   "careers_count_scraped": 133,
   "website_count": 133,
-  "sync_score": 95.0,
+  "sync_score": 95.2,
   "missing_jobs": [
     "Mini Bus Drivers License D",
     "Deli Counter Assistant / Salumeria Specialis",
@@ -55,14 +55,6 @@
       ]
     },
     {
-      "title": "Customer Experience Assistant",
-      "url": "https://outreachrecruitment.net/jobs/customer-experience-assistant",
-      "issues": [
-        "Meta title too long (72 chars)",
-        "Meta description too long (165 chars)"
-      ]
-    },
-    {
       "title": "Hotel Maintenance Assistant",
       "url": "https://outreachrecruitment.net/jobs/hotel-maintenance-assistant",
       "issues": [
@@ -107,17 +99,17 @@
       ]
     },
     {
-      "title": "Auto Electrician (Heavy Vehicles)",
-      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
-      "issues": [
-        "Meta title too long (66 chars)"
-      ]
-    },
-    {
       "title": "Heavy Equipment Mechanic",
       "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
       "issues": [
         "Meta title too long (74 chars)"
+      ]
+    },
+    {
+      "title": "Auto Electrician (Heavy Vehicles)",
+      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
+      "issues": [
+        "Meta title too long (66 chars)"
       ]
     },
     {
@@ -183,15 +175,7 @@
       "title": "Client Accountant",
       "url": "https://outreachrecruitment.net/jobs/client-accountant-2",
       "issues": [
-        "Meta description too long (190 chars)"
-      ]
-    },
-    {
-      "title": "Application Developer (Drupal)",
-      "url": "https://outreachrecruitment.net/jobs/application-developer-drupal",
-      "issues": [
-        "Meta title too long (76 chars)",
-        "Meta description too long (172 chars)"
+        "Meta description too long (203 chars)"
       ]
     },
     {
@@ -471,7 +455,7 @@
       "score": 59,
       "priority": "High",
       "target_keyword": "Electronic Technician jobs in Malta",
-      "word_count": 4782,
+      "word_count": 4760,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -495,7 +479,7 @@
       "score": 59,
       "priority": "High",
       "target_keyword": "Marine Carpenter jobs in Malta",
-      "word_count": 4796,
+      "word_count": 4774,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -519,7 +503,7 @@
       "score": 59,
       "priority": "High",
       "target_keyword": "Tank Cleaner jobs in Malta",
-      "word_count": 4801,
+      "word_count": 4779,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -543,7 +527,7 @@
       "score": 63,
       "priority": "High",
       "target_keyword": "Facilities, Maintenance and Health & Safety Manager jobs in Malta",
-      "word_count": 5604,
+      "word_count": 5580,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -567,7 +551,7 @@
       "score": 65,
       "priority": "High",
       "target_keyword": "Front Desk Agent jobs in Malta",
-      "word_count": 4684,
+      "word_count": 4658,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -590,7 +574,7 @@
       "score": 67,
       "priority": "High",
       "target_keyword": "Delivery Driver - Malta C License jobs in Malta",
-      "word_count": 4604,
+      "word_count": 4580,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -612,7 +596,7 @@
       "score": 67,
       "priority": "High",
       "target_keyword": "Delivery Drivers - C1 Malta License jobs in Malta",
-      "word_count": 4595,
+      "word_count": 4570,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -634,7 +618,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Accounts Clerk jobs in Malta",
-      "word_count": 5200,
+      "word_count": 5176,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -656,7 +640,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Leasing Administration Officer jobs in Malta",
-      "word_count": 5359,
+      "word_count": 5335,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -678,7 +662,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Sales Manager jobs in Malta",
-      "word_count": 5384,
+      "word_count": 5360,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -700,7 +684,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Accountant jobs in Malta",
-      "word_count": 5493,
+      "word_count": 5469,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -721,7 +705,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Accounts Clerk jobs in Malta",
-      "word_count": 5432,
+      "word_count": 5408,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -742,7 +726,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "External Sales Executive jobs in Malta",
-      "word_count": 5662,
+      "word_count": 5638,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -763,7 +747,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "General Manager – Private Members Club jobs in Malta",
-      "word_count": 5387,
+      "word_count": 5361,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -785,7 +769,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Sales Agent jobs in Malta",
-      "word_count": 4663,
+      "word_count": 4639,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -806,7 +790,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Showroom Sales & Administration Assistant jobs in Malta",
-      "word_count": 5556,
+      "word_count": 5532,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -828,7 +812,7 @@
       "score": 73,
       "priority": "Medium",
       "target_keyword": "Cleaner jobs in Malta",
-      "word_count": 5009,
+      "word_count": 4983,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -849,12 +833,12 @@
       "score": 73,
       "priority": "Medium",
       "target_keyword": "HR Administration Officer jobs in Malta",
-      "word_count": 4816,
+      "word_count": 4792,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
+      "last_indexing_date": "2026-12-23T11:25:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: HR Administration Officer jobs in Malta",
@@ -870,7 +854,7 @@
       "score": 73,
       "priority": "Medium",
       "target_keyword": "HVAC Project Manager jobs in Malta",
-      "word_count": 5084,
+      "word_count": 5060,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -891,7 +875,7 @@
       "score": 73,
       "priority": "Medium",
       "target_keyword": "Marine Mechanical Foreman jobs in Malta",
-      "word_count": 4808,
+      "word_count": 4784,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -912,7 +896,7 @@
       "score": 73,
       "priority": "Medium",
       "target_keyword": "Marine Turner jobs in Malta",
-      "word_count": 4789,
+      "word_count": 4765,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -933,7 +917,7 @@
       "score": 75,
       "priority": "Medium",
       "target_keyword": "Fleet Mechanical Superintendent jobs in Malta",
-      "word_count": 4870,
+      "word_count": 4846,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -954,7 +938,7 @@
       "score": 75,
       "priority": "Medium",
       "target_keyword": "HVAC Technician jobs in Malta",
-      "word_count": 4492,
+      "word_count": 4468,
       "category_links": 1,
       "category_sources": "engineering-jobs-in-malta.html",
       "schema_eligible": true,
@@ -976,7 +960,7 @@
       "score": 75,
       "priority": "Medium",
       "target_keyword": "Head of HVAC Technicians jobs in Malta",
-      "word_count": 4566,
+      "word_count": 4542,
       "category_links": 1,
       "category_sources": "engineering-jobs-in-malta.html",
       "schema_eligible": true,
@@ -998,7 +982,7 @@
       "score": 77,
       "priority": "Medium",
       "target_keyword": "All-Round Beauty Therapist jobs in Malta",
-      "word_count": 5467,
+      "word_count": 5442,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1019,7 +1003,7 @@
       "score": 77,
       "priority": "Medium",
       "target_keyword": "Commercial Insurance Associate jobs in Malta",
-      "word_count": 4972,
+      "word_count": 4949,
       "category_links": 2,
       "category_sources": "insurance-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1040,7 +1024,7 @@
       "score": 77,
       "priority": "Medium",
       "target_keyword": "Delivery Person with Driving Licence C1 jobs in Malta",
-      "word_count": 4682,
+      "word_count": 4658,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1061,7 +1045,7 @@
       "score": 77,
       "priority": "Medium",
       "target_keyword": "Front Office Agent jobs in Malta",
-      "word_count": 4977,
+      "word_count": 4951,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1082,7 +1066,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Aftersales Receptionist jobs in Malta",
-      "word_count": 5384,
+      "word_count": 5360,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1103,7 +1087,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Back Office Administrator jobs in Malta",
-      "word_count": 5393,
+      "word_count": 5369,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1124,7 +1108,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Boat Maintenance jobs in Malta",
-      "word_count": 5364,
+      "word_count": 5340,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1145,7 +1129,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Commercial Divers jobs in Malta",
-      "word_count": 4795,
+      "word_count": 4771,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1166,7 +1150,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Pharmacist jobs in Malta",
-      "word_count": 5416,
+      "word_count": 5392,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1180,48 +1164,6 @@
       ]
     },
     {
-      "title": "Product Executive",
-      "slug": "product-executive",
-      "url": "https://outreachrecruitment.net/jobs/product-executive",
-      "category": "Sales",
-      "score": 79,
-      "priority": "Medium",
-      "target_keyword": "Product Executive jobs in Malta",
-      "word_count": 5153,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-09T07:31:19",
-      "issues": [
-        "Target phrase missing: Product Executive jobs in Malta",
-        "Not linked from a category jobs page",
-        "Missing offer/benefits section",
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
-      "title": "Sales Consultant",
-      "slug": "sales-consultant-marsa",
-      "url": "https://outreachrecruitment.net/jobs/sales-consultant-marsa",
-      "category": "Sales",
-      "score": 79,
-      "priority": "Medium",
-      "target_keyword": "Sales Consultant jobs in Malta",
-      "word_count": 5039,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-21T10:31:38",
-      "issues": [
-        "Target phrase missing: Sales Consultant jobs in Malta",
-        "Not linked from a category jobs page",
-        "Missing offer/benefits section",
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
       "title": "Senior Technician",
       "slug": "senior-technician",
       "url": "https://outreachrecruitment.net/jobs/senior-technician",
@@ -1229,7 +1171,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Senior Technician jobs in Malta",
-      "word_count": 5391,
+      "word_count": 5367,
       "category_links": 1,
       "category_sources": "engineering-and-maintenance-jobs-in-malta/",
       "schema_eligible": true,
@@ -1250,7 +1192,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Shipyard Sprayer / Painter jobs in Malta",
-      "word_count": 4805,
+      "word_count": 4781,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1271,7 +1213,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Warranty Administrator jobs in Malta",
-      "word_count": 5453,
+      "word_count": 5429,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1292,7 +1234,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Welder / Burner / Pipe Fitter jobs in Malta",
-      "word_count": 4811,
+      "word_count": 4787,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1313,7 +1255,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Workshop Assistant Manager jobs in Malta",
-      "word_count": 5668,
+      "word_count": 5644,
       "category_links": 1,
       "category_sources": "engineering-and-maintenance-jobs-in-malta/",
       "schema_eligible": true,
@@ -1334,7 +1276,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Workshop Manager jobs in Malta",
-      "word_count": 5473,
+      "word_count": 5449,
       "category_links": 2,
       "category_sources": "engineering-and-maintenance-jobs-in-malta/, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1355,7 +1297,7 @@
       "score": 79,
       "priority": "Medium",
       "target_keyword": "Workshop Team Leader jobs in Malta",
-      "word_count": 5442,
+      "word_count": 5418,
       "category_links": 1,
       "category_sources": "engineering-and-maintenance-jobs-in-malta/",
       "schema_eligible": true,
@@ -1376,7 +1318,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Accommodations Coordinator jobs in Malta",
-      "word_count": 5399,
+      "word_count": 5375,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1396,7 +1338,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Installation Technician - Glass, Aluminium & Architectural Products jobs in Malta",
-      "word_count": 5888,
+      "word_count": 5864,
       "category_links": 1,
       "category_sources": "construction-jobs-in-malta/",
       "schema_eligible": true,
@@ -1410,6 +1352,26 @@
       ]
     },
     {
+      "title": "Product Executive",
+      "slug": "product-executive",
+      "url": "https://outreachrecruitment.net/jobs/product-executive",
+      "category": "Sales",
+      "score": 81,
+      "priority": "Medium",
+      "target_keyword": "Product Executive jobs in Malta",
+      "word_count": 5163,
+      "category_links": 0,
+      "category_sources": "",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-23T11:25:45",
+      "issues": [
+        "Target phrase missing: Product Executive jobs in Malta",
+        "Not linked from a category jobs page",
+        "Missing offer/benefits section"
+      ]
+    },
+    {
       "title": "Restaurant Manager",
       "slug": "restaurant-manager-st-julian-s-2",
       "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2",
@@ -1417,7 +1379,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Restaurant Manager jobs in Malta",
-      "word_count": 5359,
+      "word_count": 5333,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1437,7 +1399,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sales Associate jobs in Malta",
-      "word_count": 5145,
+      "word_count": 5121,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1450,6 +1412,26 @@
       ]
     },
     {
+      "title": "Sales Consultant",
+      "slug": "sales-consultant-marsa",
+      "url": "https://outreachrecruitment.net/jobs/sales-consultant-marsa",
+      "category": "Sales",
+      "score": 81,
+      "priority": "Medium",
+      "target_keyword": "Sales Consultant jobs in Malta",
+      "word_count": 5067,
+      "category_links": 0,
+      "category_sources": "",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-23T11:25:45",
+      "issues": [
+        "Target phrase missing: Sales Consultant jobs in Malta",
+        "Not linked from a category jobs page",
+        "Missing offer/benefits section"
+      ]
+    },
+    {
       "title": "Sales Director",
       "slug": "sales-director",
       "url": "https://outreachrecruitment.net/jobs/sales-director",
@@ -1457,7 +1439,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sales Director jobs in Malta",
-      "word_count": 5764,
+      "word_count": 5738,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1477,7 +1459,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sales Executive jobs in Malta",
-      "word_count": 5241,
+      "word_count": 5217,
       "category_links": 1,
       "category_sources": "sales-jobs-in-malta.html",
       "schema_eligible": true,
@@ -1497,7 +1479,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Senior Corporate Administrator jobs in Malta",
-      "word_count": 5629,
+      "word_count": 5605,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1517,7 +1499,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Senior Waiter / Sommelier jobs in Malta",
-      "word_count": 4764,
+      "word_count": 4738,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1538,7 +1520,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Ship Chandler jobs in Malta",
-      "word_count": 4803,
+      "word_count": 4779,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1558,7 +1540,7 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Sous Chef jobs in Malta",
-      "word_count": 5445,
+      "word_count": 5419,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1578,12 +1560,12 @@
       "score": 81,
       "priority": "Medium",
       "target_keyword": "Volvo Penta Mechanic jobs in Malta",
-      "word_count": 5184,
+      "word_count": 5160,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-22T10:30:50",
+      "last_indexing_date": "2026-12-23T11:36:03",
       "issues": [
         "Target phrase missing: Volvo Penta Mechanic jobs in Malta",
         "Not linked from a category jobs page",
@@ -1598,7 +1580,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Accounts Senior jobs in Malta",
-      "word_count": 5106,
+      "word_count": 5082,
       "category_links": 1,
       "category_sources": "finance-jobs-in-malta.html",
       "schema_eligible": true,
@@ -1611,6 +1593,27 @@
       ]
     },
     {
+      "title": "Application Developer (Drupal)",
+      "slug": "application-developer-drupal",
+      "url": "https://outreachrecruitment.net/jobs/application-developer-drupal",
+      "category": "IT & Technology",
+      "score": 83,
+      "priority": "Medium",
+      "target_keyword": "Application Developer (Drupal) jobs in Malta",
+      "word_count": 4893,
+      "category_links": 2,
+      "category_sources": "it-jobs-in-malta.html, hospitality-jobs-in-malta/",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-01T10:11:38",
+      "issues": [
+        "Meta title missing Malta",
+        "Target phrase missing: Application Developer (Drupal) jobs in Malta",
+        "Missing offer/benefits section",
+        "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
       "title": "Audit Senior",
       "slug": "audit-senior",
       "url": "https://outreachrecruitment.net/jobs/audit-senior",
@@ -1618,7 +1621,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Audit Senior jobs in Malta",
-      "word_count": 4679,
+      "word_count": 4655,
       "category_links": 3,
       "category_sources": "finance-jobs-in-malta.html, it-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1638,7 +1641,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Auto Electrician (Heavy Vehicles) jobs in Malta",
-      "word_count": 4893,
+      "word_count": 4868,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1652,46 +1655,6 @@
       ]
     },
     {
-      "title": "Client Accountant",
-      "slug": "client-accountant-2",
-      "url": "https://outreachrecruitment.net/jobs/client-accountant-2",
-      "category": "Finance & Accounting",
-      "score": 83,
-      "priority": "Medium",
-      "target_keyword": "Client Accountant jobs in Malta",
-      "word_count": 4756,
-      "category_links": 2,
-      "category_sources": "finance-jobs-in-malta.html, hospitality-jobs-in-malta/",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-10-28T14:18:06",
-      "issues": [
-        "Possible duplicate/cannibalization risk",
-        "Target phrase missing: Client Accountant jobs in Malta",
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
-      "title": "Client Accountant",
-      "slug": "client-accountant",
-      "url": "https://outreachrecruitment.net/jobs/client-accountant",
-      "category": "Finance & Accounting",
-      "score": 83,
-      "priority": "Medium",
-      "target_keyword": "Client Accountant jobs in Malta",
-      "word_count": 4729,
-      "category_links": 2,
-      "category_sources": "finance-jobs-in-malta.html, hospitality-jobs-in-malta/",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-11-12T10:23:34",
-      "issues": [
-        "Possible duplicate/cannibalization risk",
-        "Target phrase missing: Client Accountant jobs in Malta",
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
       "title": "Fleet, Tools and Facility Manager",
       "slug": "fleet-tools-facility-manager",
       "url": "https://outreachrecruitment.net/jobs/fleet-tools-facility-manager",
@@ -1699,7 +1662,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Fleet, Tools and Facility Manager jobs in Malta",
-      "word_count": 4924,
+      "word_count": 4900,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1719,7 +1682,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "General Maintenance Technician jobs in Malta",
-      "word_count": 5040,
+      "word_count": 5020,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1740,12 +1703,12 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "HSSE Coordinator jobs in Malta",
-      "word_count": 5135,
+      "word_count": 5111,
       "category_links": 1,
       "category_sources": "engineering-jobs-in-malta.html",
       "schema_eligible": true,
-      "last_indexing_status": "Not recorded",
-      "last_indexing_date": "",
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-23T11:25:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: HSSE Coordinator jobs in Malta",
@@ -1760,12 +1723,12 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Housekeeper jobs in Malta",
-      "word_count": 4460,
+      "word_count": 4433,
       "category_links": 3,
       "category_sources": "retail-jobs-in-malta.html, subcontracting-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
-      "last_indexing_status": "Not recorded",
-      "last_indexing_date": "",
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-23T11:25:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Housekeeper jobs in Malta",
@@ -1780,7 +1743,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Maintenance Technician - Electrical Licence A or B) jobs in Malta",
-      "word_count": 4801,
+      "word_count": 4777,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1800,7 +1763,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Mini Bus Driver – Licence D jobs in Malta",
-      "word_count": 4992,
+      "word_count": 4968,
       "category_links": 2,
       "category_sources": "hospitality-jobs-in-malta/, manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -1821,7 +1784,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Plate Shop Foreman jobs in Malta",
-      "word_count": 4791,
+      "word_count": 4767,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1841,12 +1804,12 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Project Manager jobs in Malta",
-      "word_count": 4804,
+      "word_count": 4780,
       "category_links": 2,
       "category_sources": "finance-jobs-in-malta.html, opening-jobs-in-malta.html",
       "schema_eligible": true,
-      "last_indexing_status": "Not recorded",
-      "last_indexing_date": "",
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-23T11:25:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: Project Manager jobs in Malta",
@@ -1861,7 +1824,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Quality Engineer jobs in Malta",
-      "word_count": 5011,
+      "word_count": 4987,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1881,7 +1844,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Structural Engineer jobs in Malta",
-      "word_count": 4664,
+      "word_count": 4640,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -1901,7 +1864,7 @@
       "score": 83,
       "priority": "Medium",
       "target_keyword": "Tax Manager jobs in Malta",
-      "word_count": 4812,
+      "word_count": 4788,
       "category_links": 1,
       "category_sources": "finance-jobs-in-malta.html",
       "schema_eligible": true,
@@ -1914,6 +1877,44 @@
       ]
     },
     {
+      "title": "Client Accountant",
+      "slug": "client-accountant-2",
+      "url": "https://outreachrecruitment.net/jobs/client-accountant-2",
+      "category": "Finance & Accounting",
+      "score": 85,
+      "priority": "Low",
+      "target_keyword": "Client Accountant jobs in Malta",
+      "word_count": 4755,
+      "category_links": 2,
+      "category_sources": "finance-jobs-in-malta.html, hospitality-jobs-in-malta/",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-23T11:25:45",
+      "issues": [
+        "Possible duplicate/cannibalization risk",
+        "Target phrase missing: Client Accountant jobs in Malta"
+      ]
+    },
+    {
+      "title": "Client Accountant",
+      "slug": "client-accountant",
+      "url": "https://outreachrecruitment.net/jobs/client-accountant",
+      "category": "Finance & Accounting",
+      "score": 85,
+      "priority": "Low",
+      "target_keyword": "Client Accountant jobs in Malta",
+      "word_count": 4719,
+      "category_links": 2,
+      "category_sources": "finance-jobs-in-malta.html, hospitality-jobs-in-malta/",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-11-12T10:23:34",
+      "issues": [
+        "Possible duplicate/cannibalization risk",
+        "Target phrase missing: Client Accountant jobs in Malta"
+      ]
+    },
+    {
       "title": "Delivery Man",
       "slug": "delivery-man",
       "url": "https://outreachrecruitment.net/jobs/delivery-man",
@@ -1921,7 +1922,7 @@
       "score": 85,
       "priority": "Low",
       "target_keyword": "Delivery Man jobs in Malta",
-      "word_count": 4515,
+      "word_count": 4490,
       "category_links": 1,
       "category_sources": "engineering-jobs-in-malta.html",
       "schema_eligible": true,
@@ -1942,7 +1943,7 @@
       "score": 85,
       "priority": "Low",
       "target_keyword": "Gypsum Installers jobs in Malta",
-      "word_count": 5084,
+      "word_count": 5060,
       "category_links": 1,
       "category_sources": "construction-jobs-in-malta/",
       "schema_eligible": true,
@@ -1962,7 +1963,7 @@
       "score": 85,
       "priority": "Low",
       "target_keyword": "Housekeeper jobs in Malta",
-      "word_count": 4823,
+      "word_count": 4797,
       "category_links": 2,
       "category_sources": "retail-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -1981,7 +1982,7 @@
       "score": 85,
       "priority": "Low",
       "target_keyword": "Marine Mechanical Engineer jobs in Malta",
-      "word_count": 5559,
+      "word_count": 5535,
       "category_links": 1,
       "category_sources": "engineering-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2000,7 +2001,7 @@
       "score": 85,
       "priority": "Low",
       "target_keyword": "Restaurant Manager - Italian Speaking jobs in Malta",
-      "word_count": 5500,
+      "word_count": 5474,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2020,7 +2021,7 @@
       "score": 85,
       "priority": "Low",
       "target_keyword": "Skilled Carpenters jobs in Malta",
-      "word_count": 5245,
+      "word_count": 5221,
       "category_links": 2,
       "category_sources": "construction-jobs-in-malta/, manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -2040,7 +2041,7 @@
       "score": 85,
       "priority": "Low",
       "target_keyword": "Storekeeper jobs in Malta",
-      "word_count": 5020,
+      "word_count": 4996,
       "category_links": 1,
       "category_sources": "manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -2059,7 +2060,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "Aluminum Install and Fabrication Foreman jobs in Malta",
-      "word_count": 4672,
+      "word_count": 4649,
       "category_links": 2,
       "category_sources": "construction-jobs-in-malta/, manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -2079,7 +2080,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "High Voltage Motor Vehicle Technician jobs in Malta",
-      "word_count": 4940,
+      "word_count": 4916,
       "category_links": 1,
       "category_sources": "engineering-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2099,7 +2100,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "Motor Vehicle Mechanic/Technician jobs in Malta",
-      "word_count": 5019,
+      "word_count": 4995,
       "category_links": 1,
       "category_sources": "engineering-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2119,7 +2120,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "Proposal Engineer – Energy Solutions jobs in Malta",
-      "word_count": 5352,
+      "word_count": 5328,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2139,7 +2140,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "Sales Executive - Luxury Retail jobs in Malta",
-      "word_count": 4870,
+      "word_count": 4845,
       "category_links": 1,
       "category_sources": "sales-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2159,7 +2160,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "Sales Representative in Renewables jobs in Malta",
-      "word_count": 5065,
+      "word_count": 5041,
       "category_links": 1,
       "category_sources": "sales-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2179,7 +2180,7 @@
       "score": 87,
       "priority": "Low",
       "target_keyword": "Senior Quantity Estimator (M&E) jobs in Malta",
-      "word_count": 5096,
+      "word_count": 5072,
       "category_links": 2,
       "category_sources": "construction-jobs-in-malta/, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2199,7 +2200,7 @@
       "score": 88,
       "priority": "Low",
       "target_keyword": "Auditor jobs in Malta",
-      "word_count": 4582,
+      "word_count": 4559,
       "category_links": 2,
       "category_sources": "finance-jobs-in-malta.html, insurance-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2218,7 +2219,7 @@
       "score": 88,
       "priority": "Low",
       "target_keyword": "Corporate Insurance Associate jobs in Malta",
-      "word_count": 4582,
+      "word_count": 4558,
       "category_links": 2,
       "category_sources": "insurance-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2237,7 +2238,7 @@
       "score": 88,
       "priority": "Low",
       "target_keyword": "HVAC Sales Representative jobs in Malta",
-      "word_count": 5080,
+      "word_count": 5056,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -2256,7 +2257,7 @@
       "score": 88,
       "priority": "Low",
       "target_keyword": "Heavy Machine Operator jobs in Malta",
-      "word_count": 4858,
+      "word_count": 4834,
       "category_links": 2,
       "category_sources": "subcontracting-jobs-in-malta.html, construction-jobs-in-malta/",
       "schema_eligible": true,
@@ -2275,12 +2276,12 @@
       "score": 88,
       "priority": "Low",
       "target_keyword": "Sales Office Coordinator jobs in Malta",
-      "word_count": 5065,
+      "word_count": 5041,
       "category_links": 3,
       "category_sources": "insurance-jobs-in-malta.html, sales-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
+      "last_indexing_date": "2026-12-23T11:25:45",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Salary/baseSalary missing or not specific"
@@ -2294,7 +2295,7 @@
       "score": 89,
       "priority": "Low",
       "target_keyword": "Aftersales Administrator jobs in Malta",
-      "word_count": 5268,
+      "word_count": 5244,
       "category_links": 2,
       "category_sources": "insurance-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2314,7 +2315,7 @@
       "score": 89,
       "priority": "Low",
       "target_keyword": "Banqueting F&B Supervisor jobs in Malta",
-      "word_count": 4932,
+      "word_count": 4908,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2327,6 +2328,26 @@
       ]
     },
     {
+      "title": "Customer Experience Assistant",
+      "slug": "customer-experience-assistant",
+      "url": "https://outreachrecruitment.net/jobs/customer-experience-assistant",
+      "category": "Customer Service",
+      "score": 89,
+      "priority": "Low",
+      "target_keyword": "Customer Experience Assistant jobs in Malta",
+      "word_count": 5241,
+      "category_links": 2,
+      "category_sources": "insurance-jobs-in-malta.html, hospitality-jobs-in-malta/",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-01T10:11:38",
+      "issues": [
+        "Target phrase missing: Customer Experience Assistant jobs in Malta",
+        "Missing offer/benefits section",
+        "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
       "title": "Driver License B",
       "slug": "driver-license-b",
       "url": "https://outreachrecruitment.net/jobs/driver-license-b",
@@ -2334,7 +2355,7 @@
       "score": 89,
       "priority": "Low",
       "target_keyword": "Driver License B jobs in Malta",
-      "word_count": 4873,
+      "word_count": 4849,
       "category_links": 1,
       "category_sources": "manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -2354,7 +2375,7 @@
       "score": 89,
       "priority": "Low",
       "target_keyword": "Hotel Maintenance Assistant jobs in Malta",
-      "word_count": 4992,
+      "word_count": 4963,
       "category_links": 2,
       "category_sources": "retail-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2374,7 +2395,7 @@
       "score": 89,
       "priority": "Low",
       "target_keyword": "Learning & Development Executive - Hybrid jobs in Malta",
-      "word_count": 4594,
+      "word_count": 4569,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2394,7 +2415,7 @@
       "score": 89,
       "priority": "Low",
       "target_keyword": "PDI Leading Hand jobs in Malta",
-      "word_count": 5347,
+      "word_count": 5323,
       "category_links": 1,
       "category_sources": "engineering-and-maintenance-jobs-in-malta/",
       "schema_eligible": true,
@@ -2414,7 +2435,7 @@
       "score": 90,
       "priority": "Low",
       "target_keyword": "CNC Machine Operator jobs in Malta",
-      "word_count": 4769,
+      "word_count": 4746,
       "category_links": 2,
       "category_sources": "subcontracting-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2432,7 +2453,7 @@
       "score": 91,
       "priority": "Low",
       "target_keyword": "Accounting Officer jobs in Malta",
-      "word_count": 5271,
+      "word_count": 5247,
       "category_links": 4,
       "category_sources": "finance-jobs-in-malta.html, insurance-jobs-in-malta.html, it-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2444,25 +2465,6 @@
       ]
     },
     {
-      "title": "Application Developer (Drupal)",
-      "slug": "application-developer-drupal",
-      "url": "https://outreachrecruitment.net/jobs/application-developer-drupal",
-      "category": "IT & Technology",
-      "score": 91,
-      "priority": "Low",
-      "target_keyword": "Application Developer (Drupal) jobs in Malta",
-      "word_count": 5787,
-      "category_links": 2,
-      "category_sources": "it-jobs-in-malta.html, hospitality-jobs-in-malta/",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
-      "issues": [
-        "Target phrase missing: Application Developer (Drupal) jobs in Malta",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
       "title": "Bartenders",
       "slug": "bartenders-st-julian-s",
       "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
@@ -2470,7 +2472,7 @@
       "score": 91,
       "priority": "Low",
       "target_keyword": "Bartenders jobs in Malta",
-      "word_count": 5435,
+      "word_count": 5409,
       "category_links": 2,
       "category_sources": "retail-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2489,7 +2491,7 @@
       "score": 91,
       "priority": "Low",
       "target_keyword": "Billing Administrator jobs in Malta",
-      "word_count": 5552,
+      "word_count": 5528,
       "category_links": 2,
       "category_sources": "customer-service-jobs-in-malta.html, insurance-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2508,7 +2510,7 @@
       "score": 91,
       "priority": "Low",
       "target_keyword": "Chef de Partie (Breakfast) jobs in Malta",
-      "word_count": 5113,
+      "word_count": 5087,
       "category_links": 2,
       "category_sources": "retail-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2520,25 +2522,6 @@
       ]
     },
     {
-      "title": "Customer Experience Assistant",
-      "slug": "customer-experience-assistant",
-      "url": "https://outreachrecruitment.net/jobs/customer-experience-assistant",
-      "category": "Customer Service",
-      "score": 91,
-      "priority": "Low",
-      "target_keyword": "Customer Experience Assistant jobs in Malta",
-      "word_count": 5780,
-      "category_links": 2,
-      "category_sources": "insurance-jobs-in-malta.html, hospitality-jobs-in-malta/",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
-      "issues": [
-        "Target phrase missing: Customer Experience Assistant jobs in Malta",
-        "Missing offer/benefits section"
-      ]
-    },
-    {
       "title": "Forklift Operator",
       "slug": "forklift-operator",
       "url": "https://outreachrecruitment.net/jobs/forklift-operator",
@@ -2546,7 +2529,7 @@
       "score": 91,
       "priority": "Low",
       "target_keyword": "Forklift Operator jobs in Malta",
-      "word_count": 4720,
+      "word_count": 4696,
       "category_links": 1,
       "category_sources": "manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -2565,7 +2548,7 @@
       "score": 91,
       "priority": "Low",
       "target_keyword": "Waiters jobs in Malta",
-      "word_count": 5467,
+      "word_count": 5441,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2577,6 +2560,25 @@
       ]
     },
     {
+      "title": "Assistance Operations Coordinator",
+      "slug": "assistance-operations-coordinator",
+      "url": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
+      "category": "Insurance",
+      "score": 93,
+      "priority": "Low",
+      "target_keyword": "Assistance Operations Coordinator jobs in Malta",
+      "word_count": 5137,
+      "category_links": 2,
+      "category_sources": "customer-service-jobs-in-malta.html, insurance-jobs-in-malta.html",
+      "schema_eligible": true,
+      "last_indexing_status": "Not recorded",
+      "last_indexing_date": "",
+      "issues": [
+        "Target phrase missing: Assistance Operations Coordinator jobs in Malta",
+        "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
       "title": "Beauty Specialist / Nail Technician",
       "slug": "beauty-specialist-nail-technician",
       "url": "https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician",
@@ -2584,7 +2586,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Beauty Specialist / Nail Technician jobs in Malta",
-      "word_count": 4936,
+      "word_count": 4912,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2603,7 +2605,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Chef De Partie jobs in Malta",
-      "word_count": 4993,
+      "word_count": 4967,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2622,7 +2624,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Counter assistant jobs in Malta",
-      "word_count": 4630,
+      "word_count": 4606,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2641,7 +2643,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Customer Contact Centre Representative jobs in Malta",
-      "word_count": 4797,
+      "word_count": 4773,
       "category_links": 3,
       "category_sources": "customer-service-jobs-in-malta.html, insurance-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2660,7 +2662,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Deli Counter Assistant / Salumeria Specialist jobs in Malta",
-      "word_count": 5017,
+      "word_count": 4991,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2679,12 +2681,12 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Estimator jobs in Malta",
-      "word_count": 4976,
+      "word_count": 4952,
       "category_links": 5,
       "category_sources": "insurance-jobs-in-malta.html, opening-jobs-in-malta.html, sales-jobs-in-malta.html, construction-jobs-in-malta/, hospitality-jobs-in-malta/",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
+      "last_indexing_date": "2026-12-23T11:25:45",
       "issues": [
         "Target phrase missing: Estimator jobs in Malta",
         "Salary/baseSalary missing or not specific"
@@ -2698,7 +2700,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Heavy Equipment Mechanic jobs in Malta",
-      "word_count": 5116,
+      "word_count": 5092,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2717,7 +2719,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Heavy Equipment Mechanic jobs in Malta",
-      "word_count": 4890,
+      "word_count": 4865,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2736,7 +2738,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Kitchen Assistant jobs in Malta",
-      "word_count": 4644,
+      "word_count": 4620,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2755,7 +2757,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Room Attendents jobs in Malta",
-      "word_count": 4678,
+      "word_count": 4652,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2774,7 +2776,7 @@
       "score": 93,
       "priority": "Low",
       "target_keyword": "Supervisor jobs in Malta",
-      "word_count": 4497,
+      "word_count": 4473,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2793,7 +2795,7 @@
       "score": 94,
       "priority": "Low",
       "target_keyword": "Housekeeping Attendant jobs in Malta",
-      "word_count": 4892,
+      "word_count": 4866,
       "category_links": 2,
       "category_sources": "subcontracting-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2812,7 +2814,7 @@
       "score": 94,
       "priority": "Low",
       "target_keyword": "Sign Assembler & Installer jobs in Malta",
-      "word_count": 4453,
+      "word_count": 4429,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2831,7 +2833,7 @@
       "score": 94,
       "priority": "Low",
       "target_keyword": "Wood Painting & Finishing Specialist jobs in Malta",
-      "word_count": 5088,
+      "word_count": 5063,
       "category_links": 2,
       "category_sources": "construction-jobs-in-malta/, manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -2843,24 +2845,6 @@
       ]
     },
     {
-      "title": "Assistance Operations Coordinator",
-      "slug": "assistance-operations-coordinator",
-      "url": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
-      "category": "Insurance",
-      "score": 95,
-      "priority": "Low",
-      "target_keyword": "Assistance Operations Coordinator jobs in Malta",
-      "word_count": 5190,
-      "category_links": 2,
-      "category_sources": "customer-service-jobs-in-malta.html, insurance-jobs-in-malta.html",
-      "schema_eligible": true,
-      "last_indexing_status": "Not recorded",
-      "last_indexing_date": "",
-      "issues": [
-        "Target phrase missing: Assistance Operations Coordinator jobs in Malta"
-      ]
-    },
-    {
       "title": "Audit Senior Associate",
       "slug": "audit-senior-associate",
       "url": "https://outreachrecruitment.net/jobs/audit-senior-associate",
@@ -2868,7 +2852,7 @@
       "score": 95,
       "priority": "Low",
       "target_keyword": "Audit Senior Associate jobs in Malta",
-      "word_count": 5117,
+      "word_count": 5093,
       "category_links": 2,
       "category_sources": "finance-jobs-in-malta.html, it-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2886,7 +2870,7 @@
       "score": 95,
       "priority": "Low",
       "target_keyword": "Customer Contact Agent jobs in Malta",
-      "word_count": 5028,
+      "word_count": 5004,
       "category_links": 2,
       "category_sources": "customer-service-jobs-in-malta.html, insurance-jobs-in-malta.html",
       "schema_eligible": true,
@@ -2904,7 +2888,7 @@
       "score": 95,
       "priority": "Low",
       "target_keyword": "Head Chef jobs in Malta",
-      "word_count": 4897,
+      "word_count": 4871,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2922,7 +2906,7 @@
       "score": 95,
       "priority": "Low",
       "target_keyword": "Maintenance Manager jobs in Malta",
-      "word_count": 5529,
+      "word_count": 5505,
       "category_links": 2,
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2940,7 +2924,7 @@
       "score": 95,
       "priority": "Low",
       "target_keyword": "Procurement Officer jobs in Malta",
-      "word_count": 5095,
+      "word_count": 5071,
       "category_links": 1,
       "category_sources": "manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -2958,7 +2942,7 @@
       "score": 95,
       "priority": "Low",
       "target_keyword": "Restoration/Construction Worker jobs in Malta",
-      "word_count": 4972,
+      "word_count": 4948,
       "category_links": 1,
       "category_sources": "construction-jobs-in-malta/",
       "schema_eligible": true,
@@ -2976,7 +2960,7 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "Automotive Parts Personnel jobs in Malta",
-      "word_count": 4716,
+      "word_count": 4693,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -2994,7 +2978,7 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "Automotive Service Advisor jobs in Malta",
-      "word_count": 4582,
+      "word_count": 4559,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -3012,7 +2996,7 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "Draughtsperson jobs in Malta",
-      "word_count": 4461,
+      "word_count": 4438,
       "category_links": 2,
       "category_sources": "construction-jobs-in-malta/, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -3030,12 +3014,12 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "Driver / Runner / Washer jobs in Malta",
-      "word_count": 4958,
+      "word_count": 4934,
       "category_links": 1,
       "category_sources": "hospitality-jobs-in-malta/",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
+      "last_indexing_date": "2026-12-23T11:25:45",
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -3048,7 +3032,7 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "Health Claims Associate jobs in Malta",
-      "word_count": 4740,
+      "word_count": 4716,
       "category_links": 3,
       "category_sources": "engineering-jobs-in-malta.html, insurance-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -3066,7 +3050,7 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "IT Support Executive jobs in Malta",
-      "word_count": 4389,
+      "word_count": 4366,
       "category_links": 2,
       "category_sources": "it-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -3084,7 +3068,7 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "Semi-Senior Accountant jobs in Malta",
-      "word_count": 4697,
+      "word_count": 4673,
       "category_links": 1,
       "category_sources": "finance-jobs-in-malta.html",
       "schema_eligible": true,
@@ -3102,7 +3086,7 @@
       "score": 98,
       "priority": "Low",
       "target_keyword": "Truck / Trailer Driver jobs in Malta",
-      "word_count": 5319,
+      "word_count": 5293,
       "category_links": 2,
       "category_sources": "hospitality-jobs-in-malta/, manufacturing-jobs-in-malta/",
       "schema_eligible": true,
@@ -3120,7 +3104,7 @@
       "score": 100,
       "priority": "Low",
       "target_keyword": "Builders and Shutterers jobs in Malta",
-      "word_count": 5186,
+      "word_count": 5162,
       "category_links": 2,
       "category_sources": "construction-jobs-in-malta/, hospitality-jobs-in-malta/",
       "schema_eligible": true,
@@ -3138,7 +3122,7 @@
       "score": 59,
       "priority": "High",
       "target_keyword": "Electronic Technician jobs in Malta",
-      "word_count": 4782,
+      "word_count": 4760,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3162,7 +3146,7 @@
       "score": 59,
       "priority": "High",
       "target_keyword": "Marine Carpenter jobs in Malta",
-      "word_count": 4796,
+      "word_count": 4774,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3186,7 +3170,7 @@
       "score": 59,
       "priority": "High",
       "target_keyword": "Tank Cleaner jobs in Malta",
-      "word_count": 4801,
+      "word_count": 4779,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3210,7 +3194,7 @@
       "score": 63,
       "priority": "High",
       "target_keyword": "Facilities, Maintenance and Health & Safety Manager jobs in Malta",
-      "word_count": 5604,
+      "word_count": 5580,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3234,7 +3218,7 @@
       "score": 65,
       "priority": "High",
       "target_keyword": "Front Desk Agent jobs in Malta",
-      "word_count": 4684,
+      "word_count": 4658,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3257,7 +3241,7 @@
       "score": 67,
       "priority": "High",
       "target_keyword": "Delivery Driver - Malta C License jobs in Malta",
-      "word_count": 4604,
+      "word_count": 4580,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3279,7 +3263,7 @@
       "score": 67,
       "priority": "High",
       "target_keyword": "Delivery Drivers - C1 Malta License jobs in Malta",
-      "word_count": 4595,
+      "word_count": 4570,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3301,7 +3285,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Accounts Clerk jobs in Malta",
-      "word_count": 5200,
+      "word_count": 5176,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3323,7 +3307,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Leasing Administration Officer jobs in Malta",
-      "word_count": 5359,
+      "word_count": 5335,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3345,7 +3329,7 @@
       "score": 69,
       "priority": "High",
       "target_keyword": "Sales Manager jobs in Malta",
-      "word_count": 5384,
+      "word_count": 5360,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3367,7 +3351,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Accountant jobs in Malta",
-      "word_count": 5493,
+      "word_count": 5469,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3388,7 +3372,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Accounts Clerk jobs in Malta",
-      "word_count": 5432,
+      "word_count": 5408,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3409,7 +3393,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "External Sales Executive jobs in Malta",
-      "word_count": 5662,
+      "word_count": 5638,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3430,7 +3414,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "General Manager – Private Members Club jobs in Malta",
-      "word_count": 5387,
+      "word_count": 5361,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3452,7 +3436,7 @@
       "score": 71,
       "priority": "Medium",
       "target_keyword": "Sales Agent jobs in Malta",
-      "word_count": 4663,
+      "word_count": 4639,
       "category_links": 0,
       "category_sources": "",
       "schema_eligible": true,
@@ -3902,20 +3886,20 @@
       ]
     },
     {
+      "title": "Banqueting F&B Supervisor",
+      "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
+      "target_keyword": "Banqueting F&B Supervisor jobs in Malta",
+      "issues": [
+        "Target phrase missing: Banqueting F&B Supervisor jobs in Malta"
+      ]
+    },
+    {
       "title": "Front Office Agent",
       "url": "https://outreachrecruitment.net/jobs/front-office-agent",
       "target_keyword": "Front Office Agent jobs in Malta",
       "issues": [
         "Meta description missing Malta",
         "Target phrase missing: Front Office Agent jobs in Malta"
-      ]
-    },
-    {
-      "title": "Banqueting F&B Supervisor",
-      "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
-      "target_keyword": "Banqueting F&B Supervisor jobs in Malta",
-      "issues": [
-        "Target phrase missing: Banqueting F&B Supervisor jobs in Malta"
       ]
     },
     {
@@ -3952,6 +3936,14 @@
       ]
     },
     {
+      "title": "Heavy Equipment Mechanic",
+      "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
+      "target_keyword": "Heavy Equipment Mechanic jobs in Malta",
+      "issues": [
+        "Target phrase missing: Heavy Equipment Mechanic jobs in Malta"
+      ]
+    },
+    {
       "title": "Auto Electrician (Heavy Vehicles)",
       "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
       "target_keyword": "Auto Electrician (Heavy Vehicles) jobs in Malta",
@@ -3959,14 +3951,6 @@
         "Meta title does not include exact job title",
         "Meta description does not include exact job title",
         "Target phrase missing: Auto Electrician (Heavy Vehicles) jobs in Malta"
-      ]
-    },
-    {
-      "title": "Heavy Equipment Mechanic",
-      "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
-      "target_keyword": "Heavy Equipment Mechanic jobs in Malta",
-      "issues": [
-        "Target phrase missing: Heavy Equipment Mechanic jobs in Malta"
       ]
     },
     {
@@ -4160,6 +4144,7 @@
       "url": "https://outreachrecruitment.net/jobs/application-developer-drupal",
       "target_keyword": "Application Developer (Drupal) jobs in Malta",
       "issues": [
+        "Meta title missing Malta",
         "Target phrase missing: Application Developer (Drupal) jobs in Malta"
       ]
     },
@@ -4800,7 +4785,7 @@
     {
       "title": "Pharmacist",
       "url": "https://outreachrecruitment.net/jobs/pharmacist",
-      "word_count": 5416,
+      "word_count": 5392,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -4809,16 +4794,15 @@
     {
       "title": "Sales Consultant",
       "url": "https://outreachrecruitment.net/jobs/sales-consultant-marsa",
-      "word_count": 5039,
+      "word_count": 5067,
       "issues": [
-        "Missing offer/benefits section",
-        "Salary/baseSalary missing or not specific"
+        "Missing offer/benefits section"
       ]
     },
     {
       "title": "Volvo Penta Mechanic",
       "url": "https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa",
-      "word_count": 5184,
+      "word_count": 5160,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4826,7 +4810,7 @@
     {
       "title": "Boat Maintenance",
       "url": "https://outreachrecruitment.net/jobs/boat-maintenance-marsa",
-      "word_count": 5364,
+      "word_count": 5340,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -4835,16 +4819,15 @@
     {
       "title": "Product Executive",
       "url": "https://outreachrecruitment.net/jobs/product-executive",
-      "word_count": 5153,
+      "word_count": 5163,
       "issues": [
-        "Missing offer/benefits section",
-        "Salary/baseSalary missing or not specific"
+        "Missing offer/benefits section"
       ]
     },
     {
       "title": "Bartenders",
       "url": "https://outreachrecruitment.net/jobs/bartenders-st-julian-s",
-      "word_count": 5435,
+      "word_count": 5409,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4852,7 +4835,7 @@
     {
       "title": "Waiters",
       "url": "https://outreachrecruitment.net/jobs/waiters-st-julian-s",
-      "word_count": 5467,
+      "word_count": 5441,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4860,7 +4843,7 @@
     {
       "title": "Sous Chef",
       "url": "https://outreachrecruitment.net/jobs/sous-chef-st-julian-s-2",
-      "word_count": 5445,
+      "word_count": 5419,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4868,7 +4851,7 @@
     {
       "title": "Restaurant Manager",
       "url": "https://outreachrecruitment.net/jobs/restaurant-manager-st-julian-s-2",
-      "word_count": 5359,
+      "word_count": 5333,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4876,7 +4859,7 @@
     {
       "title": "General Manager – Private Members Club",
       "url": "https://outreachrecruitment.net/jobs/general-manager-private-members-club",
-      "word_count": 5387,
+      "word_count": 5361,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4884,7 +4867,7 @@
     {
       "title": "Sales Executive",
       "url": "https://outreachrecruitment.net/jobs/sales-executive-paola",
-      "word_count": 5241,
+      "word_count": 5217,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4892,7 +4875,7 @@
     {
       "title": "Sales Associate",
       "url": "https://outreachrecruitment.net/jobs/sales-associate",
-      "word_count": 5145,
+      "word_count": 5121,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4900,7 +4883,7 @@
     {
       "title": "Accommodations Coordinator",
       "url": "https://outreachrecruitment.net/jobs/accommodations-coordinator",
-      "word_count": 5399,
+      "word_count": 5375,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4908,7 +4891,7 @@
     {
       "title": "All-Round Beauty Therapist",
       "url": "https://outreachrecruitment.net/jobs/all-round-beauty-therapist",
-      "word_count": 5467,
+      "word_count": 5442,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4916,7 +4899,7 @@
     {
       "title": "Installation Technician - Glass, Aluminium & Architectural Products",
       "url": "https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products",
-      "word_count": 5888,
+      "word_count": 5864,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4924,7 +4907,7 @@
     {
       "title": "Accounts Clerk",
       "url": "https://outreachrecruitment.net/jobs/accounts-clerk-luqa",
-      "word_count": 5432,
+      "word_count": 5408,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4932,7 +4915,7 @@
     {
       "title": "External Sales Executive",
       "url": "https://outreachrecruitment.net/jobs/external-sales-executive",
-      "word_count": 5662,
+      "word_count": 5638,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4940,7 +4923,7 @@
     {
       "title": "Showroom Sales & Administration Assistant",
       "url": "https://outreachrecruitment.net/jobs/showroom-sales-and-administration-assistant",
-      "word_count": 5556,
+      "word_count": 5532,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4948,7 +4931,7 @@
     {
       "title": "Accountant",
       "url": "https://outreachrecruitment.net/jobs/accountant",
-      "word_count": 5493,
+      "word_count": 5469,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4956,7 +4939,7 @@
     {
       "title": "Billing Administrator",
       "url": "https://outreachrecruitment.net/jobs/billing-administrator",
-      "word_count": 5552,
+      "word_count": 5528,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4964,7 +4947,7 @@
     {
       "title": "Sales Director",
       "url": "https://outreachrecruitment.net/jobs/sales-director",
-      "word_count": 5764,
+      "word_count": 5738,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4972,7 +4955,7 @@
     {
       "title": "Workshop Manager",
       "url": "https://outreachrecruitment.net/jobs/workshop-manager",
-      "word_count": 5473,
+      "word_count": 5449,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -4981,7 +4964,7 @@
     {
       "title": "Chef de Partie (Breakfast)",
       "url": "https://outreachrecruitment.net/jobs/chef-de-partie-breakfast",
-      "word_count": 5113,
+      "word_count": 5087,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -4989,7 +4972,7 @@
     {
       "title": "Workshop Team Leader",
       "url": "https://outreachrecruitment.net/jobs/workshop-team-leader",
-      "word_count": 5442,
+      "word_count": 5418,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -4998,7 +4981,7 @@
     {
       "title": "Aftersales Administrator",
       "url": "https://outreachrecruitment.net/jobs/aftersales-administrator",
-      "word_count": 5268,
+      "word_count": 5244,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5007,7 +4990,7 @@
     {
       "title": "Senior Technician",
       "url": "https://outreachrecruitment.net/jobs/senior-technician",
-      "word_count": 5391,
+      "word_count": 5367,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5016,7 +4999,7 @@
     {
       "title": "Accounts Clerk",
       "url": "https://outreachrecruitment.net/jobs/accounts-clerk",
-      "word_count": 5200,
+      "word_count": 5176,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5025,7 +5008,7 @@
     {
       "title": "Sales Manager",
       "url": "https://outreachrecruitment.net/jobs/sales-manager-gzira",
-      "word_count": 5384,
+      "word_count": 5360,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5034,7 +5017,7 @@
     {
       "title": "Senior Corporate Administrator",
       "url": "https://outreachrecruitment.net/jobs/senior-corporate-administrator",
-      "word_count": 5629,
+      "word_count": 5605,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5042,7 +5025,7 @@
     {
       "title": "Workshop Assistant Manager",
       "url": "https://outreachrecruitment.net/jobs/workshop-assistant-manager",
-      "word_count": 5668,
+      "word_count": 5644,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5051,7 +5034,7 @@
     {
       "title": "Aftersales Receptionist",
       "url": "https://outreachrecruitment.net/jobs/aftersales-receptionist",
-      "word_count": 5384,
+      "word_count": 5360,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5060,7 +5043,7 @@
     {
       "title": "Warranty Administrator",
       "url": "https://outreachrecruitment.net/jobs/warranty-administrator",
-      "word_count": 5453,
+      "word_count": 5429,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5069,7 +5052,7 @@
     {
       "title": "Back Office Administrator",
       "url": "https://outreachrecruitment.net/jobs/back-office-administrator",
-      "word_count": 5393,
+      "word_count": 5369,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5078,7 +5061,7 @@
     {
       "title": "Leasing Administration Officer",
       "url": "https://outreachrecruitment.net/jobs/leasing-administration-officer",
-      "word_count": 5359,
+      "word_count": 5335,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5087,15 +5070,16 @@
     {
       "title": "Customer Experience Assistant",
       "url": "https://outreachrecruitment.net/jobs/customer-experience-assistant",
-      "word_count": 5780,
+      "word_count": 5241,
       "issues": [
-        "Missing offer/benefits section"
+        "Missing offer/benefits section",
+        "Salary/baseSalary missing or not specific"
       ]
     },
     {
       "title": "PDI Leading Hand",
       "url": "https://outreachrecruitment.net/jobs/pdi-leading-hand",
-      "word_count": 5347,
+      "word_count": 5323,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5104,7 +5088,7 @@
     {
       "title": "Facilities, Maintenance and Health & Safety Manager",
       "url": "https://outreachrecruitment.net/jobs/facilities-maintenance-and-health-and-safety-manager",
-      "word_count": 5604,
+      "word_count": 5580,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5113,7 +5097,7 @@
     {
       "title": "Accounting Officer",
       "url": "https://outreachrecruitment.net/jobs/accounting-officer",
-      "word_count": 5271,
+      "word_count": 5247,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5121,7 +5105,7 @@
     {
       "title": "Cleaner",
       "url": "https://outreachrecruitment.net/jobs/cleaner-marsa",
-      "word_count": 5009,
+      "word_count": 4983,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5129,7 +5113,7 @@
     {
       "title": "Truck / Trailer Driver",
       "url": "https://outreachrecruitment.net/jobs/truck-trailer-driver",
-      "word_count": 5319,
+      "word_count": 5293,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5137,7 +5121,7 @@
     {
       "title": "Hotel Maintenance Assistant",
       "url": "https://outreachrecruitment.net/jobs/hotel-maintenance-assistant",
-      "word_count": 4992,
+      "word_count": 4963,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5145,7 +5129,7 @@
     {
       "title": "Beauty Specialist / Nail Technician",
       "url": "https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician",
-      "word_count": 4936,
+      "word_count": 4912,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5153,7 +5137,7 @@
     {
       "title": "Mini Bus Driver – Licence D",
       "url": "https://outreachrecruitment.net/jobs/mini-bus-driver-licence-d",
-      "word_count": 4992,
+      "word_count": 4968,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5161,7 +5145,7 @@
     {
       "title": "Proposal Engineer – Energy Solutions",
       "url": "https://outreachrecruitment.net/jobs/proposal-engineer-energy-solutions",
-      "word_count": 5352,
+      "word_count": 5328,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5169,7 +5153,7 @@
     {
       "title": "Driver License B",
       "url": "https://outreachrecruitment.net/jobs/driver-license-b",
-      "word_count": 4873,
+      "word_count": 4849,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5178,15 +5162,7 @@
     {
       "title": "Forklift Operator",
       "url": "https://outreachrecruitment.net/jobs/forklift-operator",
-      "word_count": 4720,
-      "issues": [
-        "Missing offer/benefits section"
-      ]
-    },
-    {
-      "title": "Front Office Agent",
-      "url": "https://outreachrecruitment.net/jobs/front-office-agent",
-      "word_count": 4977,
+      "word_count": 4696,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5194,16 +5170,32 @@
     {
       "title": "Banqueting F&B Supervisor",
       "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
-      "word_count": 4932,
+      "word_count": 4908,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
       ]
     },
     {
+      "title": "Front Office Agent",
+      "url": "https://outreachrecruitment.net/jobs/front-office-agent",
+      "word_count": 4951,
+      "issues": [
+        "Missing offer/benefits section"
+      ]
+    },
+    {
+      "title": "Assistance Operations Coordinator",
+      "url": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
+      "word_count": 5137,
+      "issues": [
+        "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
       "title": "Heavy Equipment Mechanic",
       "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic-2",
-      "word_count": 5116,
+      "word_count": 5092,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5211,15 +5203,7 @@
     {
       "title": "Learning & Development Executive - Hybrid",
       "url": "https://outreachrecruitment.net/jobs/learning-development-executive-hybrid",
-      "word_count": 4594,
-      "issues": [
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
-      "title": "Auto Electrician (Heavy Vehicles)",
-      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
-      "word_count": 4893,
+      "word_count": 4569,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5227,7 +5211,15 @@
     {
       "title": "Heavy Equipment Mechanic",
       "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
-      "word_count": 4890,
+      "word_count": 4865,
+      "issues": [
+        "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
+      "title": "Auto Electrician (Heavy Vehicles)",
+      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
+      "word_count": 4868,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5235,7 +5227,7 @@
     {
       "title": "Senior Waiter / Sommelier",
       "url": "https://outreachrecruitment.net/jobs/senior-waiter-sommelier",
-      "word_count": 4764,
+      "word_count": 4738,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5243,7 +5235,7 @@
     {
       "title": "Front Desk Agent",
       "url": "https://outreachrecruitment.net/jobs/front-desk-agent",
-      "word_count": 4684,
+      "word_count": 4658,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5252,7 +5244,7 @@
     {
       "title": "Sales Agent",
       "url": "https://outreachrecruitment.net/jobs/sales-agent",
-      "word_count": 4663,
+      "word_count": 4639,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5260,7 +5252,7 @@
     {
       "title": "Deli Counter Assistant / Salumeria Specialist",
       "url": "https://outreachrecruitment.net/jobs/deli-counter-assistant-salumeria-specialist",
-      "word_count": 5017,
+      "word_count": 4991,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5268,7 +5260,7 @@
     {
       "title": "Chef De Partie",
       "url": "https://outreachrecruitment.net/jobs/chef-de-partie-4",
-      "word_count": 4993,
+      "word_count": 4967,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5276,7 +5268,7 @@
     {
       "title": "Ship Chandler",
       "url": "https://outreachrecruitment.net/jobs/ship-chandler",
-      "word_count": 4803,
+      "word_count": 4779,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5284,7 +5276,7 @@
     {
       "title": "Fleet Mechanical Superintendent",
       "url": "https://outreachrecruitment.net/jobs/fleet-mechanical-superintendent",
-      "word_count": 4870,
+      "word_count": 4846,
       "issues": [
         "Missing offer/benefits section"
       ]
@@ -5292,7 +5284,7 @@
     {
       "title": "HVAC Technician",
       "url": "https://outreachrecruitment.net/jobs/hvac-technician",
-      "word_count": 4492,
+      "word_count": 4468,
       "issues": [
         "Missing responsibilities section",
         "Missing offer/benefits section",
@@ -5302,7 +5294,7 @@
     {
       "title": "Delivery Man",
       "url": "https://outreachrecruitment.net/jobs/delivery-man",
-      "word_count": 4515,
+      "word_count": 4490,
       "issues": [
         "Missing responsibilities section",
         "Missing offer/benefits section",
@@ -5312,7 +5304,7 @@
     {
       "title": "Head of HVAC Technicians",
       "url": "https://outreachrecruitment.net/jobs/head-of-hvac-technicians",
-      "word_count": 4566,
+      "word_count": 4542,
       "issues": [
         "Missing responsibilities section",
         "Missing offer/benefits section",
@@ -5322,7 +5314,7 @@
     {
       "title": "Tank Cleaner",
       "url": "https://outreachrecruitment.net/jobs/tank-cleaner",
-      "word_count": 4801,
+      "word_count": 4779,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5331,7 +5323,7 @@
     {
       "title": "Welder / Burner / Pipe Fitter",
       "url": "https://outreachrecruitment.net/jobs/welder-burner-pipe-fitter",
-      "word_count": 4811,
+      "word_count": 4787,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5340,7 +5332,7 @@
     {
       "title": "Shipyard Sprayer / Painter",
       "url": "https://outreachrecruitment.net/jobs/shipyard-sprayer-painter",
-      "word_count": 4805,
+      "word_count": 4781,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5349,7 +5341,7 @@
     {
       "title": "Marine Carpenter",
       "url": "https://outreachrecruitment.net/jobs/marine-carpenter",
-      "word_count": 4796,
+      "word_count": 4774,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5358,7 +5350,7 @@
     {
       "title": "Electronic Technician",
       "url": "https://outreachrecruitment.net/jobs/electronic-technician",
-      "word_count": 4782,
+      "word_count": 4760,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5367,7 +5359,7 @@
     {
       "title": "Commercial Divers",
       "url": "https://outreachrecruitment.net/jobs/commercial-divers",
-      "word_count": 4795,
+      "word_count": 4771,
       "issues": [
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
@@ -5376,7 +5368,7 @@
     {
       "title": "Marine Mechanical Foreman",
       "url": "https://outreachrecruitment.net/jobs/marine-mechanical-foreman",
-      "word_count": 4808,
+      "word_count": 4784,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5384,7 +5376,7 @@
     {
       "title": "Marine Turner",
       "url": "https://outreachrecruitment.net/jobs/marine-turner-malta",
-      "word_count": 4789,
+      "word_count": 4765,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5392,7 +5384,7 @@
     {
       "title": "Plate Shop Foreman",
       "url": "https://outreachrecruitment.net/jobs/plate-shop-foreman-malta",
-      "word_count": 4791,
+      "word_count": 4767,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5400,15 +5392,7 @@
     {
       "title": "Quality Engineer",
       "url": "https://outreachrecruitment.net/jobs/quality-engineer-marine-malta",
-      "word_count": 5011,
-      "issues": [
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
-      "title": "Client Accountant",
-      "url": "https://outreachrecruitment.net/jobs/client-accountant-2",
-      "word_count": 4756,
+      "word_count": 4987,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5416,15 +5400,16 @@
     {
       "title": "Application Developer (Drupal)",
       "url": "https://outreachrecruitment.net/jobs/application-developer-drupal",
-      "word_count": 5787,
+      "word_count": 4893,
       "issues": [
-        "Missing offer/benefits section"
+        "Missing offer/benefits section",
+        "Salary/baseSalary missing or not specific"
       ]
     },
     {
       "title": "Fleet, Tools and Facility Manager",
       "url": "https://outreachrecruitment.net/jobs/fleet-tools-facility-manager",
-      "word_count": 4924,
+      "word_count": 4900,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5432,7 +5417,7 @@
     {
       "title": "Sales Office Coordinator",
       "url": "https://outreachrecruitment.net/jobs/sales-office-coordinator",
-      "word_count": 5065,
+      "word_count": 5041,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5440,7 +5425,7 @@
     {
       "title": "HR Administration Officer",
       "url": "https://outreachrecruitment.net/jobs/hr-administration-officer",
-      "word_count": 4816,
+      "word_count": 4792,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5448,7 +5433,7 @@
     {
       "title": "Project Manager",
       "url": "https://outreachrecruitment.net/jobs/project-manager",
-      "word_count": 4804,
+      "word_count": 4780,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5456,7 +5441,7 @@
     {
       "title": "Estimator",
       "url": "https://outreachrecruitment.net/jobs/estimator",
-      "word_count": 4976,
+      "word_count": 4952,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5464,7 +5449,7 @@
     {
       "title": "HSSE Coordinator",
       "url": "https://outreachrecruitment.net/jobs/hsse-coordinator",
-      "word_count": 5135,
+      "word_count": 5111,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5472,7 +5457,7 @@
     {
       "title": "Housekeeper",
       "url": "https://outreachrecruitment.net/jobs/housekeeper",
-      "word_count": 4460,
+      "word_count": 4433,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5480,7 +5465,7 @@
     {
       "title": "Driver / Runner / Washer",
       "url": "https://outreachrecruitment.net/jobs/driver-runner-washer",
-      "word_count": 4958,
+      "word_count": 4934,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5488,7 +5473,7 @@
     {
       "title": "Supervisor",
       "url": "https://outreachrecruitment.net/jobs/supervisor",
-      "word_count": 4497,
+      "word_count": 4473,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5496,7 +5481,7 @@
     {
       "title": "Structural Engineer",
       "url": "https://outreachrecruitment.net/jobs/structural-engineer",
-      "word_count": 4664,
+      "word_count": 4640,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5504,7 +5489,7 @@
     {
       "title": "Senior Quantity Estimator (M&E)",
       "url": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me",
-      "word_count": 5096,
+      "word_count": 5072,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5512,7 +5497,7 @@
     {
       "title": "Sales Representative in Renewables",
       "url": "https://outreachrecruitment.net/jobs/sales-representative-in-renewables",
-      "word_count": 5065,
+      "word_count": 5041,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5520,7 +5505,7 @@
     {
       "title": "HVAC Project Manager",
       "url": "https://outreachrecruitment.net/jobs/hvac-project-manager",
-      "word_count": 5084,
+      "word_count": 5060,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5528,7 +5513,7 @@
     {
       "title": "HVAC Sales Representative",
       "url": "https://outreachrecruitment.net/jobs/hvac-sales-representative",
-      "word_count": 5080,
+      "word_count": 5056,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5536,7 +5521,7 @@
     {
       "title": "Maintenance Technician - Electrical Licence A or B)",
       "url": "https://outreachrecruitment.net/jobs/maintenance-technician-electrical-licence-a-or-b",
-      "word_count": 4801,
+      "word_count": 4777,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5544,7 +5529,7 @@
     {
       "title": "General Maintenance Technician",
       "url": "https://outreachrecruitment.net/jobs/general-maintenance-technician",
-      "word_count": 5040,
+      "word_count": 5020,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5552,7 +5537,7 @@
     {
       "title": "Counter assistant",
       "url": "https://outreachrecruitment.net/jobs/counter-assistant",
-      "word_count": 4630,
+      "word_count": 4606,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5560,7 +5545,7 @@
     {
       "title": "Kitchen Assistant",
       "url": "https://outreachrecruitment.net/jobs/kitchen-assistant",
-      "word_count": 4644,
+      "word_count": 4620,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5568,15 +5553,7 @@
     {
       "title": "Heavy Machine Operator",
       "url": "https://outreachrecruitment.net/jobs/heavy-machine-operator",
-      "word_count": 4858,
-      "issues": [
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
-      "title": "Client Accountant",
-      "url": "https://outreachrecruitment.net/jobs/client-accountant",
-      "word_count": 4729,
+      "word_count": 4834,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5584,7 +5561,7 @@
     {
       "title": "Housekeeping Attendant",
       "url": "https://outreachrecruitment.net/jobs/housekeeping-attendant",
-      "word_count": 4892,
+      "word_count": 4866,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5592,7 +5569,7 @@
     {
       "title": "Tax Manager",
       "url": "https://outreachrecruitment.net/jobs/tax-manager",
-      "word_count": 4812,
+      "word_count": 4788,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5600,7 +5577,7 @@
     {
       "title": "Automotive Service Advisor",
       "url": "https://outreachrecruitment.net/jobs/automotive-service-advisor",
-      "word_count": 4582,
+      "word_count": 4559,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5608,7 +5585,7 @@
     {
       "title": "High Voltage Motor Vehicle Technician",
       "url": "https://outreachrecruitment.net/jobs/high-voltage-motor-vehicle-technician",
-      "word_count": 4940,
+      "word_count": 4916,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5616,7 +5593,7 @@
     {
       "title": "Customer Contact Centre Representative",
       "url": "https://outreachrecruitment.net/jobs/customer-contact-centre-representative",
-      "word_count": 4797,
+      "word_count": 4773,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5624,7 +5601,7 @@
     {
       "title": "Draughtsperson",
       "url": "https://outreachrecruitment.net/jobs/draughtsperson",
-      "word_count": 4461,
+      "word_count": 4438,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5632,7 +5609,7 @@
     {
       "title": "Sales Executive - Luxury Retail",
       "url": "https://outreachrecruitment.net/jobs/sales-executive-luxury-retail",
-      "word_count": 4870,
+      "word_count": 4845,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5640,7 +5617,7 @@
     {
       "title": "Motor Vehicle Mechanic/Technician",
       "url": "https://outreachrecruitment.net/jobs/motor-vehicle-mechanictechnician",
-      "word_count": 5019,
+      "word_count": 4995,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5648,7 +5625,7 @@
     {
       "title": "Automotive Parts Personnel",
       "url": "https://outreachrecruitment.net/jobs/automotive-parts-personnel",
-      "word_count": 4716,
+      "word_count": 4693,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5656,7 +5633,7 @@
     {
       "title": "Corporate Insurance Associate",
       "url": "https://outreachrecruitment.net/jobs/corporate-insurance-associate",
-      "word_count": 4582,
+      "word_count": 4558,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5664,7 +5641,7 @@
     {
       "title": "Wood Painting & Finishing Specialist",
       "url": "https://outreachrecruitment.net/jobs/wood-painting-finishing-specialist",
-      "word_count": 5088,
+      "word_count": 5063,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5672,7 +5649,7 @@
     {
       "title": "Delivery Driver - Malta C License",
       "url": "https://outreachrecruitment.net/jobs/delivery-driver-malta-c-license",
-      "word_count": 4604,
+      "word_count": 4580,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5680,7 +5657,7 @@
     {
       "title": "Health Claims Associate",
       "url": "https://outreachrecruitment.net/jobs/health-claims-associate",
-      "word_count": 4740,
+      "word_count": 4716,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5688,7 +5665,7 @@
     {
       "title": "Delivery Drivers - C1 Malta License",
       "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license",
-      "word_count": 4595,
+      "word_count": 4570,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5696,7 +5673,7 @@
     {
       "title": "Auditor",
       "url": "https://outreachrecruitment.net/jobs/auditor",
-      "word_count": 4582,
+      "word_count": 4559,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5704,7 +5681,7 @@
     {
       "title": "Room Attendents",
       "url": "https://outreachrecruitment.net/jobs/room-attendents",
-      "word_count": 4678,
+      "word_count": 4652,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5712,7 +5689,7 @@
     {
       "title": "Delivery Person with Driving Licence C1",
       "url": "https://outreachrecruitment.net/jobs/delivery-person-with-driving-licence-c1",
-      "word_count": 4682,
+      "word_count": 4658,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5720,7 +5697,7 @@
     {
       "title": "Commercial Insurance Associate",
       "url": "https://outreachrecruitment.net/jobs/commercial-insurance-associate",
-      "word_count": 4972,
+      "word_count": 4949,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5728,7 +5705,7 @@
     {
       "title": "Aluminum Install and Fabrication Foreman",
       "url": "https://outreachrecruitment.net/jobs/aluminum-install-and-fabrication-foreman",
-      "word_count": 4672,
+      "word_count": 4649,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5736,7 +5713,7 @@
     {
       "title": "Audit Senior",
       "url": "https://outreachrecruitment.net/jobs/audit-senior",
-      "word_count": 4679,
+      "word_count": 4655,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5744,7 +5721,7 @@
     {
       "title": "Sign Assembler & Installer",
       "url": "https://outreachrecruitment.net/jobs/sign-assembler-installer",
-      "word_count": 4453,
+      "word_count": 4429,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5752,7 +5729,7 @@
     {
       "title": "Semi-Senior Accountant",
       "url": "https://outreachrecruitment.net/jobs/semi-senior-accountant",
-      "word_count": 4697,
+      "word_count": 4673,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5760,7 +5737,7 @@
     {
       "title": "IT Support Executive",
       "url": "https://outreachrecruitment.net/jobs/it-support-executive-2",
-      "word_count": 4389,
+      "word_count": 4366,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5768,7 +5745,7 @@
     {
       "title": "Accounts Senior",
       "url": "https://outreachrecruitment.net/jobs/accounts-senior-2",
-      "word_count": 5106,
+      "word_count": 5082,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5784,7 +5761,7 @@
     {
       "category": "Sales",
       "jobs": 10,
-      "average_score": 79.3,
+      "average_score": 79.7,
       "weak_jobs": 7
     },
     {
@@ -5814,8 +5791,8 @@
     {
       "category": "Finance & Accounting",
       "jobs": 11,
-      "average_score": 83.2,
-      "weak_jobs": 7
+      "average_score": 83.5,
+      "weak_jobs": 5
     },
     {
       "category": "Administration",
@@ -5844,7 +5821,19 @@
     {
       "category": "Customer Service",
       "jobs": 3,
-      "average_score": 87.7,
+      "average_score": 87.0,
+      "weak_jobs": 1
+    },
+    {
+      "category": "IT & Technology",
+      "jobs": 3,
+      "average_score": 88.0,
+      "weak_jobs": 2
+    },
+    {
+      "category": "Insurance",
+      "jobs": 4,
+      "average_score": 88.2,
       "weak_jobs": 1
     },
     {
@@ -5854,21 +5843,9 @@
       "weak_jobs": 1
     },
     {
-      "category": "Insurance",
-      "jobs": 4,
-      "average_score": 88.8,
-      "weak_jobs": 1
-    },
-    {
       "category": "Construction",
       "jobs": 10,
       "average_score": 90.6,
-      "weak_jobs": 1
-    },
-    {
-      "category": "IT & Technology",
-      "jobs": 3,
-      "average_score": 90.7,
       "weak_jobs": 1
     },
     {
@@ -6198,14 +6175,14 @@
       "issues": []
     },
     {
-      "title": "Front Office Agent",
-      "url": "https://outreachrecruitment.net/jobs/front-office-agent",
+      "title": "Banqueting F&B Supervisor",
+      "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
       "eligible": true,
       "issues": []
     },
     {
-      "title": "Banqueting F&B Supervisor",
-      "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
+      "title": "Front Office Agent",
+      "url": "https://outreachrecruitment.net/jobs/front-office-agent",
       "eligible": true,
       "issues": []
     },
@@ -6234,14 +6211,14 @@
       "issues": []
     },
     {
-      "title": "Auto Electrician (Heavy Vehicles)",
-      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
+      "title": "Heavy Equipment Mechanic",
+      "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
       "eligible": true,
       "issues": []
     },
     {
-      "title": "Heavy Equipment Mechanic",
-      "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
+      "title": "Auto Electrician (Heavy Vehicles)",
+      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
       "eligible": true,
       "issues": []
     },
@@ -6682,7 +6659,7 @@
     "Fix 10 high-priority job page(s) below 70/100",
     "Fix 118 job page(s) with keyword targeting gaps",
     "Fix 48 job page(s) missing category-page internal links",
-    "Fix 118 job page(s) needing deeper content",
+    "Fix 117 job page(s) needing deeper content",
     "Fix 25 possible duplicate/cannibalization pair(s) to review"
   ],
   "gsc_url_inspection": [
@@ -7605,7 +7582,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician/",
       "google_canonical": "https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7626,7 +7603,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/marine-mechanical-engineer/",
       "google_canonical": "https://outreachrecruitment.net/jobs/marine-mechanical-engineer/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7647,7 +7624,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/maintenance-manager-mellieha/",
       "google_canonical": "https://outreachrecruitment.net/jobs/maintenance-manager-mellieha/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7752,7 +7729,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/storekeeper-zebbug",
       "google_canonical": "https://outreachrecruitment.net/jobs/storekeeper-zebbug/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7794,6 +7771,27 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/forklift-operator",
       "google_canonical": "https://outreachrecruitment.net/jobs/forklift-operator/",
       "canonical_match": true,
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "rich_results_verdict": "PASS",
+      "rich_result_types": "Breadcrumbs, Job Postings",
+      "error": ""
+    },
+    {
+      "title": "Banqueting F&B Supervisor",
+      "slug": "banqueting-fb-supervisor",
+      "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
+      "status": 200,
+      "ok": true,
+      "indexed": true,
+      "verdict": "PASS",
+      "coverage_state": "Submitted and indexed",
+      "indexing_state": "INDEXING_ALLOWED",
+      "page_fetch_state": "SUCCESSFUL",
+      "robots_txt_state": "ALLOWED",
+      "last_crawl_time": "2026-12-22T16:27:12Z",
+      "user_canonical": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor/",
+      "google_canonical": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor/",
+      "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
@@ -7815,27 +7813,6 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/front-office-agent/",
       "google_canonical": "https://outreachrecruitment.net/jobs/front-office-agent/",
       "canonical_match": true,
-      "sitemap": "",
-      "rich_results_verdict": "PASS",
-      "rich_result_types": "Breadcrumbs, Job Postings",
-      "error": ""
-    },
-    {
-      "title": "Banqueting F&B Supervisor",
-      "slug": "banqueting-fb-supervisor",
-      "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
-      "status": 200,
-      "ok": true,
-      "indexed": true,
-      "verdict": "PASS",
-      "coverage_state": "Submitted and indexed",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-22T16:27:12Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor/",
-      "google_canonical": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor/",
-      "canonical_match": true,
       "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
@@ -7845,22 +7822,22 @@
       "title": "Assistance Operations Coordinator",
       "slug": "assistance-operations-coordinator",
       "url": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
-      "status": 0,
-      "ok": false,
+      "status": 200,
+      "ok": true,
       "indexed": false,
-      "verdict": "",
-      "coverage_state": "",
-      "indexing_state": "",
-      "page_fetch_state": "",
-      "robots_txt_state": "",
-      "last_crawl_time": "",
-      "user_canonical": "",
-      "google_canonical": "",
-      "canonical_match": false,
+      "verdict": "NEUTRAL",
+      "coverage_state": "Alternate page with proper canonical tag",
+      "indexing_state": "INDEXING_ALLOWED",
+      "page_fetch_state": "SUCCESSFUL",
+      "robots_txt_state": "ALLOWED",
+      "last_crawl_time": "2026-12-12T20:44:48Z",
+      "user_canonical": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
+      "google_canonical": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
+      "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "",
       "rich_result_types": "",
-      "error": "Network error: The read operation timed out"
+      "error": ""
     },
     {
       "title": "Procurement Officer",
@@ -7926,27 +7903,6 @@
       "error": ""
     },
     {
-      "title": "Auto Electrician (Heavy Vehicles)",
-      "slug": "auto-electrician-heavy-vehicles",
-      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
-      "status": 200,
-      "ok": true,
-      "indexed": true,
-      "verdict": "PASS",
-      "coverage_state": "Submitted and indexed",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-20T07:31:46Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
-      "google_canonical": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles/",
-      "canonical_match": true,
-      "sitemap": "",
-      "rich_results_verdict": "PASS",
-      "rich_result_types": "Breadcrumbs, Job Postings",
-      "error": ""
-    },
-    {
       "title": "Heavy Equipment Mechanic",
       "slug": "heavy-equipment-mechanic",
       "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
@@ -7961,6 +7917,27 @@
       "last_crawl_time": "2026-12-22T05:47:49Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic/",
       "google_canonical": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic/",
+      "canonical_match": true,
+      "sitemap": "",
+      "rich_results_verdict": "PASS",
+      "rich_result_types": "Breadcrumbs, Job Postings",
+      "error": ""
+    },
+    {
+      "title": "Auto Electrician (Heavy Vehicles)",
+      "slug": "auto-electrician-heavy-vehicles",
+      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
+      "status": 200,
+      "ok": true,
+      "indexed": true,
+      "verdict": "PASS",
+      "coverage_state": "Submitted and indexed",
+      "indexing_state": "INDEXING_ALLOWED",
+      "page_fetch_state": "SUCCESSFUL",
+      "robots_txt_state": "ALLOWED",
+      "last_crawl_time": "2026-12-20T07:31:46Z",
+      "user_canonical": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
+      "google_canonical": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles/",
       "canonical_match": true,
       "sitemap": "",
       "rich_results_verdict": "PASS",
@@ -8004,7 +7981,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/senior-waiter-sommelier/",
       "google_canonical": "https://outreachrecruitment.net/jobs/senior-waiter-sommelier/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8130,7 +8107,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/fleet-mechanical-superintendent/",
       "google_canonical": "https://outreachrecruitment.net/jobs/fleet-mechanical-superintendent/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8147,7 +8124,7 @@
       "indexing_state": "INDEXING_ALLOWED",
       "page_fetch_state": "SUCCESSFUL",
       "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-15T04:59:40Z",
+      "last_crawl_time": "2026-12-23T10:13:09Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/hvac-technician",
       "google_canonical": "https://outreachrecruitment.net/jobs/hvac-technician",
       "canonical_match": true,
@@ -8361,7 +8338,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/marine-turner-malta/",
       "google_canonical": "https://outreachrecruitment.net/jobs/marine-turner-malta/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8403,7 +8380,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/quality-engineer-marine-malta/",
       "google_canonical": "https://outreachrecruitment.net/jobs/quality-engineer-marine-malta/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8508,7 +8485,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/customer-contact-agent/",
       "google_canonical": "https://outreachrecruitment.net/jobs/customer-contact-agent/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8655,7 +8632,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/supervisor/",
       "google_canonical": "https://outreachrecruitment.net/jobs/supervisor/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8697,7 +8674,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me",
       "google_canonical": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8739,7 +8716,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/hvac-project-manager",
       "google_canonical": "https://outreachrecruitment.net/jobs/hvac-project-manager/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8802,7 +8779,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/general-maintenance-technician/",
       "google_canonical": "https://outreachrecruitment.net/jobs/general-maintenance-technician/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8823,7 +8800,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/counter-assistant",
       "google_canonical": "https://outreachrecruitment.net/jobs/counter-assistant/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8970,7 +8947,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/high-voltage-motor-vehicle-technician/",
       "google_canonical": "https://outreachrecruitment.net/jobs/high-voltage-motor-vehicle-technician/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9012,7 +8989,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/customer-contact-centre-representative",
       "google_canonical": "https://outreachrecruitment.net/jobs/customer-contact-centre-representative/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9033,7 +9010,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/builders-and-shutterers",
       "google_canonical": "https://outreachrecruitment.net/jobs/builders-and-shutterers/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9096,7 +9073,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/motor-vehicle-mechanictechnician/",
       "google_canonical": "https://outreachrecruitment.net/jobs/motor-vehicle-mechanictechnician/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9155,11 +9132,11 @@
       "indexing_state": "INDEXING_ALLOWED",
       "page_fetch_state": "SUCCESSFUL",
       "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-22T19:27:11Z",
+      "last_crawl_time": "2026-12-23T09:58:02Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/wood-painting-finishing-specialist/",
       "google_canonical": "https://outreachrecruitment.net/jobs/wood-painting-finishing-specialist/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9180,7 +9157,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/delivery-driver-malta-c-license",
       "google_canonical": "https://outreachrecruitment.net/jobs/delivery-driver-malta-c-license/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9222,7 +9199,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license/",
       "google_canonical": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9390,7 +9367,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/audit-senior",
       "google_canonical": "https://outreachrecruitment.net/jobs/audit-senior/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9432,7 +9409,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/semi-senior-accountant",
       "google_canonical": "https://outreachrecruitment.net/jobs/semi-senior-accountant/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -10205,17 +10182,17 @@
       "title": "Maintenance Manager",
       "slug": "maintenance-manager-mellieha",
       "url": "https://outreachrecruitment.net/jobs/maintenance-manager-mellieha",
-      "status": 0,
-      "ok": false,
+      "status": 200,
+      "ok": true,
       "clicks": 0,
-      "impressions": 0,
-      "ctr": 0,
-      "position": 0,
-      "top_query": "",
+      "impressions": 4,
+      "ctr": 0.0,
+      "position": 8.5,
+      "top_query": "maintenance hiring",
       "target_keyword": "Maintenance Manager jobs in Malta",
-      "target_query_visible": false,
-      "queries": "",
-      "error": "Network error: The read operation timed out"
+      "target_query_visible": true,
+      "queries": "maintenance hiring; maintenance manager jobs",
+      "error": ""
     },
     {
       "title": "Restaurant Manager - Italian Speaking",
@@ -10330,22 +10307,6 @@
       "error": ""
     },
     {
-      "title": "Front Office Agent",
-      "slug": "front-office-agent",
-      "url": "https://outreachrecruitment.net/jobs/front-office-agent",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0.0,
-      "position": 6.8,
-      "top_query": "front desk agent",
-      "target_keyword": "Front Office Agent jobs in Malta",
-      "target_query_visible": true,
-      "queries": "front desk agent; front office; front office agent; front office agent job description",
-      "error": ""
-    },
-    {
       "title": "Banqueting F&B Supervisor",
       "slug": "banqueting-fb-supervisor",
       "url": "https://outreachrecruitment.net/jobs/banqueting-fb-supervisor",
@@ -10359,6 +10320,22 @@
       "target_keyword": "Banqueting F&B Supervisor jobs in Malta",
       "target_query_visible": false,
       "queries": "",
+      "error": ""
+    },
+    {
+      "title": "Front Office Agent",
+      "slug": "front-office-agent",
+      "url": "https://outreachrecruitment.net/jobs/front-office-agent",
+      "status": 200,
+      "ok": true,
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0.0,
+      "position": 6.8,
+      "top_query": "front desk agent",
+      "target_keyword": "Front Office Agent jobs in Malta",
+      "target_query_visible": true,
+      "queries": "front desk agent; front office; front office agent; front office agent job description",
       "error": ""
     },
     {
@@ -10426,22 +10403,6 @@
       "error": ""
     },
     {
-      "title": "Auto Electrician (Heavy Vehicles)",
-      "slug": "auto-electrician-heavy-vehicles",
-      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
-      "status": 200,
-      "ok": true,
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0.0,
-      "position": 6.0,
-      "top_query": "auto electrician vacancies",
-      "target_keyword": "Auto Electrician (Heavy Vehicles) jobs in Malta",
-      "target_query_visible": true,
-      "queries": "auto electrician vacancies; automotive electrician; automotive electrician jobs; heavy vehicle electrician; oil and gas",
-      "error": ""
-    },
-    {
       "title": "Heavy Equipment Mechanic",
       "slug": "heavy-equipment-mechanic",
       "url": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic",
@@ -10455,6 +10416,22 @@
       "target_keyword": "Heavy Equipment Mechanic jobs in Malta",
       "target_query_visible": false,
       "queries": "",
+      "error": ""
+    },
+    {
+      "title": "Auto Electrician (Heavy Vehicles)",
+      "slug": "auto-electrician-heavy-vehicles",
+      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
+      "status": 200,
+      "ok": true,
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0.0,
+      "position": 6.0,
+      "top_query": "auto electrician vacancies",
+      "target_keyword": "Auto Electrician (Heavy Vehicles) jobs in Malta",
+      "target_query_visible": true,
+      "queries": "auto electrician vacancies; automotive electrician; automotive electrician jobs; heavy vehicle electrician; oil and gas",
       "error": ""
     },
     {
@@ -11962,7 +11939,7 @@
       "title": "Assistance Operations Coordinator",
       "url": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
       "problems": [
-        "URL Inspection API error: Network error: The read operation timed out",
+        "Alternate page with proper canonical tag",
         "Target keyword not visible in top Search Console queries"
       ]
     },
@@ -13148,6 +13125,27 @@
       "error": ""
     },
     {
+      "title": "Assistance Operations Coordinator",
+      "slug": "assistance-operations-coordinator",
+      "url": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
+      "status": 200,
+      "ok": true,
+      "indexed": false,
+      "verdict": "NEUTRAL",
+      "coverage_state": "Alternate page with proper canonical tag",
+      "indexing_state": "INDEXING_ALLOWED",
+      "page_fetch_state": "SUCCESSFUL",
+      "robots_txt_state": "ALLOWED",
+      "last_crawl_time": "2026-12-12T20:44:48Z",
+      "user_canonical": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
+      "google_canonical": "https://outreachrecruitment.net/jobs/assistance-operations-coordinator",
+      "canonical_match": true,
+      "sitemap": "",
+      "rich_results_verdict": "",
+      "rich_result_types": "",
+      "error": ""
+    },
+    {
       "title": "Procurement Officer",
       "slug": "procurement-officer",
       "url": "https://outreachrecruitment.net/jobs/procurement-officer",
@@ -13243,7 +13241,7 @@
       "indexing_state": "INDEXING_ALLOWED",
       "page_fetch_state": "SUCCESSFUL",
       "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-15T04:59:40Z",
+      "last_crawl_time": "2026-12-23T10:13:09Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/hvac-technician",
       "google_canonical": "https://outreachrecruitment.net/jobs/hvac-technician",
       "canonical_match": true,
@@ -14807,7 +14805,7 @@
   ],
   "gsc_rich_result_issues": [],
   "gsc_action_plan": [
-    "Fix 55 job URL(s) not indexed or not passing URL Inspection",
+    "Fix 56 job URL(s) not indexed or not passing URL Inspection",
     "Fix 43 job URL(s) with zero Search Console impressions",
     "Fix 4 job URL(s) ranking worse than average position 20",
     "Fix 26 job URL(s) missing target keyword visibility in top queries"
