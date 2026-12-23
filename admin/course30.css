@@ -486,3 +486,19 @@ label.btn { font-weight: 600; }
 .ts-tasks-text ul:last-child { margin-bottom:0; }
 .ts-tasks-text li { margin:2px 0; padding-left:2px; }
 .ts-table td.ts-row-actions { white-space:nowrap; }
+.ts-share-head { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.ts-share-head h2 { margin:2px 0 4px; }
+.ts-share-head p { margin:0; }
+.ts-share-list { display:grid; gap:8px; margin-top:14px; }
+.ts-share-item { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+.ts-share-item span, .ts-share-item small { display:block; color:var(--muted); }
+.ts-share-actions { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+.ts-share-dialog { width:min(580px, calc(100% - 24px)); border:0; border-radius:18px; padding:0; color:var(--text); background:var(--surface); box-shadow:0 24px 80px rgba(0,0,0,.22); }
+.ts-share-dialog::backdrop { background:rgba(20,25,23,.55); }
+.ts-share-form { display:grid; gap:13px; padding:24px; }
+.ts-share-title { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.ts-share-title h2 { margin:2px 0 0; }
+.ts-share-form > p { margin:0; }
+.ts-share-form > label { display:grid; gap:4px; font-weight:600; }
+.ts-share-form input { width:100%; box-sizing:border-box; font:inherit; padding:9px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
+@media (max-width:700px) { .ts-share-head, .ts-share-item { align-items:flex-start; flex-direction:column; } .ts-share-actions { justify-content:flex-start; } }
