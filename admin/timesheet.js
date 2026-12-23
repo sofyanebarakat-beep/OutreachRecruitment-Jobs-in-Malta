@@ -34,6 +34,7 @@
     "December",
   ];
   const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const DEFAULT_SHEET_VERSION = "2026-12-worklog-v2";
   const DEFAULT_SHEETS = {
     "2026-12": {
       days: {
@@ -59,7 +60,22 @@
   };
   const seededSheet = (ym) => {
     const seed = DEFAULT_SHEETS[ym];
-    return seed ? JSON.parse(JSON.stringify(seed)) : null;
+    return seed
+      ? { ...JSON.parse(JSON.stringify(seed)), _seedVersion: DEFAULT_SHEET_VERSION }
+      : null;
+  };
+  const mergeSeed = (ym, saved) => {
+    const seed = seededSheet(ym);
+    if (!seed || saved?._seedVersion === seed._seedVersion)
+      return { value: saved || { days: {} }, changed: false };
+    return {
+      value: {
+        ...(saved || {}),
+        days: { ...((saved && saved.days) || {}), ...seed.days },
+        _seedVersion: seed._seedVersion,
+      },
+      changed: true,
+    };
   };
   const thisMonth = () => {
     const d = new Date();
@@ -119,23 +135,20 @@
         .eq("key", key)
         .maybeSingle();
       if (error) throw error;
-      if (data?.value) return data.value;
-      const seed = seededSheet(ym);
-      if (seed) {
+      const merged = mergeSeed(ym, data?.value);
+      if (merged.changed) {
         const { error: seedError } = await store.sb
           .from("seo_settings")
-          .upsert({ key, value: seed, updated_at: new Date().toISOString() });
+          .upsert({ key, value: merged.value, updated_at: new Date().toISOString() });
         if (seedError) throw seedError;
-        return seed;
       }
-      return { days: {} };
+      return merged.value;
     }
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
-      if (saved) return saved;
-      const seed = seededSheet(ym);
-      if (seed) localStorage.setItem(key, JSON.stringify(seed));
-      return seed || { days: {} };
+      const merged = mergeSeed(ym, saved);
+      if (merged.changed) localStorage.setItem(key, JSON.stringify(merged.value));
+      return merged.value;
     } catch {
       return seededSheet(ym) || { days: {} };
     }
