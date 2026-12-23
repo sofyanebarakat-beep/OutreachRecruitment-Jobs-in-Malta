@@ -937,10 +937,12 @@ def indexing_changes_from_report(report: SyncReport) -> list[dict]:
 
     for job in report.auto_fixed_added_jobs:
         add(job, "URL_UPDATED", "auto_fix_added")
+    # Closed pages stay online (HTTP 200) with an expired validThrough. Google ignores URL_DELETED
+    # unless the page returns 404/410 or is noindex, so ask it to recrawl the page instead.
     for job in report.auto_fixed_removed_jobs:
-        add(job, "URL_DELETED", "auto_fix_removed")
+        add(job, "URL_UPDATED", "auto_fix_removed")
     for job in report.auto_closed_jobs:
-        add(job, "URL_DELETED", "auto_close")
+        add(job, "URL_UPDATED", "auto_close")
 
     return changes
 
@@ -2236,7 +2238,7 @@ def auto_fix(report: SyncReport) -> None:
                 "closing":         "",
                 "keywords":        "",
                 "date":            today,
-                "valid_through":   "2026-12-31",
+                "valid_through":   "2029-12-30",
                 "featured":        "true",
             })
             print(f"OK ({details['location']}, {details['employment_type']})")

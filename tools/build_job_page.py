@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import sync_job_listings as SJL  # noqa: E402
 from normalize_jobposting_enums import normalize_posting  # noqa: E402
+from job_page_state import open_html  # noqa: E402
 
 SITE = "https://outreachrecruitment.net"
 ATS = "https://outreach-recruitment-agency.careers-page.com"
@@ -55,7 +56,8 @@ def build(spec: dict) -> str:
     assert len(meta_title) <= 60, f"meta title {len(meta_title)} > 60"
     assert 120 <= len(sp["meta_desc"]) <= 155, f"meta description {len(sp['meta_desc'])} not 120–155"
 
-    s = TEMPLATE.read_text(encoding="utf-8")
+    # The template job may itself be closed: always start from its open version.
+    s = open_html(TEMPLATE.read_text(encoding="utf-8"))
     old_uuid = re.search(r"careers-page\.com/jobs/([0-9a-f-]{36})/apply", s).group(1)
 
     # head
@@ -87,8 +89,8 @@ def build(spec: dict) -> str:
                 "title": title, "description": desc_html, "datePosted": sp["date_posted"], "dateModified": today,
                 "validThrough": "2029-12-30", "url": url,
                 "employmentType": sp["employment_types"][0] if len(sp["employment_types"]) == 1 else sp["employment_types"],
-                "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": city_full,
-                                "addressLocality": city, "addressRegion": "Malta", "postalCode": "0000", "addressCountry": "MT"}},
+                "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress",
+                                "addressLocality": city, "addressRegion": "Malta", "addressCountry": "MT"}},
                 "identifier": {"@type": "PropertyValue", "name": "Outreach Recruitment Ltd", "value": slug},
                 "occupationalCategory": sp["occupational_category"], "industry": sp["industry"],
                 "experienceRequirements": sp["experience"], "qualifications": sp["qualifications"],

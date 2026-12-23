@@ -233,6 +233,19 @@ def set_page_valid_through(slug: str, value: str) -> None:
         TOUCHED.add(rel(path))
         text = path.read_text(encoding="utf-8")
         new = re.sub(r'("validThrough"\s*:\s*)"[^"]*"', rf'\1"{value}"', text)
+        if '"validThrough"' not in new:  # a page without the property must still expire
+            new = re.sub(r'("datePosted"\s*:\s*"[^"]*")', rf'\1, "validThrough": "{value}"', new, count=1)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+
+
+def normalize_job_pages(slug: str) -> None:
+    """Apply the shared JobPosting rules (no placeholder address parts, confidential employer,
+    valid enums) to a page Claude just wrote, before it is verified."""
+    from normalize_jobposting_enums import normalize_html
+    for path in page_files(slug):
+        text = path.read_text(encoding="utf-8")
+        new = normalize_html(text)
         if new != text:
             path.write_text(new, encoding="utf-8")
 
@@ -299,6 +312,11 @@ and rolls the page back if any fails):
   {OPEN_VALID_THROUGH} in the schema + registry only, never in visible text; the reference only in an
   HTML comment.
 - FAQ: closed by default; FAQPage schema questions must equal the visible FAQ questions.
+- JobPosting: hiringOrganization is {{"@type": "Organization", "name": "confidential"}} (Outreach
+  recruits for undisclosed clients; never name Outreach as the employer). title = the position name
+  only (no salary, location, "apply now" or "urgent"). jobLocation: addressLocality (the fact sheet's
+  city), addressRegion, addressCountry; NO streetAddress or postalCode unless the fact sheet gives a
+  real one. jobLocationType TELECOMMUTE only if the fact sheet says the job is fully remote.
 - The apply link MUST be the fact sheet's apply_url. No other careers-page job link on the page.
 - Use the shared inline application experience from jobs/hotel-general-manager/index.html: lazy-load the
   job's exact apply_url in job-apply-frame-template; include the inline application panel, all Apply
@@ -411,6 +429,7 @@ def create_new_jobs(new_jobs: list[dict], facts: dict[str, dict]) -> tuple[list[
             if page_files(j["slug"]):
                 reject_new_page(j["slug"])
             continue
+        normalize_job_pages(reg["slug"])
         problems = verify(reg, facts.get(j["uuid"]))
         if problems:
             registry.remove(reg)
@@ -443,6 +462,7 @@ def update_jobs(changed: list[dict], facts: dict[str, dict]) -> tuple[list[dict]
     for j in changed:
         idx = next((i for i, x in enumerate(registry) if job_uuid(x) == j["uuid"]), None)
         reg = registry[idx] if idx is not None else json.loads(backup_entries[j["uuid"]])
+        normalize_job_pages(j["slug"])
         problems = verify(dict(reg, owner_salary=j.get("owner_salary", "")), facts.get(j["uuid"]))
         if problems:
             # Roll back: the page keeps yesterday's (still valid) content, and any page file the failed

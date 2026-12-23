@@ -20,8 +20,13 @@ valid values WITHOUT inventing anything:
 It also fixes small baseSalary / address shape problems:
   * baseSalary value as a text range ("PLN 21,000 - 24,000") -> min/max numbers
   * baseSalary with only minValue -> value (the source's stated figure)
-  * Malta addresses missing streetAddress/postalCode/addressRegion get the
-    sitewide convention ("<Town>, Malta" / "0000" / "Malta")
+  * placeholder address parts are removed, never added: postalCode "0000" and a
+    streetAddress that only repeats the town or country ("Luqa, Malta") are not
+    real addresses (Google: no false location data). Malta addresses without a
+    region get addressRegion "Malta".
+  * hiringOrganization "Outreach Recruitment" becomes {"name": "confidential"}:
+    Outreach recruits on behalf of undisclosed clients, and Google asks staffing
+    agencies hiring for an anonymous employer to use the value "confidential".
 
 baseSalary is never added when the source gives no salary.
 
@@ -157,18 +162,44 @@ def fix_salary(posting: dict) -> None:
         qv["value"] = qv.pop("minValue")
 
 
+PLACEHOLDER_POSTCODES = {"0000", "00000", "n/a", "na", "-", "tbc"}
+COUNTRY_NAMES = {"MT": "Malta", "FR": "France", "IT": "Italy", "GB": "United Kingdom", "DE": "Germany"}
+
+
+def _plain(s: str) -> str:
+    return re.sub(r"[^a-z]", "", str(s).lower())
+
+
 def fix_address(posting: dict) -> None:
     locs = posting.get("jobLocation")
     for loc in (locs if isinstance(locs, list) else [locs]):
         if not isinstance(loc, dict):
             continue
         a = loc.get("address")
-        if not isinstance(a, dict) or a.get("addressCountry") != "MT":
+        if not isinstance(a, dict):
             continue
-        town = a.get("addressLocality") or "Malta"
-        a.setdefault("streetAddress", f"{town}, Malta" if town != "Malta" else "Malta")
-        a.setdefault("addressRegion", "Malta")
-        a.setdefault("postalCode", "0000")
+        if str(a.get("postalCode", "")).strip().lower() in PLACEHOLDER_POSTCODES:
+            a.pop("postalCode")
+        street = a.get("streetAddress")
+        if street is not None:
+            country = COUNTRY_NAMES.get(a.get("addressCountry"), a.get("addressCountry") or "")
+            parts = [_plain(x) for x in str(street).split(",") if _plain(x)]
+            fake = {_plain(a.get("addressLocality", "")), _plain(a.get("addressRegion", "")),
+                    _plain(country), "malta", "gozo", ""}
+            if all(p in fake for p in parts):
+                a.pop("streetAddress")
+        if a.get("addressCountry") == "MT":
+            a.setdefault("addressRegion", "Malta")
+
+
+AGENCY_NAMES = re.compile(r"^\s*outreach recruitment", re.I)
+
+
+def fix_hiring_org(posting: dict) -> None:
+    org = posting.get("hiringOrganization")
+    name = org.get("name", "") if isinstance(org, dict) else str(org or "")
+    if AGENCY_NAMES.search(name):
+        posting["hiringOrganization"] = {"@type": "Organization", "name": "confidential"}
 
 
 def normalize_posting(p: dict) -> dict:
@@ -186,6 +217,7 @@ def normalize_posting(p: dict) -> dict:
             p["educationRequirements"] = v
     fix_salary(p)
     fix_address(p)
+    fix_hiring_org(p)
     return p
 
 

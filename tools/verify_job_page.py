@@ -157,6 +157,21 @@ def check_static(path: Path, job: dict, facts: dict | None) -> list[str]:
         p.append("JobPosting missing " + ", ".join(missing))
     if str(posting.get("validThrough", "9999"))[:10] < date.today().isoformat():
         p.append("JobPosting validThrough is in the past")
+    org = posting.get("hiringOrganization") or {}
+    if re.match(r"\s*outreach recruitment", str(org.get("name", "") if isinstance(org, dict) else org), re.I):
+        p.append('hiringOrganization names Outreach (use "confidential" for client roles)')
+    locs = posting.get("jobLocation") or []
+    for loc in (locs if isinstance(locs, list) else [locs]):
+        a = (loc or {}).get("address") or {} if isinstance(loc, dict) else {}
+        if str(a.get("postalCode", "")).strip() in ("0000", "00000"):
+            p.append("JobPosting has a placeholder postalCode")
+        if not a.get("addressCountry"):
+            p.append("JobPosting address has no addressCountry")
+    mode = str((facts or {}).get("work_mode", "")).lower()
+    if posting.get("jobLocationType") == "TELECOMMUTE" and mode and not mode.startswith("remote"):
+        p.append(f"JobPosting says fully remote (TELECOMMUTE) but the careers page says {facts['work_mode']}")
+    if re.search(r"apply now|urgent|€|\bsalary\b", str(posting.get("title", "")), re.I):
+        p.append("JobPosting title contains more than the position name")
 
     canon = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*>', page)
     if not canon or f"/jobs/{slug}" not in canon.group(0):

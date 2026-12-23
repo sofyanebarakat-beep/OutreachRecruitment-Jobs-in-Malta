@@ -14,12 +14,13 @@ from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
 REGISTRY = ROOT / "tools" / "jobs_registry.json"
 JOBS = ROOT / "jobs"
 BASE_URL = "https://outreachrecruitment.net"
 TODAY = date.today().isoformat()
-DEFAULT_VALID_THROUGH = "2026-12-31"
-DEFAULT_POSTAL_CODE = "0000"
+DEFAULT_VALID_THROUGH = "2029-12-30"  # same private default as daily_job_sync.OPEN_VALID_THROUGH
 
 REQUIRED_FIELDS = [
     "title",
@@ -123,18 +124,18 @@ def city_from_location(location: str) -> str:
 
 
 def hiring_organization(job: dict) -> dict:
-    if str(job.get("confidential_employer", "")).lower() in {"1", "true", "yes"}:
-        return {
-            "@type": "Organization",
-            "name": "confidential",
-        }
-
     name = (
         job.get("employer_name")
         or job.get("hiring_organization")
         or job.get("company_name")
-        or "Outreach Recruitment Ltd"
     )
+    # Outreach recruits for undisclosed clients: unless the employer may be named,
+    # Google's value for an anonymous employer is "confidential".
+    if not name or str(job.get("confidential_employer", "")).lower() in {"1", "true", "yes"}:
+        return {
+            "@type": "Organization",
+            "name": "confidential",
+        }
     organization = {
         "@type": "Organization",
         "name": name,
@@ -152,12 +153,15 @@ def postal_address(job: dict) -> dict:
     locality = job.get("address_locality") or city_from_location(job["location"])
     address = {
         "@type": "PostalAddress",
-        "streetAddress": job.get("street_address") or job.get("location") or locality,
         "addressLocality": locality,
         "addressRegion": job.get("address_region") or "Malta",
-        "postalCode": job.get("postal_code") or DEFAULT_POSTAL_CODE,
         "addressCountry": job.get("address_country") or "MT",
     }
+    # Only real street addresses and postcodes; never placeholders.
+    if job.get("street_address"):
+        address["streetAddress"] = job["street_address"]
+    if job.get("postal_code"):
+        address["postalCode"] = job["postal_code"]
     return address
 
 
@@ -340,7 +344,8 @@ def build_schema(html: str, job: dict) -> dict:
     salary = base_salary(job)
     if salary:
         schema["baseSalary"] = salary
-    return schema
+    from normalize_jobposting_enums import normalize_posting  # placeholders out, confidential employer
+    return normalize_posting(schema)
 
 
 def replace_jobposting_schema(html: str, schema: dict) -> tuple[str, bool]:

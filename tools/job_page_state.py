@@ -105,11 +105,34 @@ def open_html(text: str) -> str:
     return text
 
 
+def expire_jobposting(text: str) -> str:
+    """A closed page must never stay eligible for Google for Jobs: give its JobPosting a
+    validThrough in the past (added when missing). Dates already in the past are kept."""
+    from datetime import date, timedelta
+    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    value = f"{yesterday}T23:59:59"
+
+    def fix_block(m: re.Match) -> str:
+        body = m.group(2)
+        if '"JobPosting"' not in body:
+            return m.group(0)
+        vt = re.search(r'"validThrough"\s*:\s*"([^"]*)"', body)
+        if vt and vt.group(1)[:10] < date.today().isoformat():
+            return m.group(0)
+        if vt:
+            body = body[:vt.start(1)] + value + body[vt.end(1):]
+        else:
+            body = re.sub(r'("datePosted"\s*:\s*"[^"]*")', rf'\1, "validThrough": "{value}"', body, count=1)
+        return m.group(1) + body + m.group(3)
+
+    return re.sub(r'(<script[^>]*application/ld\+json[^>]*>)(.*?)(</script>)', fix_block, text, flags=re.S)
+
+
 def set_state(slug: str, closed: bool) -> list[str]:
     changed = []
     for f in pages(slug):
         text = f.read_text(encoding="utf-8")
-        new = close_html(text) if closed else open_html(text)
+        new = expire_jobposting(close_html(text)) if closed else open_html(text)
         if new != text:
             f.write_text(new, encoding="utf-8")
             changed.append(str(f.relative_to(ROOT)))

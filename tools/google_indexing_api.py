@@ -12,7 +12,12 @@ Setup:
 
 Commands:
   update   Submit active job URLs as URL_UPDATED.
-  delete   Submit expired job URLs as URL_DELETED.
+  delete   Submit URL_DELETED for closed jobs whose page is really gone (404/410) or noindex.
+           Closed pages that still load (the usual case here: an expired validThrough keeps
+           them out of Google for Jobs) are skipped: send them with `update` so Google recrawls.
+
+Quota: 200 publish requests per day per project (URL_UPDATED + URL_DELETED together).
+The run stops at the first 429 so the rest of the day's quota is not wasted.
 
 Optional:
   --slug plumber --slug welder   Limit to selected job slugs.
@@ -110,9 +115,22 @@ def canonical_job_url(url: str) -> str:
 
 def active(job: dict, today: str) -> bool:
     return (
-        job.get("status", "active").lower() != "expired"
+        job.get("status", "active").lower() not in ("expired", "closed")
         and job.get("valid_through", "9999-12-31") >= today
     )
+
+
+def page_is_gone(url: str) -> bool:
+    """True when Google would honour URL_DELETED: the page returns 404/410 or carries noindex."""
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (indexing-check)"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            head = response.read(200_000).decode("utf-8", "ignore").lower()
+            return 'name="robots"' in head and "noindex" in head
+    except urllib.error.HTTPError as exc:
+        return exc.code in (404, 410)
+    except (urllib.error.URLError, OSError):
+        return False
 
 
 def selected_jobs(slugs: set[str], mode: str) -> list[dict]:
@@ -163,18 +181,26 @@ def main() -> None:
         return
 
     token = load_access_token()
-    failures = 0
+    failures = sent = skipped = 0
     for job in jobs:
         url = job_page_url(job["slug"])
+        if notification_type == "URL_DELETED" and not page_is_gone(url):
+            skipped += 1
+            print(f"skip {url} (page still loads: use `update` instead)")
+            continue
         status, response = publish(token, url, notification_type)
+        sent += 1
         ok = 200 <= status < 300
         failures += 0 if ok else 1
         print(f"{status} {url}")
         if not ok:
             print(response[:1000], file=sys.stderr)
+        if status == 429:
+            print("Daily Indexing API quota reached: stopping.", file=sys.stderr)
+            break
         time.sleep(args.sleep)
 
-    print(f"Done. Success: {len(jobs) - failures}, failures: {failures}")
+    print(f"Done. Sent: {sent}, success: {sent - failures}, failures: {failures}, skipped: {skipped}")
     if failures:
         raise SystemExit(1)
 
