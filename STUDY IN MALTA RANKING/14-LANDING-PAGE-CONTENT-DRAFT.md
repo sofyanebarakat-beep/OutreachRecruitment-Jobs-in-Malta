@@ -1,5 +1,7 @@
 # 14. Content draft: /study-in-malta
 
+> **ON HOLD (owner decision, 23 Dec 2026):** the existing /study-in-malta landing page must not be changed. The landing-page proposals in this document are paused. The active plan is in 12-NEWS-UPDATES-AUDIT.md, 13-STUDY-CONTENT-STRATEGY.md and 14-30-DAY-EDITORIAL-CALENDAR.md.
+
 **Date:** 23 December 2026. **Draft only, not published.** Every fact refers to `15-VERIFIED-FACTS-AND-SOURCES.md` (codes in brackets, e.g. [A1]). Text marked ⚠ needs an owner decision before publishing.
 
 Kept text from the live page is marked *(kept)*, with small edits shown in **bold**. Everything else is new.
