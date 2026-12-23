@@ -472,8 +472,17 @@ label.btn { font-weight: 600; }
 .ts-form-row { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
 .ts-form input, .ts-form textarea { font:inherit; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
 .ts-form textarea { width:100%; box-sizing:border-box; line-height:1.5; resize:vertical; font-weight:400; }
+.ts-task-field { display:grid; gap:4px; }
+.ts-task-field > label { font-weight:600; }
+.ts-format-help { color:var(--muted); font-size:.84rem; font-weight:400; }
+.ts-format-tools { display:flex; gap:6px; margin:2px 0 0; }
+.ts-format-tools .btn { width:auto; }
 .ts-form-total { display:grid; gap:4px; padding-bottom:8px; }
 .ts-form-total strong { font-size:1.2rem; }
 .ts-form-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-.ts-table td.ts-tasks-text { white-space:pre-wrap; min-width:280px; width:100%; line-height:1.5; }
+.ts-table td.ts-tasks-text { min-width:280px; width:100%; line-height:1.5; }
+.ts-task-title { display:block; margin:0 0 4px; color:var(--text); font-size:.95rem; }
+.ts-tasks-text ul { margin:2px 0 10px; padding-left:20px; }
+.ts-tasks-text ul:last-child { margin-bottom:0; }
+.ts-tasks-text li { margin:2px 0; padding-left:2px; }
 .ts-table td.ts-row-actions { white-space:nowrap; }

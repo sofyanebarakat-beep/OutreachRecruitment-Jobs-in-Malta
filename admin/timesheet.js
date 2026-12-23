@@ -15,6 +15,19 @@
   const dur = (d) => { const a = mins(d.start), b = mins(d.end); if (a == null || b == null) return 0; let x = b - a; if (x < 0) x += 1440; return x; };
   const hm = (m) => `${Math.floor(m / 60)}:${pad(m % 60)}`;
   const shift = (ym, n) => { const [y, m] = ym.split("-").map(Number); const d = new Date(y, m - 1 + n, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
+  const taskHtml = (value) => {
+    const lines = String(value || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    if (!lines.length) return '<span class="muted">No tasks added</span>';
+    let html = "", bullets = [];
+    const flush = () => { if (bullets.length) { html += `<ul>${bullets.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`; bullets = []; } };
+    lines.forEach((line) => {
+      const title = /^#{1,3}\s+(.+)$/.exec(line);
+      if (title) { flush(); html += `<strong class="ts-task-title">${esc(title[1])}</strong>`; return; }
+      bullets.push(line.replace(/^(?:[-*•]|\d+[.)])\s+/, ""));
+    });
+    flush();
+    return html;
+  };
 
   async function load(store, ym) {
     const key = `timesheet:${ym}`;
@@ -56,12 +69,25 @@
             <label>The End<input type="time" name="end" required value="${esc(d.end || "")}"></label>
             <div class="ts-form-total"><span class="muted small">Total hour</span><strong id="ts-f-total">—</strong></div>
           </div>
-          <label>Tasks<textarea name="tasks" rows="6" required placeholder="Write your tasks for this day, one per line">${esc(d.tasks || "")}</textarea></label>
+          <div class="ts-task-field"><label for="ts-tasks">Tasks</label>
+            <span class="ts-format-help">Organise your work with bold titles and bullet points.</span>
+            <span class="ts-format-tools" aria-label="Task formatting tools"><button class="btn small" type="button" data-format="title"><b>Title</b></button><button class="btn small" type="button" data-format="bullet">• Bullet</button></span>
+            <textarea id="ts-tasks" name="tasks" rows="7" required placeholder="# Website updates&#10;- Updated the jobs page&#10;- Checked mobile layout">${esc(d.tasks || "")}</textarea>
+          </div>
           <div class="ts-form-actions"><button class="btn primary" type="submit">${editing ? "Save changes" : "Save day"}</button>${editing ? `<button class="btn" type="button" id="ts-cancel">Cancel</button>` : ""}<span id="ts-f-msg" class="small" role="status"></span></div>
         </form>`;
       const f = add.querySelector("#ts-form");
       const total = () => { const m = dur({ start: f.start.value, end: f.end.value }); add.querySelector("#ts-f-total").textContent = m ? hm(m) : "—"; };
       f.start.addEventListener("input", total); f.end.addEventListener("input", total); total();
+      add.querySelector(".ts-format-tools").addEventListener("click", (e) => {
+        const button = e.target.closest("[data-format]"); if (!button) return;
+        const area = f.tasks, prefix = button.dataset.format === "title" ? "# " : "- ";
+        const start = area.selectionStart, end = area.selectionEnd;
+        const lineStart = area.value.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
+        const selected = area.value.slice(lineStart, end);
+        const formatted = selected.split("\n").map((line) => line.startsWith(prefix) ? line : prefix + line).join("\n");
+        area.setRangeText(formatted, lineStart, end, "end"); area.focus();
+      });
       f.date.addEventListener("change", async () => {  // that day already saved? load it to edit
         const dIso = f.date.value; if (!dIso) return;
         const other = dIso.slice(0, 7) === ym ? sheet : await load(store, dIso.slice(0, 7)).catch(() => ({ days: {} }));
@@ -107,7 +133,7 @@
         <div class="table-wrap"><table class="ts-table"><thead><tr><th>Date</th><th>Beginning</th><th>The End</th><th>Total hour</th><th>Tasks</th><th></th></tr></thead><tbody>${list.map((iso) => { const d = sheet.days[iso]; return `<tr data-date="${iso}">
           <td class="ts-date"><strong>${fmt(iso)}</strong><br><span class="muted small">${wd(iso)}</span></td>
           <td>${esc(d.start || "")}</td><td>${esc(d.end || "")}</td><td class="ts-total">${dur(d) ? hm(dur(d)) : "—"}</td>
-          <td class="ts-tasks-text">${esc(d.tasks || "")}</td>
+          <td class="ts-tasks-text">${taskHtml(d.tasks)}</td>
           <td class="ts-row-actions"><button type="button" class="btn small" data-act="edit">Edit</button> <button type="button" class="btn small" data-act="delete">Delete</button></td></tr>`; }).join("")}</tbody></table></div>`
         : `<div class="empty">No days saved for ${MONTHS[M - 1]} ${Y} yet. Add your first day above.</div>`}`;
       box.querySelector("#ts-month").addEventListener("change", (e) => (location.hash = `#/timesheet/${e.target.value}`));
@@ -126,7 +152,7 @@
       });
       box.querySelector("#ts-print").addEventListener("click", () => {
         const w = window.open("", "_blank"); if (!w) return;
-        w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Time sheet ${MONTHS[M - 1]} ${Y}</title><style>body{font:13px Arial;margin:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:6px 8px;vertical-align:top;text-align:left}th{background:#dde3f0}td:nth-child(5){white-space:pre-wrap}</style></head><body><p><b>Current month:</b> ${MONTHS[M - 1]} ${Y}</p><table><thead><tr><th>Date</th><th>Beginning</th><th>The End</th><th>Total hour</th><th>Tasks</th></tr></thead><tbody>${exportRows().map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody><tfoot><tr><th>Total</th><th></th><th></th><th>${hm(t.mins)}</th><th>${t.days} days</th></tr></tfoot></table><script>print()<\/script></body></html>`);
+        w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Time sheet ${MONTHS[M - 1]} ${Y}</title><style>body{font:13px Arial;margin:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:6px 8px;vertical-align:top;text-align:left}th{background:#dde3f0}.task-title{display:block;margin:0 0 4px}ul{margin:2px 0 8px;padding-left:18px}li{margin:2px 0}</style></head><body><p><b>Current month:</b> ${MONTHS[M - 1]} ${Y}</p><table><thead><tr><th>Date</th><th>Beginning</th><th>The End</th><th>Total hour</th><th>Tasks</th></tr></thead><tbody>${saved().map((x) => { const d = sheet.days[x], m = dur(d); return `<tr><td>${fmt(x)}</td><td>${esc(d.start || "")}</td><td>${esc(d.end || "")}</td><td>${m ? hm(m) : ""}</td><td>${taskHtml(d.tasks).replace(/ts-task-title/g, "task-title")}</td></tr>`; }).join("")}</tbody><tfoot><tr><th>Total</th><th></th><th></th><th>${hm(t.mins)}</th><th>${t.days} days</th></tr></tfoot></table><script>print()<\/script></body></html>`);
         w.document.close();
       });
       box.querySelector("tbody").addEventListener("click", async (e) => {
