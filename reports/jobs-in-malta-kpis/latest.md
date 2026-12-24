@@ -12,7 +12,7 @@ Search Console window: 2026-11-24 → 2026-12-21 (28 days)
 | /jobs/ page clicks / impr / CTR / avg pos | 94 / 2433 / 3.86 % / 19.1 | clicks -4 vs 7 d ⚠️ · +31 vs start ✅ | CTR ≥ 5 %, pos ≤ 8 |
 | /jobs/ ranking queries (top 10) | 245 (41) | top 10 +4 vs 7 d ✅ · +9 vs start ✅ | top-10 count rising |
 | Open jobs / with salary | 133 / 50 | salary +9 vs 7 d ✅ · +9 vs start ✅ | salary on ≥ 60 % |
-| Internal links to /jobs/ (anchor "jobs in Malta") | 6395 (1896) | — | keep, don't inflate |
+| Internal links to /jobs/ (anchor "jobs in Malta") | 6413 (1904) | — | keep, don't inflate |
 | /jobs/ words (incl. cards) | 2883 | +92 vs 7 d ✅ · +1171 vs start ✅ | + 900–1,300 words of guide text |
 | Whole site clicks / impressions | 1583 / 29240 | clicks -160 vs 7 d ⚠️ · -35 vs start ⚠️ | — |
 
