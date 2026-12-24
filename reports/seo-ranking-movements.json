@@ -1,15 +1,119 @@
 {
-  "generated_at": "2026-12-23T11:25:45",
-  "previous_date": "2026-12-22",
-  "current_date": "2026-12-23",
+  "generated_at": "2026-12-24T09:43:59",
+  "previous_date": "2026-12-23",
+  "current_date": "2026-12-24",
   "source": "Google Search Console",
   "method": "Only pages with a positive position in both consecutive reports are compared.",
   "movements": [
-    {"title":"Beauty Specialist / Nail Technician","slug":"beauty-specialist-nail-technician","url":"https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician","target_keyword":"Beauty Specialist / Nail Technician jobs in Malta","previous_position":8.0,"current_position":7.8,"position_change":0.2,"change_type":"improved","goal":"Reach and maintain a top 3 Google position for the target keyword."},
-    {"title":"Customer Contact Agent","slug":"customer-contact-agent","url":"https://outreachrecruitment.net/jobs/customer-contact-agent","target_keyword":"Customer Contact Agent jobs in Malta","previous_position":33.8,"current_position":34.9,"position_change":-1.1,"change_type":"declined","goal":"Reach and maintain a top 3 Google position for the target keyword."},
-    {"title":"Forklift Operator","slug":"forklift-operator","url":"https://outreachrecruitment.net/jobs/forklift-operator","target_keyword":"Forklift Operator jobs in Malta","previous_position":7.2,"current_position":7.1,"position_change":0.1,"change_type":"improved","goal":"Reach and maintain a top 3 Google position for the target keyword."},
-    {"title":"Housekeeping Attendant","slug":"housekeeping-attendant","url":"https://outreachrecruitment.net/jobs/housekeeping-attendant","target_keyword":"Housekeeping Attendant jobs in Malta","previous_position":17.8,"current_position":17.5,"position_change":0.3,"change_type":"improved","goal":"Reach and maintain a top 3 Google position for the target keyword."},
-    {"title":"Skilled Carpenters","slug":"skilled-carpenters","url":"https://outreachrecruitment.net/jobs/skilled-carpenters","target_keyword":"Skilled Carpenters jobs in Malta","previous_position":12.0,"current_position":12.2,"position_change":-0.2,"change_type":"declined","goal":"Reach and maintain a top 3 Google position for the target keyword."},
-    {"title":"Storekeeper","slug":"storekeeper","url":"https://outreachrecruitment.net/jobs/storekeeper","target_keyword":"Storekeeper jobs in Malta","previous_position":9.6,"current_position":9.5,"position_change":0.1,"change_type":"improved","goal":"Reach and maintain a top 3 Google position for the target keyword."}
+    {
+      "title": "Aluminum Install and Fabrication Foreman",
+      "slug": "aluminum-install-and-fabrication-foreman",
+      "url": "https://outreachrecruitment.net/jobs/aluminum-install-and-fabrication-foreman",
+      "target_keyword": "Aluminum Install and Fabrication Foreman jobs in Malta",
+      "previous_position": 12.0,
+      "current_position": 12.4,
+      "position_change": -0.4,
+      "change_type": "declined",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Auto Electrician (Heavy Vehicles)",
+      "slug": "auto-electrician-heavy-vehicles",
+      "url": "https://outreachrecruitment.net/jobs/auto-electrician-heavy-vehicles",
+      "target_keyword": "Auto Electrician (Heavy Vehicles) jobs in Malta",
+      "previous_position": 6.0,
+      "current_position": 6.2,
+      "position_change": -0.2,
+      "change_type": "declined",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Beauty Specialist / Nail Technician",
+      "slug": "beauty-specialist-nail-technician",
+      "url": "https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician",
+      "target_keyword": "Beauty Specialist / Nail Technician jobs in Malta",
+      "previous_position": 7.8,
+      "current_position": 7.5,
+      "position_change": 0.3,
+      "change_type": "improved",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Deli Counter Assistant / Salumeria Specialist",
+      "slug": "deli-counter-assistant-salumeria-specialist",
+      "url": "https://outreachrecruitment.net/jobs/deli-counter-assistant-salumeria-specialist",
+      "target_keyword": "Deli Counter Assistant / Salumeria Specialist jobs in Malta",
+      "previous_position": 8.8,
+      "current_position": 9.2,
+      "position_change": -0.4,
+      "change_type": "declined",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Forklift Operator",
+      "slug": "forklift-operator",
+      "url": "https://outreachrecruitment.net/jobs/forklift-operator",
+      "target_keyword": "Forklift Operator jobs in Malta",
+      "previous_position": 7.1,
+      "current_position": 7.2,
+      "position_change": -0.1,
+      "change_type": "declined",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Gypsum Installers",
+      "slug": "gypsum-installers",
+      "url": "https://outreachrecruitment.net/jobs/gypsum-installers",
+      "target_keyword": "Gypsum Installers jobs in Malta",
+      "previous_position": 6.0,
+      "current_position": 5.0,
+      "position_change": 1.0,
+      "change_type": "improved",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Housekeeping Attendant",
+      "slug": "housekeeping-attendant",
+      "url": "https://outreachrecruitment.net/jobs/housekeeping-attendant",
+      "target_keyword": "Housekeeping Attendant jobs in Malta",
+      "previous_position": 17.5,
+      "current_position": 17.4,
+      "position_change": 0.1,
+      "change_type": "improved",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Ship Chandler",
+      "slug": "ship-chandler",
+      "url": "https://outreachrecruitment.net/jobs/ship-chandler",
+      "target_keyword": "Ship Chandler jobs in Malta",
+      "previous_position": 10.2,
+      "current_position": 12.0,
+      "position_change": -1.8,
+      "change_type": "declined",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Skilled Carpenters",
+      "slug": "skilled-carpenters",
+      "url": "https://outreachrecruitment.net/jobs/skilled-carpenters",
+      "target_keyword": "Skilled Carpenters jobs in Malta",
+      "previous_position": 12.2,
+      "current_position": 12.3,
+      "position_change": -0.1,
+      "change_type": "declined",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    },
+    {
+      "title": "Storekeeper",
+      "slug": "storekeeper-zebbug",
+      "url": "https://outreachrecruitment.net/jobs/storekeeper-zebbug",
+      "target_keyword": "Storekeeper jobs in Malta",
+      "previous_position": 9.5,
+      "current_position": 9.4,
+      "position_change": 0.1,
+      "change_type": "improved",
+      "goal": "Reach and maintain a top 3 Google position for the target keyword."
+    }
   ]
 }
