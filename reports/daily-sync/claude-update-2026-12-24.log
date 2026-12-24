@@ -1,0 +1,27 @@
+All 10 jobs are done and every page passes `tools/verify_job_page.py` against today's careers-page data. Nothing was committed or pushed.
+
+**The fact sheets on disk are stale.** The sync script holds back the new fact sheet for a changed job until its page update succeeds. So the files this prompt points to still held the October data: no salary, and "Qormi, Malta" as the city. Because of that, I re-read the 10 jobs from the careers page myself (read-only, nothing saved to `tools/ats_snapshots/`). Today's data matched the change list exactly, and I used it to check the pages.
+
+**Three salary changes (pages edited):**
+- **Senior Quantity Estimator (M&E):** the header used to show "Negotiable – €65,000 / year", which was wrong. It now shows **€70,000 per year**.
+- **IT Support Executive:** "Competitive salary" is now **€30,000 per year**. I updated both the folder page and the flat `.html`, which are still identical.
+- **Delivery Drivers – C1:** "€1,600 – Negotiable / month" is now **€1,600 per month**.
+
+On each of these I changed the header chip, the meta/og/twitter descriptions and the JobPosting `baseSalary`. I also added a Salary row to the sidebar and a "Salary: …" line at the top of "What's on Offer"; neither page section showed the salary before. None of the three has a salary question in its FAQ, so the FAQ wasn't touched. The registry already had these salaries, so the only registry change is `lastmod` set to 2026-12-24.
+
+**Seven city changes (no edit needed):** each change is only "Town, Malta" becoming "Town". These pages already show the bare town everywhere and pass the verifier. I left them alone and kept the registry's usual "Town, Malta" format. Where a page had no flat `.html`, I didn't create one, to avoid adding duplicate URLs.
+
+None of the edited pages has a `validThrough`.
+
+UPDATED caf5b1c5-4eea-4b7a-8315-4f4a5e479442 structural-engineer
+UPDATED caa0d081-7dd5-4987-80fb-ea1e470f8976 senior-quantity-estimator-me
+UPDATED 6ef09a6e-669c-4b31-816f-fffaaebdede3 sales-representative-in-renewables
+UPDATED 2d02e5e0-fefe-49c9-85d3-8002651c6242 hvac-project-manager
+UPDATED af7af24d-e41f-48aa-b566-3d1ec6672dfc hvac-sales-representative
+UPDATED c91429df-e785-4dc4-ac10-bd803ae9cba1 maintenance-technician-electrical-licence-a-or-b
+UPDATED 0649fcde-432a-4455-a63a-7d23af1799c3 kitchen-assistant
+UPDATED e4d306a4-66b3-456b-8723-48e66d1ef3dc heavy-machine-operator
+UPDATED ef783bfa-54fd-4c09-a28a-f09430347318 it-support-executive-2
+UPDATED c860e857-b436-49fa-a90e-65f711d3e320 delivery-drivers-c1-malta-license
+
+--- stderr ---

@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-24",
+  "created": [],
+  "reopened": [],
+  "closed": [],
+  "updated": [
+    {
+      "uuid": "caf5b1c5-4eea-4b7a-8315-4f4a5e479442",
+      "title": "Structural Engineer",
+      "slug": "structural-engineer",
+      "city": "Mellieħa",
+      "changes": [
+        "city: 'Mellieħa, Malta' → 'Mellieħa'"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/structural-engineer/"
+    },
+    {
+      "uuid": "caa0d081-7dd5-4987-80fb-ea1e470f8976",
+      "title": "Senior Quantity Estimator (M&E)",
+      "slug": "senior-quantity-estimator-me",
+      "city": "Qormi",
+      "changes": [
+        "city: 'Qormi, Malta' → 'Qormi'",
+        "salary: Competitive salary → €70,000 per year"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me/"
+    },
+    {
+      "uuid": "6ef09a6e-669c-4b31-816f-fffaaebdede3",
+      "title": "Sales Representative in Renewables",
+      "slug": "sales-representative-in-renewables",
+      "city": "Qormi",
+      "changes": [
+        "city: 'Qormi, Malta' → 'Qormi'"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/sales-representative-in-renewables/"
+    },
+    {
+      "uuid": "2d02e5e0-fefe-49c9-85d3-8002651c6242",
+      "title": "HVAC Project Manager",
+      "slug": "hvac-project-manager",
+      "city": "Qormi",
+      "changes": [
+        "city: 'Qormi, Malta' → 'Qormi'"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/hvac-project-manager/"
+    },
+    {
+      "uuid": "af7af24d-e41f-48aa-b566-3d1ec6672dfc",
+      "title": "HVAC Sales Representative",
+      "slug": "hvac-sales-representative",
+      "city": "Qormi",
+      "changes": [
+        "city: 'Qormi, Malta' → 'Qormi'"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/hvac-sales-representative/"
+    },
+    {
+      "uuid": "c91429df-e785-4dc4-ac10-bd803ae9cba1",
+      "title": "Maintenance Technician - Electrical Licence A or B)",
+      "slug": "maintenance-technician-electrical-licence-a-or-b",
+      "city": "Qormi",
+      "changes": [
+        "city: 'Qormi, Malta' → 'Qormi'"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/maintenance-technician-electrical-licence-a-or-b/"
+    },
+    {
+      "uuid": "0649fcde-432a-4455-a63a-7d23af1799c3",
+      "title": "Kitchen Assistant",
+      "slug": "kitchen-assistant",
+      "city": "Naxxar",
+      "changes": [
+        "city: 'Naxxar, Malta' → 'Naxxar'"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/kitchen-assistant/"
+    },
+    {
+      "uuid": "e4d306a4-66b3-456b-8723-48e66d1ef3dc",
+      "title": "Heavy machine operator",
+      "slug": "heavy-machine-operator",
+      "city": "Żejtun",
+      "changes": [
+        "city: 'Żejtun, Malta' → 'Żejtun'"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/heavy-machine-operator/"
+    },
+    {
+      "uuid": "ef783bfa-54fd-4c09-a28a-f09430347318",
+      "title": "IT Support Executive",
+      "slug": "it-support-executive-2",
+      "city": "",
+      "changes": [
+        "salary: Competitive salary → €30,000 per year"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/it-support-executive-2/"
+    },
+    {
+      "uuid": "c860e857-b436-49fa-a90e-65f711d3e320",
+      "title": "Delivery Drivers - C1 Malta License",
+      "slug": "delivery-drivers-c1-malta-license",
+      "city": "San Ġwann",
+      "changes": [
+        "salary: Competitive salary → €1,600 per month"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license/"
+    }
+  ],
+  "failed": [],
+  "held": [
+    {
+      "uuid": "1e90bf54-eb62-4d84-ad59-3c5ccbc6f5bc",
+      "title": "Delivery Person with Driving Licence C1",
+      "slug": "delivery-person-with-driving-licence-c1",
+      "city": "Paola",
+      "changes": [
+        "salary: Competitive salary → €360 per week"
+      ],
+      "owner_salary": "",
+      "reason": "change queued for tomorrow (daily update limit)"
+    },
+    {
+      "uuid": "36ef4921-5359-432c-a07d-7ab910a459b2",
+      "title": "Semi-Senior Accountant",
+      "slug": "semi-senior-accountant",
+      "city": "Birkirkara",
+      "changes": [
+        "salary: Competitive salary → €30,000–€35,000 per year"
+      ],
+      "owner_salary": "",
+      "reason": "change queued for tomorrow (daily update limit)"
+    },
+    {
+      "uuid": "63b9f6fb-c395-437c-85ee-ba838e73edce",
+      "title": "Audit Senior",
+      "slug": "audit-senior",
+      "city": "Birkirkara",
+      "changes": [
+        "salary: Competitive salary → €30,000–€40,000 per year"
+      ],
+      "owner_salary": "",
+      "reason": "change queued for tomorrow (daily update limit)"
+    }
+  ],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 133,
+  "site_open_before": 133,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 120,
+    "ok": 118,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 133,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 133,
+  "salary_coverage": {
+    "open": 133,
+    "with_salary": 50
+  }
+}
