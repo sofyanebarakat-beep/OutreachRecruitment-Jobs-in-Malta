@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-25",
+  "created": [],
+  "reopened": [],
+  "closed": [],
+  "updated": [
+    {
+      "uuid": "1e90bf54-eb62-4d84-ad59-3c5ccbc6f5bc",
+      "title": "Delivery Person with Driving Licence C1",
+      "slug": "delivery-person-with-driving-licence-c1",
+      "city": "Paola",
+      "changes": [
+        "salary: Competitive salary → €360 per week"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/delivery-person-with-driving-licence-c1/"
+    },
+    {
+      "uuid": "36ef4921-5359-432c-a07d-7ab910a459b2",
+      "title": "Semi-Senior Accountant",
+      "slug": "semi-senior-accountant",
+      "city": "Birkirkara",
+      "changes": [
+        "salary: Competitive salary → €30,000–€35,000 per year"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/semi-senior-accountant/"
+    },
+    {
+      "uuid": "63b9f6fb-c395-437c-85ee-ba838e73edce",
+      "title": "Audit Senior",
+      "slug": "audit-senior",
+      "city": "Birkirkara",
+      "changes": [
+        "salary: Competitive salary → €30,000–€40,000 per year"
+      ],
+      "owner_salary": "",
+      "url": "https://outreachrecruitment.net/jobs/audit-senior/"
+    }
+  ],
+  "failed": [],
+  "held": [],
+  "notes": [],
+  "salary_notes": [],
+  "git": "no changes",
+  "dry_run": false,
+  "ats_advertised": 133,
+  "site_open_before": 133,
+  "salary_synced": [],
+  "page_check": {
+    "open_checked": 130,
+    "ok": 128,
+    "to_fix": 0,
+    "fixing_today": 0,
+    "queued": 0
+  },
+  "listings": {
+    "hub_cards": {},
+    "hubs_now_empty": [],
+    "carousel_swaps": 0,
+    "itemlist_items": 133,
+    "flag_pages": {
+      "subcontracting-jobs-in-malta.html": 4
+    },
+    "categorised": [],
+    "merged": [],
+    "pages_marked_closed": 0,
+    "pages_reopened": 0
+  },
+  "site_open_after": 133,
+  "salary_coverage": {
+    "open": 133,
+    "with_salary": 50
+  }
+}

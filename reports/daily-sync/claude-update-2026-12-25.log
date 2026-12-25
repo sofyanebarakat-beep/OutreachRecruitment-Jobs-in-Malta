@@ -1,0 +1,25 @@
+I updated all three pages to the new salaries, and all three pass `tools/verify_job_page.py`, including the render check. I didn't commit or push anything.
+
+**The fact sheet files on disk are out of date.** The three `tools/ats_snapshots/<uuid>.json` files were last written on 2026-10-12 and still say there's no salary. `daily_job_sync.py` keeps today's careers-page data in memory and only saves the new fact sheets after this update step. So the prompt points at yesterday's copies, which contradict the changes it lists. I fetched today's fact sheets with `python3 tools/ats_facts.py <uuid>` (print only, nothing saved) and used those. They confirm the new salaries: €360 per week, €30,000–€35,000 per year and €30,000–€40,000 per year. I also checked the pages against those fresh sheets. It's worth changing the sync so it saves fact sheets before it builds this prompt.
+
+What changed on each page:
+- **Delivery Person with Driving Licence C1** (`index.html` and the flat `.html`, still identical):
+  - the header chip went from "€360 – Negotiable / month" to "€360 / week"
+  - the sidebar Salary row, the offer list and the meta, og and twitter descriptions went from "Competitive salary" to "€360 per week"
+  - JobPosting now has `baseSalary` 360 EUR per WEEK
+  - The job description copied from the careers page still says "Monthly basic salary". I left it because it's source text.
+- **Semi-Senior Accountant** and **Audit Senior**: the header chips already showed the right ranges. I added:
+  - a sidebar Salary row
+  - a "Salary: …" line at the top of the offer list
+  - the salary in the meta, og and twitter descriptions
+  - `baseSalary` per YEAR (30000–35000 and 30000–40000)
+- **Not changed:**
+  - The FAQs have no salary question, so I left them alone.
+  - Neither of these two jobs has a flat `jobs/<slug>.html`, and I didn't create one, because the brief says "when present" and it would add a duplicate URL.
+- **Registry:** the salaries already matched, so I only set `lastmod` to 2026-12-25 on the three entries. None of them has `valid_through`.
+
+UPDATED 1e90bf54-eb62-4d84-ad59-3c5ccbc6f5bc delivery-person-with-driving-licence-c1
+UPDATED 36ef4921-5359-432c-a07d-7ab910a459b2 semi-senior-accountant
+UPDATED 63b9f6fb-c395-437c-85ee-ba838e73edce audit-senior
+
+--- stderr ---
