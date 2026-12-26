@@ -8,7 +8,7 @@
   "held": [],
   "notes": [],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 133,
   "site_open_before": 133,
@@ -37,5 +37,32 @@
   "salary_coverage": {
     "open": 133,
     "with_salary": 50
+  },
+  "google": {
+    "sent": 0,
+    "ok": 0
+  },
+  "live": {
+    "count": 133,
+    "expected": 133,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 1,
+    "ok": [],
+    "flagged": [
+      {
+        "title": "Volvo Penta Mechanic",
+        "slug": "volvo-penta-mechanic-marsa",
+        "url": "https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa",
+        "age_days": 12,
+        "indexed": false,
+        "job_posting": false,
+        "coverage": "Discovered - currently not indexed",
+        "reason": "not indexed yet (Discovered - currently not indexed)"
+      }
+    ],
+    "error": ""
   }
 }
