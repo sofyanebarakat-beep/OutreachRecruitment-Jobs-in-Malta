@@ -7290,3 +7290,27 @@ date,title,slug,url,type,source,status,ok,response
   }
 }
 "
+2026-12-25T09:34:29,Delivery Person with Driving Licence C1,delivery-person-with-driving-licence-c1,https://outreachrecruitment.net/jobs/delivery-person-with-driving-licence-c1,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/delivery-person-with-driving-licence-c1""
+  }
+}
+"
+2026-12-25T09:34:29,Semi-Senior Accountant,semi-senior-accountant,https://outreachrecruitment.net/jobs/semi-senior-accountant/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/semi-senior-accountant/""
+  }
+}
+"
+2026-12-25T09:34:29,Audit Senior,audit-senior,https://outreachrecruitment.net/jobs/audit-senior/,URL_UPDATED,daily_sync_updated,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/audit-senior/""
+  }
+}
+"
+2026-12-25T09:44:40,Volvo Penta Mechanic,volvo-penta-mechanic-marsa,https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa,URL_UPDATED,indexing_followup,200,True,"{
+  ""urlNotificationMetadata"": {
+    ""url"": ""https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa""
+  }
+}
+"
