@@ -496,12 +496,12 @@
     "status": "ok"
   },
   "volvo-penta-mechanic-marsa": {
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "published": "2026-12-14",
     "indexed": false,
     "job_posting": false,
     "coverage": "URL is unknown to Google",
-    "status": "pending"
+    "status": "gave_up"
   },
   "boat-maintenance-marsa": {
     "checked": "2026-12-16",
