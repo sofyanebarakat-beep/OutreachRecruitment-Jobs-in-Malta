@@ -172,6 +172,10 @@ def check_static(path: Path, job: dict, facts: dict | None) -> list[str]:
             p.append("JobPosting has a placeholder postalCode")
         if not a.get("addressCountry"):
             p.append("JobPosting address has no addressCountry")
+        want = COUNTRY_CODES.get(str((facts or {}).get("country", "")).strip().lower())
+        got = str(a.get("addressCountry", "")).strip()
+        if want and got and got.upper() != want and got.lower() != str(facts["country"]).strip().lower():
+            p.append(f"JobPosting addressCountry {got} but the careers page says {facts['country']}")
     mode = str((facts or {}).get("work_mode", "")).lower()
     if posting.get("jobLocationType") == "TELECOMMUTE" and mode and not mode.startswith("remote"):
         p.append(f"JobPosting says fully remote (TELECOMMUTE) but the careers page says {facts['work_mode']}")
@@ -326,6 +330,11 @@ def real_pages(slug: str) -> list[Path]:
             if len(head) > 5000 and 'http-equiv="refresh"' not in head[:3000].lower():
                 out.append(f)
     return out
+
+
+# Careers-page country → the ISO code a JobPosting uses (unknown countries are not checked).
+COUNTRY_CODES = {"malta": "MT", "france": "FR", "united arab emirates": "AE", "italy": "IT",
+                 "germany": "DE", "spain": "ES", "united kingdom": "GB", "ireland": "IE"}
 
 
 def verify(job: dict, facts: dict | None = None, render: bool = True) -> list[str]:
