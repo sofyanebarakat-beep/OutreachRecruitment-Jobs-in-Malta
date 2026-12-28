@@ -8,14 +8,19 @@
     <link rel="icon" href="/assets/favicon.jpg" />
     <link rel="stylesheet" href="/timesheet/timesheet.css?v=20261223-1" />
     <style>
-      .ab-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 22px 34px; border-bottom: 1px solid var(--line); }
+      .ab-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 22px 34px; border-bottom: 1px solid var(--line); }
       .ab-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--soft); }
       .ab-card small { display: block; color: var(--muted); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
       .ab-card strong { display: block; font-size: 26px; margin-top: 6px; }
       .ab-card.left strong { color: var(--good); } .ab-card.over strong { color: #b42318; }
+      .ab-card span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+      .ab-card.pending { background: #fff4e0; border-color: #f3d39c; } .ab-card.pending strong { color: #9a5b00; }
+      .notice { margin: 18px 34px 0; padding: 12px 16px; border-radius: 12px; background: #fff4e0; border: 1px solid #f3d39c; color: #6b4000; }
+      .pill { display: inline-block; padding: 2px 9px; border-radius: 99px; background: #fff4e0; color: #9a5b00; font-size: 12px; font-weight: 700; }
+      tr.out-row td { background: #fffaf0; } td.warn { color: #9a5b00; font-weight: 700; }
       td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
       td.in { color: var(--good); } td.out { color: #b42318; }
-      @media (max-width: 760px) { .ab-cards { grid-template-columns: 1fr; padding: 18px; } }
+      @media (max-width: 900px) { .ab-cards { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .ab-cards { grid-template-columns: 1fr; padding: 18px; } .notice { margin: 14px 18px 0; } }
     </style>
   </head>
   <body>
@@ -23,6 +28,6 @@
       <section class="state-card"><div class="spinner"></div><p>Loading budget…</p></section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="/ads-budget/ads-budget.js?v=20261228-1"></script>
+    <script src="/ads-budget/ads-budget.js?v=20261228-2"></script>
   </body>
 </html>

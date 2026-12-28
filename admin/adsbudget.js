@@ -50,7 +50,13 @@
       if (error) throw error;
     } else localStorage.setItem(`seoadmin:${KEY}`, JSON.stringify(value));
   }
-  const normalise = (v) => ({ currency: v?.currency || "EUR", funds: Array.isArray(v?.funds) ? v.funds : [], invoices: Array.isArray(v?.invoices) ? v.invoices : [] });
+  const normalise = (v) => ({
+    currency: v?.currency || "EUR",
+    funds: Array.isArray(v?.funds) ? v.funds : [],
+    invoices: Array.isArray(v?.invoices) ? v.invoices : [],
+    // Meta Ads cost already used but not yet charged/invoiced (ads still running). Entered by hand.
+    outstanding: v?.outstanding && Number(v.outstanding.amount) > 0 ? v.outstanding : null,
+  });
 
   // Best-effort read of a Meta Ads receipt PDF: amount paid and reference number. Always shown for checking.
   async function readInvoicePdf(file) {
@@ -88,6 +94,7 @@
     view.innerHTML = `<section class="card hero"><div class="kicker">My work</div><h1>Ads budget</h1><p>Record the money received for ads and upload each Meta Ads invoice. The page works out how much budget is left.</p></section>
       <section class="card" id="ab-summary"><p class="muted" role="status">Loading…</p></section>
       <div class="ab-grid"><section class="card" id="ab-fund-form"></section><section class="card" id="ab-inv-form"></section></div>
+      <section class="card ab-outstanding-card" id="ab-out" style="margin-top:12px"></section>
       <section class="card" id="ab-history" style="margin-top:12px"></section>
       <section class="card" id="ab-share" style="margin-top:12px"></section>`;
     let data;
@@ -103,28 +110,35 @@
     const totals = () => {
       const received = round2(data.funds.reduce((a, x) => a + (Number(x.amount) || 0), 0));
       const spent = round2(data.invoices.reduce((a, x) => a + (Number(x.amount) || 0), 0));
-      return { received, spent, left: round2(received - spent) };
+      const outstanding = round2(data.outstanding?.amount || 0);
+      // left = after paid invoices; available = after invoices AND the cost Meta has not charged yet.
+      return { received, spent, outstanding, left: round2(received - spent), available: round2(received - spent - outstanding) };
     };
     const persist = async () => { await save(store, data); drawSummary(); drawHistory(); };
 
     function drawSummary() {
-      const t = totals();
-      const pct = t.received > 0 ? Math.min(100, Math.max(0, (t.spent / t.received) * 100)) : 0;
-      view.querySelector("#ab-summary").innerHTML = `<div class="ab-stats">
+      const t = totals(), o = data.outstanding;
+      const used = t.spent + t.outstanding;
+      const pctPaid = t.received > 0 ? Math.min(100, (t.spent / t.received) * 100) : 0;
+      const pctOut = t.received > 0 ? Math.min(100 - pctPaid, (t.outstanding / t.received) * 100) : 0;
+      const pctLeft = t.received > 0 ? Math.max(0, 100 - (used / t.received) * 100) : 0;
+      view.querySelector("#ab-summary").innerHTML = `<div class="ab-stats ab-stats-4">
           <div class="ab-stat"><small>Total received</small><strong>${money(t.received)}</strong><span>${data.funds.length} transfer${data.funds.length === 1 ? "" : "s"}</span></div>
-          <div class="ab-stat"><small>Spent on Meta Ads</small><strong>${money(t.spent)}</strong><span>${data.invoices.length} invoice${data.invoices.length === 1 ? "" : "s"}</span></div>
-          <div class="ab-stat ${t.left < 0 ? "bad" : "good"}"><small>Budget remaining</small><strong>${money(t.left)}</strong><span>${t.left < 0 ? "Over budget" : t.received ? `${Math.round(100 - pct)}% left` : "No money recorded yet"}</span></div>
+          <div class="ab-stat"><small>Paid to Meta (invoiced)</small><strong>${money(t.spent)}</strong><span>${data.invoices.length} invoice${data.invoices.length === 1 ? "" : "s"}</span></div>
+          <div class="ab-stat ${o ? "warn" : ""}"><small>Outstanding — not charged yet</small><strong>${money(t.outstanding)}</strong><span>${o ? `${o.running !== false ? "Ads still running · " : ""}as of ${fmtDate(o.as_of)}` : "Nothing pending"}</span></div>
+          <div class="ab-stat ${t.available < 0 ? "bad" : "good"}"><small>Available budget</small><strong>${money(t.available)}</strong><span>${t.available < 0 ? "Over budget" : t.received ? `${Math.round(pctLeft)}% left${o ? " after outstanding" : ""}` : "No money recorded yet"}</span></div>
         </div>
-        <div class="ab-bar" role="img" aria-label="${Math.round(pct)}% of the budget spent"><span style="width:${pct}%"></span></div>
+        <div class="ab-bar" role="img" aria-label="${Math.round(pctPaid)}% paid, ${Math.round(pctOut)}% outstanding"><span style="width:${pctPaid}%"></span><span class="out" style="width:${pctOut}%"></span></div>
+        <div class="ab-legend small"><span><i class="paid"></i>Paid</span><span><i class="out"></i>Outstanding</span><span><i></i>Available</span>${o ? `<span class="muted">Balance after paid invoices only: <b>${money(t.left)}</b></span>` : ""}</div>
         <label class="ab-currency small">Currency <select id="ab-currency">${["EUR", "USD", "GBP"].map((c) => `<option${c === data.currency ? " selected" : ""}>${c}</option>`).join("")}</select></label>`;
-      view.querySelector("#ab-currency").onchange = async (e) => {
+    view.querySelector("#ab-currency").onchange = async (e) => {
         data.currency = e.target.value;
-        try { await persist(); drawForms(); } catch (err) { alert(`Not saved: ${err.message}`); }
+        try { await persist(); drawForms(); drawOutstanding(); } catch (err) { alert(`Not saved: ${err.message}`); }
       };
     }
 
-    function drawForms(fundEdit = null, invEdit = null) {
-      const f0 = fundEdit || {}, i0 = invEdit || {};
+    function drawForms(fundEdit = null, invEdit = null, fromOutstanding = null) {
+      const f0 = fundEdit || {}, i0 = invEdit || fromOutstanding || {};
       view.querySelector("#ab-fund-form").innerHTML = `<h2 style="margin-top:0">${fundEdit ? "Edit money received" : "Money received"}</h2>
         <form id="ab-ff" class="ab-form">
           <div class="ab-row"><label>Date<input type="date" name="date" required value="${esc(f0.date || todayIso())}"></label>
@@ -195,8 +209,11 @@
           }
           const before = data.invoices.slice();
           data.invoices = invEdit ? data.invoices.map((x) => (x.id === entry.id ? entry : x)) : [...data.invoices, entry];
+          const outBefore = data.outstanding;
+          if (fromOutstanding) data.outstanding = null;
           try { await persist(); }
-          catch (err) { data.invoices = before; throw err; }
+          catch (err) { data.invoices = before; data.outstanding = outBefore; throw err; }
+          if (fromOutstanding) drawOutstanding();
           if (uploaded && invEdit?.file_path && invEdit.file_path !== uploaded) await store.sb.storage.from(BUCKET).remove([invEdit.file_path]);
           drawForms();
           flash("#ab-if", `✓ Invoice of ${money(amount)} saved`);
@@ -210,6 +227,47 @@
       const m = view.querySelector(`${sel} [data-msg]`);
       if (m) { m.className = "small ts-ok"; m.textContent = text; }
     };
+
+    // ── Outstanding balance: Meta Ads cost already used but not charged yet (entered by hand) ──
+    function drawOutstanding() {
+      const box = view.querySelector("#ab-out"), o = data.outstanding || {};
+      box.innerHTML = `<div class="ab-out-head"><div><h2 style="margin:0">Outstanding balance</h2>
+          <p class="muted" style="margin:4px 0 0">Ads that are still running and that Meta has <b>not charged yet</b>. Copy the amount from Meta Ads Manager → Billing &amp; payments ("Current balance" / amount not yet billed) and pick the last day it covers. It is taken off the available budget.</p></div>
+          ${data.outstanding ? `<span class="ab-pill">${o.running !== false ? "● Ads still running" : "Ads paused"} · not paid yet</span>` : ""}</div>
+        <form id="ab-of" class="ab-form">
+          <div class="ab-row ab-row-3"><label>Outstanding amount (${esc(data.currency)})<input name="amount" inputmode="decimal" required placeholder="85.40" value="${o.amount != null ? esc(o.amount) : ""}"></label>
+          <label>Last day (up to)<input type="date" name="as_of" required value="${esc(o.as_of || todayIso())}"></label>
+          <label class="ab-check"><input type="checkbox" name="running"${o.running === false ? "" : " checked"}> Ads still running</label></div>
+          <label>Note<input name="note" maxlength="200" placeholder="e.g. Hospitality campaign, Meta will charge at the next billing threshold" value="${esc(o.note || "")}"></label>
+          <div class="ab-actions"><button class="btn primary" type="submit">${data.outstanding ? "Update outstanding" : "Save outstanding"}</button>
+          ${data.outstanding ? '<button class="btn" type="button" data-to-invoice>Meta charged it → add as invoice</button><button class="btn" type="button" data-clear>Clear</button>' : ""}
+          <span class="small" role="status" data-msg></span></div>
+        </form>`;
+      const f = box.querySelector("#ab-of");
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = f.querySelector("[data-msg]"), amount = round2(parseAmount(f.amount.value));
+        if (!(amount > 0)) { msg.className = "small msg error"; msg.textContent = "Enter an amount above 0 (use Clear when nothing is pending)."; return; }
+        const before = data.outstanding;
+        data.outstanding = { amount, as_of: f.as_of.value, running: f.running.checked, note: f.note.value.trim(), updated_at: new Date().toISOString() };
+        msg.className = "small"; msg.textContent = "Saving…";
+        try { await persist(); drawOutstanding(); flash("#ab-of", `✓ Outstanding ${money(amount)} up to ${fmtDate(data.outstanding.as_of)} saved`); }
+        catch (err) { data.outstanding = before; msg.className = "small msg error"; msg.textContent = `Not saved: ${err.message}`; }
+      });
+      box.querySelector("[data-clear]")?.addEventListener("click", async () => {
+        if (!confirm("Clear the outstanding balance?")) return;
+        const before = data.outstanding;
+        data.outstanding = null;
+        try { await persist(); drawOutstanding(); } catch (err) { data.outstanding = before; alert(`Not cleared: ${err.message}`); }
+      });
+      box.querySelector("[data-to-invoice]")?.addEventListener("click", () => {
+        // Meta has now billed it: pre-fill the invoice form; the outstanding is cleared once that invoice is saved.
+        drawForms(null, null, { amount: o.amount, description: o.note || "", date: todayIso() });
+        view.querySelector("#ab-inv-form").scrollIntoView({ behavior: "smooth", block: "center" });
+        const m = view.querySelector("#ab-if [data-msg]");
+        if (m) { m.className = "small"; m.textContent = "Upload the Meta invoice and check the amount — the outstanding balance is cleared when you save."; }
+      });
+    }
 
     function drawHistory() {
       const rows = [
@@ -227,10 +285,11 @@
           : "";
         return `<tr><td class="ab-date">${fmtDate(r.date)}</td><td>${detail}</td><td class="ab-num good">${r.kind === "fund" ? money(r.amount) : ""}</td><td class="ab-num bad">${r.kind === "invoice" ? money(r.amount) : ""}</td><td class="ab-num"><strong>${money(balance)}</strong></td><td>${file}</td><td class="ab-actions-cell"><button class="btn small" data-edit="${r.kind}" data-id="${esc(r.id)}">Edit</button><button class="btn small" data-del="${r.kind}" data-id="${esc(r.id)}">Delete</button></td></tr>`;
       }).join("");
-      const t = totals();
+      const t = totals(), o = data.outstanding;
+      const outRow = o ? `<tr class="ab-out-row"><td class="ab-date">${fmtDate(o.as_of)}</td><td><strong>Outstanding — Meta Ads not charged yet</strong> <span class="ab-pill small">${o.running !== false ? "Ads still running" : "Ads paused"}</span><br><span class="muted small">Cost used up to ${fmtDate(o.as_of)}, not paid yet${o.note ? ` · ${esc(o.note)}` : ""}</span></td><td class="ab-num"></td><td class="ab-num warn">${money(o.amount)}</td><td class="ab-num"><strong>${money(t.available)}</strong></td><td><span class="muted small">Pending</span></td><td></td></tr>` : "";
       view.querySelector("#ab-history").innerHTML = `<h2 style="margin-top:0">Budget history</h2>
-        ${rows.length ? `<div class="table-wrap"><table class="ts-table ab-table"><thead><tr><th>Date</th><th>Details</th><th>Received</th><th>Ads cost</th><th>Balance</th><th>Invoice</th><th></th></tr></thead><tbody>${body}</tbody>
-        <tfoot><tr><th>Total</th><th></th><th class="ab-num">${money(t.received)}</th><th class="ab-num">${money(t.spent)}</th><th class="ab-num">${money(t.left)}</th><th></th><th></th></tr></tfoot></table></div>`
+        ${rows.length || o ? `<div class="table-wrap"><table class="ts-table ab-table"><thead><tr><th>Date</th><th>Details</th><th>Received</th><th>Ads cost</th><th>Balance</th><th>Invoice</th><th></th></tr></thead><tbody>${body}${outRow}</tbody>
+        <tfoot><tr><th>Total</th><th>${o ? `Paid ${money(t.spent)} + outstanding ${money(t.outstanding)}` : ""}</th><th class="ab-num">${money(t.received)}</th><th class="ab-num">${money(t.spent + t.outstanding)}</th><th class="ab-num">${money(t.available)}</th><th></th><th></th></tr></tfoot></table></div>`
           : '<div class="empty">Nothing recorded yet. Add the money received and your first Meta invoice above.</div>'}`;
       view.querySelector("#ab-history").onclick = async (e) => {
         const b = e.target.closest("[data-edit],[data-del]");
@@ -291,6 +350,7 @@
 
     drawSummary();
     drawForms();
+    drawOutstanding();
     drawHistory();
     drawShare();
   };
