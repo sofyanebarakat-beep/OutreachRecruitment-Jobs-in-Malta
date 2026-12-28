@@ -1,0 +1,76 @@
+=== Job Sync Agent ===
+Started: Mon Dec 28 07:53:08 CET 2026
+=== Daily Job Sync (open/close) ===
+=== Daily job sync 2026-12-28 07:53  ===
+  PREFLIGHT: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com — running report-only
+
+[1] Scraping careers page …
+    retry 1/5 in 10s (https://outreach-recruitment-agency.careers-page.com/)
+  pass 1: 133 / 133 advertised
+  careers page: 133 collected / 133 advertised · website open: 133
+
+[2] 0 website job(s) not in the careers-page listing — checking each …
+
+[3] Reading 133 job pages for fact sheets …
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/103edb2d-579d-4237-bd21-0a6563449044)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/05da7046-48e0-44a9-93e6-8c4b5234856f)
+  20/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/0318a933-15bf-4813-bb8b-948b4bac159c)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/97c52056-38be-46b0-9e44-6edebfc3a67d)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/bc3bebeb-1f82-4e7a-ac19-129146faf0dd)
+  40/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/4ec75e2e-4afe-4702-b194-062a211579e9)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/0094a7ce-72a7-44e6-8cd1-0ba1321bb783)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/fc2475cb-93da-4fdb-98eb-696bff7c93c4)
+  60/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/04cdef53-63f9-41b2-9e2e-dcc8053ff95d)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/0ac3ab67-cc73-49dc-beec-5c8847af4091)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/e23b6a72-1104-41c7-9d7e-4b96886a79f0)
+  80/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/821665ae-deee-4a55-9dd7-00ea43822428)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/2d02e5e0-fefe-49c9-85d3-8002651c6242)
+  100/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/16d7df6c-1ca8-4831-9770-f309c4f4a695)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/ef783bfa-54fd-4c09-a28a-f09430347318)
+  120/133
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/0b4106e2-eb60-45d1-994d-c4a122855c37)
+    retry 1/5 in 30s (https://outreach-recruitment-agency.careers-page.com/jobs/c476604a-42ab-4253-91de-7e663cb484a8)
+  133 fact sheets read
+  0 new, 0 to reopen, 0 changed
+  page check: 131 ok, 0 to fix (0 today)
+
+# Daily Job Sync — 2026-12-28
+
+**✅ In sync (report only — nothing was changed; lists show what WOULD happen)** — careers page 133, website 133 → 133
+
+## New jobs published (0)
+- none
+
+## Reopened (0)
+- none
+
+## Closed (0)
+- none
+
+## Updated (0)
+- none
+
+## Failed (0)
+- none
+
+## Held back (0)
+- none
+
+## Notes
+- Did not change anything: git pull --ff-only failed: fatal: unable to access 'https://github.com/sofyanebarakat-beep/OutreachRecruitment-Jobs-in-Malta.git/': Could not resolve host: github.com.
+
+## Site housekeeping
+- Daily page check: 131 of 133 open job pages pass every check
+- Salary shown on 50 of 133 open jobs (38%) — all salaries come from the careers page
+
+Git: no changes
+
+  holding the report until 09:00 (46 min) …
+  email sent to sbarakat@outreachrecruitment.net
+
+=== SEO / GSC analysis (job_sync_agent.py, no email) ===

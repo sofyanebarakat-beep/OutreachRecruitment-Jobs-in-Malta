@@ -1,6 +1,6 @@
 # Job Sync Report — 2026-12-24
 
-Generated: 2026-12-24T09:43:59
+Generated: 2026-12-24T12:10:46
 
 ## Summary
 
@@ -9,13 +9,13 @@ Generated: 2026-12-24T09:43:59
 | Careers Page Jobs | 133 |
 | Careers Jobs Scraped | 133 |
 | Website Jobs | 133 |
-| **Sync Score** | **95.2% — Needs Attention** |
+| **Sync Score** | **95.1% — Needs Attention** |
 | Missing from Website | 5 |
 | Extra on Website | 3 |
 | Title Mismatches | 3 |
 | Location Mismatches | 0 |
 | Broken Links | 0 |
-| SEO Issues | 30 |
+| SEO Issues | 31 |
 | Sitemap Missing | 0 |
 | Possible Duplicates | 25 |
 | Schema Issues | 0 |
@@ -88,6 +88,7 @@ Generated: 2026-12-24T09:43:59
 - **Housekeeping Attendant** (`https://outreachrecruitment.net/jobs/housekeeping-attendant`): Meta description too short (52 chars)
 - **Customer Contact Centre Representative** (`https://outreachrecruitment.net/jobs/customer-contact-centre-representative`): Meta title too long (84 chars); Meta description too long (177 chars)
 - **Health Claims Associate** (`https://outreachrecruitment.net/jobs/health-claims-associate`): Meta title too long (66 chars)
+- **Delivery Drivers - C1 Malta License** (`https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license`): Meta description too long (161 chars)
 - **Sign Assembler & Installer** (`https://outreachrecruitment.net/jobs/sign-assembler-installer`): Meta title too long (69 chars); Meta description too long (163 chars)
 
 ## Sitemap Issues
@@ -133,7 +134,7 @@ Generated: 2026-12-24T09:43:59
 1. Fix 10 high-priority job page(s) below 70/100
 2. Fix 118 job page(s) with keyword targeting gaps
 3. Fix 48 job page(s) missing category-page internal links
-4. Fix 117 job page(s) needing deeper content
+4. Fix 114 job page(s) needing deeper content
 5. Fix 25 possible duplicate/cannibalization pair(s) to review
 
 ## Google Search Console Action Plan
@@ -259,8 +260,8 @@ Generated: 2026-12-24T09:43:59
 | [Facilities, Maintenance and Health & Safety Manager](https://outreachrecruitment.net/jobs/facilities-maintenance-and-health-and-safety-manager) | Engineering & Maintenance | 63/100 | Facilities, Maintenance and Health & Safety Manager jobs in Malta | Meta title does not include exact job title; Meta title missing Malta; Meta description does not include exact job title |
 | [Front Desk Agent](https://outreachrecruitment.net/jobs/front-desk-agent) | Hospitality | 65/100 | Front Desk Agent jobs in Malta | Possible duplicate/cannibalization risk; Meta description missing Malta; Target phrase missing: Front Desk Agent jobs in Malta |
 | [Delivery Driver - Malta C License](https://outreachrecruitment.net/jobs/delivery-driver-malta-c-license) | Logistics | 67/100 | Delivery Driver - Malta C License jobs in Malta | Possible duplicate/cannibalization risk; Meta title does not include exact job title; Target phrase missing: Delivery Driver - Malta C License jobs in Malta |
-| [Delivery Drivers - C1 Malta License](https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license) | Logistics | 67/100 | Delivery Drivers - C1 Malta License jobs in Malta | Possible duplicate/cannibalization risk; Meta title does not include exact job title; Target phrase missing: Delivery Drivers - C1 Malta License jobs in Malta |
 | [Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk) | Finance & Accounting | 69/100 | Accounts Clerk jobs in Malta | Possible duplicate/cannibalization risk; Target phrase missing: Accounts Clerk jobs in Malta; Not linked from a category jobs page |
+| [Delivery Drivers - C1 Malta License](https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license) | Logistics | 69/100 | Delivery Drivers - C1 Malta License jobs in Malta | Possible duplicate/cannibalization risk; Meta title does not include exact job title; Target phrase missing: Delivery Drivers - C1 Malta License jobs in Malta |
 | [Leasing Administration Officer](https://outreachrecruitment.net/jobs/leasing-administration-officer) | Administration | 69/100 | Leasing Administration Officer jobs in Malta | Possible duplicate/cannibalization risk; Target phrase missing: Leasing Administration Officer jobs in Malta; Not linked from a category jobs page |
 | [Sales Manager](https://outreachrecruitment.net/jobs/sales-manager-gzira) | Sales | 69/100 | Sales Manager jobs in Malta | Possible duplicate/cannibalization risk; Target phrase missing: Sales Manager jobs in Malta; Not linked from a category jobs page |
 | [Accountant](https://outreachrecruitment.net/jobs/accountant) | Finance & Accounting | 71/100 | Accountant jobs in Malta | Possible duplicate/cannibalization risk; Target phrase missing: Accountant jobs in Malta; Not linked from a category jobs page |
@@ -281,14 +282,14 @@ Generated: 2026-12-24T09:43:59
 | Engineering & Maintenance | 25 | 83.2/100 | 13 |
 | Finance & Accounting | 11 | 83.5/100 | 5 |
 | Administration | 12 | 83.7/100 | 7 |
-| Logistics | 11 | 83.7/100 | 5 |
+| Logistics | 11 | 83.9/100 | 5 |
 | Wellness | 2 | 85.0/100 | 1 |
 | Hospitality | 19 | 85.7/100 | 7 |
 | Customer Service | 3 | 87.0/100 | 1 |
-| IT & Technology | 3 | 88.0/100 | 2 |
 | Insurance | 4 | 88.2/100 | 1 |
 | Healthcare | 2 | 88.5/100 | 1 |
-| Construction | 10 | 90.6/100 | 1 |
+| IT & Technology | 3 | 88.7/100 | 2 |
+| Construction | 10 | 90.8/100 | 1 |
 | Manufacturing | 2 | 92.0/100 | 0 |
 
 ## Keyword Target Gaps
@@ -399,6 +400,6 @@ Generated: 2026-12-24T09:43:59
 1. Add 5 missing job(s) to website
 2. Remove 3 closed job(s) from website
 3. Review 3 possible title mismatch(es)
-4. Fix 30 SEO issue(s)
+4. Fix 31 SEO issue(s)
 5. Review 25 possible duplicate job(s)
 6. Improve 10 high-priority ranking page(s) below 70/100
