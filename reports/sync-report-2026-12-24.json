@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T09:43:59",
+  "generated_at": "2026-12-24T12:10:46",
   "careers_count_advertised": 133,
   "careers_count_scraped": 133,
   "website_count": 133,
-  "sync_score": 95.2,
+  "sync_score": 95.1,
   "missing_jobs": [
     "Mini Bus Drivers License D",
     "Deli Counter Assistant / Salumeria Specialis",
@@ -250,6 +250,13 @@
       "url": "https://outreachrecruitment.net/jobs/health-claims-associate",
       "issues": [
         "Meta title too long (66 chars)"
+      ]
+    },
+    {
+      "title": "Delivery Drivers - C1 Malta License",
+      "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license",
+      "issues": [
+        "Meta description too long (161 chars)"
       ]
     },
     {
@@ -589,28 +596,6 @@
       ]
     },
     {
-      "title": "Delivery Drivers - C1 Malta License",
-      "slug": "delivery-drivers-c1-malta-license",
-      "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license",
-      "category": "Logistics",
-      "score": 67,
-      "priority": "High",
-      "target_keyword": "Delivery Drivers - C1 Malta License jobs in Malta",
-      "word_count": 4570,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
-      "issues": [
-        "Possible duplicate/cannibalization risk",
-        "Meta title does not include exact job title",
-        "Target phrase missing: Delivery Drivers - C1 Malta License jobs in Malta",
-        "Not linked from a category jobs page",
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
       "title": "Accounts Clerk",
       "slug": "accounts-clerk",
       "url": "https://outreachrecruitment.net/jobs/accounts-clerk",
@@ -630,6 +615,27 @@
         "Not linked from a category jobs page",
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
+      "title": "Delivery Drivers - C1 Malta License",
+      "slug": "delivery-drivers-c1-malta-license",
+      "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license",
+      "category": "Logistics",
+      "score": 69,
+      "priority": "High",
+      "target_keyword": "Delivery Drivers - C1 Malta License jobs in Malta",
+      "word_count": 4594,
+      "category_links": 0,
+      "category_sources": "",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-24T11:45:58",
+      "issues": [
+        "Possible duplicate/cannibalization risk",
+        "Meta title does not include exact job title",
+        "Target phrase missing: Delivery Drivers - C1 Malta License jobs in Malta",
+        "Not linked from a category jobs page"
       ]
     },
     {
@@ -859,7 +865,7 @@
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-07-25T07:34:04",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Target phrase missing: HVAC Project Manager jobs in Malta",
@@ -1565,7 +1571,7 @@
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-23T11:36:03",
+      "last_indexing_date": "2026-12-24T11:56:17",
       "issues": [
         "Target phrase missing: Volvo Penta Mechanic jobs in Malta",
         "Not linked from a category jobs page",
@@ -1748,7 +1754,7 @@
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": [
         "Target phrase missing: Maintenance Technician - Electrical Licence A or B) jobs in Malta",
         "Not linked from a category jobs page",
@@ -1849,7 +1855,7 @@
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": [
         "Target phrase missing: Structural Engineer jobs in Malta",
         "Not linked from a category jobs page",
@@ -2165,30 +2171,10 @@
       "category_sources": "sales-jobs-in-malta.html",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": [
         "Meta title does not include exact job title",
         "Target phrase missing: Sales Representative in Renewables jobs in Malta",
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
-      "title": "Senior Quantity Estimator (M&E)",
-      "slug": "senior-quantity-estimator-me",
-      "url": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me",
-      "category": "Construction",
-      "score": 87,
-      "priority": "Low",
-      "target_keyword": "Senior Quantity Estimator (M&E) jobs in Malta",
-      "word_count": 5072,
-      "category_links": 2,
-      "category_sources": "construction-jobs-in-malta/, hospitality-jobs-in-malta/",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
-      "issues": [
-        "Meta title does not include exact job title",
-        "Target phrase missing: Senior Quantity Estimator (M&E) jobs in Malta",
         "Salary/baseSalary missing or not specific"
       ]
     },
@@ -2243,7 +2229,7 @@
       "category_sources": "",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": [
         "Not linked from a category jobs page",
         "Salary/baseSalary missing or not specific"
@@ -2262,7 +2248,7 @@
       "category_sources": "subcontracting-jobs-in-malta.html, construction-jobs-in-malta/",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": [
         "Possible duplicate/cannibalization risk",
         "Salary/baseSalary missing or not specific"
@@ -2425,6 +2411,25 @@
         "Target phrase missing: PDI Leading Hand jobs in Malta",
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
+      "title": "Senior Quantity Estimator (M&E)",
+      "slug": "senior-quantity-estimator-me",
+      "url": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me",
+      "category": "Construction",
+      "score": 89,
+      "priority": "Low",
+      "target_keyword": "Senior Quantity Estimator (M&E) jobs in Malta",
+      "word_count": 5096,
+      "category_links": 2,
+      "category_sources": "construction-jobs-in-malta/, hospitality-jobs-in-malta/",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-24T11:45:58",
+      "issues": [
+        "Meta title does not include exact job title",
+        "Target phrase missing: Senior Quantity Estimator (M&E) jobs in Malta"
       ]
     },
     {
@@ -2743,7 +2748,7 @@
       "category_sources": "engineering-jobs-in-malta.html, hospitality-jobs-in-malta/",
       "schema_eligible": true,
       "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": [
         "Target phrase missing: Kitchen Assistant jobs in Malta",
         "Salary/baseSalary missing or not specific"
@@ -3043,24 +3048,6 @@
       ]
     },
     {
-      "title": "IT Support Executive",
-      "slug": "it-support-executive-2",
-      "url": "https://outreachrecruitment.net/jobs/it-support-executive-2",
-      "category": "IT & Technology",
-      "score": 98,
-      "priority": "Low",
-      "target_keyword": "IT Support Executive jobs in Malta",
-      "word_count": 4366,
-      "category_links": 2,
-      "category_sources": "it-jobs-in-malta.html, hospitality-jobs-in-malta/",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-12-01T10:11:38",
-      "issues": [
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
       "title": "Semi-Senior Accountant",
       "slug": "semi-senior-accountant",
       "url": "https://outreachrecruitment.net/jobs/semi-senior-accountant",
@@ -3110,6 +3097,22 @@
       "schema_eligible": true,
       "last_indexing_status": "200",
       "last_indexing_date": "2026-10-14T09:53:21",
+      "issues": []
+    },
+    {
+      "title": "IT Support Executive",
+      "slug": "it-support-executive-2",
+      "url": "https://outreachrecruitment.net/jobs/it-support-executive-2",
+      "category": "IT & Technology",
+      "score": 100,
+      "priority": "Low",
+      "target_keyword": "IT Support Executive jobs in Malta",
+      "word_count": 4392,
+      "category_links": 2,
+      "category_sources": "it-jobs-in-malta.html, hospitality-jobs-in-malta/",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-24T11:45:58",
       "issues": []
     }
   ],
@@ -3256,28 +3259,6 @@
       ]
     },
     {
-      "title": "Delivery Drivers - C1 Malta License",
-      "slug": "delivery-drivers-c1-malta-license",
-      "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license",
-      "category": "Logistics",
-      "score": 67,
-      "priority": "High",
-      "target_keyword": "Delivery Drivers - C1 Malta License jobs in Malta",
-      "word_count": 4570,
-      "category_links": 0,
-      "category_sources": "",
-      "schema_eligible": true,
-      "last_indexing_status": "200",
-      "last_indexing_date": "2026-08-13T08:33:05",
-      "issues": [
-        "Possible duplicate/cannibalization risk",
-        "Meta title does not include exact job title",
-        "Target phrase missing: Delivery Drivers - C1 Malta License jobs in Malta",
-        "Not linked from a category jobs page",
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
       "title": "Accounts Clerk",
       "slug": "accounts-clerk",
       "url": "https://outreachrecruitment.net/jobs/accounts-clerk",
@@ -3297,6 +3278,27 @@
         "Not linked from a category jobs page",
         "Missing offer/benefits section",
         "Salary/baseSalary missing or not specific"
+      ]
+    },
+    {
+      "title": "Delivery Drivers - C1 Malta License",
+      "slug": "delivery-drivers-c1-malta-license",
+      "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license",
+      "category": "Logistics",
+      "score": 69,
+      "priority": "High",
+      "target_keyword": "Delivery Drivers - C1 Malta License jobs in Malta",
+      "word_count": 4594,
+      "category_links": 0,
+      "category_sources": "",
+      "schema_eligible": true,
+      "last_indexing_status": "200",
+      "last_indexing_date": "2026-12-24T11:45:58",
+      "issues": [
+        "Possible duplicate/cannibalization risk",
+        "Meta title does not include exact job title",
+        "Target phrase missing: Delivery Drivers - C1 Malta License jobs in Malta",
+        "Not linked from a category jobs page"
       ]
     },
     {
@@ -5487,14 +5489,6 @@
       ]
     },
     {
-      "title": "Senior Quantity Estimator (M&E)",
-      "url": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me",
-      "word_count": 5072,
-      "issues": [
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
       "title": "Sales Representative in Renewables",
       "url": "https://outreachrecruitment.net/jobs/sales-representative-in-renewables",
       "word_count": 5041,
@@ -5663,14 +5657,6 @@
       ]
     },
     {
-      "title": "Delivery Drivers - C1 Malta License",
-      "url": "https://outreachrecruitment.net/jobs/delivery-drivers-c1-malta-license",
-      "word_count": 4570,
-      "issues": [
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
       "title": "Auditor",
       "url": "https://outreachrecruitment.net/jobs/auditor",
       "word_count": 4559,
@@ -5730,14 +5716,6 @@
       "title": "Semi-Senior Accountant",
       "url": "https://outreachrecruitment.net/jobs/semi-senior-accountant",
       "word_count": 4673,
-      "issues": [
-        "Salary/baseSalary missing or not specific"
-      ]
-    },
-    {
-      "title": "IT Support Executive",
-      "url": "https://outreachrecruitment.net/jobs/it-support-executive-2",
-      "word_count": 4366,
       "issues": [
         "Salary/baseSalary missing or not specific"
       ]
@@ -5803,7 +5781,7 @@
     {
       "category": "Logistics",
       "jobs": 11,
-      "average_score": 83.7,
+      "average_score": 83.9,
       "weak_jobs": 5
     },
     {
@@ -5825,12 +5803,6 @@
       "weak_jobs": 1
     },
     {
-      "category": "IT & Technology",
-      "jobs": 3,
-      "average_score": 88.0,
-      "weak_jobs": 2
-    },
-    {
       "category": "Insurance",
       "jobs": 4,
       "average_score": 88.2,
@@ -5843,9 +5815,15 @@
       "weak_jobs": 1
     },
     {
+      "category": "IT & Technology",
+      "jobs": 3,
+      "average_score": 88.7,
+      "weak_jobs": 2
+    },
+    {
       "category": "Construction",
       "jobs": 10,
-      "average_score": 90.6,
+      "average_score": 90.8,
       "weak_jobs": 1
     },
     {
@@ -6659,7 +6637,7 @@
     "Fix 10 high-priority job page(s) below 70/100",
     "Fix 118 job page(s) with keyword targeting gaps",
     "Fix 48 job page(s) missing category-page internal links",
-    "Fix 117 job page(s) needing deeper content",
+    "Fix 114 job page(s) needing deeper content",
     "Fix 25 possible duplicate/cannibalization pair(s) to review"
   ],
   "gsc_url_inspection": [
@@ -6940,22 +6918,22 @@
       "title": "All-Round Beauty Therapist",
       "slug": "all-round-beauty-therapist",
       "url": "https://outreachrecruitment.net/jobs/all-round-beauty-therapist",
-      "status": 200,
-      "ok": true,
-      "indexed": true,
-      "verdict": "PASS",
-      "coverage_state": "Submitted and indexed",
-      "indexing_state": "INDEXING_ALLOWED",
-      "page_fetch_state": "SUCCESSFUL",
-      "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-12-20T00:04:09Z",
-      "user_canonical": "https://outreachrecruitment.net/jobs/all-round-beauty-therapist",
-      "google_canonical": "https://outreachrecruitment.net/jobs/all-round-beauty-therapist/",
-      "canonical_match": true,
+      "status": 0,
+      "ok": false,
+      "indexed": false,
+      "verdict": "",
+      "coverage_state": "",
+      "indexing_state": "",
+      "page_fetch_state": "",
+      "robots_txt_state": "",
+      "last_crawl_time": "",
+      "user_canonical": "",
+      "google_canonical": "",
+      "canonical_match": false,
       "sitemap": "",
-      "rich_results_verdict": "PASS",
-      "rich_result_types": "Breadcrumbs, Job Postings",
-      "error": ""
+      "rich_results_verdict": "",
+      "rich_result_types": "",
+      "error": "Network error: [Errno 54] Connection reset by peer"
     },
     {
       "title": "Installation Technician - Glass, Aluminium & Architectural Products",
@@ -7582,7 +7560,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician/",
       "google_canonical": "https://outreachrecruitment.net/jobs/beauty-specialist-nail-technician/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7666,7 +7644,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/gypsum-installers",
       "google_canonical": "https://outreachrecruitment.net/jobs/gypsum-installers/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7729,7 +7707,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/storekeeper-zebbug",
       "google_canonical": "https://outreachrecruitment.net/jobs/storekeeper-zebbug/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7771,7 +7749,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/forklift-operator",
       "google_canonical": "https://outreachrecruitment.net/jobs/forklift-operator/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7918,7 +7896,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic/",
       "google_canonical": "https://outreachrecruitment.net/jobs/heavy-equipment-mechanic/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -7960,7 +7938,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/head-chef-steakhouse/",
       "google_canonical": "https://outreachrecruitment.net/jobs/head-chef-steakhouse/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8338,7 +8316,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/marine-turner-malta/",
       "google_canonical": "https://outreachrecruitment.net/jobs/marine-turner-malta/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8380,7 +8358,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/quality-engineer-marine-malta/",
       "google_canonical": "https://outreachrecruitment.net/jobs/quality-engineer-marine-malta/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8548,7 +8526,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/estimator",
       "google_canonical": "https://outreachrecruitment.net/jobs/estimator/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8590,7 +8568,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/housekeeper/",
       "google_canonical": "https://outreachrecruitment.net/jobs/housekeeper/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8674,7 +8652,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me",
       "google_canonical": "https://outreachrecruitment.net/jobs/senior-quantity-estimator-me/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8695,7 +8673,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/sales-representative-in-renewables/",
       "google_canonical": "https://outreachrecruitment.net/jobs/sales-representative-in-renewables/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8758,7 +8736,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/maintenance-technician-electrical-licence-a-or-b",
       "google_canonical": "https://outreachrecruitment.net/jobs/maintenance-technician-electrical-licence-a-or-b/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8821,7 +8799,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/kitchen-assistant/",
       "google_canonical": "https://outreachrecruitment.net/jobs/kitchen-assistant/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8838,7 +8816,7 @@
       "indexing_state": "INDEXING_ALLOWED",
       "page_fetch_state": "SUCCESSFUL",
       "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-23T12:32:16Z",
+      "last_crawl_time": "2026-12-24T10:10:52Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/heavy-machine-operator",
       "google_canonical": "https://outreachrecruitment.net/jobs/heavy-machine-operator",
       "canonical_match": true,
@@ -8926,7 +8904,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/automotive-service-advisor",
       "google_canonical": "https://outreachrecruitment.net/jobs/automotive-service-advisor/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8947,7 +8925,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/high-voltage-motor-vehicle-technician/",
       "google_canonical": "https://outreachrecruitment.net/jobs/high-voltage-motor-vehicle-technician/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -8968,7 +8946,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/audit-senior-associate/",
       "google_canonical": "https://outreachrecruitment.net/jobs/audit-senior-associate/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9031,7 +9009,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/draughtsperson/",
       "google_canonical": "https://outreachrecruitment.net/jobs/draughtsperson/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9052,7 +9030,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/sales-executive-luxury-retail/",
       "google_canonical": "https://outreachrecruitment.net/jobs/sales-executive-luxury-retail/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9073,7 +9051,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/motor-vehicle-mechanictechnician/",
       "google_canonical": "https://outreachrecruitment.net/jobs/motor-vehicle-mechanictechnician/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9094,7 +9072,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/automotive-parts-personnel",
       "google_canonical": "https://outreachrecruitment.net/jobs/automotive-parts-personnel/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9136,7 +9114,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/wood-painting-finishing-specialist/",
       "google_canonical": "https://outreachrecruitment.net/jobs/wood-painting-finishing-specialist/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9157,7 +9135,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/delivery-driver-malta-c-license/",
       "google_canonical": "https://outreachrecruitment.net/jobs/delivery-driver-malta-c-license/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9178,7 +9156,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/health-claims-associate/",
       "google_canonical": "https://outreachrecruitment.net/jobs/health-claims-associate/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9220,7 +9198,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/auditor/",
       "google_canonical": "https://outreachrecruitment.net/jobs/auditor/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9241,7 +9219,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/cnc-machine-operator/",
       "google_canonical": "https://outreachrecruitment.net/jobs/cnc-machine-operator/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9262,7 +9240,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/room-attendents/",
       "google_canonical": "https://outreachrecruitment.net/jobs/room-attendents/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9283,7 +9261,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/skilled-carpenters",
       "google_canonical": "https://outreachrecruitment.net/jobs/skilled-carpenters/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9346,7 +9324,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/aluminum-install-and-fabrication-foreman/",
       "google_canonical": "https://outreachrecruitment.net/jobs/aluminum-install-and-fabrication-foreman/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9367,7 +9345,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/audit-senior",
       "google_canonical": "https://outreachrecruitment.net/jobs/audit-senior/",
       "canonical_match": true,
-      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
+      "sitemap": "",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -9409,7 +9387,7 @@
       "user_canonical": "https://outreachrecruitment.net/jobs/semi-senior-accountant/",
       "google_canonical": "https://outreachrecruitment.net/jobs/semi-senior-accountant/",
       "canonical_match": true,
-      "sitemap": "",
+      "sitemap": "https://outreachrecruitment.net/sitemap_index.xml; https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml",
       "rich_results_verdict": "PASS",
       "rich_result_types": "Breadcrumbs, Job Postings",
       "error": ""
@@ -11676,6 +11654,7 @@
       "title": "All-Round Beauty Therapist",
       "url": "https://outreachrecruitment.net/jobs/all-round-beauty-therapist",
       "problems": [
+        "URL Inspection API error: Network error: [Errno 54] Connection reset by peer",
         "Target keyword not visible in top Search Console queries"
       ]
     },
@@ -13577,7 +13556,7 @@
       "indexing_state": "INDEXING_ALLOWED",
       "page_fetch_state": "SUCCESSFUL",
       "robots_txt_state": "ALLOWED",
-      "last_crawl_time": "2026-11-23T12:32:16Z",
+      "last_crawl_time": "2026-12-24T10:10:52Z",
       "user_canonical": "https://outreachrecruitment.net/jobs/heavy-machine-operator",
       "google_canonical": "https://outreachrecruitment.net/jobs/heavy-machine-operator",
       "canonical_match": true,
