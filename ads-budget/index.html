@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>Shared Ads Budget | Outreach Recruitment</title>
+    <link rel="icon" href="/assets/favicon.jpg" />
+    <link rel="stylesheet" href="/timesheet/timesheet.css?v=20261223-1" />
+    <style>
+      .ab-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 22px 34px; border-bottom: 1px solid var(--line); }
+      .ab-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--soft); }
+      .ab-card small { display: block; color: var(--muted); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+      .ab-card strong { display: block; font-size: 26px; margin-top: 6px; }
+      .ab-card.left strong { color: var(--good); } .ab-card.over strong { color: #b42318; }
+      td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      td.in { color: var(--good); } td.out { color: #b42318; }
+      @media (max-width: 760px) { .ab-cards { grid-template-columns: 1fr; padding: 18px; } }
+    </style>
+  </head>
+  <body>
+    <main id="app" class="public-shell" aria-live="polite">
+      <section class="state-card"><div class="spinner"></div><p>Loading budget…</p></section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="/ads-budget/ads-budget.js?v=20261228-1"></script>
+  </body>
+</html>
