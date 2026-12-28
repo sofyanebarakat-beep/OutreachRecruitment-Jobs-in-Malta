@@ -104,6 +104,20 @@ def _jsonld(html: str) -> list:
     return out
 
 
+_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+_DATE_RE = re.compile(
+    rf"\b\d{{1,2}}(?:st|nd|rd|th)? (?:{_MONTHS}),? \d{{4}}\b"      # 28 December 2026
+    rf"|\b(?:{_MONTHS}) \d{{1,2}}(?:st|nd|rd|th)?,? \d{{4}}\b"     # December 28, 2026
+    rf"|\b(?:{_MONTHS}) \d{{4}}\b"                                 # December 2026
+    r"|\b\d{4}-\d{2}-\d{2}\b")                                    # 2026-12-28
+
+
+def _undate(s: str) -> str:
+    """Printed "Updated <date>" / "(<Month Year>)" stamps change daily without the
+    page changing: they must not move lastmod. JSON-LD dates are not touched."""
+    return _DATE_RE.sub("<date>", s)
+
+
 def page_fingerprint(html: str) -> str:
     head = {}
     t = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
@@ -123,6 +137,7 @@ def page_fingerprint(html: str) -> str:
     main = _drop_div_block(main, "data-or-facts")
     links = re.findall(r'\b(?:href|src)=["\']([^"\']+)["\']', main)
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", main)).strip()
+    head["title"], text = _undate(head["title"]), _undate(text)
     payload = json.dumps({"head": head, "text": text, "links": links, "ld": _jsonld(html)},
                          sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(payload.encode("utf-8")).hexdigest()
@@ -197,8 +212,16 @@ def lastmod_for(url: str, state: dict, day: str | None = None) -> str | None:
         if boot:
             state[url] = boot
             return boot["lastmod"]
-    state[url] = {"fp": fp, "lastmod": day or today()}
-    return state[url]["lastmod"]
+    day = day or today()
+    # Keep the last state from before today: if a page is edited and put back within the
+    # same daily run (an intermediate step, then a later normaliser), it keeps its old date.
+    prev = cur.get("prev") if cur and cur.get("lastmod") == day else (
+        {"fp": cur["fp"], "lastmod": cur.get("lastmod")} if cur else None)
+    if prev and prev.get("fp") == fp:
+        state[url] = prev
+        return prev.get("lastmod")
+    state[url] = {"fp": fp, "lastmod": day, **({"prev": prev} if prev else {})}
+    return day
 
 
 # ── bootstrap from git history ──────────────────────────────────────────────
@@ -305,11 +328,16 @@ def update_index() -> None:
                 LEGACY.write_text(leg2, encoding="utf-8")
 
 
-def refresh(day: str | None = None) -> dict:
+JOBS_SITEMAP = "sitemaps/sitemap-jobs.xml"
+
+
+def refresh(day: str | None = None, include_jobs: bool = False) -> dict:
+    """Re-date every entry from its current content. include_jobs=True also re-dates the
+    jobs sitemap: the daily sync runs it last, after every step that edits pages."""
     day = day or today()
     state = load_state()
     res = {}
-    for rel in STATIC_SITEMAPS:
+    for rel in STATIC_SITEMAPS + ([JOBS_SITEMAP] if include_jobs else []):
         if (ROOT / rel).exists():
             res[rel] = rewrite_sitemap(rel, state, day)[0]
     save_state(state)
