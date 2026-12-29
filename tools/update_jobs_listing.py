@@ -584,25 +584,27 @@ def update_jobs_itemlist_description(html: str, all_jobs: list[dict]) -> str:
 
 
 def update_jobs_sitemap(all_jobs: list[dict], today: str) -> None:
+    """Open jobs only. <lastmod> = the date the page's significant content last changed
+    (tools/sitemap_lastmod.py: content fingerprint, dated from git history) — not today's date
+    for every URL, and not the registry "lastmod" (which misses schema-only rebuilds).
+    A URL whose date cannot be established gets no <lastmod>."""
+    import sitemap_lastmod
+    state = sitemap_lastmod.load_state()
     jobs_sorted = sorted(all_jobs, key=lambda j: (j["date"], j["slug"]), reverse=True)
-    entries = [
-        '  <url>\n'
-        f'    <loc>{BASE_URL}/jobs/</loc>\n'
-        f'    <lastmod>{today}</lastmod>\n'
-        '    <changefreq>daily</changefreq>\n'
-        '    <priority>0.9</priority>\n'
-        '  </url>\n'
-    ]
 
+    def entry(loc: str, freq: str, prio: str) -> str:
+        lm = sitemap_lastmod.lastmod_for(loc, state)
+        return ('  <url>\n'
+                f'    <loc>{loc}</loc>\n'
+                + (f'    <lastmod>{lm}</lastmod>\n' if lm else '')
+                + f'    <changefreq>{freq}</changefreq>\n'
+                f'    <priority>{prio}</priority>\n'
+                '  </url>\n')
+
+    entries = [entry(f"{BASE_URL}/jobs/", "daily", "0.9")]
     for job in jobs_sorted:
-        entries.append(
-            '  <url>\n'
-            f'    <loc>{job_page_url(job["slug"])}</loc>\n'
-            f'    <lastmod>{job.get("lastmod", job["date"])}</lastmod>\n'
-            '    <changefreq>weekly</changefreq>\n'
-            '    <priority>0.8</priority>\n'
-            '  </url>\n'
-        )
+        entries.append(entry(job_page_url(job["slug"]), "weekly", "0.8"))
+    sitemap_lastmod.save_state(state)
 
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -616,27 +618,13 @@ def update_jobs_sitemap(all_jobs: list[dict], today: str) -> None:
 
 
 def update_sitemap_indexes(today: str) -> None:
-    if SITEMAP_INDEX.exists():
-        xml = SITEMAP_INDEX.read_text(encoding="utf-8")
-        xml = re.sub(
-            r'(<loc>https://outreachrecruitment\.net/sitemaps/sitemap-jobs\.xml</loc>\s*<lastmod>)\d{4}-\d{2}-\d{2}(</lastmod>)',
-            rf'\g<1>{today}\2',
-            xml,
-            count=1,
-        )
-        SITEMAP_INDEX.write_text(xml, encoding="utf-8")
-        print("  sitemap_index.xml — jobs sitemap lastmod refreshed")
+    """Static sitemaps get their genuine dates, then each index entry = newest date inside that
+    sitemap (was: the jobs entry and sitemap.xml stamped with today on every run)."""
+    import sitemap_lastmod
+    changed = sitemap_lastmod.refresh()
+    print(f"  sitemap lastmod refresh — entries changed: {changed}")
+    print("  sitemap_index.xml / sitemap.xml — lastmod = newest entry of each sitemap")
 
-    if SITEMAP_LEGACY.exists():
-        xml = SITEMAP_LEGACY.read_text(encoding="utf-8")
-        xml = re.sub(
-            r'(<lastmod>)\d{4}-\d{2}-\d{2}(</lastmod>)',
-            rf'\g<1>{today}\2',
-            xml,
-            count=1,
-        )
-        SITEMAP_LEGACY.write_text(xml, encoding="utf-8")
-        print("  sitemap.xml — compatibility lastmod refreshed")
 
 
 # ─────────────────────────────────────────────────────────────────────────────

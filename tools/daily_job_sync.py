@@ -523,7 +523,8 @@ def git_preflight() -> str | None:
 LISTING_FILES = ["tools/jobs_registry.json", "jobs/index.html", "index.html", "sitemaps/sitemap-jobs.xml",
                  "sitemap_index.xml", "sitemap.xml", "construction-jobs-in-malta.html", "construction-jobs-in-malta/index.html", "tools/ats_snapshots",
                  "reports/google_indexing_history.csv", "tools/page_audit.json", "tools/rich_results.json", "admin/faq-posts.json",
-                 "tools/job_redirects.json"]
+                 "tools/job_redirects.json", "tools/sitemap_lastmod.json", "sitemaps/sitemap-pages.xml",
+                 "sitemaps/sitemap-blog.xml", "sitemaps/sitemap-blog-images.xml"]
 
 
 def git_commit_push(message: str, push: bool) -> tuple[str, bool]:
@@ -1182,6 +1183,12 @@ def main(args: list[str]) -> int:
             TOUCHED.update(fix_job_urls.run())
         except Exception as exc:
             r["notes"].append(f"Job page addresses not updated: {exc}")
+    if not dry:  # last page-editing step done: sitemap <lastmod> from the pages as they will be committed
+        try:
+            import sitemap_lastmod
+            log(f"  sitemap lastmod (final pass): {sitemap_lastmod.refresh(include_jobs=True)}")
+        except Exception as exc:  # never block the job sync
+            r["notes"].append(f"Sitemap lastmod not refreshed: {exc}")
     r["site_open_after"] = len([j for j in load_registry() if is_open(j)])
     # Salary coverage from the FINAL open list (after closes / new jobs), so it matches "Website now".
     final_open = [j for j in load_registry() if is_open(j)]
