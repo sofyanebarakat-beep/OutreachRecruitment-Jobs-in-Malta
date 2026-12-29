@@ -348,6 +348,7 @@ def update_jobs_page(all_jobs: list[dict], open_n: int) -> None:
     )
 
     html = update_jobs_guide_counts(html, malta_jobs)
+    html = upsert_jobs_faq(html, malta_jobs)
     html = update_jobs_page_meta(html, malta_n, malta_jobs)
     html = update_jobs_itemlist_description(html, all_jobs)
 
@@ -392,11 +393,12 @@ def upsert_jobs_answer(html: str, open_jobs: list[dict], open_n: int, day: date,
 
 
 def _annual_salary_bounds(salary: str) -> tuple[int, int] | None:
-    """Return comparable annual bounds for yearly/monthly published salaries."""
+    """Return comparable annual bounds for yearly/monthly/weekly published salaries (hourly: None)."""
     values = [float(v.replace(",", "")) for v in re.findall(r'€\s*([\d,.]+)', salary)]
-    if not values or "per hour" in salary.lower():
+    low = salary.lower()
+    if not values or "per hour" in low:
         return None
-    multiplier = 12 if "per month" in salary.lower() else 1
+    multiplier = 12 if "per month" in low else 52 if "per week" in low else 1
     values = [round(v * multiplier) for v in values]
     return min(values), max(values)
 
@@ -436,7 +438,7 @@ def upsert_jobs_facts(html: str, jobs: list[dict], day: date, abroad: str = "") 
     sector_text = " · ".join(f"{escape(name)} ({count})" for name, count in sectors)
     town_text = ", ".join(escape(name) for name, _ in towns) or "Malta"
     range_text = (f" · range <strong>€{min(b[0] for b in bounds):,}–€{max(b[1] for b in bounds):,}</strong> a year "
-                  "(gross, annualised where monthly pay is published)") if bounds else ""
+                  "(gross, annualised where monthly or weekly pay is published)") if bounds else ""
     block = ('<!-- jobs-facts:start --><section class="jobs-facts" aria-labelledby="jobs-facts-title">'
              '<h2 id="jobs-facts-title">Jobs in Malta at a glance</h2><ul>'
              f'<li>Open vacancies in Malta: <strong>{len(jobs)}</strong> · New in the last 7 days: <strong>{new_count}</strong></li>'
@@ -463,9 +465,9 @@ def update_jobs_guide_counts(html: str, jobs: list[dict]) -> str:
     pay = f"<p>Among the <strong>{len(jobs)} open roles in Malta</strong> currently listed, <strong>{len(salaries)} publish pay</strong>."
     if bounds:
         pay += (f" The annualised advertised range runs from approximately <strong>€{min(b[0] for b in bounds):,} to "
-                f"€{max(b[1] for b in bounds):,} gross per year</strong>; some roles quote hourly or monthly pay instead.")
+                f"€{max(b[1] for b in bounds):,} gross per year</strong> (monthly and weekly pay annualised; hourly rates not included).")
     pay += "</p>"
-    top = [f"<strong>{escape(_sector(name).replace(' & ', ' and '))} ({count})</strong>"
+    top = [_sector_link(name, f"<strong>{escape(_sector(name).replace(' & ', ' and '))} ({count})</strong>")
            for name, count in Counter(j["category"] for j in jobs).most_common(5)]
     listed = ", ".join(top[:-1]) + f", and {top[-1]}" if len(top) > 1 else "".join(top)
     sectors = f"<p>The largest groups in today’s live Malta listings are {listed}.</p>"
@@ -476,14 +478,84 @@ def update_jobs_guide_counts(html: str, jobs: list[dict]) -> str:
     return html
 
 
+def _sector_link(name: str, inner: str) -> str:
+    """Wrap text in a link to the sector hub page (canonical /<hub>/ URL) when the sector has one."""
+    href = SECTOR_HUBS.get(name, "")
+    return f'<a href="{href}">{inner}</a>' if href.endswith("-jobs-in-malta/") else inner
+
+
 SECTOR_HUBS = {
     "Hospitality": "/hospitality-jobs-in-malta/", "Engineering & Maintenance": "/engineering-jobs-in-malta/",
     "Sales": "/sales-jobs-in-malta/", "Customer Service": "/customer-service-jobs-in-malta/",
     "Finance & Accounting": "/finance-jobs-in-malta/", "IT & Technology": "/it-jobs-in-malta/",
     "Construction": "/construction-jobs-in-malta/", "Manufacturing": "/manufacturing-jobs-in-malta/",
-    "Marine & Shipping": "/marine-jobs-in-malta/", "Healthcare": "/healthcare-jobs-in-malta/",
-    "Logistics": "/jobs/?category=Logistics", "Retail": "/jobs/?category=Retail",
+    "Marine & Shipping": "/marine-jobs-in-malta/", "Healthcare": "/jobs/?category=Healthcare",  # no hub page exists
+    "Logistics": "/jobs/?category=Logistics", "Retail": "/retail-jobs-in-malta/",
 }
+
+
+FAQ_UPDATED = ("How often are the vacancies updated?",
+               "Every morning our system checks this page against Outreach Recruitment’s live careers page: new "
+               "roles are added and roles that have closed are removed. If a vacancy is no longer listed, it is no "
+               "longer open for applications.")
+
+
+def _faq_live(jobs: list[dict]) -> list[tuple[str, str, str]]:
+    """(question, answer HTML, answer text) for the FAQ answers that quote live figures."""
+    n = len(jobs)
+    ft = sum(1 for j in jobs if str(j.get("employment_type", "")).lower().replace("-", " ") == "full time")
+    if ft == n:
+        ft_text = f"Yes. All {n} vacancies in Malta listed today are full-time."
+    else:
+        ft_text = f"Yes. {ft} of the {n} vacancies in Malta listed today are full-time."
+    ft_text += " Each job page states the employment type, hours and any shift pattern."
+    top = Counter(j["category"] for j in jobs).most_common(3)
+    names = [(name, f"{_sector(name).replace(' & ', ' and ')} ({count})") for name, count in top]
+    def join(parts): return ", ".join(parts[:-1]) + f" and {parts[-1]}" if len(parts) > 1 else "".join(parts)
+    ind_html = (f"In today’s live Malta listings the largest groups are "
+                f"{join([_sector_link(nm, escape(t)) for nm, t in names])}. Counts change as employers open and "
+                "close roles; use the sector pages or the category filter above for the current list.")
+    ind_text = (f"In today’s live Malta listings the largest groups are {join([t for _, t in names])}. Counts "
+                "change as employers open and close roles; use the sector pages or the category filter above for "
+                "the current list.")
+    return [("What industries are currently hiring in Malta?", ind_html, ind_text),
+            ("Are full-time jobs available in Malta?", escape(ft_text), ft_text),
+            (FAQ_UPDATED[0], escape(FAQ_UPDATED[1]), FAQ_UPDATED[1])]
+
+
+def upsert_jobs_faq(html: str, jobs: list[dict]) -> str:
+    """Keep three FAQ answers in the candidate guide (and the matching FAQPage JSON-LD) in step with the
+    live listings. Idempotent: inserts the items once, then only refreshes their text."""
+    if 'id="jobs-faq"' not in html:
+        print("  WARNING: /jobs/ FAQ not found")
+        return html
+    for q, a_html, a_text in _faq_live(jobs):
+        key = re.sub(r"[^a-z]+", "-", q.lower()).strip("-")
+        item = f'<details data-faq="{key}"><summary>{escape(q)}</summary><p>{a_html}</p></details>'
+        pat = re.compile(rf'<details data-faq="{key}">.*?</details>', re.S)
+        if pat.search(html):
+            html = pat.sub(lambda m: item, html, count=1)
+        else:
+            i = html.find("</section>", html.find('id="jobs-faq"'))
+            html = html[:i] + item + html[i:]
+        def fix_ld(m):
+            try:
+                data = json.loads(m.group(2))
+            except Exception:
+                return m.group(0)
+            if data.get("@type") != "FAQPage":
+                return m.group(0)
+            ents = data.setdefault("mainEntity", [])
+            ent = {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_text}}
+            for k, e in enumerate(ents):
+                if e.get("name") == q:
+                    ents[k] = ent
+                    break
+            else:
+                ents.append(ent)
+            return m.group(1) + json.dumps(data, ensure_ascii=False) + m.group(3)
+        html = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', fix_ld, html, flags=re.S)
+    return html
 
 
 def upsert_jobs_browse_links(html: str, jobs: list[dict]) -> str:

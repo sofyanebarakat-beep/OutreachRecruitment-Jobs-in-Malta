@@ -103,6 +103,8 @@ def yearly(salary: str) -> list[float]:
     nums = [float(n.replace(",", "")) for n in re.findall(r"€\s?([\d,]+(?:\.\d+)?)", salary)]
     if "month" in salary:
         nums = [n * 12 for n in nums]
+    elif "week" in salary:
+        nums = [n * 52 for n in nums]
     elif "hour" in salary:
         return []
     return nums
@@ -114,7 +116,9 @@ def money(n: float) -> str:
 
 def job_stats() -> dict:
     reg = json.loads((ROOT / "tools" / "jobs_registry.json").read_text(encoding="utf-8"))
-    jobs = [j for j in reg if j.get("status") not in ("closed", "expired")]
+    # "open jobs in Malta": Malta/Gozo roles only (roles abroad, e.g. in France, are not counted)
+    jobs = [j for j in reg if j.get("status") not in ("closed", "expired")
+            and j.get("location", "").split(",")[-1].strip().lower() in ("malta", "gozo")]
     by_cat: dict[str, list[dict]] = {}
     for j in jobs:
         by_cat.setdefault(j.get("category") or "Other", []).append(j)
