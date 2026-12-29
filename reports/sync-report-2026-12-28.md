@@ -1,6 +1,6 @@
 # Job Sync Report — 2026-12-28
 
-Generated: 2026-12-28T09:04:04
+Generated: 2026-12-28T10:35:09
 
 ## Summary
 
@@ -140,14 +140,14 @@ Generated: 2026-12-28T09:04:04
 
 ## Google Search Console Action Plan
 
-1. Fix 59 job URL(s) not indexed or not passing URL Inspection
+1. Fix 60 job URL(s) not indexed or not passing URL Inspection
 2. Fix 44 job URL(s) with zero Search Console impressions
 3. Fix 3 job URL(s) ranking worse than average position 20
 4. Fix 22 job URL(s) missing target keyword visibility in top queries
 
 ## Jobs Not Indexed by Google
 
-- **[Pharmacist](https://outreachrecruitment.net/jobs/pharmacist)**: Crawled - currently not indexed
+- **[Pharmacist](https://outreachrecruitment.net/jobs/pharmacist)**: Alternate page with proper canonical tag
 - **[Sales Consultant](https://outreachrecruitment.net/jobs/sales-consultant-marsa)**: URL is unknown to Google
 - **[Volvo Penta Mechanic](https://outreachrecruitment.net/jobs/volvo-penta-mechanic-marsa)**: URL is unknown to Google
 - **[Boat Maintenance](https://outreachrecruitment.net/jobs/boat-maintenance-marsa)**: URL is unknown to Google
@@ -159,6 +159,7 @@ Generated: 2026-12-28T09:04:04
 - **[All-Round Beauty Therapist](https://outreachrecruitment.net/jobs/all-round-beauty-therapist)**: Alternate page with proper canonical tag
 - **[Installation Technician - Glass, Aluminium & Architectural Products](https://outreachrecruitment.net/jobs/installation-technician-glass-aluminium-and-architectural-products)**: Alternate page with proper canonical tag
 - **[Accounts Clerk](https://outreachrecruitment.net/jobs/accounts-clerk-luqa)**: Alternate page with proper canonical tag
+- **[External Sales Executive](https://outreachrecruitment.net/jobs/external-sales-executive)**: Alternate page with proper canonical tag
 - **[Showroom Sales & Administration Assistant](https://outreachrecruitment.net/jobs/showroom-sales-and-administration-assistant)**: Alternate page with proper canonical tag
 - **[Accountant](https://outreachrecruitment.net/jobs/accountant)**: Alternate page with proper canonical tag
 - **[Billing Administrator](https://outreachrecruitment.net/jobs/billing-administrator)**: Alternate page with proper canonical tag
@@ -176,7 +177,6 @@ Generated: 2026-12-28T09:04:04
 - **[PDI Leading Hand](https://outreachrecruitment.net/jobs/pdi-leading-hand)**: Alternate page with proper canonical tag
 - **[Facilities, Maintenance and Health & Safety Manager](https://outreachrecruitment.net/jobs/facilities-maintenance-and-health-and-safety-manager)**: URL is unknown to Google
 - **[Accounting Officer](https://outreachrecruitment.net/jobs/accounting-officer)**: URL is unknown to Google
-- **[Truck / Trailer Driver](https://outreachrecruitment.net/jobs/truck-trailer-driver)**: Alternate page with proper canonical tag
 
 ## Canonical Conflicts
 
