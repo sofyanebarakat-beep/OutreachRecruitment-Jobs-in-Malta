@@ -25,6 +25,9 @@ Disallow: /jobs/people-connector-apply
 Disallow: /jobs/shop-assistant-apply
 Disallow: /opening-jobs-in-malta
 Disallow: /admin/
+Disallow: /JOBS%20IN%20MALTA%20RANKING/
+Disallow: /STUDY%20IN%20MALTA%20RANKING/
+Disallow: /STUDY%20IN%20MALTA%20SKILLS/
 
 Sitemap: https://outreachrecruitment.net/sitemap_index.xml
 Sitemap: https://outreachrecruitment.net/sitemaps/sitemap-jobs.xml

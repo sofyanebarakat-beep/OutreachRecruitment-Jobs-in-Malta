@@ -224,8 +224,12 @@
   "lastmod": "2026-12-22"
  },
  "https://outreachrecruitment.net/is-malta-good-for-international-students": {
-  "fp": "62f2557a1409a984f512215912ad65782b31b307",
-  "lastmod": "2026-12-22"
+  "fp": "b0d247a045237c1b0c3400e06dacb0160e4e5b44",
+  "lastmod": "2026-12-29",
+  "prev": {
+   "fp": "62f2557a1409a984f512215912ad65782b31b307",
+   "lastmod": "2026-12-22"
+  }
  },
  "https://outreachrecruitment.net/it-jobs-in-malta-demand-growth/": {
   "fp": "fc77b5d4eec3cba7b7a3ed265368687db869d819",
@@ -827,6 +831,22 @@
   "fp": "b516de464a74133258c42c61b684457b578af957",
   "lastmod": "2026-12-22"
  },
+ "https://outreachrecruitment.net/malta-study-guide/healthcare-for-students-in-malta": {
+  "fp": "41d11b3f0b3c4d1e028a52a3e26b62cea01b9cd8",
+  "lastmod": "2026-12-22"
+ },
+ "https://outreachrecruitment.net/malta-study-guide/is-malta-good-to-study": {
+  "fp": "bf655396e6bedd1d96fa1a547f3d9e9242f47d50",
+  "lastmod": "2026-12-22"
+ },
+ "https://outreachrecruitment.net/malta-study-guide/malta-student-visa-requirements": {
+  "fp": "7b7be54a447ebaba33e82006e74ad373375fec53",
+  "lastmod": "2026-12-22"
+ },
+ "https://outreachrecruitment.net/malta-study-guide/working-while-studying-in-malta": {
+  "fp": "a99cb7fb616cf9c7e967ec8dae8a4132aea3c402",
+  "lastmod": "2026-12-22"
+ },
  "https://outreachrecruitment.net/malta-work-permit-grace-period-2027/": {
   "fp": "ddf95f0446d7e7d76f261e8a798b3cf73ef11042",
   "lastmod": "2026-12-24"
@@ -938,6 +958,10 @@
  "https://outreachrecruitment.net/study-in-malta": {
   "fp": "14b321ef19932a5164ff96d2b1b62cf8d2b9c6ef",
   "lastmod": "2026-12-21"
+ },
+ "https://outreachrecruitment.net/study-in-malta-complete-guide": {
+  "fp": "58598c51409ce8ea720f0b12d3f21651ed206154",
+  "lastmod": "2026-12-29"
  },
  "https://outreachrecruitment.net/study-in-malta-complete-guide/": {
   "fp": "654101bedfa0cbfd188348e795a45f2ca33b9f20",

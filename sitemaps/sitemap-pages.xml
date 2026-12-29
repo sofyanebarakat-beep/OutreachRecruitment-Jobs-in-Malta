@@ -285,14 +285,14 @@
 
   <url>
     <loc>https://outreachrecruitment.net/is-malta-good-for-international-students</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://outreachrecruitment.net/study-in-malta-complete-guide/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://outreachrecruitment.net/study-in-malta-complete-guide</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -312,7 +312,7 @@
   </url>
 
   <url>
-    <loc>https://outreachrecruitment.net/working-while-studying-in-malta</loc>
+    <loc>https://outreachrecruitment.net/malta-study-guide/working-while-studying-in-malta</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -326,7 +326,7 @@
   </url>
 
   <url>
-    <loc>https://outreachrecruitment.net/healthcare-for-students-in-malta</loc>
+    <loc>https://outreachrecruitment.net/malta-study-guide/healthcare-for-students-in-malta</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -372,6 +372,20 @@
     <lastmod>2026-10-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://outreachrecruitment.net/malta-study-guide/is-malta-good-to-study</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://outreachrecruitment.net/malta-study-guide/malta-student-visa-requirements</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
 </urlset>

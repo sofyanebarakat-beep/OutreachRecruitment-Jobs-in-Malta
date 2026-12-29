@@ -15,8 +15,9 @@ Usage:
   python3 "STUDY IN MALTA RANKING/track_study_kpis.py" --end 2026-12-27
   python3 "STUDY IN MALTA RANKING/track_study_kpis.py" --no-inspect      # skip URL Inspection (saves ~1 min)
   python3 "STUDY IN MALTA RANKING/track_study_kpis.py" --env /path/to/tools/private/seo_automation.env
+  python3 "STUDY IN MALTA RANKING/track_study_kpis.py" --commit       # also git commit + push the CSV (Mondays, run_sync_agent.sh)
 """
-import argparse, csv, datetime as dt, json, os, re, sys, time, urllib.request
+import argparse, csv, datetime as dt, json, os, re, subprocess, sys, time, urllib.request
 from pathlib import Path
 from urllib.parse import quote
 
@@ -146,6 +147,7 @@ def main():
     ap.add_argument("--end", help="last day (YYYY-MM-DD); default = latest final Search Console day")
     ap.add_argument("--no-inspect", action="store_true")
     ap.add_argument("--env", default=str(ROOT / "tools" / "private" / "seo_automation.env"))
+    ap.add_argument("--commit", action="store_true", help="git commit + push the CSV")
     a = ap.parse_args()
     env = Path(a.env); S.load_env(env)
     cred = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")
@@ -217,6 +219,15 @@ def main():
         for r in sorted(old + [row], key=lambda r: r["week_end"]):
             w.writerow({k: r.get(k, "") for k in FIELDS})
     print(json.dumps({k: row[k] for k in FIELDS if not k.startswith("kw_")}, indent=1))
+    if a.commit:
+        git = lambda *args: subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+        git("add", "--", str(CSV_PATH.relative_to(ROOT)))
+        if git("diff", "--cached", "--quiet").returncode:
+            git("commit", "-m", f"Study in Malta KPIs (week to {row['week_end']}): study clicks {row['study_pages_clicks']}, "
+                                f"impr {row['study_pages_impr']}, consultation clicks {row.get('consultation_clicks', '-')}")
+            git("pull", "--no-rebase", "--no-edit", "origin", "main")
+            r = git("push", "origin", "main")
+            print("pushed" if r.returncode == 0 else f"push failed: {r.stderr.strip()[:200]}")
     print("keywords:", [(kw, row[f"kw_{n}_pos"], row[f"kw_{n}_impr"], row[f"kw_{n}_page"]) for n, kw in enumerate(KEYWORDS, 1)])
 
 

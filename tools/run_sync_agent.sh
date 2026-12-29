@@ -72,6 +72,11 @@ echo "" | tee -a "$LOG_FILE"
 echo "=== Jobs in Malta KPIs (JOBS IN MALTA RANKING/track_kpis.py) ===" | tee -a "$LOG_FILE"
 # Daily row in kpi-tracker.csv + reports/jobs-in-malta-kpis/latest.md, committed and pushed (Admin › Jobs in Malta KPIs).
 python3 "$PROJECT_DIR/JOBS IN MALTA RANKING/track_kpis.py" --commit 2>&1 | grep -v -i "warning" | tail -n 4 | tee -a "$LOG_FILE"
+# Mondays: weekly Study in Malta row in "STUDY IN MALTA RANKING/22-WEEKLY-SEO-TRACKING.csv", committed and pushed.
+if [ "$(date +%u)" = "1" ]; then
+  echo "=== Study in Malta weekly KPIs (STUDY IN MALTA RANKING/track_study_kpis.py) ===" | tee -a "$LOG_FILE"
+  python3 "$PROJECT_DIR/STUDY IN MALTA RANKING/track_study_kpis.py" --commit 2>&1 | grep -v -i "warning" | tail -n 3 | tee -a "$LOG_FILE"
+fi
 echo "Finished: $(date) | Exit: $EXIT_CODE" | tee -a "$LOG_FILE"
 
 # Keep only last 20 logs

@@ -1,5 +1,19 @@
 # 14. 30-day editorial calendar: Study in Malta (News & Updates)
 
+> **REVISED 29 Dec 2026 (owner approved).** The order below is replaced by the Search Console-based order in [06-SEO-BASELINE-KPIS.md](06-SEO-BASELINE-KPIS.md):
+>
+> | Date | Article |
+> |---|---|
+> | Mon 5 Jan | Universities and colleges in Malta (`universities-and-colleges-in-malta`) |
+> | Wed 7 Jan | Student life in Malta for international students (`student-life-in-malta-international-students`, absorbs "getting around Malta") |
+> | Fri 9 Jan | Study in Malta 2027: intakes and timeline |
+> | Mon 12 Jan | Tuition fees in Malta for international students |
+> | Wed 14 Jan | MBA in Malta for non-EU students (`mba-in-malta-non-eu-students`) |
+> | after that | IELTS/Cambridge exam prep; Nepal (if confirmed); first weeks in Malta; post-study permit; EU citizen and Kenya draft fixes; part-time courses |
+>
+> - Health insurance is **not** a new article: `/malta-study-guide/healthcare-for-students-in-malta` already targets it.
+> - Owner inputs still needed before publishing: partner college list, intake dates, partner prices.
+
 **Period:** Monday 29 December 2026 – Monday 26 January 2027.
 **Rhythm:** 3 articles a week, Monday / Wednesday / Friday (13 articles). The Jobs in Malta campaign drafts on Tue/Wed/Thu/Sat, so Wednesday reviews are shared.
 **Status:** plan only. Nothing is written or published until the owner approves.
