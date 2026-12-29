@@ -1241,6 +1241,22 @@
   from = "/hotel-jobs-malta/"
   to = "/blog/hotel-jobs-malta.html"
   status = 200
+[[redirects]]
+  from = "/masters-degree-in-malta-for-eu-students"
+  to = "/masters-degree-in-malta-for-eu-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/masters-degree-in-malta-for-eu-students.html"
+  to = "/masters-degree-in-malta-for-eu-students/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/masters-degree-in-malta-for-eu-students/"
+  to = "/blog/masters-degree-in-malta-for-eu-students.html"
+  status = 200
 # ── Study in Malta Complete Guide — canonical trailing-slash URL ───────────
 [[redirects]]
   from = "/study-in-malta-complete-guide"
