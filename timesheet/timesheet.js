@@ -125,8 +125,8 @@
     document.title = `${data.employee_name} — ${month(data.month)} Time Sheet`;
     const approved = data.approved_by
       ? `<div class="approval"><span class="mark">✓</span><div><strong>Approved by ${esc(data.approved_by)}</strong><small>${date(data.approved_at.slice(0, 10))}</small></div></div>`
-      : `<form class="approve-form" id="approve-form"><label><small>Approve this time sheet</small><input name="name" required minlength="2" maxlength="120" placeholder="Your full name"></label><button class="button primary">Approve</button></form>`;
-    app.innerHTML = `<article class="sheet"><header class="sheet-head"><div class="brand"><img src="/assets/outreach-recruitment-logo.svg" alt="Outreach Recruitment"><span>Shared time sheet</span></div><div class="title-row"><div><h1>${esc(data.employee_name)}</h1><p>${month(data.month)} · ${worked} working day${worked === 1 ? "" : "s"}</p></div><div class="hours"><strong>${hm(total)}</strong><span>Total hours</span></div></div></header><section class="meta"><div><small>Period</small><strong>${month(data.month)}</strong></div><div><small>Client / project</small><strong>${esc(data.client_name || "—")}</strong></div><div><small>Prepared by</small><strong>${esc(data.prepared_by || data.employee_name)}</strong></div></section><div class="table-wrap"><table><thead><tr><th>Date</th><th>Beginning</th><th>The End</th><th>Total</th><th>Completed work</th></tr></thead><tbody>${entries
+      : "";
+    app.innerHTML = `<article class="sheet"><header class="sheet-head"><div class="brand"><img src="/assets/outreach-recruitment-logo.svg" alt="Outreach Recruitment"><span>Shared time sheet</span></div><div class="title-row"><div><h1>${esc(data.employee_name)}</h1><p>${month(data.month)} · ${worked} working day${worked === 1 ? "" : "s"}</p></div><div class="hours"><strong>${hm(total)}</strong><span>Total hours</span></div></div></header><section class="meta"><div><small>Period</small><strong>${month(data.month)}</strong></div></section><div class="table-wrap"><table><thead><tr><th>Date</th><th>Beginning</th><th>The End</th><th>Total</th><th>Completed work</th></tr></thead><tbody>${entries
       .map((iso) => {
         const d = days[iso];
         return `<tr><td class="date"><strong>${date(iso)}</strong><small>${new Intl.DateTimeFormat("en-GB", { weekday: "long" }).format(new Date(`${iso}T12:00:00`))}</small></td>${d.off ? `<td class="time" colspan="2">Day off</td><td class="total">Off</td>` : `<td class="time">${esc(d.start)}</td><td class="time">${esc(d.end)}</td><td class="total">${hm(duration(d))}</td>`}<td class="tasks">${taskHtml(d.tasks)}</td></tr>`;
@@ -140,8 +140,6 @@
         title: `${data.employee_name} — ${month(data.month)} Time Sheet`,
         info: [
           ["Period", month(data.month)],
-          ["Client / project", data.client_name || "—"],
-          ["Prepared by", data.prepared_by || data.employee_name],
           ...(data.approved_by ? [["Approved by", `${data.approved_by} (${date(data.approved_at.slice(0, 10))})`]] : []),
         ],
         days,
@@ -155,24 +153,6 @@
         e.target.textContent = "Copy unavailable";
       }
     });
-    app
-      .querySelector("#approve-form")
-      ?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const button = e.target.querySelector("button");
-        button.disabled = true;
-        button.textContent = "Approving…";
-        const { data: ok } = await sb.rpc("timesheet_public_approve", {
-          p_token: token,
-          p_password: password || null,
-          p_approved_by: e.target.elements.name.value,
-        });
-        if (ok) load(password);
-        else {
-          button.disabled = false;
-          button.textContent = "Try again";
-        }
-      });
   }
   load();
 })();

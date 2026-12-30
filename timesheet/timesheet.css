@@ -87,7 +87,7 @@ body {
 }
 .meta {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 12px;
   padding: 20px 34px;
   background: var(--soft);
@@ -300,7 +300,7 @@ td {
     margin-top: 20px;
   }
   .meta {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .sheet-foot {
     align-items: flex-start;
