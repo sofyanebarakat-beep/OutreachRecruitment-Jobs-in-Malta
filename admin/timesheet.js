@@ -1,6 +1,7 @@
 /* Admin › Time Sheet — daily work log, month by month (Date · Beginning · The End · Total hour · Tasks).
  *
- * Saved in seo_settings (admin-only, RLS) as key "timesheet:YYYY-MM" → { days: { "YYYY-MM-DD": { start, end, tasks } } }.
+ * Saved in seo_settings (admin-only, RLS) as key "timesheet:YYYY-MM" → { days: { "YYYY-MM-DD": { start, end, tasks, off? } } }.
+ * A day with off:true is shown as "Off" and is not counted in the hours or working days.
  * No migration needed. In browser-only mode it is kept in localStorage under the same key.
  * Each day is added with the form (date, beginning, end, tasks) and listed under its month.
  */
@@ -74,7 +75,7 @@
         days: Object.fromEntries(
           Object.entries({ ...((saved && saved.days) || {}), ...seed.days }).map(([d, v]) => [
             d,
-            { ...v, start: "09:00", end: "17:00" },
+            v.off ? v : { ...v, start: "09:00", end: "17:00" },
           ]),
         ),
         _seedVersion: seed._seedVersion,
@@ -91,6 +92,7 @@
     return m ? +m[1] * 60 + +m[2] : null;
   };
   const dur = (d) => {
+    if (d?.off) return 0;
     const a = mins(d.start),
       b = mins(d.end);
     if (a == null || b == null) return 0;
@@ -201,8 +203,9 @@
         <form id="ts-form" class="ts-form">
           <div class="ts-form-row">
             <label>Date<input type="date" name="date" required value="${esc(iso)}"></label>
-            <label>Beginning<input type="time" name="start" required value="${esc(d.start || "")}"></label>
-            <label>The End<input type="time" name="end" required value="${esc(d.end || "")}"></label>
+            <label>Beginning<input type="time" name="start" ${d.off ? "disabled" : "required"} value="${esc(d.start || "")}"></label>
+            <label>The End<input type="time" name="end" ${d.off ? "disabled" : "required"} value="${esc(d.end || "")}"></label>
+            <label class="ts-off"><input type="checkbox" name="off"${d.off ? " checked" : ""}> Day off <span class="muted small">(not counted)</span></label>
             <div class="ts-form-total"><span class="muted small">Total hour</span><strong id="ts-f-total">—</strong></div>
           </div>
           <div class="ts-task-field"><label for="ts-tasks">Tasks</label>
@@ -214,9 +217,18 @@
         </form>`;
       const f = add.querySelector("#ts-form");
       const total = () => {
-        const m = dur({ start: f.start.value, end: f.end.value });
-        add.querySelector("#ts-f-total").textContent = m ? hm(m) : "—";
+        const m = dur({ start: f.start.value, end: f.end.value, off: f.off.checked });
+        add.querySelector("#ts-f-total").textContent = f.off.checked ? "Off" : m ? hm(m) : "—";
       };
+      f.off.addEventListener("change", () => {
+        [f.start, f.end].forEach((input) => {
+          input.disabled = f.off.checked;
+          input.required = !f.off.checked;
+        });
+        f.tasks.required = !f.off.checked;
+        total();
+      });
+      f.tasks.required = !f.off.checked;
       f.start.addEventListener("input", total);
       f.end.addEventListener("input", total);
       total();
@@ -260,12 +272,14 @@
         const msg = add.querySelector("#ts-f-msg"),
           btn = f.querySelector("button[type=submit]");
         const dIso = f.date.value,
-          entry = {
-            start: f.start.value,
-            end: f.end.value,
-            tasks: f.tasks.value.trim(),
-          };
-        if (!dur(entry)) {
+          entry = f.off.checked
+            ? { off: true, start: "", end: "", tasks: f.tasks.value.trim() || "Day off" }
+            : {
+                start: f.start.value,
+                end: f.end.value,
+                tasks: f.tasks.value.trim(),
+              };
+        if (!entry.off && !dur(entry)) {
           msg.className = "small msg error";
           msg.textContent = "Check the times: The End must be after Beginning.";
           return;
@@ -308,7 +322,7 @@
     const saved = () => Object.keys(sheet.days).sort();
     const totals = () => ({
       mins: saved().reduce((a, x) => a + dur(sheet.days[x]), 0),
-      days: saved().length,
+      days: saved().filter((x) => !sheet.days[x].off).length,
     });
     const shareUrl = (token) => `${location.origin}/timesheet/?share=${token}`;
 
@@ -456,7 +470,7 @@
             const d = sheet.days[iso];
             return `<tr data-date="${iso}">
           <td class="ts-date"><strong>${fmt(iso)}</strong><br><span class="muted small">${wd(iso)}</span></td>
-          <td>${esc(d.start || "")}</td><td>${esc(d.end || "")}</td><td class="ts-total">${dur(d) ? hm(dur(d)) : "—"}</td>
+          ${d.off ? `<td colspan="2" class="muted">Day off</td><td class="ts-total">Off</td>` : `<td>${esc(d.start || "")}</td><td>${esc(d.end || "")}</td><td class="ts-total">${dur(d) ? hm(dur(d)) : "—"}</td>`}
           <td class="ts-tasks-text">${taskHtml(d.tasks)}</td>
           <td class="ts-row-actions"><button type="button" class="btn small" data-act="edit">Edit</button> <button type="button" class="btn small" data-act="delete">Delete</button></td></tr>`;
           })
@@ -476,9 +490,9 @@
             m = dur(d);
           return [
             fmt(x),
-            d.start || "",
-            d.end || "",
-            m ? hm(m) : "",
+            d.off ? "Off" : d.start || "",
+            d.off ? "" : d.end || "",
+            d.off ? "Off" : m ? hm(m) : "",
             String(d.tasks || "").trim(),
           ];
         });
@@ -528,7 +542,7 @@
             .map((x) => {
               const d = sheet.days[x],
                 m = dur(d);
-              return `<tr><td>${fmt(x)}</td><td>${esc(d.start || "")}</td><td>${esc(d.end || "")}</td><td>${m ? hm(m) : ""}</td><td>${taskHtml(d.tasks).replace(/ts-task-title/g, "task-title")}</td></tr>`;
+              return `<tr><td>${fmt(x)}</td><td>${d.off ? "Off" : esc(d.start || "")}</td><td>${d.off ? "" : esc(d.end || "")}</td><td>${d.off ? "Off" : m ? hm(m) : ""}</td><td>${taskHtml(d.tasks).replace(/ts-task-title/g, "task-title")}</td></tr>`;
             })
             .join(
               "",
