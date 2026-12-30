@@ -3,6 +3,11 @@
 
 create extension if not exists pgcrypto;
 
+-- Same helper as supabase/admin_schema.sql (repeated so this file runs on its own).
+create or replace function public.touch_updated_at()
+returns trigger language plpgsql as $$
+begin new.updated_at = now(); return new; end; $$;
+
 create table if not exists public.timesheet_shares (
   id uuid primary key default gen_random_uuid(),
   token uuid not null unique default gen_random_uuid(),
@@ -43,7 +48,7 @@ create or replace function public.timesheet_create_share(
   p_expires_at timestamptz default null,
   p_password text default null
 ) returns public.timesheet_shares
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare result public.timesheet_shares;
 begin
   if not public.is_admin() then raise exception 'Administrator access required'; end if;
@@ -61,7 +66,7 @@ begin
 end $$;
 
 create or replace function public.timesheet_public_get(p_token text, p_password text default null)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare share public.timesheet_shares;
 declare parsed_token uuid;
 begin
@@ -87,7 +92,7 @@ begin
 end $$;
 
 create or replace function public.timesheet_public_approve(p_token text, p_password text, p_approved_by text)
-returns boolean language plpgsql security definer set search_path = public as $$
+returns boolean language plpgsql security definer set search_path = public, extensions as $$
 declare share public.timesheet_shares;
 declare parsed_token uuid;
 begin
@@ -106,3 +111,6 @@ revoke all on function public.timesheet_public_approve(text, text, text) from pu
 grant execute on function public.timesheet_create_share(text, jsonb, text, text, text, timestamptz, text) to authenticated;
 grant execute on function public.timesheet_public_get(text, text) to anon, authenticated;
 grant execute on function public.timesheet_public_approve(text, text, text) to anon, authenticated;
+
+-- Refresh the API schema cache so the new table and functions are available immediately.
+notify pgrst, 'reload schema';

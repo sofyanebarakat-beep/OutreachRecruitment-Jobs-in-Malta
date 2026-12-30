@@ -467,7 +467,7 @@
         </div>
         ${
           list.length
-            ? `<div class="ts-tools"><button type="button" class="btn small" id="ts-csv">Export CSV</button><button type="button" class="btn small" id="ts-copy">Copy for Google Sheets</button><button type="button" class="btn small" id="ts-print">Print</button><span id="ts-saved" class="muted small" role="status"></span></div>
+            ? `<div class="ts-tools"><button type="button" class="btn small" id="ts-xlsx">Export Excel</button><button type="button" class="btn small" id="ts-csv">Export CSV</button><button type="button" class="btn small" id="ts-copy">Copy for Google Sheets</button><button type="button" class="btn small" id="ts-print">Print</button><span id="ts-saved" class="muted small" role="status"></span></div>
         <div class="table-wrap"><table class="ts-table"><thead><tr><th>Date</th><th>Beginning</th><th>The End</th><th>Total hour</th><th>Tasks</th><th></th></tr></thead><tbody>${list
           .map((iso) => {
             const d = sheet.days[iso];
@@ -500,6 +500,14 @@
           ];
         });
       const say = (m) => (box.querySelector("#ts-saved").textContent = m);
+      box.querySelector("#ts-xlsx").addEventListener("click", () =>
+        window.TimesheetXlsx.download({
+          filename: `timesheet-${ym}`,
+          title: `Time sheet — ${MONTHS[M - 1]} ${Y}`,
+          info: [["Period", `${MONTHS[M - 1]} ${Y}`]],
+          days: sheet.days,
+        }),
+      );
       box.querySelector("#ts-csv").addEventListener("click", () => {
         const cell = (v) => {
           const x = String(v ?? "");

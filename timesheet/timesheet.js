@@ -133,7 +133,20 @@
       })
       .join(
         "",
-      )}</tbody></table></div><footer class="sheet-foot">${approved}<div class="actions"><button class="button" id="copy-link">Copy link</button><button class="button" onclick="window.print()">Print / Save PDF</button></div></footer></article>`;
+      )}</tbody></table></div><footer class="sheet-foot">${approved}<div class="actions"><button class="button primary" id="download-xlsx">Download Excel</button><button class="button" id="copy-link">Copy link</button><button class="button" onclick="window.print()">Print / Save PDF</button></div></footer></article>`;
+    app.querySelector("#download-xlsx").addEventListener("click", () =>
+      window.TimesheetXlsx.download({
+        filename: `timesheet-${data.month}-${String(data.employee_name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+        title: `${data.employee_name} — ${month(data.month)} Time Sheet`,
+        info: [
+          ["Period", month(data.month)],
+          ["Client / project", data.client_name || "—"],
+          ["Prepared by", data.prepared_by || data.employee_name],
+          ...(data.approved_by ? [["Approved by", `${data.approved_by} (${date(data.approved_at.slice(0, 10))})`]] : []),
+        ],
+        days,
+      }),
+    );
     app.querySelector("#copy-link").addEventListener("click", async (e) => {
       try {
         await navigator.clipboard.writeText(location.href);
