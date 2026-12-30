@@ -470,6 +470,7 @@ label.btn { font-weight: 600; }
 .ts-form { display:grid; gap:12px; }
 .ts-form label { display:grid; gap:4px; font-weight:600; }
 .ts-form-row { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+.ts-form-row label.ts-off-toggle { display:flex; align-items:center; gap:6px; padding-bottom:9px; }
 .ts-form input, .ts-form textarea { font:inherit; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
 .ts-form textarea { width:100%; box-sizing:border-box; line-height:1.5; resize:vertical; font-weight:400; }
 .ts-task-field { display:grid; gap:4px; }

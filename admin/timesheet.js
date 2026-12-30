@@ -205,7 +205,7 @@
             <label>Date<input type="date" name="date" required value="${esc(iso)}"></label>
             <label>Beginning<input type="time" name="start" ${d.off ? "disabled" : "required"} value="${esc(d.start || "")}"></label>
             <label>The End<input type="time" name="end" ${d.off ? "disabled" : "required"} value="${esc(d.end || "")}"></label>
-            <label class="ts-off"><input type="checkbox" name="off"${d.off ? " checked" : ""}> Day off <span class="muted small">(not counted)</span></label>
+            <label class="ts-off-toggle"><input type="checkbox" name="off"${d.off ? " checked" : ""}> Day off <span class="muted small">(not counted)</span></label>
             <div class="ts-form-total"><span class="muted small">Total hour</span><strong id="ts-f-total">—</strong></div>
           </div>
           <div class="ts-task-field"><label for="ts-tasks">Tasks</label>
