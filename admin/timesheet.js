@@ -289,10 +289,13 @@
         msg.textContent = "Saving…";
         const mKey = dIso.slice(0, 7);
         try {
-          const target = mKey === ym ? sheet : await load(store, mKey);
+          // Re-read the latest saved month first and change only this day, so days added
+          // elsewhere (another tab, another device) since this page loaded are never overwritten.
+          const target = await load(store, mKey);
           target.days = target.days || {};
           target.days[dIso] = entry;
           await save(store, mKey, target);
+          if (mKey === ym) sheet = target;
         } catch (err) {
           btn.disabled = false;
           msg.className = "small msg error";
@@ -560,13 +563,15 @@
           return;
         }
         if (!confirm(`Delete ${fmt(iso)}?`)) return;
-        const keep = sheet.days[iso];
-        delete sheet.days[iso];
         try {
-          await save(store, ym, sheet);
+          // Latest saved month minus this day only (keeps days added elsewhere meanwhile).
+          const fresh = await load(store, ym);
+          fresh.days = fresh.days || {};
+          delete fresh.days[iso];
+          await save(store, ym, fresh);
+          sheet = fresh;
           drawList();
         } catch (err) {
-          sheet.days[iso] = keep;
           say(`Not deleted: ${err.message}`);
         }
       });
@@ -574,5 +579,16 @@
     drawForm();
     drawList();
     loadShares();
+    // Coming back to this tab: show the latest saved days (they may have changed elsewhere).
+    const refresh = async () => {
+      if (!view.isConnected) return document.removeEventListener("visibilitychange", refresh);
+      if (document.hidden) return;
+      try {
+        sheet = await load(store, ym);
+        sheet.days = sheet.days || {};
+        drawList();
+      } catch {}
+    };
+    document.addEventListener("visibilitychange", refresh);
   };
 })();
