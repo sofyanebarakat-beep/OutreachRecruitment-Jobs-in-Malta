@@ -10,7 +10,7 @@
     "Sitemap lastmod not refreshed: Invalid isoformat string: '2026-12-29T15:01:11Z'"
   ],
   "salary_notes": [],
-  "git": "no changes",
+  "git": "pushed to GitHub (main)",
   "dry_run": false,
   "ats_advertised": 133,
   "site_open_before": 133,
@@ -39,5 +39,21 @@
   "salary_coverage": {
     "open": 133,
     "with_salary": 50
+  },
+  "google": {
+    "sent": 0,
+    "ok": 0
+  },
+  "live": {
+    "count": 133,
+    "expected": 133,
+    "ok": true,
+    "problems": []
+  },
+  "google_check": {
+    "checked": 0,
+    "ok": [],
+    "flagged": [],
+    "error": ""
   }
 }
